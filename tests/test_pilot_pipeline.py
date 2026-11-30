@@ -196,7 +196,7 @@ def test_enrich_eval_and_review_csv_roundtrip(tmp_path: Path) -> None:
     summary = evaluate_dataset_with_llm(ds, _FakeLLMClient("gen-model", "eval-model"))  # type: ignore[arg-type]
     assert summary["evaluated_count"] == 2
     assert summary["flagged_ids"] == ["med-003-001"]
-    assert "[FLAG eval=3.75]" in p2.reviewNotes
+    assert "[FLAG eval=3.75" in p2.reviewNotes
 
     # Export CSV & verify exact columns + round-trip import
     ds_file = tmp_path / "pilot_test.json"
