@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "alo-dai-pipeline"
-version = "0.1.0"
+version = "1.0.0"
 description = "Data pipeline and phrasebook dataset for Alo Dai (Vietnamese - Taiwan Traditional Chinese)"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,12 +14,19 @@ dependencies = [
     "pydantic>=2.9.0",
     "python-dotenv>=1.0.1",
     "httpx>=0.27.0",
+    "fonttools>=4.50.0",
+    "brotli>=1.1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.3.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scripts*"]
+exclude = ["web*", "data*", "review*", "sources*", "docs*", "tests*", "logs*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
