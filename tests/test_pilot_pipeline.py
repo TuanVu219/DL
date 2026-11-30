@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from scripts.export_review_csv import CSV_COLUMNS, export_review_batches, import_review_csv
-from scripts.llm_client import LLMConfig
+from scripts.llm_client import LLMConfig, OpenAICompatibleClient
 from scripts.pilot_eval import audit_safety_and_disclaimers, evaluate_dataset_with_llm
 from scripts.pilot_generate import enrich_raw_llm_item, estimate_pilot_100_budget
 from scripts.schema import PhraseDataset, PhraseDatasetMeta
@@ -50,13 +50,76 @@ class _FakeLLMClient:
 
 
 def test_budget_estimate_and_cap_guard() -> None:
-    est_ok = estimate_pilot_100_budget(LLMConfig(model="m1", eval_model="m2", max_budget_usd=5.0))
+    est_ok = estimate_pilot_100_budget(LLMConfig(model="gemini-3.8-flash", eval_model="gemini-4-argon", max_budget_usd=5.0))
     assert est_ok["total_estimated_calls"] == 33
     assert est_ok["within_budget"] is True
     assert est_ok["distinct_eval_model"] is True
+    assert est_ok["free_tier_assessment"]["generation_model_free_tier"] is True
+    assert est_ok["free_tier_assessment"]["evaluation_model_free_tier"] is False
 
-    est_over = estimate_pilot_100_budget(LLMConfig(model="m1", eval_model="m2", max_budget_usd=0.05))
+    est_over = estimate_pilot_100_budget(LLMConfig(model="gemini-3.8-flash", eval_model="gemini-4-argon", max_budget_usd=0.05))
     assert est_over["within_budget"] is False
+
+
+def test_retry_on_429_and_reasoning_effort_low(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+
+    calls: list[dict] = []
+
+    class _Resp:
+        def __init__(self, status_code: int, body: dict, headers: dict | None = None) -> None:
+            self.status_code = status_code
+            self._body = body
+            self.text = json.dumps(body)
+            self.headers = headers or {}
+            self.request = httpx.Request("POST", "https://example.invalid/chat/completions")
+
+        def json(self) -> dict:
+            return self._body
+
+    responses = [
+        _Resp(429, {"error": "rate_limited"}, headers={"Retry-After": "1"}),
+        _Resp(
+            200,
+            {
+                "choices": [{"message": {"content": '{"ok": true}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 50},
+            },
+        ),
+    ]
+
+    class _FakeHttpxClient:
+        def __init__(self, *args, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url, headers=None, json=None):
+            calls.append({"url": url, "payload": json})
+            return responses.pop(0)
+
+    monkeypatch.setattr(httpx, "Client", _FakeHttpxClient)
+    monkeypatch.setattr("scripts.llm_client.time.sleep", lambda _s: None)
+
+    cfg = LLMConfig(
+        model="gemini-3.8-flash",
+        eval_model="gemini-4-argon",
+        api_key="dummy-not-printed",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+        reasoning_effort="low",
+        request_delay_sec=0.0,
+        max_retries=2,
+    )
+    client = OpenAICompatibleClient(cfg)
+    result = client.chat_json("sys", "usr")
+    assert result == {"ok": True}
+    assert len(calls) == 2
+    assert calls[0]["payload"]["reasoning_effort"] == "low"
+    assert client.budget.total_calls == 1
 
 
 def test_enrich_eval_and_review_csv_roundtrip(tmp_path: Path) -> None:

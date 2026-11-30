@@ -97,7 +97,7 @@ def main() -> int:
 
     if not estimate["within_budget"] and not args.approve_over_budget:
         print(
-            f"STOP: Ước tính chi phí (${estimate['estimated_cost_usd_conservative']}) vượt trần "
+            f"STOP: Ước tính chi phí (${estimate['estimated_cost_usd_today']}) vượt trần "
             f"LLM_BUDGET_USD (${config.max_budget_usd}). Dừng chờ người dùng xác nhận!"
         )
         return 3

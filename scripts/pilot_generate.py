@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from scripts.llm_client import LLMConfig, OpenAICompatibleClient
+from scripts.llm_client import LLMConfig, OpenAICompatibleClient, get_model_pricing
 from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
 from scripts.schema import (
     VIREAD_VERSION,
@@ -94,28 +94,73 @@ def build_generation_prompt(
 
 
 def estimate_pilot_100_budget(config: LLMConfig, retry_buffer: int = 4) -> dict[str, Any]:
-    """Estimate total LLM calls & USD cost BEFORE making any API request."""
+    """Estimate total LLM calls, USD cost (per-model official rates), and Free Tier / RPM limits."""
     gen_calls = len(PILOT_100_PLAN)
     eval_calls = 10  # 100 phrases / 10 per eval batch
     total_calls = gen_calls + eval_calls + retry_buffer
-    # Conservative token estimates: ~900 in / ~1400 out per gen call; ~1600 in / ~700 out per eval call
-    est_in = (gen_calls + retry_buffer) * 900 + eval_calls * 1600
-    est_out = (gen_calls + retry_buffer) * 1400 + eval_calls * 700
-    # Conservative blended rate ($2.50/1M in, $10.00/1M out — covers flagship models safely)
-    est_usd = (est_in / 1_000_000) * 2.50 + (est_out / 1_000_000) * 10.00
+
+    gen_in = (gen_calls + retry_buffer) * 900
+    gen_out = (gen_calls + retry_buffer) * 1800  # includes low-effort thinking tokens
+    eval_in = eval_calls * 1600
+    eval_out = eval_calls * 1100                 # includes low-effort thinking tokens
+
+    gen_price = get_model_pricing(config.model)
+    eval_price = get_model_pricing(config.eval_model)
+
+    gen_usd = (gen_in / 1_000_000) * float(gen_price["input_per_1m"]) + (gen_out / 1_000_000) * float(gen_price["output_per_1m"])
+    eval_usd = (eval_in / 1_000_000) * float(eval_price["input_per_1m"]) + (eval_out / 1_000_000) * float(eval_price["output_per_1m"])
+    total_usd = gen_usd + eval_usd
+
+    # Also compute post-Dec-1 rate if eval model has scheduled price change (e.g. gemini-4-argon)
+    eval_usd_next = None
+    if "input_per_1m_next" in eval_price:
+        eval_usd_next = round(
+            (eval_in / 1_000_000) * float(eval_price["input_per_1m_next"])
+            + (eval_out / 1_000_000) * float(eval_price["output_per_1m_next"]),
+            4,
+        )
+
+    delay = max(0.0, config.request_delay_sec)
+    est_wall_sec = round(total_calls * (delay + 4.0))
+
     return {
+        "llm_model": config.model or "(unset)",
+        "llm_eval_model": config.eval_model or "(unset)",
+        "distinct_eval_model": config.has_distinct_eval_model,
+        "reasoning_effort": config.reasoning_effort,
+        "request_delay_sec": delay,
+        "max_retries_on_429": config.max_retries,
         "generation_calls": gen_calls,
         "evaluation_calls": eval_calls,
         "retry_buffer_calls": retry_buffer,
         "total_estimated_calls": total_calls,
-        "estimated_input_tokens": est_in,
-        "estimated_output_tokens": est_out,
-        "estimated_cost_usd_conservative": round(est_usd, 4),
+        "estimated_tokens": {
+            "generation_input": gen_in,
+            "generation_output_incl_thinking": gen_out,
+            "evaluation_input": eval_in,
+            "evaluation_output_incl_thinking": eval_out,
+        },
+        "estimated_cost_usd_today": round(total_usd, 4),
+        "estimated_cost_breakdown_usd": {
+            "generation_model": round(gen_usd, 4),
+            "evaluation_model_today": round(eval_usd, 4),
+            "evaluation_model_after_2026_12_01": eval_usd_next,
+        },
         "llm_budget_usd": config.max_budget_usd,
-        "within_budget": est_usd <= config.max_budget_usd,
-        "llm_model": config.model or "(unset)",
-        "llm_eval_model": config.eval_model or "(unset)",
-        "distinct_eval_model": config.has_distinct_eval_model,
+        "within_budget": total_usd <= config.max_budget_usd,
+        "estimated_wall_time_sec": est_wall_sec,
+        "free_tier_assessment": {
+            "generation_model_free_tier": gen_price.get("free_tier_available"),
+            "generation_model_note": gen_price.get("free_tier_note"),
+            "evaluation_model_free_tier": eval_price.get("free_tier_available"),
+            "evaluation_model_note": eval_price.get("free_tier_note"),
+            "free_tier_rpm_rpd_guidance": (
+                "Gói Free Tier Gemini thường giới hạn ~5–15 RPM và ~20–250 RPD tùy model/tài khoản "
+                "(xem hạn mức thực tế tại https://aistudio.google.com/rate-limit). "
+                "Với 19+4=23 lượt gọi sinh câu và độ trễ 4s/lượt (<=15 RPM), có thể cần nâng delay lên 6–12s nếu tài khoản giới hạn 5–10 RPM, "
+                "và lưu ý nếu RPD của gói miễn phí là 20 lượt/ngày thì 19 nhóm con đã sát trần ngày!"
+            ),
+        },
     }
 
 
