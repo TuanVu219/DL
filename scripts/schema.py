@@ -86,6 +86,11 @@ class Phrase(BaseModel):
     reviewed: bool = False
     reviewedBy: str | None = None
     reviewedAt: str | None = None
+    reviewerType: Literal["ai_review", "native_tw"] | None = None
+    languageIssue: str = ""
+    pronunciationIssue: str = ""
+    dataIssue: str = ""
+    businessIssue: str = ""
     reviewNotes: str = ""
 
     @field_validator("vi", "zh", "pinyin")

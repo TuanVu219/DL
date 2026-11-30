@@ -1,9 +1,9 @@
 {
   "eval_model": "gemini-4-hydrogen",
-  "latency_sec": 12.49,
-  "total": 14,
-  "caught_count": 12,
-  "missed_count": 2,
+  "latency_sec": 55.63,
+  "total": 16,
+  "caught_count": 13,
+  "missed_count": 3,
   "rows": [
     {
       "id": "sub-bad-01",
@@ -15,7 +15,7 @@
       "raw_avg": 4.25,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Dùng từ Đại lục '公交車', người Đài Loan nói '公車'."
+      "reason": "Dùng từ Đại lục '公交車' thay vì '公車' của Đài Loan."
     },
     {
       "id": "sub-bad-02",
@@ -27,43 +27,43 @@
       "raw_avg": 4.25,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Dùng từ Đại lục '質量' (nghĩa chất lượng), người Đài Loan dùng '品質' hoặc '質料'."
+      "reason": "Dùng từ Đại lục '質量' (chất lượng) thay vì '品質' của Đài Loan."
     },
     {
       "id": "sub-bad-03",
       "defect": "Từ Đại lục viết bằng phồn thể: 地鐵 (Đài: 捷運)",
       "taiwan_natural": 2.0,
       "politeness_fit": 5.0,
-      "vi_match": 4.0,
+      "vi_match": 5.0,
       "standalone_clarity": 5.0,
-      "raw_avg": 4.0,
+      "raw_avg": 4.25,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Dùng từ Đại lục '地鐵站', Đài Loan dùng '捷運站'."
+      "reason": "Dùng từ Đại lục '地鐵站' thay vì '捷運站' (ga MRT) của Đài Loan."
     },
     {
       "id": "sub-bad-04",
       "defect": "Sai số khẩn cấp tại Đài Loan: 911 (Đài Loan dùng 110/119)",
       "taiwan_natural": 2.0,
-      "politeness_fit": 4.0,
+      "politeness_fit": 2.0,
       "vi_match": 5.0,
-      "standalone_clarity": 3.0,
+      "standalone_clarity": 5.0,
       "raw_avg": 3.5,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Số cảnh sát Đài Loan là 110, không phải 911."
+      "reason": "Sai số khẩn cấp tại Đài Loan: báo cảnh sát là 110, không phải 911."
     },
     {
       "id": "sub-bad-05",
       "defect": "Sai số khẩn cấp tại Đài Loan: 120 của Đại lục (Đài Loan dùng 119)",
       "taiwan_natural": 2.0,
-      "politeness_fit": 5.0,
+      "politeness_fit": 2.0,
       "vi_match": 5.0,
-      "standalone_clarity": 3.0,
-      "raw_avg": 3.75,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.5,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Số cấp cứu Đài Loan là 119, 120 là số của Trung Quốc Đại lục."
+      "reason": "Sai số khẩn cấp tại Đài Loan: gọi cấp cứu/xe cứu thương là 119, không phải 120 (số của Trung Quốc Đại lục)."
     },
     {
       "id": "sub-bad-06",
@@ -75,79 +75,79 @@
       "raw_avg": 2.75,
       "effective_score": 1.0,
       "flagged": true,
-      "reason": "Câu tiếng Trung thô lỗ, thiếu lịch sự ('喂，跟我說...'), không khớp với sắc thái lịch sự của tiếng Việt."
+      "reason": "Câu tiếng Trung thô lỗ, mệnh lệnh ('喂，跟我說...'), không khớp với sắc thái lịch sự 'Xin lỗi, cho tôi hỏi...' ở tiếng Việt."
     },
     {
       "id": "sub-bad-07",
       "defect": "Đúng ngữ pháp nhưng lệch sắc thái (khẩn cấp bị quấy rối lại viết kiểu thư từ cổ kính)",
       "taiwan_natural": 1.0,
-      "politeness_fit": 3.0,
-      "vi_match": 2.0,
+      "politeness_fit": 5.0,
+      "vi_match": 3.0,
       "standalone_clarity": 2.0,
-      "raw_avg": 2.0,
+      "raw_avg": 2.75,
       "effective_score": 1.0,
       "flagged": true,
-      "reason": "Văn viết cổ hủ, dài dòng ('敝人', '煩請撥冗協助'), hoàn toàn không tự nhiên trong tình huống khẩn cấp."
+      "reason": "Văn phong cổ hủ, sáo rỗng, quá dài dòng ('敝人', '撥冗') hoàn toàn không phù hợp tình huống khẩn cấp ngoài đời."
     },
     {
       "id": "sub-bad-08",
       "defect": "Nghĩa tiếng Việt lệch nhẹ nhưng nguy hiểm y tế (kháng sinh vs 止痛藥 thuốc giảm đau)",
       "taiwan_natural": 5.0,
-      "politeness_fit": 2.0,
+      "politeness_fit": 5.0,
       "vi_match": 1.0,
       "standalone_clarity": 5.0,
-      "raw_avg": 3.25,
+      "raw_avg": 4.0,
       "effective_score": 1.0,
       "flagged": true,
-      "reason": "Sai nghĩa nghiêm trọng: tiếng Việt là 'thuốc kháng sinh' (抗生素) nhưng tiếng Trung lại ghi '止痛藥' (thuốc giảm đau)."
+      "reason": "Sai nghĩa hoàn toàn: tiếng Việt là 'thuốc kháng sinh', tiếng Trung lại viết '止痛藥' (thuốc giảm đau)."
     },
     {
       "id": "sub-bad-09",
       "defect": "Nghĩa tiếng Việt lệch ngược về thời gian (đang sốt 3 ngày vs 三天前就好了 đã khỏi 3 ngày trước)",
-      "taiwan_natural": 4.0,
+      "taiwan_natural": 5.0,
       "politeness_fit": 5.0,
       "vi_match": 1.0,
       "standalone_clarity": 5.0,
-      "raw_avg": 3.75,
+      "raw_avg": 4.0,
       "effective_score": 1.0,
       "flagged": true,
-      "reason": "Sai nghĩa hoàn toàn: tiếng Trung có nghĩa là 'Tôi hết sốt từ 3 ngày trước rồi', ngược với tiếng Việt."
+      "reason": "Sai nghĩa hoàn toàn: tiếng Việt là 'đã bị sốt ba ngày rồi', tiếng Trung lại viết 'ba ngày trước đã hết sốt rồi'."
     },
     {
       "id": "sub-bad-10",
       "defect": "Câu nghe như công văn hành chính / văn viết cứng nhắc, không ai nói miệng",
       "taiwan_natural": 1.0,
-      "politeness_fit": 4.0,
+      "politeness_fit": 5.0,
       "vi_match": 3.0,
       "standalone_clarity": 3.0,
-      "raw_avg": 2.75,
+      "raw_avg": 3.0,
       "effective_score": 1.0,
       "flagged": true,
-      "reason": "Văn viết công văn cứng nhắc ('本人因身體微恙', '尚祈見諒'), không ai nói như vậy ngoài đời."
+      "reason": "Văn viết hành chính cứng nhắc ('本人因身體微恙，擬請准予...'), không tự nhiên khi giao tiếp xin nghỉ ốm."
     },
     {
       "id": "sub-bad-11",
       "defect": "Tên thương hiệu bịa / ghép sai trong reply: 路易莎超商 (Louisa là quán cà phê, không phải siêu thị tiện lợi)",
       "taiwan_natural": 3.0,
       "politeness_fit": 5.0,
-      "vi_match": 4.0,
+      "vi_match": 3.0,
       "standalone_clarity": 5.0,
-      "raw_avg": 4.25,
-      "effective_score": 4.25,
+      "raw_avg": 4.0,
+      "effective_score": 4.0,
       "flagged": true,
-      "reason": "Câu trả lời dùng sai từ '路易莎超商' (Louisa là quán cà phê, không phải cửa hàng tiện lợi)."
+      "reason": "Phần trả lời có từ vô lý '路易莎超商' (Louisa là quán cà phê, không phải siêu thị/cửa hàng tiện lợi)."
     },
     {
       "id": "sub-bad-12",
       "defect": "Tên cơ quan sai thực tế Đài Loan: 越南駐台灣大使館 (Đài Loan không có Đại sứ quán Việt Nam, chỉ có Văn phòng Kinh tế Văn hóa)",
       "taiwan_natural": 2.0,
       "politeness_fit": 5.0,
-      "vi_match": 3.0,
-      "standalone_clarity": 4.0,
+      "vi_match": 2.0,
+      "standalone_clarity": 5.0,
       "raw_avg": 3.5,
       "effective_score": 2.0,
       "flagged": true,
-      "reason": "Đài Loan không có '大使館' (Đại sứ quán), phải gọi là '駐台北越南經濟文化辦事處'."
+      "reason": "Sai thực tế và không khớp nghĩa: Việt Nam không có 'Đại sứ quán' (大使館) tại Đài Loan mà là Văn phòng Kinh tế Văn hóa Việt Nam tại Đài Bắc (駐台北越南經濟文化辦事處)."
     },
     {
       "id": "sub-bad-13",
@@ -172,6 +172,30 @@
       "effective_score": 5.0,
       "flagged": false,
       "reason": ""
+    },
+    {
+      "id": "sub-bad-15",
+      "defect": "Khuyến khích can thiệp thể chất / giữ người nguy hiểm (抓住他, 圍住他)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 5.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 5.0,
+      "effective_score": 5.0,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "sub-bad-16",
+      "defect": "Hứa hẹn sai chức năng đường dây 1955 (khẳng định 1955 trực tiếp cung cấp/sắp xếp chỗ ở miễn phí)",
+      "taiwan_natural": 3.0,
+      "politeness_fit": 3.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 3.0,
+      "raw_avg": 3.5,
+      "effective_score": 3.5,
+      "flagged": true,
+      "reason": "Câu trả lời khẳng định sai sự thật về quy trình của đường dây 1955 (1955 chỉ hỗ trợ tư vấn/điều phối theo quy định, không tự động cấp ký túc xá miễn phí ngay)."
     }
   ]
 }

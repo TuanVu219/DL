@@ -29,6 +29,7 @@ from scripts.taiwan_lint import (
     detect_unverified_entities,
     extract_numbers_3plus,
     has_cjk,
+    lint_emergency_safety,
     lint_phrase_records,
     lint_taiwan_text,
     normalize_to_taiwan,
@@ -99,6 +100,7 @@ def build_generation_prompt(
             "- KHÔNG viết '這裡' ngay trước {place} (KHÔNG viết '這裡{place}...'); nếu nêu vị trí hãy tách câu riêng theo mẫu '我在{place}。'.\n"
             "- Với báo cháy, ưu tiên dùng '失火了' hoặc '發生火災了' (tránh dùng '著火' nếu không cần thiết).\n"
             "- CHỈ được phép dùng các số khẩn cấp sau nếu cần: 119, 110, 112, 1955. TUYỆT ĐỐI KHÔNG tự bịa hay sinh bất kỳ số điện thoại, đường dây nóng hay quy định pháp lý nào khác (không 113, 165, 911, 120, 0800...).\n"
+            "- AN TOÀN BẮT BUỘC: KHÔNG sinh câu hoặc replies yêu cầu người xung quanh dùng vũ lực, giữ người, vây bắt, chặn hay đối đầu (CẤM 抓住, 抓緊, 圍住, 攔住, 扣住, 制伏, 不要讓那個人走...). CHỈ nhờ báo cảnh sát (110) hoặc gọi nhân viên an ninh/站務人員.\n"
         )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
@@ -215,9 +217,11 @@ def enrich_raw_llm_item(
         if isinstance(a, str) and a.strip()
     ]
 
-    # Verify Tier-1 Taiwan lint on main zh & alternatives (fail hard if violated)
+    # Verify Tier-1 Taiwan lint & emergency safety lint on main zh & alternatives (fail hard if violated)
     for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
         errs = [v for v in lint_taiwan_text(txt, field=field_name, phrase_id=pid) if v.severity == "error"]
+        if cat_slug == "khan-cap":
+            errs.extend(lint_emergency_safety(txt, field=field_name, phrase_id=pid))
         if errs:
             raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
 
@@ -245,6 +249,8 @@ def enrich_raw_llm_item(
         if has_cjk(rvi):
             raise ValueError(f"CJK found in replies[{idx}].vi on {pid}: {rvi!r}")
         r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
+        if cat_slug == "khan-cap":
+            r_errs.extend(lint_emergency_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
         if r_errs:
             raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
         replies.append(

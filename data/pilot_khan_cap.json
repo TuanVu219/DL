@@ -29,8 +29,8 @@
       }
     },
     "seed": 42,
-    "generatedAt": "2026-11-30T11:23:43Z",
-    "phase": "B-pilot-khan-cap-v1.1-selective-fix"
+    "generatedAt": "2026-11-30T11:36:55Z",
+    "phase": "B-pilot-khan-cap-v1.2-ai-review-safety-fixed"
   },
   "phrases": [
     {
@@ -311,6 +311,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (了)"
     },
     {
@@ -594,6 +599,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (發, 重)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "đa âm - cần người xác nhận (發, 重) | cần người Đài chọn"
     },
     {
@@ -906,6 +916,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (發); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đa âm - cần người xác nhận (發) | cần người Đài chọn"
     },
     {
@@ -967,7 +982,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 了) | đã sửa vi khớp zh (bỏ 'bị hất văng')"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (倒, 了); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 了)"
     },
     {
       "id": "emg-001-005",
@@ -1022,7 +1042,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đã xóa reply 路易莎超商"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
       "id": "emg-001-006",
@@ -1031,7 +1056,7 @@
       "vi": "Tôi bị mất ví và thẻ cư trú (ARC), làm ơn đưa tôi đến đồn cảnh sát gần nhất!",
       "zh": "我的皮夾和居留證丟了，請帶我去最近的警察局！",
       "zhAlternatives": [
-        "我丟失了錢包，請問最近的派出所在哪裡？"
+        "我的皮夾和居留證不見了，請問最近的派出所在哪裡？"
       ],
       "pinyin": "Wǒ de pí jiā hé jū liú zhèng diū le, qǐng dài wǒ qù zuì jìn de jǐng chá jú!",
       "pinyinSpoken": null,
@@ -1085,7 +1110,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sinh lại vi không chứa chữ Hán | đã sửa 派出場→派出所 trong zhAlternatives"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "Thống nhất 錢包->皮夾; đồng bộ zhAlternatives[0] bổ sung 居留證 để khớp vi.",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [ai_review 2026-11-30] Thống nhất 錢包->皮夾; đồng bộ zhAlternatives[0] bổ sung 居留證 để khớp vi."
     },
     {
       "id": "emg-001-007",
@@ -1147,6 +1177,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
@@ -1206,6 +1241,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
@@ -1516,6 +1556,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (發, 重); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (發, 重) | cần người Đài chọn"
     },
     {
@@ -1825,6 +1870,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (發, 量)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (發, 量) | cần người Đài chọn"
     },
     {
@@ -2117,6 +2167,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (了)"
     },
     {
@@ -2178,6 +2233,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (行); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đa âm - cần người xác nhận (行)"
     },
     {
@@ -2187,7 +2247,8 @@
       "vi": "Có người bị xe va chạm ngã văng ra đường, bị gãy xương rồi!",
       "zh": "有人被車撞倒在地，骨折了！",
       "zhAlternatives": [
-        "路人被撞倒，好像骨折了，快叫救護車！"
+        "路人被撞倒，好像骨折了，快叫救護車！",
+        "有人被車撞倒了，好像骨折了，請快叫119！"
       ],
       "pinyin": "Yǒu rén bèi chē zhuàng dào zài dì, gǔ zhé le!",
       "pinyinSpoken": null,
@@ -2238,7 +2299,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 地, 了)"
+      "reviewerType": "ai_review",
+      "languageIssue": "Lệch nhẹ Việt-Trung: vi 'ngã văng ra đường, bị gãy xương rồi' hơi phóng đại/khẳng định chắc so với zh '撞倒在地' và thực tế hiện trường ('好像骨折了').",
+      "pronunciationIssue": "đa âm - cần người xác nhận (倒, 地, 了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 地, 了) | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch nhẹ Việt-Trung: vi 'ngã văng ra đường, bị gãy xương rồi' hơi phóng đại/khẳng định chắc so với zh '撞倒在地' và thực tế hiện trường ('好像骨折了')."
     },
     {
       "id": "emg-002-006",
@@ -2297,7 +2363,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (發, 重)"
+      "reviewerType": "ai_review",
+      "languageIssue": "Nghĩa khớp, nhưng zh chính '嚴重受損' hơi văn viết; đã có phương án khẩu ngữ '我的車撞壞了，請幫忙聯絡拖吊車！' trong zhAlternatives.",
+      "pronunciationIssue": "đa âm - cần người xác nhận (發, 重)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (發, 重) | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Nghĩa khớp, nhưng zh chính '嚴重受損' hơi văn viết; đã có phương án khẩu ngữ '我的車撞壞了，請幫忙聯絡拖吊車！' trong zhAlternatives."
     },
     {
       "id": "emg-003-001",
@@ -2643,6 +2714,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (好, 了)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "đa âm - cần người xác nhận (好, 了)"
     },
     {
@@ -2702,6 +2778,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
@@ -2760,7 +2841,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sửa lỗi lặp từ 'mượn mượn'"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-003-004",
@@ -2820,6 +2906,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '我指引' (cần người duyệt xác nhận); đa âm - cần người xác nhận (得)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (得) | cần người Đài chọn (bản ngắn hơn) | [FLAG eval=4.00 raw=4.00 min=3] Câu tiếng Trung dài (25 chữ Hán) và cụm '指引去公車站的路' hơi văn viết, không tự nhiên bằng '告訴我公車站怎麼走'."
     },
     {
@@ -3142,6 +3233,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": ""
     },
     {
@@ -3451,6 +3547,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đa âm - cần người xác nhận (了)"
     },
     {
@@ -3478,9 +3579,9 @@
           "vi": "Bạn có lấy hóa đơn không? Trên đó có biển số xe."
         },
         {
-          "zh": "我幫你打電話給警廣或警察局尋求協助。",
-          "pinyin": "Wǒ bāng nǐ dǎ diàn huà gěi jǐng guǎng huò jǐng chá jú xún qiú xié zhù.",
-          "vi": "Tôi giúp bạn gọi điện cho đài phát thanh cảnh sát hoặc đồn cảnh sát để tìm hỗ trợ."
+          "zh": "我幫你打電話給警察局尋求協助。",
+          "pinyin": "Wǒ bāng nǐ dǎ diàn huà gěi jǐng chá jú xún qiú xié zhù.",
+          "vi": "Tôi giúp bạn gọi điện cho đồn cảnh sát để tìm hỗ trợ."
         }
       ],
       "tags": [
@@ -3509,7 +3610,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "tên riêng chưa xác minh (警廣) | đa âm - cần người xác nhận (了)"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "Đã bỏ tên cơ quan chưa xác minh '警廣' khỏi reply[1], chỉ giữ cách nói chung '警察局'.",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [ai_review 2026-11-30] Đã bỏ tên cơ quan chưa xác minh '警廣' khỏi reply[1], chỉ giữ cách nói chung '警察局'."
     },
     {
       "id": "emg-004-003",
@@ -3569,25 +3675,29 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sửa 派駐所→派出所 trong zhAlternatives"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-004-004",
       "category": "khan-cap",
       "sub": "mat-giay-to-do",
-      "vi": "Tôi bị rơi mất túi xách tại {place}, bên trong có tất cả giấy tờ tùy thân!",
-      "zh": "我的隨身包包在{place}掉了，裡面有所有重要證件！",
+      "vi": "Tôi bị rơi mất túi xách tại {place}, bên trong có giấy tờ quan trọng!",
+      "zh": "我的隨身包包在{place}掉了，裡面有重要證件！",
       "zhAlternatives": [
         "我的包包在{place}不見了，裡面有護照跟身分證件！"
       ],
-      "pinyin": "Wǒ de suí shēn bāo bāo zài {place} diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+      "pinyin": "Wǒ de suí shēn bāo bāo zài {place} diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
       "pinyinSpoken": null,
-      "viRead": "ủa tơ suấy shân pao pao tsài {place} tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+      "viRead": "ủa tơ suấy shân pao pao tsài {place} tiào lơ lỉ miền iẩu trùng iào trầng chiền",
       "viReadWarn": [
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-        "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
         "đa âm - cần người xác nhận (了, 重)"
       ],
       "replies": [
@@ -3618,17 +3728,16 @@
           "slotValues": {
             "place": "hospital"
           },
-          "vi": "Tôi bị rơi mất túi xách tại bệnh viện, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在醫院掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài yī yuàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại bệnh viện, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在醫院掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yī yuàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài i uyền tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài i uyền tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "ü (tròn môi như 'uy')",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3636,17 +3745,16 @@
           "slotValues": {
             "place": "clinic"
           },
-          "vi": "Tôi bị rơi mất túi xách tại phòng khám, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在診所掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài zhěn suǒ diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
-          "pinyinSpoken": "Wǒ de suí shēn bāo bāo zài zhén suǒ diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
-          "viRead": "ủa tơ suấy shân pao pao tsài trấn sủa tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "vi": "Tôi bị rơi mất túi xách tại phòng khám, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在診所掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài zhěn suǒ diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": "Wǒ de suí shēn bāo bāo zài zhén suǒ diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
+          "viRead": "ủa tơ suấy shân pao pao tsài trấn sủa tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3654,17 +3762,16 @@
           "slotValues": {
             "place": "pharmacy"
           },
-          "vi": "Tôi bị rơi mất túi xách tại hiệu thuốc, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在藥局掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài yào jú diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại hiệu thuốc, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在藥局掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yào jú diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài iào chuý tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài iào chuý tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "ü (tròn môi như 'uy')",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3672,17 +3779,16 @@
           "slotValues": {
             "place": "police_station"
           },
-          "vi": "Tôi bị rơi mất túi xách tại đồn cảnh sát, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在警察局掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài jǐng chá jú diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại đồn cảnh sát, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在警察局掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jǐng chá jú diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài chỉnh tr'á chuý tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài chỉnh tr'á chuý tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "ü (tròn môi như 'uy')",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3690,17 +3796,16 @@
           "slotValues": {
             "place": "mrt_station"
           },
-          "vi": "Tôi bị rơi mất túi xách tại ga MRT, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在捷運站掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn zhàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại ga MRT, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在捷運站掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn zhàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn tràn tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn tràn tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "ü (tròn môi như 'uy')",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3708,17 +3813,16 @@
           "slotValues": {
             "place": "mrt_exit"
           },
-          "vi": "Tôi bị rơi mất túi xách tại cửa ra MRT, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在捷運口掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn kǒu diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại cửa ra MRT, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在捷運口掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn kǒu diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn khẩu tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn khẩu tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "ü (tròn môi như 'uy')",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3726,16 +3830,15 @@
           "slotValues": {
             "place": "train_station"
           },
-          "vi": "Tôi bị rơi mất túi xách tại ga tàu hỏa, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在火車站掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài huǒ chē zhàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại ga tàu hỏa, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在火車站掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài huǒ chē zhàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài hủa tr'ơ tràn tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài hủa tr'ơ tràn tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3743,16 +3846,15 @@
           "slotValues": {
             "place": "hsr_station"
           },
-          "vi": "Tôi bị rơi mất túi xách tại ga tàu cao tốc, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在高鐵站掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài gāo tiě zhàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại ga tàu cao tốc, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在高鐵站掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài gāo tiě zhàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài cao thiể tràn tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài cao thiể tràn tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3760,16 +3862,15 @@
           "slotValues": {
             "place": "bus_stop"
           },
-          "vi": "Tôi bị rơi mất túi xách tại trạm xe buýt, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在公車站掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài gōng chē zhàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại trạm xe buýt, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在公車站掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài gōng chē zhàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài cung tr'ơ tràn tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài cung tr'ơ tràn tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3777,16 +3878,15 @@
           "slotValues": {
             "place": "convenience_store"
           },
-          "vi": "Tôi bị rơi mất túi xách tại cửa hàng tiện lợi, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在便利商店掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài biàn lì shāng diàn diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại cửa hàng tiện lợi, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在便利商店掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài biàn lì shāng diàn diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài piền lì shang tiền tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài piền lì shang tiền tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (便, 了, 重)"
           ]
         },
@@ -3794,16 +3894,15 @@
           "slotValues": {
             "place": "bank"
           },
-          "vi": "Tôi bị rơi mất túi xách tại ngân hàng, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在銀行掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài yín háng diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại ngân hàng, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在銀行掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yín háng diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài ín háng tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài ín háng tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (行, 了, 重)"
           ]
         },
@@ -3811,17 +3910,16 @@
           "slotValues": {
             "place": "post_office"
           },
-          "vi": "Tôi bị rơi mất túi xách tại bưu điện, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在郵局掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài yóu jú diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại bưu điện, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在郵局掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yóu jú diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài iấu chuý tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài iấu chuý tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "ü (tròn môi như 'uy')",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3829,16 +3927,15 @@
           "slotValues": {
             "place": "immigration"
           },
-          "vi": "Tôi bị rơi mất túi xách tại Sở Di trú, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在移民署掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài yí mín shǔ diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại Sở Di trú, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在移民署掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yí mín shǔ diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài í mín shủ tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài í mín shủ tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         },
@@ -3846,16 +3943,15 @@
           "slotValues": {
             "place": "restroom"
           },
-          "vi": "Tôi bị rơi mất túi xách tại nhà vệ sinh, bên trong có tất cả giấy tờ tùy thân!",
-          "zh": "我的隨身包包在廁所掉了，裡面有所有重要證件！",
-          "pinyin": "Wǒ de suí shēn bāo bāo zài cè suǒ diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "vi": "Tôi bị rơi mất túi xách tại nhà vệ sinh, bên trong có giấy tờ quan trọng!",
+          "zh": "我的隨身包包在廁所掉了，裡面有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài cè suǒ diào le, lǐ miàn yǒu zhòng yào zhèng jiàn!",
           "pinyinSpoken": null,
-          "viRead": "ủa tơ suấy shân pao pao tsài ts'ờ sủa tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viRead": "ủa tơ suấy shân pao pao tsài ts'ờ sủa tiào lơ lỉ miền iẩu trùng iào trầng chiền",
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (了, 重)"
           ]
         }
@@ -3875,21 +3971,27 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (了, 重) | đã sửa 掉掉了→掉了"
+      "reviewerType": "ai_review",
+      "languageIssue": "Bỏ '所有' dư thừa trong '裡面有所有重要證件' -> '裡面有重要證件'.",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了, 重)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了, 重) | [ai_review 2026-11-30] Bỏ '所有' dư thừa trong '裡面有所有重要證件' -> '裡面有重要證件'."
     },
     {
       "id": "emg-004-005",
       "category": "khan-cap",
       "sub": "mat-giay-to-do",
       "vi": "Tôi bị cướp mất ví tiền, xin giúp tôi gọi 110 khẩn cấp!",
-      "zh": "我的錢包被搶了，請快幫我打110報案！",
+      "zh": "我的皮夾被搶了，請快幫我打110報案！",
       "zhAlternatives": [
         "有人搶走我的皮夾，請幫我打110叫警察來！"
       ],
-      "pinyin": "Wǒ de qián bāo bèi qiǎng le, qǐng kuài bāng wǒ dǎ yāo yāo líng bào àn!",
-      "pinyinSpoken": "Wǒ de qián bāo bèi qiǎng le, qǐng kuài bāng wó dǎ yāo yāo líng bào àn!",
-      "viRead": "ủa tơ ch'iến pao pầy ch'iảng lơ ch'ỉnh khoài pang úa tả iao iao lính pào àn",
+      "pinyin": "Wǒ de pí jiā bèi qiǎng le, qǐng kuài bāng wǒ dǎ yāo yāo líng bào àn!",
+      "pinyinSpoken": "Wǒ de pí jiā bèi qiǎng le, qǐng kuài bāng wó dǎ yāo yāo líng bào àn!",
+      "viRead": "ủa tơ p'í chia pầy ch'iảng lơ ch'ỉnh khoài pang úa tả iao iao lính pào àn",
       "viReadWarn": [
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
         "cần người Đài xác nhận cách đọc số (110: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)",
@@ -3935,7 +4037,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đa âm - cần người xác nhận (了)"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "Thống nhất 錢包->皮夾 trong zh chính để đồng nhất toàn bộ dữ liệu.",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | đa âm - cần người xác nhận (了) | [ai_review 2026-11-30] Thống nhất 錢包->皮夾 trong zh chính để đồng nhất toàn bộ dữ liệu."
     },
     {
       "id": "emg-004-006",
@@ -3962,9 +4069,9 @@
           "vi": "Bạn có biết vừa rồi đi xe bus số mấy không?"
         },
         {
-          "zh": "我幫你在網路上查這路公車的排程站電話。",
-          "pinyin": "Wǒ bāng nǐ zài wǎng lù shàng chá zhè lù gōng chē de pái chéng zhàn diàn huà.",
-          "vi": "Tôi giúp bạn tìm số điện thoại trạm điều hành tuyến xe bus này trên mạng."
+          "zh": "我幫你在網路上查這路公車的公車客服電話。",
+          "pinyin": "Wǒ bāng nǐ zài wǎng lù shàng chá zhè lù gōng chē de gōng chē kè fú diàn huà.",
+          "vi": "Tôi giúp bạn tìm số tổng đài chăm sóc khách hàng của tuyến xe buýt này trên mạng."
         }
       ],
       "tags": [
@@ -3994,7 +4101,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đã sinh lại vi không chứa chữ Hán"
+      "reviewerType": "ai_review",
+      "languageIssue": "Sửa cụm không tự nhiên '排程站電話' -> '公車客服電話' trong reply[1].",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[ai_review 2026-11-30] Sửa cụm không tự nhiên '排程站電話' -> '公車客服電話' trong reply[1]."
     },
     {
       "id": "emg-005-001",
@@ -4050,6 +4162,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
@@ -4106,6 +4223,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
@@ -4115,7 +4237,8 @@
       "vi": "Người đàn ông đó vừa đụng chạm thô lỗ vào tôi!",
       "zh": "那個男人剛剛偷摸我！",
       "zhAlternatives": [
-        "那個人剛剛對我性騷擾！"
+        "那個人剛剛對我性騷擾！",
+        "那個人剛剛摸我，請幫我叫站務人員或報警！"
       ],
       "pinyin": "Nà gè nán rén gāng gāng tōu mō wǒ!",
       "pinyinSpoken": null,
@@ -4160,32 +4283,37 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": ""
+      "reviewerType": "ai_review",
+      "languageIssue": "Lệch sắc thái Việt-Trung: vi 'đụng chạm thô lỗ' nhẹ hơn zh '偷摸我' (sàm sỡ/sờ soạng); đề xuất sửa vi rõ mức độ khẩn cấp hơn.",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch sắc thái Việt-Trung: vi 'đụng chạm thô lỗ' nhẹ hơn zh '偷摸我' (sàm sỡ/sờ soạng); đề xuất sửa vi rõ mức độ khẩn cấp hơn."
     },
     {
       "id": "emg-005-004",
       "category": "khan-cap",
       "sub": "bi-quay-roi-xam-hai",
-      "vi": "Tôi bị xâm phạm cơ thể, xin đừng cho người đó đi!",
-      "zh": "我被侵犯了，請不要讓那個人走！",
+      "vi": "Tôi bị xâm hại, xin giúp tôi báo cảnh sát hoặc gọi nhân viên an ninh!",
+      "zh": "我被侵犯了，請幫我報警或找保全！",
       "zhAlternatives": [
-        "我被性騷擾了，請幫忙抓住他！"
+        "我被性騷擾了，請幫我叫警察或站務人員！"
       ],
-      "pinyin": "Wǒ bèi qīn fàn le, qǐng bú yào ràng nà gè rén zǒu!",
-      "pinyinSpoken": null,
-      "viRead": "ủa pầy ch'in phàn lơ ch'ỉnh pú iào ràng nà cờ rấn tsẩu",
+      "pinyin": "Wǒ bèi qīn fàn le, qǐng bāng wǒ bào jǐng huò zhǎo bǎo quán!",
+      "pinyinSpoken": "Wǒ bèi qīn fàn le, qǐng bāng wǒ bào jǐng huò zháo bǎo quán!",
+      "viRead": "ủa pầy ch'in phàn lơ ch'ỉnh pang ủa pào chỉnh hùa tráo pảo ch'uyến",
       "viReadWarn": [
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-        "r (đọc nhẹ, không rung lưỡi)",
-        "z/c (đầu lưỡi chạm răng, c bật hơi)",
-        "đa âm - cần người xác nhận (了)",
-        "cần người Đài xác nhận thanh nhẹ/âm Đài: 那個 (nà gè / khẩu ngữ Đài hay đọc nèi ge)"
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (了)"
       ],
       "replies": [
         {
-          "zh": "好，大家幫忙圍住他！",
-          "pinyin": "Hǎo, dà jiā bāng máng wéi zhù tā!",
-          "vi": "Được, mọi người giúp quây hắn lại!"
+          "zh": "別怕，我馬上幫你報警並通知站務人員！",
+          "pinyin": "Bié pà, wǒ mǎ shàng bāng nǐ bào jǐng bìng tōng zhī zhàn wù rén yuán!",
+          "vi": "Đừng sợ, tôi báo cảnh sát và gọi nhân viên nhà ga giúp bạn ngay!"
         },
         {
           "zh": "已經報警了，警察馬上到。",
@@ -4217,7 +4345,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "Lỗi an toàn nghiêm trọng: bản cũ yêu cầu người xung quanh giữ/vây/bắt người (不要讓那個人走, 抓住, 圍住) — đã thay bằng nhờ báo cảnh sát 110 và gọi保全/站務人員.",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [ai_review 2026-11-30] Lỗi an toàn nghiêm trọng: bản cũ yêu cầu người xung quanh giữ/vây/bắt người (不要讓那個人走, 抓住, 圍住) — đã thay bằng nhờ báo cảnh sát 110 và gọi保全/站務人員."
     },
     {
       "id": "emg-005-005",
@@ -4273,6 +4406,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
@@ -4294,9 +4432,9 @@
       ],
       "replies": [
         {
-          "zh": "請抓緊他，不要讓他刪掉照片！",
-          "pinyin": "Qǐng zhuā jǐn tā, bú yào ràng tā shān diào zhào piān!",
-          "vi": "Xin hãy giữ hắn lại, đừng để hắn xóa ảnh!"
+          "zh": "我立刻幫你報警並通知保全人員！",
+          "pinyin": "Wǒ lì kè bāng nǐ bào jǐng bìng tōng zhī bǎo quán rén yuán!",
+          "vi": "Tôi báo cảnh sát và gọi nhân viên bảo vệ giúp bạn ngay!"
         },
         {
           "zh": "我幫你通知捷運警察！",
@@ -4328,7 +4466,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": ""
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "Lỗi an toàn nghiêm trọng trong reply[0]: bản cũ khuyên giữ người (抓緊他) — đã thay bằng nhờ báo cảnh sát và gọi保全人員.",
+      "reviewNotes": "[ai_review 2026-11-30] Lỗi an toàn nghiêm trọng trong reply[0]: bản cũ khuyên giữ người (抓緊他) — đã thay bằng nhờ báo cảnh sát và gọi保全人員."
     },
     {
       "id": "emg-006-001",
@@ -4388,7 +4531,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đã sinh lại vi không chứa chữ Hán"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
       "id": "emg-006-002",
@@ -4450,6 +4598,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '我好幾' (cần người duyệt xác nhận); đa âm - cần người xác nhận (好); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好)"
     },
     {
@@ -4511,6 +4664,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
@@ -4520,7 +4678,7 @@
       "vi": "Tôi bị bạo hành thể xác tại nơi làm việc, xin vui lòng gọi 110 và 1955!",
       "zh": "我在工作地方被打，請幫我打110和1955！",
       "zhAlternatives": [
-        "我遭到肢體暴力，請幫我打110報警！"
+        "我遭到肢體暴力，請幫我打110和1955！"
       ],
       "pinyin": "Wǒ zài gōng zuò dì fang bèi dǎ, qǐng bāng wǒ dǎ yāo yāo líng hé yāo jiǔ wǔ wǔ!",
       "pinyinSpoken": "Wǒ zài gōng zuò dì fang bèi dǎ, qǐng bāng wó dǎ yāo yāo líng hé yāo jiǔ wǔ wǔ!",
@@ -4572,7 +4730,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110, 1955) | cần người Đài xác nhận cách đọc số (110, 1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (地)"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); đa âm - cần người xác nhận (地); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "Bổ sung '1955' vào zhAlternatives[0] để khớp đủ '110 và 1955' của câu chính.",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110, 1955) | cần người Đài xác nhận cách đọc số (110, 1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (地) | [ai_review 2026-11-30] Bổ sung '1955' vào zhAlternatives[0] để khớp đủ '110 và 1955' của câu chính."
     },
     {
       "id": "emg-006-005",
@@ -4632,6 +4795,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
     },
     {
@@ -4695,6 +4863,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
@@ -4704,7 +4877,8 @@
       "vi": "Tôi bị đe dọa và can thiệp tự do cá nhân, xin giúp tôi gọi 1955!",
       "zh": "我受到恐嚇而且被威脅，請幫我打1955求助！",
       "zhAlternatives": [
-        "有人威脅我的人身安全，請幫我打1955！"
+        "有人威脅我的人身安全，請幫我打1955！",
+        "我被威脅而且限制人身自由，請幫我打1955！"
       ],
       "pinyin": "Wǒ shòu dào kǒng xià ér qiě bèi wēi xié, qǐng bāng wǒ dǎ yāo jiǔ wǔ wǔ qiú zhù!",
       "pinyinSpoken": "Wǒ shòu dào kǒng xià ér qiě bèi wēi xié, qǐng bāng wó dǎ yāo jiǔ wǔ wǔ qiú zhù!",
@@ -4755,7 +4929,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
+      "reviewerType": "ai_review",
+      "languageIssue": "Lệch Việt-Trung: vi có 'can thiệp tự do cá nhân' nhưng zh lặp ý đe dọa ('恐嚇而且被威脅'); đã thêm đề xuất AI vào zhAlternatives, cần người Đài chọn / chốt sửa vi hoặc zh.",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch Việt-Trung: vi có 'can thiệp tự do cá nhân' nhưng zh lặp ý đe dọa ('恐嚇而且被威脅'); đã thêm đề xuất AI vào zhAlternatives, cần người Đài chọn / chốt sửa vi hoặc zh."
     },
     {
       "id": "emg-006-008",
@@ -4814,6 +4993,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
@@ -4875,7 +5059,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (了) | đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-007-002",
@@ -4935,7 +5124,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (地) | đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (地)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (地)"
     },
     {
       "id": "emg-007-003",
@@ -4994,7 +5188,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-007-004",
@@ -5053,7 +5252,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": ""
     },
     {
       "id": "emg-007-005",
@@ -5111,7 +5315,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-007-006",
@@ -5170,7 +5379,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sinh lại replies chuẩn {zh, vi}"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "đa âm - cần người xác nhận (了)",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
     },
     {
       "id": "emg-008-001",
@@ -5229,6 +5443,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "tên riêng chưa xác minh (駐台北越南經濟文化辦事處, 台北越南經濟文化辦事處) | tên văn phòng đại diện để trống chờ Giai đoạn E | cần người Đài chọn (bản ngắn hơn) | [FLAG eval=4.50 raw=4.50 min=3] Câu hơi dài (24 chữ Hán) do tên cơ quan dài, tuy nhiên vẫn rõ nghĩa."
     },
     {
@@ -5249,9 +5468,9 @@
       ],
       "replies": [
         {
-          "zh": "我幫你聯絡社會局或1955安置。",
-          "pinyin": "Wǒ bāng nǐ lián luò shè huì jú huò yāo jiǔ wǔ wǔ ān zhì.",
-          "vi": "Tôi giúp bạn liên lạc Cục Xã hội hoặc 1955 để sắp xếp chỗ ở."
+          "zh": "我幫你打1955諮詢並協助轉介，也可以請警察幫忙。",
+          "pinyin": "Wǒ bāng nǐ dǎ yāo jiǔ wǔ wǔ zī xún bìng xié zhù zhuǎn jiè, yě kě yǐ qǐng jǐng chá bāng máng.",
+          "vi": "Tôi giúp bạn gọi 1955 để tư vấn và hỗ trợ chuyển tiếp, hoặc nhờ cảnh sát giúp đỡ."
         },
         {
           "zh": "先到裡面的休息室坐一下。",
@@ -5286,7 +5505,12 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
-      "reviewNotes": "tên riêng chưa xác minh (社會局) | cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955)"
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "Bản cũ gợi ý 1955 trực tiếp sắp xếp chỗ ở và nhắc '社會局' — đã sửa đúng vai 1955 (tư vấn & chuyển tiếp) và bỏ tên cơ quan chưa xác minh.",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | [ai_review 2026-11-30] Bản cũ gợi ý 1955 trực tiếp sắp xếp chỗ ở và nhắc '社會局' — đã sửa đúng vai 1955 (tư vấn & chuyển tiếp) và bỏ tên cơ quan chưa xác minh."
     },
     {
       "id": "emg-008-003",
@@ -5345,6 +5569,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
     },
     {
@@ -5408,6 +5637,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "cần người Đài chọn (bản ngắn hơn) | [FLAG eval=2.00 raw=4.00 min=2] Câu quá dài (26 chữ Hán), khó đọc nhanh khi đưa màn hình trong tình huống khẩn cấp."
     },
     {
@@ -5467,6 +5701,11 @@
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
+      "reviewerType": "ai_review",
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
       "reviewNotes": "tên riêng chưa xác minh (駐台北越南辦事處, 台北越南辦事處) | tên văn phòng đại diện để trống chờ Giai đoạn E"
     }
   ]

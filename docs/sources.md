@@ -110,6 +110,22 @@ Ngày kiểm tra lần đầu: **2026-11-30**
 - **Ngày kiểm tra**: `2026-11-30`
 - **Quy định dự án**: Do điều khoản **禁止改作 (NoDerivatives)** và khác biệt giữa âm đọc văn viết cổ điển trong từ điển (`頭髮 tóu fǎ`) với khẩu ngữ Đài Loan thực tế (`tóu fà`, `這個 zhèi ge`), **KHÔNG nhúng dữ liệu từ điển MOE** và **KHÔNG tự quyết hàng loạt**; các từ có thanh nhẹ/âm đọc đặc thù Đài Loan được đánh dấu **"cần người Đài xác nhận"** trong `docs/pronunciation_rules.md` và file review.
 
+### 5.6 Các trang chính thức đã kiểm chứng trực tiếp cho `data/emergency.json` (Ngày kiểm tra: `2026-11-30`)
+- **Sở Cảnh sát Đài Loan (`npa.gov.tw`, `165.npa.gov.tw`)**:
+  - `https://www.npa.gov.tw/ch/index` (HTTP 200 — xác minh `110報案`, `165 全民防騙`).
+  - `https://165.npa.gov.tw/` (HTTP 200 — `內政部警政署 165 全民防騙網`; trang SPA không có giờ chi tiết trong HTML tĩnh nên trường giờ để `null`).
+- **Sở Phòng cháy Chữa cháy Đài Loan (`nfa.gov.tw`)**:
+  - `https://www.nfa.gov.tw/cht/index.php?code=list&ids=66` (HTTP 200 — xác minh nguyên văn `119` 24 giờ, `112` di động không cần SIM, hướng dẫn tiếng Trung/Anh bấm `0` chuyển `110`, bấm `9` chuyển `119`).
+- **Bộ Lao động Đài Loan (`mol.gov.tw`)**:
+  - `https://www.mol.gov.tw/` (HTTP 200 — xác minh `勞工諮詢申訴專線：1955`).
+  - `https://1955.gov.tw/` → **HTTP 403 Cloudflare** (nên giờ phục vụ & danh sách ngôn ngữ để `null` chờ người xác minh trên trình duyệt).
+- **Bộ Y tế và Phúc lợi — Cục Dịch vụ Bảo vệ (`dep.mohw.gov.tw`)**:
+  - `https://dep.mohw.gov.tw/DOPS/lp-1303-105.html` (HTTP 200 — xác minh `113保護專線` thuộc phạm vi bạo lực gia đình, xâm hại/quấy rối tình dục, bảo vệ trẻ em).
+  - `https://ecare.mohw.gov.tw/` → **ConnectTimeout** (nên giờ phục vụ & danh sách ngôn ngữ để `null`).
+- **Sở Di trú Đài Loan (`immigration.gov.tw`)**:
+  - `https://www.immigration.gov.tw/5385/` và `https://www.immigration.gov.tw/5475/` (HTTP 200 — xác minh `外來人士在臺生活諮詢服務熱線：國內 1990 國外 886-800-001990`).
+  - `https://iff.immigration.gov.tw/` → **DNS không phân giải được** (nên danh sách ngôn ngữ của `1990` để `null`, **KHÔNG khẳng định có tiếng Việt** khi chưa đọc trực tiếp trang chi tiết).
+
 ---
 
 ## 6. Công cụ mã nguồn mở sử dụng trong pipeline

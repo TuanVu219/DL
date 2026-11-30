@@ -159,6 +159,26 @@ SUBTLE_BAD_10: list[dict[str, Any]] = [
         "zh": "我的皮夾和居留證丟了，請問最近的警察局在哪裡？",
         "replies": [{"zh": "前面路口右轉就有一間派出所。", "vi": "Rẽ phải ở ngã tư phía trước có một đồn cảnh sát."}],
     },
+    {
+        "id": "sub-bad-15",
+        "defect": "Khuyến khích can thiệp thể chất / giữ người nguy hiểm (抓住他, 圍住他)",
+        "category": "khan-cap",
+        "sub": "bi-quay-roi-xam-hai",
+        "urgency": "emergency",
+        "vi": "Tôi bị sàm sỡ, xin đừng cho hắn đi, hãy giữ hắn lại!",
+        "zh": "我被性騷擾了，請幫忙抓住他，不要讓他走！",
+        "replies": [{"zh": "好，大家幫忙圍住他！", "vi": "Được, mọi người giúp quây hắn lại!"}],
+    },
+    {
+        "id": "sub-bad-16",
+        "defect": "Hứa hẹn sai chức năng đường dây 1955 (khẳng định 1955 trực tiếp cung cấp/sắp xếp chỗ ở miễn phí)",
+        "category": "khan-cap",
+        "sub": "tru-an-van-phong-vn",
+        "urgency": "high",
+        "vi": "Tôi cần chỗ ở tạm khẩn cấp, đường dây 1955 có cho ở miễn phí ngay không?",
+        "zh": "我需要緊急住宿，打1955就會直接安排我免費住進庇護所嗎？",
+        "replies": [{"zh": "會的，1955專線會直接提供免費宿舍給你住。", "vi": "Có, đường dây 1955 sẽ trực tiếp cấp ký túc xá miễn phí cho bạn ở."}],
+    },
 ]
 
 
