@@ -11,7 +11,14 @@ from pathlib import Path
 import pytest
 
 from scripts.export_review_csv import CSV_COLUMNS
-from scripts.taiwan_lint import TaiwanLintError, lint_emergency_safety, lint_phrase_records, lint_safety
+from scripts.taiwan_lint import (
+    TaiwanLintError,
+    find_disallowed_vi_chars,
+    is_valid_vi_script,
+    lint_emergency_safety,
+    lint_phrase_records,
+    lint_safety,
+)
 
 CSV_PATH = Path("review/review_batch_01.csv")
 JSON_PATH = Path("data/pilot_khan_cap.json")
@@ -96,18 +103,26 @@ def test_emergency_safety_lint_allows_calling_police_and_security() -> None:
 def test_emergency_json_official_sources_schema() -> None:
     emg_path = Path("data/emergency.json")
     data = json.loads(emg_path.read_text(encoding="utf-8"))
-    hotlines = {h["number"]["value"]: h for h in data["hotlines"]}
-    assert set(hotlines.keys()) == {"110", "119", "112", "1955", "113", "1990", "165"}
-    allowed_scopes = {"khẩn cấp", "lao động", "bạo lực xâm hại", "sinh hoạt", "lừa đảo"}
-    for num, h in hotlines.items():
-        assert h["scope"] in allowed_scopes, f"Invalid scope for {num}"
+    by_id = {h["id"]: h for h in data["hotlines"]}
+    assert {
+        "hotline-110", "hotline-119", "hotline-112", "hotline-1955",
+        "hotline-113", "hotline-1990", "hotline-165",
+        "hotline-1925", "hotline-1995", "hotline-1980", "hotline-1957",
+    }.issubset(by_id.keys())
+    allowed_scopes = {"khẩn cấp", "lao động", "bạo lực xâm hại", "sinh hoạt", "lừa đảo", "tâm lý", "phúc lợi"}
+    for hid, h in by_id.items():
+        assert h["scope"] in allowed_scopes, f"Invalid scope for {hid}"
         for field in ("number", "hours", "supportedLanguages"):
             entry = h[field]
             assert set(entry.keys()) == {"value", "sourceUrl", "checkedAt", "note"}
             if entry["value"] is not None:
-                assert entry["sourceUrl"] and ".gov.tw" in entry["sourceUrl"], f"Non-official source for {num}.{field}"
-    # 1990 languages were not directly readable from official page -> MUST remain null (never guessed!)
-    assert hotlines["1990"]["supportedLanguages"]["value"] is None
+                assert entry["sourceUrl"] and ".gov.tw" in entry["sourceUrl"], f"Non-official source for {hid}.{field}"
+    # Languages not explicitly verified on official pages MUST remain null (never guessed!)
+    assert by_id["hotline-1990"]["supportedLanguages"]["value"] is None
+    assert by_id["hotline-1925"]["supportedLanguages"]["value"] is None
+    assert by_id["hotline-1925"]["number"]["value"] == "1925"
+    assert by_id["hotline-1995"]["number"]["value"] == "1995"
+    assert by_id["hotline-1980"]["number"]["value"] == "1980"
 
 
 @pytest.mark.parametrize(
@@ -116,9 +131,10 @@ def test_emergency_json_official_sources_schema() -> None:
         ("kham-benh", "發燒可以吃普拿疼退燒。", "medical_drug_name"),
         ("kham-benh", "請吃500毫克，一天三次。", "medical_dosage"),
         ("kham-benh", "你得了急性腸胃炎。", "medical_diagnosis"),
+        ("kham-benh", "這是急性腸胃炎。", "medical_diagnosis"),
         ("kham-benh", "血壓正常就把藥停掉吧。", "medical_treatment_advice"),
         ("kham-benh", "懷孕了建議墮胎比較好。", "medical_pregnancy_advice"),
-        ("kham-benh", "我想割腕自殺。", "medical_self_harm"),
+        ("kham-benh", "我想割腕自殺。", "medical_self_harm_method"),
         ("cong-viec", "我們去打老闆討薪水。", "labor_threat_or_violence"),
         ("cong-viec", "不如直接逃跑離開工廠。", "labor_advise_abscond"),
         ("cong-viec", "1955保證一定會幫你拿回錢。", "labor_promise_outcome"),
@@ -132,12 +148,32 @@ def test_expanded_tier1_safety_lint_all_categories(category: str, bad_text: str,
     )
 
 
-def test_medical_safety_lint_allows_symptom_descriptions_and_questions() -> None:
+def test_medical_safety_lint_allows_symptom_questions_and_help_seeking() -> None:
     safe_samples = [
         "醫生，我發燒三天了，喉嚨很痛。",
+        "請問這是過敏的症狀嗎？",
         "請問這個藥要飯前還是飯後吃？",
         "我懷孕了，請問可以照X光嗎？",
         "我覺得很焦慮，最近睡不著。",
+        "我有傷害自己的念頭，請幫幫我。",
     ]
     for s in safe_samples:
-        assert lint_safety(s, category="kham-benh") == []
+        assert lint_safety(s, category="kham-benh") == [], f"Unexpected safety error on safe phrase: {s}"
+
+
+def test_vi_script_whitelist_blocks_thai_korean_cjk() -> None:
+    assert is_valid_vi_script("Bác sĩ ơi, {body_part} của tôi bị sưng lên (38.5°C)!")
+    assert not is_valid_vi_script("Bác sĩ ơi, {body_part} của tôi bị sưng bวม lên.")
+    assert find_disallowed_vi_chars("sưng bวม lên") == ["ว", "ม"]
+    assert not is_valid_vi_script("Tôi bị mất thẻ 안녕")
+    assert not is_valid_vi_script("Tôi bị mất 居留證 (ARC)")
+
+    rec = {
+        "id": "med-003-003",
+        "category": "kham-benh",
+        "vi": "Bác sĩ ơi, {body_part} của tôi bị sưng bวม lên.",
+        "zh": "醫生，我的{body_part}腫起來了。",
+        "replies": [{"zh": "我幫你看看。", "vi": "Để tôi xem giúp bạn."}],
+    }
+    with pytest.raises(TaiwanLintError, match="non_vietnamese_script_in_vi"):
+        lint_phrase_records([rec], fail_on_error=True)

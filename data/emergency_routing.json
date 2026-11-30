@@ -54,6 +54,14 @@
       "hotline": "1990",
       "scope": "sinh hoạt",
       "whenToUseVi": "Tư vấn sinh hoạt, cư trú, thủ tục đời sống hằng ngày tại Đài Loan (danh sách ngôn ngữ & giờ phục vụ đang chờ xác minh trực tiếp từ Sở Di trú)."
+    },
+    {
+      "situation": "mental_health_or_self_harm",
+      "labelVi": "Khủng hoảng tâm lý / Có ý nghĩ làm hại bản thân",
+      "hotline": "1925",
+      "fallbackUrgentHotline": "119",
+      "scope": "tâm lý",
+      "whenToUseVi": "Tư vấn tâm lý miễn phí 24/7 (1925 - Bộ Y tế và Phúc lợi); nếu có nguy hiểm tức thời đến tính mạng gọi ngay 119."
     }
   ]
 }

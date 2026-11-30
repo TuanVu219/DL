@@ -78,3 +78,56 @@ def test_slot_context_sandhi_and_lint_16_combinations(
         assert any(expect_long_chain in w for w in target["viReadWarn"]), (
             f"Expected >=3 chain '{expect_long_chain}' in {target['viReadWarn']}"
         )
+
+
+def test_two_slot_body_part_and_duration_all_combinations() -> None:
+    catalog = build_slots_data()["slots"]
+    # Duration slot MUST have complete counting units (兩天, 三天, 一個禮拜, 兩個禮拜...)
+    dur_zh = {item["zh"] for item in catalog["duration"]}
+    assert {"一天", "兩天", "三天", "一個禮拜", "兩個禮拜", "半小時", "一個月"}.issubset(dur_zh)
+
+    vi_tpl = "Bác sĩ ơi, {body_part} của tôi bị đau {duration} rồi."
+    zh_tpl = "醫生，我的{body_part}已經痛了{duration}。"
+    variants = render_slot_variants(vi_tpl, zh_tpl, slots_catalog=catalog)
+    # 15 body_parts * 7 durations = 105 full combinations, every one has viRead
+    assert len(variants) == len(catalog["body_part"]) * len(catalog["duration"]) == 105
+    for v in variants:
+        assert "{" not in v["zh"] and "{" not in v["viRead"]
+        assert v["viRead"] and v["pinyin"]
+
+
+@pytest.mark.parametrize(
+    ("body_key", "dur_key", "expected_zh_substr", "expected_viread_substr"),
+    [
+        ("head", "two_days", "頭已經痛了兩天", "liảng thiên"),
+        ("hand", "three_days", "手已經痛了三天", "shấu ỉ chinh thùng lơ san thiên"),
+        ("foot", "one_week", "腳已經痛了一個禮拜", "chiáo ỉ chinh thùng lơ í cờ lỉ pài"),
+        ("mouth", "two_weeks", "嘴已經痛了兩個禮拜", "tsuấy ỉ chinh thùng lơ liảng cờ lỉ pài"),
+        ("throat", "one_day", "喉嚨已經痛了一天", "hấu lúng ỉ chinh thùng lơ ì thiên"),
+        ("chest", "half_hour", "胸口已經痛了半小時", "xiung khấu ỉ chinh thùng lơ pàn xiảo shứ"),
+        ("stomach", "one_month", "肚子已經痛了一個月", "tù tsư ỉ chinh thùng lơ í cờ uyề"),
+        ("eye", "two_days", "眼睛已經痛了兩天", "iển chinh ỉ chinh thùng lơ liảng thiên"),
+        ("tooth", "three_days", "牙齒已經痛了三天", "iá tr'ứ ỉ chinh thùng lơ san thiên"),
+        ("wrist", "two_weeks", "手腕已經痛了兩個禮拜", "shẩu oàn ỉ chinh thùng lơ liảng cờ lỉ pài"),
+    ],
+)
+def test_two_slot_10_combinations_and_sandhi_boundaries(
+    body_key: str,
+    dur_key: str,
+    expected_zh_substr: str,
+    expected_viread_substr: str,
+) -> None:
+    catalog = build_slots_data()["slots"]
+    # Also test a sandhi boundary template where 開始 (tone-3) precedes {body_part} and {body_part} precedes 已經 (tone-3)
+    variants = render_slot_variants(
+        "Bác sĩ ơi, {body_part} của tôi bị đau {duration} rồi.",
+        "醫生，我的{body_part}已經痛了{duration}。",
+        slots_catalog=catalog,
+    )
+    target = next(
+        v for v in variants
+        if v["slotValues"] == {"body_part": body_key, "duration": dur_key}
+    )
+    assert expected_zh_substr in target["zh"]
+    # For tooth (牙齒 + 已經 -> 齒(3) + 已(3) => 齒 shifts to tone 2 'tr'ứ'!)
+    assert expected_viread_substr in target["viRead"]

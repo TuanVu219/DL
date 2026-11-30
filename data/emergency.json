@@ -180,6 +180,106 @@
         "checkedAt": "2026-11-30",
         "note": "Chưa xác minh trực tiếp danh sách ngôn ngữ trên trang chi tiết 165.npa.gov.tw — để null."
       }
+    },
+    {
+      "id": "hotline-1925",
+      "nameVi": "Đường dây tư vấn tâm lý & phòng chống tự hại 1925 (Bộ Y tế và Phúc lợi)",
+      "nameZh": "1925安心專線（衛生福利部）",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Tư vấn tâm lý miễn phí 24/7, hỗ trợ khủng hoảng tâm lý và phòng chống tự hại (nếu nguy hiểm tức thời gọi 119).",
+      "number": {
+        "value": "1925",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại Bộ Y tế và Phúc lợi Đài Loan (衛生福利部): cp-2626-19209-1.html (cập nhật 111-04-21 / 2022-04-21) và https://mohw.gov.tw/cp-4250-50587-1.html (108-12-19 / 2019-12-19 — trang thông báo cũ thời điểm chuyển từ số 0800-788-995 sang 1925)."
+      },
+      "hours": {
+        "value": "24/7 (miễn phí)",
+        "sourceUrl": "https://mohw.gov.tw/cp-4250-50587-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "Nguyên văn trang mohw.gov.tw: '全年無休、24小時免付費之心理諮詢服務'."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Hai trang mohw.gov.tw không nêu danh sách ngoại ngữ hỗ trợ — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1995",
+      "nameVi": "Đường dây hỗ trợ tâm lý Lifeline (1995 - 生命線)",
+      "nameZh": "生命線1995",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Hỗ trợ tâm lý, lắng nghe và đồng hành khi gặp khủng hoảng tinh thần.",
+      "number": {
+        "value": "1995",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại mohw.gov.tw (cập nhật 2022-04-21): '或撥打生命線1995及張老師1980，亦可提供適當的心理支持。'"
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu giờ hoạt động của 1995 — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu ngoại ngữ hỗ trợ của 1995 — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1980",
+      "nameVi": "Đường dây tư vấn tâm lý Teacher Chang (1980 - 張老師)",
+      "nameZh": "張老師1980",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Hỗ trợ và tư vấn tâm lý.",
+      "number": {
+        "value": "1980",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại mohw.gov.tw (cập nhật 2022-04-21): '或撥打生命線1995及張老師1980，亦可提供適當的心理支持。'"
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu giờ hoạt động của 1980 — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu ngoại ngữ hỗ trợ của 1980 — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1957",
+      "nameVi": "Đường dây tư vấn phúc lợi xã hội (1957 - Bộ Y tế và Phúc lợi)",
+      "nameZh": "1957福利諮詢專線（衛生福利部）",
+      "scope": "phúc lợi",
+      "scopeDetailVi": "Tư vấn chính sách phúc lợi xã hội và hỗ trợ khẩn cấp khó khăn đời sống (chờ xác minh trực tiếp trang 1957.mohw.gov.tw).",
+      "number": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang https://1957.mohw.gov.tw/ bị timeout khi truy cập tự động ngày 2026-11-30 — để null chờ người xác minh trực tiếp trên trình duyệt."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa truy cập trực tiếp được 1957.mohw.gov.tw — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa truy cập trực tiếp được 1957.mohw.gov.tw — để null, KHÔNG khẳng định có tiếng Việt."
+      }
     }
   ],
   "vietnamOfficeInTaipei": {

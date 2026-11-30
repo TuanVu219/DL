@@ -80,6 +80,8 @@ class Phrase(BaseModel):
     )
     urgency: Literal["emergency", "high", "normal"] = "normal"
     disclaimer: Literal["medical", "legal", "labor"] | None = None
+    routing: list[str] = Field(default_factory=list)
+    generatorModel: str | None = None
     source: SourceInfo
     qualityFlag: Literal["ok", "low_value"] = "ok"
     evalScore: float | None = None

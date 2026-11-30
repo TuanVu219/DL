@@ -92,7 +92,9 @@ RAW_SLOTS: dict[str, list[tuple[str, str, str]]] = {
         ("two_days", "hai ngày", "兩天"),
         ("three_days", "ba ngày", "三天"),
         ("one_week", "một tuần", "一個禮拜"),
+        ("two_weeks", "hai tuần", "兩個禮拜"),
         ("half_hour", "nửa tiếng", "半小時"),
+        ("one_month", "một tháng", "一個月"),
     ],
     "appliance": [
         ("ac", "máy lạnh", "冷氣"),
@@ -158,7 +160,7 @@ def render_slot_variants(
     vi_template: str,
     zh_template: str,
     slots_catalog: dict[str, list[dict]] | None = None,
-    max_combinations: int = 40,
+    max_combinations: int = 150,
     number_one_reading: str = "yao",
 ) -> list[dict]:
     """Render all slot combinations for a phrase template, lint each one, and compute context-accurate

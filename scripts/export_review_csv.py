@@ -89,12 +89,22 @@ def _review_sort_key(p: dict) -> tuple:
     notes = str(p.get("reviewNotes", "") or "")
     warns = p.get("viReadWarn") or []
     score = p.get("evalScore")
+    is_mental_health = 0 if p.get("sub") == "suc-khoe-tinh-than" else 1
     has_unverified_entity = 0 if _phrase_unverified_entities(p) else 1
     is_flagged = 0 if ("[FLAG" in notes or (score is not None and score < 4.0)) else 1
     needs_tw_choice = 0 if "cần người Đài chọn" in notes else 1
     has_polyphone = 0 if any("đa âm - cần người xác nhận" in w for w in warns) else 1
     score_val = float(score) if score is not None else 9.9
-    return (cat_prio, has_unverified_entity, is_flagged, needs_tw_choice, has_polyphone, score_val, p.get("id", ""))
+    return (
+        cat_prio,
+        is_mental_health,
+        has_unverified_entity,
+        is_flagged,
+        needs_tw_choice,
+        has_polyphone,
+        score_val,
+        p.get("id", ""),
+    )
 
 
 def export_reviewer_questions(review_dir: Path = Path("review"), batch_num: int = 1) -> Path:

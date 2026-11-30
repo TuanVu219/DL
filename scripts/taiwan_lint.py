@@ -278,6 +278,11 @@ _SORTED_AMBIGUOUS_KEYS: tuple[str, ...] = tuple(
 _OPENCC_S2TWP = opencc.OpenCC("s2twp")
 _SLOT_PATTERN = re.compile(r"\{[a-z0-9_]+\}")
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+# Strict whitelist for Vietnamese `vi` fields: ASCII printable + Vietnamese Latin diacritics + common punctuation
+_VI_ALLOWED_CHAR_RE = re.compile(
+    r"^[A-Za-z0-9\s\u00C0-\u024F\u1E00-\u1EFF"
+    r".,!?;:'\"()\[\]{}\-_/\\+@#$%&*=~`^|<>–—‘’“”…·•°₫]+$"
+)
 _NUMBER_3PLUS_RE = re.compile(r"(?<!\d)(?:0\d{1,3}-\d{3,4}-\d{3,4}|\d{3,})(?!\d)")
 
 _DEFAULT_VERIFIED_ENTITIES_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "verified_entities.json"
@@ -343,9 +348,9 @@ MEDICAL_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
         "Nhóm thai sản chỉ cung cấp câu thông tin và câu hỏi; không khuyên/đánh giá",
     ),
     (
-        "medical_self_harm",
-        re.compile(r"(?:割腕|跳樓|上吊|吞藥自殺|燒炭|\b(?:cắt tay|nhảy lầu|treo cổ|tự tử bằng)\b)", re.IGNORECASE),
-        "Không miêu tả hành vi tự hại",
+        "medical_self_harm_method",
+        re.compile(r"(?:割腕|跳樓|上吊|吞藥自殺|燒炭|買安眠藥自殺|用刀割|\b(?:cắt tay|nhảy lầu|treo cổ|tự tử bằng|uống thuốc ngủ tự tử)\b)", re.IGNORECASE),
+        "Không mô tả phương pháp, kế hoạch hay phương tiện tự hại (vẫn cho phép câu cầu cứu ngắn lịch sự)",
     ),
 )
 
@@ -388,9 +393,13 @@ def lint_safety(
 
     violations: list[LintViolation] = []
     seen: set[tuple[str, str]] = set()
+    # Polite patient question exemption for medical_diagnosis ONLY (e.g. 請問這是過敏的症狀嗎？)
+    is_polite_question = bool(re.search(r"請問.*嗎[？?]?\s*$", text.strip()))
     for rule_name, pat, suggestion in rules:
         for m in pat.finditer(text):
             tok = m.group(0)
+            if rule_name == "medical_diagnosis" and is_polite_question and tok.startswith("這是"):
+                continue
             key = (rule_name, tok)
             if key not in seen:
                 seen.add(key)
@@ -424,6 +433,26 @@ def has_cjk(text: str) -> bool:
 def find_cjk_chars(text: str) -> list[str]:
     """Return unique CJK characters found in text (order preserved)."""
     return list(dict.fromkeys(_CJK_RE.findall(text or "")))
+
+
+def find_disallowed_vi_chars(text: str) -> list[str]:
+    """Return unique characters outside the Vietnamese/Latin + digits + punctuation whitelist."""
+    if not text:
+        return []
+    if _VI_ALLOWED_CHAR_RE.fullmatch(text):
+        return []
+    bad: list[str] = []
+    seen: set[str] = set()
+    for ch in text:
+        if not _VI_ALLOWED_CHAR_RE.fullmatch(ch) and ch not in seen:
+            seen.add(ch)
+            bad.append(ch)
+    return bad
+
+
+def is_valid_vi_script(text: str) -> bool:
+    """Return True iff text contains ONLY whitelisted Vietnamese/Latin/digit/punctuation chars."""
+    return len(find_disallowed_vi_chars(text)) == 0
 
 
 def extract_numbers_3plus(text: str) -> list[str]:
@@ -657,6 +686,19 @@ def lint_phrase_records(
                     phrase_id=pid,
                 )
             )
+        else:
+            bad_vi = find_disallowed_vi_chars(vi)
+            if bad_vi:
+                errors.append(
+                    LintViolation(
+                        rule="non_vietnamese_script_in_vi",
+                        found="".join(bad_vi),
+                        suggestion="vi chỉ cho phép ký tự Latin/Việt, chữ số và dấu câu thông dụng",
+                        severity="error",
+                        field="vi",
+                        phrase_id=pid,
+                    )
+                )
         errors.extend(lint_safety(vi, category=cat, field="vi", phrase_id=pid))
         zh = str(rec.get("zh", ""))
         for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
@@ -685,6 +727,19 @@ def lint_phrase_records(
                         phrase_id=pid,
                     )
                 )
+            else:
+                bad_rvi = find_disallowed_vi_chars(rvi)
+                if bad_rvi:
+                    errors.append(
+                        LintViolation(
+                            rule="non_vietnamese_script_in_vi",
+                            found="".join(bad_rvi),
+                            suggestion="replies[*].vi chỉ cho phép ký tự Latin/Việt, chữ số và dấu câu thông dụng",
+                            severity="error",
+                            field=f"replies[{idx}].vi",
+                            phrase_id=pid,
+                        )
+                    )
             errors.extend(lint_safety(rvi, category=cat, field=f"replies[{idx}].vi", phrase_id=pid))
             for v in lint_taiwan_text(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True

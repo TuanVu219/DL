@@ -126,6 +126,11 @@ Ngày kiểm tra lần đầu: **2026-11-30**
   - `https://www.immigration.gov.tw/5385/` và `https://www.immigration.gov.tw/5475/` (HTTP 200 — xác minh `外來人士在臺生活諮詢服務熱線：國內 1990 國外 886-800-001990`).
   - `https://iff.immigration.gov.tw/` → **DNS không phân giải được** (nên danh sách ngôn ngữ của `1990` để `null`, **KHÔNG khẳng định có tiếng Việt** khi chưa đọc trực tiếp trang chi tiết).
 
+- **Bộ Y tế và Phúc lợi — Tâm lý & Phúc lợi (`mohw.gov.tw`)**:
+  - `https://www.mohw.gov.tw/cp-2626-19209-1.html` (HTTP 200, kiểm tra `2026-11-30`; trang gốc đăng `105-04-28`, cập nhật `111-04-21` — xác minh `1925` 24/7 miễn phí, `1995` 生命線, `1980` 張老師; không nêu ngoại ngữ nên `supportedLanguages=null`).
+  - `https://mohw.gov.tw/cp-4250-50587-1.html` (HTTP 200, kiểm tra `2026-11-30`; trang thông báo cũ ngày `108-12-19` [2019-12-19] — xác minh `1925` miễn phí 24/7).
+  - `https://1957.mohw.gov.tw/` → **ConnectTimeout** ngày `2026-11-30` (để `null` trong `data/emergency.json`).
+
 ---
 
 ## 6. Công cụ mã nguồn mở sử dụng trong pipeline

@@ -29,6 +29,7 @@ from scripts.taiwan_lint import (
     detect_unverified_entities,
     extract_numbers_3plus,
     has_cjk,
+    is_valid_vi_script,
     lint_safety,
     lint_phrase_records,
     lint_taiwan_text,
@@ -110,7 +111,9 @@ def build_generation_prompt(
             )
         elif sub_slug == "suc-khoe-tinh-than":
             sub_extra = (
-                "- RIÊNG NHÓM 2.11 (Sức khỏe tinh thần): CHỈ sinh câu người bệnh nói với bác sĩ/nhân viên hỗ trợ ('我覺得很焦慮，睡不著'); TUYỆT ĐỐI KHÔNG miêu tả hành vi tự hại; nếu có câu khủng hoảng chỉ dẫn đến 119 hoặc bác sĩ/nhân viên y tế (KHÔNG tự bịa số đường dây chưa xác minh).\n"
+                "- RIÊNG NHÓM 2.11 (Sức khỏe tinh thần): KHÔNG mô tả phương pháp, kế hoạch hay phương tiện tự hại. "
+                "Sinh các câu CẦU CỨU ngắn, lịch sự (ví dụ: 'Tôi đang rất buồn, cần người ở cùng', 'Tôi đang rất lo lắng, không ngủ được', 'Tôi có ý nghĩ làm hại bản thân, xin hãy giúp tôi'). "
+                "KHÔNG đưa lời khuyên điều trị; nếu nhắc đường dây hỗ trợ chỉ dùng 119 hoặc 1925.\n"
             )
         cat_extra = (
             "\nQUY TẮC RIÊNG CHO NHÓM Y TẾ (KHÁM BỆNH):\n"
@@ -224,8 +227,8 @@ def enrich_raw_llm_item(
     pid = f"{cat_obj.prefix}-{sub_obj.index:03d}-{seq:03d}"
 
     vi = str(raw["vi"]).strip()
-    if has_cjk(vi):
-        raise ValueError(f"Field 'vi' on {pid} contains forbidden CJK characters: {vi!r}")
+    if has_cjk(vi) or not is_valid_vi_script(vi):
+        raise ValueError(f"Field 'vi' on {pid} contains non-Vietnamese/disallowed script: {vi!r}")
     vi_safety = lint_safety(vi, category=cat_slug, field="vi", phrase_id=pid)
     if vi_safety:
         raise TaiwanLintError(f"Field 'vi' on {pid} failed Tier-1 safety lint: {vi_safety}")
@@ -266,8 +269,8 @@ def enrich_raw_llm_item(
         rvi = str(rep.get("vi", "")).strip()
         if not rzh or not rvi:
             raise ValueError(f"Empty zh/vi in reply[{idx}] on {pid}")
-        if has_cjk(rvi):
-            raise ValueError(f"CJK found in replies[{idx}].vi on {pid}: {rvi!r}")
+        if has_cjk(rvi) or not is_valid_vi_script(rvi):
+            raise ValueError(f"Disallowed non-Vietnamese script in replies[{idx}].vi on {pid}: {rvi!r}")
         r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
         r_errs.extend(lint_safety(rzh, category=cat_slug, field=f"replies[{idx}].zh", phrase_id=pid))
         r_errs.extend(lint_safety(rvi, category=cat_slug, field=f"replies[{idx}].vi", phrase_id=pid))
@@ -292,11 +295,14 @@ def enrich_raw_llm_item(
     urg = str(raw.get("urgency", sub_obj.default_urgency)).strip().lower()
     if urg not in ("emergency", "high", "normal"):
         urg = sub_obj.default_urgency
+    if sub_slug == "suc-khoe-tinh-than":
+        urg = "high"
 
-    # Mandatory safety disclaimer enforcement
+    # Mandatory safety disclaimer & verified routing enforcement
     disclaimer = sub_obj.default_disclaimer
     if cat_slug == "kham-benh":
         disclaimer = "medical"
+    routing = ["119", "1925"] if sub_slug == "suc-khoe-tinh-than" else []
 
     # Unverified proper nouns across zh, zhAlternatives, and replies[*].zh
     unverified_entities: list[str] = []
@@ -350,6 +356,8 @@ def enrich_raw_llm_item(
         register=reg,
         urgency=urg,
         disclaimer=disclaimer,
+        routing=routing,
+        generatorModel=model_name,
         source=SourceInfo(
             type="llm",
             ref="",
@@ -368,6 +376,8 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
     """Return rejection reason if phrase violates hard constraints, else None."""
     if has_cjk(vi):
         return "cjk_in_vi"
+    if not is_valid_vi_script(vi):
+        return "non_vietnamese_script_in_vi"
     if cat_slug == "khan-cap":
         if "這裡{place}" in zh:
             return "bad_slot_pattern_zheli_place"
@@ -376,13 +386,13 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
                 return f"disallowed_phone_or_number:{num}"
     elif cat_slug == "kham-benh":
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
-            if num != "119":
+            if num not in ("119", "1925"):
                 return f"disallowed_medical_number:{num}"
     return None
 
 
 def _has_valid_replies(raw_item: Any) -> bool:
-    """Return True iff raw_item.replies is a non-empty list of valid {zh, vi} dicts without CJK in vi."""
+    """Return True iff raw_item.replies is a non-empty list of valid {zh, vi} dicts without foreign scripts in vi."""
     if not isinstance(raw_item, dict):
         return False
     raw_replies = raw_item.get("replies")
@@ -393,7 +403,7 @@ def _has_valid_replies(raw_item: Any) -> bool:
             return False
         rzh = str(rep.get("zh", "")).strip()
         rvi = str(rep.get("vi", "")).strip()
-        if not rzh or not rvi or has_cjk(rvi):
+        if not rzh or not rvi or has_cjk(rvi) or not is_valid_vi_script(rvi):
             return False
     return True
 

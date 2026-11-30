@@ -29,8 +29,8 @@
       }
     },
     "seed": 42,
-    "generatedAt": "2026-11-30T12:10:52Z",
-    "phase": "B-pilot-kham-benh-partial"
+    "generatedAt": "2026-11-30T13:41:31Z",
+    "phase": "B-pilot-kham-benh-partial-45-of-50"
   },
   "phrases": [
     {
@@ -76,6 +76,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -136,6 +138,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -199,6 +203,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -225,7 +231,8 @@
       "vi": "Tôi có mang theo thẻ BHYT, xin gửi bạn.",
       "zh": "我有帶健保卡，交給你。",
       "zhAlternatives": [
-        "不好意思，這是我的健保卡。"
+        "不好意思，這是我的健保卡。",
+        "這是我的健保卡。"
       ],
       "pinyin": "Wǒ yǒu dài jiàn bǎo kǎ, jiāo gěi nǐ.",
       "pinyinSpoken": "Wó yǒu dài jiàn báo kǎ, jiāo géi nǐ.",
@@ -258,6 +265,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -275,7 +284,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "cần người Đài chọn"
     },
     {
       "id": "med-001-005",
@@ -284,7 +293,8 @@
       "vi": "Xin hỏi bây giờ đã đến số của tôi chưa?",
       "zh": "請問現在輪到我的號碼了嗎？",
       "zhAlternatives": [
-        "請問現在叫到幾號了？"
+        "請問現在叫到幾號了？",
+        "請問輪到我了嗎？"
       ],
       "pinyin": "Qǐng wèn xiàn zài lún dào wǒ de hào mǎ le ma?",
       "pinyinSpoken": null,
@@ -319,6 +329,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -336,7 +348,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | cần người Đài chọn"
     },
     {
       "id": "med-002-001",
@@ -383,6 +395,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -400,7 +414,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (看)"
+      "reviewNotes": "đa âm - cần người xác nhận (看) | cần người Đài chọn"
     },
     {
       "id": "med-002-002",
@@ -446,6 +460,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -507,6 +523,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -524,7 +542,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "cần người Đài chọn"
     },
     {
       "id": "med-002-004",
@@ -568,6 +586,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -698,6 +718,22 @@
         {
           "slotValues": {
             "body_part": "head",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, đầu của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的頭已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de tóu yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ thấu ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "head",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, đầu của tôi bị đau nửa tiếng rồi.",
@@ -708,6 +744,23 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "head",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, đầu của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的頭已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de tóu yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ thấu ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "đa âm - cần người xác nhận (了)"
           ]
         },
@@ -778,6 +831,22 @@
         {
           "slotValues": {
             "body_part": "throat",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, họng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的喉嚨已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de hóu lóng yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ hấu lúng ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, họng của tôi bị đau nửa tiếng rồi.",
@@ -788,6 +857,23 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, họng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的喉嚨已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de hóu lóng yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ hấu lúng ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "đa âm - cần người xác nhận (了)"
           ]
         },
@@ -862,6 +948,23 @@
         {
           "slotValues": {
             "body_part": "chest",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, ngực của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的胸口已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de xiōng kǒu yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de xiōng kóu yǐ jīng tòng le liǎng gè lǐ bài.",
+          "viRead": "i shâng ủa tơ xiung khấu ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, ngực của tôi bị đau nửa tiếng rồi.",
@@ -872,6 +975,24 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, ngực của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的胸口已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de xiōng kǒu yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": "Yī shēng, wǒ de xiōng kóu yǐ jīng tòng le yí gè yuè.",
+          "viRead": "i shâng ủa tơ xiung khấu ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
             "đa âm - cần người xác nhận (了)"
           ]
@@ -947,6 +1068,23 @@
         {
           "slotValues": {
             "body_part": "stomach",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, bụng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的肚子已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de dù zi yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ tù tsư ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, bụng của tôi bị đau nửa tiếng rồi.",
@@ -958,6 +1096,24 @@
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, bụng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的肚子已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de dù zi yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ tù tsư ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "đa âm - cần người xác nhận (了)"
           ]
         },
@@ -1028,6 +1184,22 @@
         {
           "slotValues": {
             "body_part": "back",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, lưng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的背已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de bèi yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ pầy ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, lưng của tôi bị đau nửa tiếng rồi.",
@@ -1038,6 +1210,23 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, lưng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的背已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de bèi yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ pầy ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "đa âm - cần người xác nhận (了)"
           ]
         },
@@ -1108,6 +1297,22 @@
         {
           "slotValues": {
             "body_part": "waist",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, thắt lưng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的腰已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de yāo yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iao ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, thắt lưng của tôi bị đau nửa tiếng rồi.",
@@ -1118,6 +1323,23 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, thắt lưng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的腰已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de yāo yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iao ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "đa âm - cần người xác nhận (了)"
           ]
         },
@@ -1192,6 +1414,23 @@
         {
           "slotValues": {
             "body_part": "hand",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, tay của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的手已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de shǒu yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de shóu yǐ jīng tòng le liǎng gè lǐ bài.",
+          "viRead": "i shâng ủa tơ shấu ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, tay của tôi bị đau nửa tiếng rồi.",
@@ -1202,6 +1441,24 @@
           "viReadWarn": [
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, tay của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的手已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de shǒu yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": "Yī shēng, wǒ de shóu yǐ jīng tòng le yí gè yuè.",
+          "viRead": "i shâng ủa tơ shấu ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
             "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
             "đa âm - cần người xác nhận (了)"
           ]
@@ -1277,6 +1534,23 @@
         {
           "slotValues": {
             "body_part": "foot",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, chân của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的腳已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de jiǎo yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de jiáo yǐ jīng tòng le liǎng gè lǐ bài.",
+          "viRead": "i shâng ủa tơ chiáo ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot",
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, chân của tôi bị đau nửa tiếng rồi.",
@@ -1290,11 +1564,871 @@
             "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
             "đa âm - cần người xác nhận (了)"
           ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, chân của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的腳已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de jiǎo yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": "Yī shēng, wǒ de jiáo yǐ jīng tòng le yí gè yuè.",
+          "viRead": "i shâng ủa tơ chiáo ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的嘴已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le yì tiān.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的嘴已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le liǎng tiān.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的嘴已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le sān tiān.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的嘴已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le yí gè lǐ bài.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的嘴已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le liǎng gè lǐ bài.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的嘴已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le bàn xiǎo shí.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, miệng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的嘴已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de zuǐ yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": "Yī shēng, wǒ de zuí yǐ jīng tòng le yí gè yuè.",
+          "viRead": "i shâng ủa tơ tsuấy ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的眼睛已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的眼睛已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的眼睛已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的眼睛已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的眼睛已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的眼睛已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, mắt của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的眼睛已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de yǎn jīng yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ iển chinh ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的耳朵已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的耳朵已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的耳朵已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的耳朵已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的耳朵已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的耳朵已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, tai của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的耳朵已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de ěr duo yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ ởr tua ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的牙齒已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le yì tiān.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的牙齒已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le liǎng tiān.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的牙齒已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le sān tiān.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的牙齒已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le yí gè lǐ bài.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的牙齒已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le liǎng gè lǐ bài.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的牙齒已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le bàn xiǎo shí.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, răng của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的牙齒已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de yá chǐ yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": "Yī shēng, wǒ de yá chí yǐ jīng tòng le yí gè yuè.",
+          "viRead": "i shâng ủa tơ iá tr'ứ ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的皮膚已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的皮膚已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的皮膚已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的皮膚已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的皮膚已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的皮膚已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, da của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的皮膚已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de pí fū yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ p'í phu ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的手腕已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的手腕已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的手腕已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的手腕已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的手腕已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的手腕已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的手腕已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de shǒu wàn yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu oàn ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "one_day"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau một ngày rồi.",
+          "zh": "醫生，我的手指已經痛了一天。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le yì tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ ì thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "two_days"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau hai ngày rồi.",
+          "zh": "醫生，我的手指已經痛了兩天。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le liǎng tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ liảng thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "three_days"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau ba ngày rồi.",
+          "zh": "醫生，我的手指已經痛了三天。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le sān tiān.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ san thiên",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "one_week"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau một tuần rồi.",
+          "zh": "醫生，我的手指已經痛了一個禮拜。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le yí gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ í cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau hai tuần rồi.",
+          "zh": "醫生，我的手指已經痛了兩個禮拜。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le liǎng gè lǐ bài.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ liảng cờ lỉ pài",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "half_hour"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau nửa tiếng rồi.",
+          "zh": "醫生，我的手指已經痛了半小時。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le bàn xiǎo shí.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ pàn xiảo shứ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger",
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị đau một tháng rồi.",
+          "zh": "醫生，我的手指已經痛了一個月。",
+          "pinyin": "Yī shēng, wǒ de shǒu zhǐ yǐ jīng tòng le yí gè yuè.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tơ shẩu trử ỉ chinh thùng lơ í cờ uyề",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指已' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了)"
+          ]
         }
       ],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -1593,6 +2727,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -1616,7 +2752,7 @@
       "id": "med-003-003",
       "category": "kham-benh",
       "sub": "trieu-chung-bo-phan",
-      "vi": "Bác sĩ ơi, {body_part} của tôi bị sưng bวม lên.",
+      "vi": "Bác sĩ ơi, {body_part} của tôi bị sưng lên.",
       "zh": "醫生，我的{body_part}腫起來了。",
       "zhAlternatives": [
         "醫生，我的{body_part}有發腫的情況。"
@@ -1658,7 +2794,7 @@
           "slotValues": {
             "body_part": "head"
           },
-          "vi": "Bác sĩ ơi, đầu của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, đầu của tôi bị sưng lên.",
           "zh": "醫生，我的頭腫起來了。",
           "pinyin": "Yī shēng, wǒ de tóu zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de tóu zhóng qǐ lái le.",
@@ -1674,7 +2810,7 @@
           "slotValues": {
             "body_part": "throat"
           },
-          "vi": "Bác sĩ ơi, họng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, họng của tôi bị sưng lên.",
           "zh": "醫生，我的喉嚨腫起來了。",
           "pinyin": "Yī shēng, wǒ de hóu lóng zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de hóu lóng zhóng qǐ lái le.",
@@ -1690,7 +2826,7 @@
           "slotValues": {
             "body_part": "chest"
           },
-          "vi": "Bác sĩ ơi, ngực của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, ngực của tôi bị sưng lên.",
           "zh": "醫生，我的胸口腫起來了。",
           "pinyin": "Yī shēng, wǒ de xiōng kǒu zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1706,7 +2842,7 @@
           "slotValues": {
             "body_part": "stomach"
           },
-          "vi": "Bác sĩ ơi, bụng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, bụng của tôi bị sưng lên.",
           "zh": "醫生，我的肚子腫起來了。",
           "pinyin": "Yī shēng, wǒ de dù zi zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de dù zi zhóng qǐ lái le.",
@@ -1723,7 +2859,7 @@
           "slotValues": {
             "body_part": "back"
           },
-          "vi": "Bác sĩ ơi, lưng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, lưng của tôi bị sưng lên.",
           "zh": "醫生，我的背腫起來了。",
           "pinyin": "Yī shēng, wǒ de bèi zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de bèi zhóng qǐ lái le.",
@@ -1739,7 +2875,7 @@
           "slotValues": {
             "body_part": "waist"
           },
-          "vi": "Bác sĩ ơi, thắt lưng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, thắt lưng của tôi bị sưng lên.",
           "zh": "醫生，我的腰腫起來了。",
           "pinyin": "Yī shēng, wǒ de yāo zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de yāo zhóng qǐ lái le.",
@@ -1755,7 +2891,7 @@
           "slotValues": {
             "body_part": "hand"
           },
-          "vi": "Bác sĩ ơi, tay của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, tay của tôi bị sưng lên.",
           "zh": "醫生，我的手腫起來了。",
           "pinyin": "Yī shēng, wǒ de shǒu zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1771,7 +2907,7 @@
           "slotValues": {
             "body_part": "foot"
           },
-          "vi": "Bác sĩ ơi, chân của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, chân của tôi bị sưng lên.",
           "zh": "醫生，我的腳腫起來了。",
           "pinyin": "Yī shēng, wǒ de jiǎo zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1787,7 +2923,7 @@
           "slotValues": {
             "body_part": "mouth"
           },
-          "vi": "Bác sĩ ơi, miệng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, miệng của tôi bị sưng lên.",
           "zh": "醫生，我的嘴腫起來了。",
           "pinyin": "Yī shēng, wǒ de zuǐ zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1804,7 +2940,7 @@
           "slotValues": {
             "body_part": "eye"
           },
-          "vi": "Bác sĩ ơi, mắt của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, mắt của tôi bị sưng lên.",
           "zh": "醫生，我的眼睛腫起來了。",
           "pinyin": "Yī shēng, wǒ de yǎn jīng zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de yǎn jīng zhóng qǐ lái le.",
@@ -1820,7 +2956,7 @@
           "slotValues": {
             "body_part": "ear"
           },
-          "vi": "Bác sĩ ơi, tai của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, tai của tôi bị sưng lên.",
           "zh": "醫生，我的耳朵腫起來了。",
           "pinyin": "Yī shēng, wǒ de ěr duo zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de ěr duo zhóng qǐ lái le.",
@@ -1838,7 +2974,7 @@
           "slotValues": {
             "body_part": "tooth"
           },
-          "vi": "Bác sĩ ơi, răng của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, răng của tôi bị sưng lên.",
           "zh": "醫生，我的牙齒腫起來了。",
           "pinyin": "Yī shēng, wǒ de yá chǐ zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1854,7 +2990,7 @@
           "slotValues": {
             "body_part": "skin"
           },
-          "vi": "Bác sĩ ơi, da của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, da của tôi bị sưng lên.",
           "zh": "醫生，我的皮膚腫起來了。",
           "pinyin": "Yī shēng, wǒ de pí fū zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de pí fū zhóng qǐ lái le.",
@@ -1871,7 +3007,7 @@
           "slotValues": {
             "body_part": "wrist"
           },
-          "vi": "Bác sĩ ơi, cổ tay của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, cổ tay của tôi bị sưng lên.",
           "zh": "醫生，我的手腕腫起來了。",
           "pinyin": "Yī shēng, wǒ de shǒu wàn zhǒng qǐ lái le.",
           "pinyinSpoken": "Yī shēng, wǒ de shǒu wàn zhóng qǐ lái le.",
@@ -1887,7 +3023,7 @@
           "slotValues": {
             "body_part": "finger"
           },
-          "vi": "Bác sĩ ơi, ngón tay của tôi bị sưng bวม lên.",
+          "vi": "Bác sĩ ơi, ngón tay của tôi bị sưng lên.",
           "zh": "醫生，我的手指腫起來了。",
           "pinyin": "Yī shēng, wǒ de shǒu zhǐ zhǒng qǐ lái le.",
           "pinyinSpoken": null,
@@ -1903,6 +3039,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -1920,7 +3058,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sửa lỗi lọt chữ Thái trong vi"
     },
     {
       "id": "med-003-004",
@@ -1966,6 +3104,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2028,6 +3168,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2092,6 +3234,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2154,6 +3298,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2216,6 +3362,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2352,6 +3500,23 @@
         },
         {
           "slotValues": {
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, tôi bị sốt và ho hai tuần rồi.",
+          "zh": "醫生，我發燒而且咳嗽已經兩個禮拜了。",
+          "pinyin": "Yī shēng, wǒ fā shāo ér qiě ké sòu yǐ jīng liǎng gè lǐ bài le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa pha shao ớr ch'iể khớ sầu ỉ chinh liảng cờ lỉ pài lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 咳嗽 (ké sòu (Đài thường đọc thanh 4) / ké sou)"
+          ]
+        },
+        {
+          "slotValues": {
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, tôi bị sốt và ho nửa tiếng rồi.",
@@ -2366,11 +3531,31 @@
             "đa âm - cần người xác nhận (發, 了)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 咳嗽 (ké sòu (Đài thường đọc thanh 4) / ké sou)"
           ]
+        },
+        {
+          "slotValues": {
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, tôi bị sốt và ho một tháng rồi.",
+          "zh": "醫生，我發燒而且咳嗽已經一個月了。",
+          "pinyin": "Yī shēng, wǒ fā shāo ér qiě ké sòu yǐ jīng yí gè yuè le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa pha shao ớr ch'iể khớ sầu ỉ chinh í cờ uyề lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (發, 了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 咳嗽 (ké sòu (Đài thường đọc thanh 4) / ké sou)"
+          ]
         }
       ],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2436,6 +3621,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2562,6 +3749,21 @@
         },
         {
           "slotValues": {
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, tôi bị chảy nước mũi và nghẹt mũi hai tuần rồi.",
+          "zh": "醫生，我流鼻水又鼻塞已經兩個禮拜了。",
+          "pinyin": "Yī shēng, wǒ liú bí shuǐ yòu bí sè yǐ jīng liǎng gè lǐ bài le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa liếu pí shuẩy iầu pí sờ ỉ chinh liảng cờ lỉ pài lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, tôi bị chảy nước mũi và nghẹt mũi nửa tiếng rồi.",
@@ -2574,11 +3776,29 @@
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "đa âm - cần người xác nhận (了)"
           ]
+        },
+        {
+          "slotValues": {
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, tôi bị chảy nước mũi và nghẹt mũi một tháng rồi.",
+          "zh": "醫生，我流鼻水又鼻塞已經一個月了。",
+          "pinyin": "Yī shēng, wǒ liú bí shuǐ yòu bí sè yǐ jīng yí gè yuè le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa liếu pí shuẩy iầu pí sờ ỉ chinh í cờ uyề lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
         }
       ],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2643,6 +3863,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2773,6 +3995,22 @@
         },
         {
           "slotValues": {
+            "duration": "two_weeks"
+          },
+          "vi": "Bác sĩ ơi, tôi bị đau bụng ngắt quãng đã hai tuần rồi.",
+          "zh": "醫生，我肚子一陣一陣痛已經兩個禮拜了。",
+          "pinyin": "Yī shēng, wǒ dù zi yí zhèn yí zhèn tòng yǐ jīng liǎng gè lǐ bài le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tù tsư í trần í trần thùng ỉ chinh liảng cờ lỉ pài lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
             "duration": "half_hour"
           },
           "vi": "Bác sĩ ơi, tôi bị đau bụng ngắt quãng đã nửa tiếng rồi.",
@@ -2786,11 +4024,30 @@
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "đa âm - cần người xác nhận (了)"
           ]
+        },
+        {
+          "slotValues": {
+            "duration": "one_month"
+          },
+          "vi": "Bác sĩ ơi, tôi bị đau bụng ngắt quãng đã một tháng rồi.",
+          "zh": "醫生，我肚子一陣一陣痛已經一個月了。",
+          "pinyin": "Yī shēng, wǒ dù zi yí zhèn yí zhèn tòng yǐ jīng yí gè yuè le.",
+          "pinyinSpoken": null,
+          "viRead": "i shâng ủa tù tsư í trần í trần thùng ỉ chinh í cờ uyề lơ",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
         }
       ],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2856,6 +4113,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2920,6 +4179,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -2984,6 +4245,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3046,6 +4309,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3107,6 +4372,8 @@
       "register": "polite",
       "urgency": "high",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3171,6 +4438,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3233,6 +4502,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3298,6 +4569,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3360,6 +4633,8 @@
       "register": "polite",
       "urgency": "high",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3424,6 +4699,8 @@
       "register": "polite",
       "urgency": "high",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3488,6 +4765,8 @@
       "register": "polite",
       "urgency": "high",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3555,6 +4834,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3619,6 +4900,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3685,6 +4968,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3750,6 +5035,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3813,6 +5100,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3877,6 +5166,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -3943,6 +5234,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -4006,6 +5299,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
@@ -4067,6 +5362,8 @@
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.6-flash",
       "source": {
         "type": "llm",
         "ref": "",
