@@ -16,6 +16,8 @@
     "volume-2": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
     "maximize-2": '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>',
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
   };
 
   function icon(name, cls) {
@@ -50,11 +52,18 @@
   ];
 
   const CATEGORY_META = {
-    "kham-benh": { name: "Y tế / Khám bệnh", icon: "stethoscope", circle: "cat-circle-matcha", chipActive: "active-matcha" },
-    "khan-cap": { name: "Khẩn cấp", icon: "shield-alert", circle: "cat-circle-red", chipActive: "active" },
+    "khan-cap": { name: "Khẩn cấp", icon: "shield-alert", circle: "cat-circle-red", cardCls: "cat-card-emergency", chipActive: "active" },
+    "kham-benh": { name: "Y tế / Khám bệnh", icon: "stethoscope", circle: "cat-circle-matcha", cardCls: "", chipActive: "active-matcha" },
+    "giao-thong": { name: "Giao thông", icon: "bus", circle: "cat-circle-sky", cardCls: "", chipActive: "active" },
+    "an-uong": { name: "Ăn uống", icon: "utensils", circle: "cat-circle-pink", cardCls: "", chipActive: "active" },
   };
 
-  const UPCOMING_CATEGORIES = ["Công việc", "Nhà ở", "Giao thông", "Ăn uống"];
+  const UPCOMING_CANDIDATES = [
+    { slug: "cong-viec", name: "Công việc" },
+    { slug: "nha-o", name: "Nhà ở" },
+    { slug: "giao-thong", name: "Giao thông" },
+    { slug: "an-uong", name: "Ăn uống" },
+  ];
 
   const SUB_LABELS = {
     "goi-119-110": "Gọi 119 / 110",
@@ -311,10 +320,11 @@
     });
     const validQuick = QUICK_SITUATIONS.filter((q) => byId[q.id]);
 
-    // Active categories for the 2-column grid (Y tế & Khẩn cấp — Emergency strip is top, grid holds Y tế + any future active)
+    // Active categories for the 2-column grid (Khẩn cấp first, next to Y tế / Khám bệnh)
     const activeCats = Object.entries(CATEGORY_META).filter(
-      ([slug]) => slug !== "khan-cap" && (counts[slug] || 0) > 0
+      ([slug]) => (counts[slug] || 0) > 0
     );
+    const upcomingNames = UPCOMING_CANDIDATES.filter((c) => !(counts[c.slug] > 0)).map((c) => c.name);
 
     main.innerHTML = `
       <div class="hero-greeting">
@@ -330,16 +340,13 @@
         <input id="home-search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(state.searchQuery)}">
       </div>
 
-      <button class="emergency-strip" id="btn-open-emergency">
-        <div class="emergency-strip-left">
-          <span class="emergency-icon-circle">${icon("shield-alert")}</span>
-          <div>
-            <div class="emergency-strip-title">Khẩn cấp</div>
-            <div class="emergency-strip-nums">119 / 110 / 1955 • ${counts["khan-cap"] || 0} câu</div>
-          </div>
+      <div class="emergency-bar" role="region" aria-label="Gọi khẩn cấp ngay">
+        <span class="emergency-bar-label">Nguy hiểm ngay: gọi</span>
+        <div class="emergency-bar-btns">
+          <a class="emergency-call-chip" href="tel:119" aria-label="Gọi 119">${icon("phone", "ic-sm")} 119</a>
+          <a class="emergency-call-chip" href="tel:110" aria-label="Gọi 110">${icon("phone", "ic-sm")} 110</a>
         </div>
-        ${icon("chevron-right", "ic-sm")}
-      </button>
+      </div>
 
       <div class="section-label">Tình huống hay gặp</div>
       <div class="quick-chips">
@@ -353,7 +360,7 @@
         ${activeCats
           .map(
             ([slug, meta]) => `
-            <button class="cat-card" data-open-cat="${slug}">
+            <button class="cat-card ${meta.cardCls || ""}" data-open-cat="${slug}">
               <span class="cat-circle ${meta.circle}">${icon(meta.icon, "ic-lg")}</span>
               <div>
                 <div class="cat-name">${escapeHtml(meta.name)}</div>
@@ -364,13 +371,9 @@
           .join("")}
       </div>
 
-      <p class="upcoming-line">Sắp có: ${UPCOMING_CATEGORIES.join(", ")}.</p>
+      ${upcomingNames.length ? `<p class="upcoming-line">Sắp có: ${upcomingNames.join(", ")}.</p>` : ""}
     `;
 
-    document.getElementById("btn-open-emergency").addEventListener("click", () => {
-      state.view = "emergency";
-      render();
-    });
     document.getElementById("home-search-input").addEventListener("focus", () => {
       state.view = "search";
       render();

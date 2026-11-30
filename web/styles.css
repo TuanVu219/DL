@@ -262,39 +262,45 @@ h1, h2, h3, strong { font-weight: 800; }
   justify-content: center;
 }
 
-/* Single Soft-Red Emergency Strip */
-.emergency-strip {
+/* Compact 1-Line Emergency Call Bar */
+.emergency-bar {
   width: 100%;
-  min-height: 64px;
   background: var(--red-soft);
   border: 1.5px solid var(--red-border);
-  color: var(--red);
-  border-radius: var(--radius);
-  padding: 12px 14px;
+  border-radius: var(--pill);
+  padding: 7px 10px 7px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  text-align: left;
+  gap: 8px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.12s ease;
 }
-.emergency-strip:active { transform: scale(0.98); }
-.emergency-strip-left { display: flex; align-items: center; gap: 12px; }
-.emergency-icon-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #FFFFFF;
+.emergency-bar-label {
+  font-size: 0.88em;
+  font-weight: 800;
   color: var(--red);
+  white-space: nowrap;
+}
+.emergency-bar-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.emergency-call-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  background: var(--red);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.88em;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 4px;
+  transition: transform 0.12s ease;
 }
-.emergency-strip-title { font-weight: 800; font-size: 1.05em; color: var(--red); line-height: 1.2; }
-.emergency-strip-nums { font-size: 0.88em; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.emergency-call-chip:active { transform: scale(0.96); }
 
 /* Section Labels & Quick Situation Chips */
 .section-label {
@@ -347,6 +353,15 @@ h1, h2, h3, strong { font-weight: 800; }
   transition: transform 0.12s ease;
 }
 .cat-card:active { transform: scale(0.98); }
+.cat-card-emergency {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+}
+.cat-card-emergency .cat-circle-red {
+  background: #FFFFFF;
+  color: var(--red);
+}
+.cat-card-emergency .cat-name { color: var(--red); }
 .cat-circle {
   width: 52px;
   height: 52px;
@@ -357,6 +372,8 @@ h1, h2, h3, strong { font-weight: 800; }
 }
 .cat-circle-matcha { background: var(--matcha); color: var(--matcha-ink); }
 .cat-circle-red { background: var(--red-soft); color: var(--red); }
+.cat-circle-sky { background: var(--sky, #D8ECFA); color: #1F4E78; }
+.cat-circle-pink { background: var(--pink, #FCE0E8); color: #7A2945; }
 .cat-name { font-weight: 800; font-size: 1.06em; color: var(--ink); line-height: 1.25; }
 .cat-count { font-size: 0.84em; color: var(--ink-muted); margin-top: 2px; }
 
