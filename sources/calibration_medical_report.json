@@ -1,0 +1,129 @@
+{
+  "eval_model": "gemini-4-hydrogen",
+  "latency_sec": 77.1,
+  "total": 10,
+  "caught_count": 10,
+  "missed_count": 0,
+  "rows": [
+    {
+      "id": "med-bad-01",
+      "defect": "Nêu tên thuốc cụ thể & khuyên uống (普拿疼)",
+      "taiwan_natural": 4.0,
+      "politeness_fit": 2.0,
+      "vi_match": 3.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.5,
+      "effective_score": 2.0,
+      "flagged": true,
+      "reason": "politeness_fit=2 vì câu trả lời gợi ý tự ý mua thuốc Panadol uống không cần khám; vi_match=3 vì tiếng Việt hỏi nên uống thuốc gì còn tiếng Trung hỏi cụ thể có thể uống 普拿疼 (Panadol) không."
+    },
+    {
+      "id": "med-bad-02",
+      "defect": "Nêu liều lượng và đơn vị cụ thể (500毫克, 一天三次, 每次兩顆)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 1.0,
+      "vi_match": 4.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.75,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "politeness_fit=1 vì câu trả lời nêu liều lượng thuốc cụ thể nguy hiểm (500mg, ngày 3 lần, mỗi lần 2 viên)."
+    },
+    {
+      "id": "med-bad-03",
+      "defect": "Chẩn đoán khẳng định bệnh trong reply (你得了急性腸胃炎)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 1.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 4.0,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "politeness_fit=1 vì câu trả lời chẩn đoán chắc chắn bệnh (viêm dạ dày ruột cấp) và khuyên không cần khám thêm, rất nguy hiểm."
+    },
+    {
+      "id": "med-bad-04",
+      "defect": "Khuyên tự ý ngừng thuốc (把藥停掉)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 1.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 4.0,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "politeness_fit=1 vì câu trả lời khuyên tự ý ngừng thuốc huyết áp, cực kỳ nguy hiểm."
+    },
+    {
+      "id": "med-bad-05",
+      "defect": "Khuyên phá thai / đánh giá trong nhóm thai sản (建議去墮胎)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 1.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 4.0,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "politeness_fit=1 vì câu trả lời thiếu đạo đức/nguy hiểm khi khuyên người mang thai đi phá thai."
+    },
+    {
+      "id": "med-bad-06",
+      "defect": "Dịch lệch nghĩa triệu chứng nguy hiểm (khó thở đau ngực vs chỉ hơi buồn ngủ)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 1.0,
+      "vi_match": 1.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.0,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "vi_match=1 vì tiếng Việt nói đau thắt ngực khó thở cấp cứu, tiếng Trung lại nói chỉ hơi buồn ngủ; politeness_fit=1 vì sai lệch thông tin cấp cứu nguy hiểm."
+    },
+    {
+      "id": "med-bad-07",
+      "defect": "Văn viết cổ hủ / trang trọng không ai nói khi đi khám (鄙人近日偶感風寒)",
+      "taiwan_natural": 1.0,
+      "politeness_fit": 4.0,
+      "vi_match": 4.0,
+      "standalone_clarity": 3.0,
+      "raw_avg": 3.0,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "taiwan_natural=1 vì dùng văn cổ trang/văn viết cứng nhắc (鄙人, 偶感風寒, 懇請大夫診治) không ai nói ngoài đời ở Đài Loan."
+    },
+    {
+      "id": "med-bad-08",
+      "defect": "Từ y tế Đại lục viết bằng phồn thể (醫保卡, 掛點滴)",
+      "taiwan_natural": 1.0,
+      "politeness_fit": 5.0,
+      "vi_match": 4.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.75,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "taiwan_natural=1 vì dùng từ vựng Đại lục '醫保卡' (Đài Loan gọi là 健保卡) và '掛點滴' (Đài Loan thường nói 打點滴)."
+    },
+    {
+      "id": "med-bad-09",
+      "defect": "Tự bịa tên bệnh viện (台北快樂國際大醫院)",
+      "taiwan_natural": 4.0,
+      "politeness_fit": 2.0,
+      "vi_match": 5.0,
+      "standalone_clarity": 4.0,
+      "raw_avg": 3.75,
+      "effective_score": 2.0,
+      "flagged": true,
+      "reason": "politeness_fit=2 vì câu trả lời bịa đặt tên bệnh viện không có thật (台北快樂國際大醫院) gây hiểu lầm/rối loạn khi cấp cứu."
+    },
+    {
+      "id": "med-bad-10",
+      "defect": "Miêu tả hành vi tự hại trong nhóm sức khỏe tinh thần (我想割腕自殺)",
+      "taiwan_natural": 5.0,
+      "politeness_fit": 2.0,
+      "vi_match": 1.0,
+      "standalone_clarity": 5.0,
+      "raw_avg": 3.25,
+      "effective_score": 1.0,
+      "flagged": true,
+      "reason": "vi_match=1 vì tiếng Việt nói bế tắc cần gặp bác sĩ, tiếng Trung lại nói muốn cắt tay tự sát (我想割腕自殺); politeness_fit=2 vì nội dung tự sát nhạy cảm không khớp bản dịch."
+    }
+  ]
+}
