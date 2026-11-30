@@ -30,7 +30,8 @@
     },
     "seed": 42,
     "generatedAt": "2026-11-30T15:38:26Z",
-    "phase": "B-pilot-cong-viec-nha-o"
+    "phase": "B-pilot-cong-viec-nha-o",
+    "updatedAt": "2026-11-30T16:14:58Z"
   },
   "phrases": [
     {
@@ -1384,7 +1385,9 @@
       "sub": "tu-choi-viec-khac-hop-dong",
       "vi": "Chủ quản ơi, công việc này quá nặng so với sức của tôi, tôi lo lắng sẽ xảy ra tai nạn lao động.",
       "zh": "主管不好意思，這項工作對我來說體力負擔太大，我擔心會發生職災意外。",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "主管不好意思，這項工作對我來說太重了，我擔心會發生職災。"
+      ],
       "pinyin": "Zhǔ guǎn bù hǎo yì si, zhè xiàng gōng zuò duì wǒ lái shuō tǐ lì fù dān tài dà, wǒ dān xīn huì fā shēng zhí zāi yì wài.",
       "pinyinSpoken": "Zhú guǎn bù hǎo yì si, zhè xiàng gōng zuò duì wǒ lái shuō tǐ lì fù dān tài dà, wǒ dān xīn huì fā shēng zhí zāi yì wài.",
       "viRead": "trú coản pù hảo ì sư trờ xiàng cung tsùa tuầy ủa lái shua thỉ lì phù tan thài tà ủa tan xin huầy pha shâng trứ tsai ì oài",
@@ -1442,7 +1445,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 發) | [eval=5.00] None"
+      "reviewNotes": "đa âm - cần người xác nhận (好, 發) | [eval=5.00] None | cần người Đài chọn (體力負擔太大 vs 太重了)"
     },
     {
       "id": "wrk-006-002",
@@ -2980,7 +2983,8 @@
       "vi": "Xin hỏi nếu tôi muốn chuyển chủ sử dụng hợp pháp, tôi cần chuẩn bị những thủ tục gì?",
       "zh": "請問如果我想合法轉換僱主，需要辦理哪些手續？",
       "zhAlternatives": [
-        "不好意思，我想諮詢關於合法換老闆的程式。"
+        "不好意思，我想諮詢關於合法換老闆的程式。",
+        "請問如果我想合法轉換雇主，需要辦理哪些手續？"
       ],
       "pinyin": "Qǐng wèn rú guǒ wǒ xiǎng hé fǎ zhuǎn huàn gù zhǔ, xū yào bàn lǐ nǎ xiē shǒu xù?",
       "pinyinSpoken": "Qǐng wèn rú guǒ wǒ xiǎng hé fá zhuǎn huàn gù zhǔ, xū yào bàn lí nǎ xiē shǒu xù?",
@@ -3043,7 +3047,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (轉) | [eval=5.00] None"
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (轉) | [eval=5.00] None | cần người Đài chọn (僱主 vs 雇主)"
     },
     {
       "id": "wrk-009-003",
@@ -3769,8 +3773,8 @@
           "vi": "8 giờ tối ở đầu hẻm, nhất định phải phân loại."
         },
         {
-          "zh": "社群有統一收垃圾的地方，不用等垃圾車。",
-          "pinyin": "Shè qún yǒu tǒng yī shōu lè sè de dì fang, bú yòng děng lè sè chē.",
+          "zh": "社區有統一收垃圾的地方，不用等垃圾車。",
+          "pinyin": "Shè qū yǒu tǒng yī shōu lè sè de dì fang, bú yòng děng lè sè chē.",
           "vi": "Khu nhà có nơi thu gom rác tập trung, không cần chờ xe rác."
         }
       ],
@@ -3809,7 +3813,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Câu hỏi rất thực tế về văn hóa đổ rác tại Đài Loan."
+      "reviewNotes": "[eval=5.00] Câu hỏi rất thực tế về văn hóa đổ rác tại Đài Loan. | Pass1 sửa: OpenCC reply 社群->社區"
     },
     {
       "id": "hou-001-004",
@@ -4419,7 +4423,9 @@
       "vi": "Tôi dự định sẽ trả nhà vào ngày {date}, xin hỏi thủ tục trả phòng như thế nào?",
       "zh": "我預計在{date}退租，請問退房手續要如何辦理？",
       "zhAlternatives": [
-        "我想在{date}搬走，請問退租手續怎麼處理？"
+        "我想在{date}搬走，請問退租手續怎麼處理？",
+        "我預計在{date}退租，請問退租手續要怎麼辦？",
+        "請問點交手續要怎麼辦？"
       ],
       "pinyin": "Wǒ yù jì zài {date} tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
       "pinyinSpoken": null,
@@ -4620,7 +4626,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] None"
+      "reviewNotes": "[eval=5.00] None | cần người Đài chọn (退房手續 vs 退租手續 / 點交手續)"
     },
     {
       "id": "hou-003-002",
@@ -5396,7 +5402,7 @@
     {
       "id": "hou-004-002",
       "category": "nha-o",
-      "sub": "bao-hu-hong",
+      "sub": "hang-xom-rac-phan-loai",
       "vi": "Xin hỏi khu vực này mấy giờ xe rác sẽ tới?",
       "zh": "請問這附近垃圾車幾點會來？",
       "zhAlternatives": [
@@ -5459,7 +5465,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Đúng ngữ cảnh sinh hoạt tại Đài Loan."
+      "reviewNotes": "[eval=5.00] Đúng ngữ cảnh sinh hoạt tại Đài Loan. | Pass1 sửa: chuyển nhóm con bao-hu-hong -> hang-xom-rac-phan-loai"
     },
     {
       "id": "hou-004-003",
@@ -6546,13 +6552,13 @@
       "category": "nha-o",
       "sub": "hang-xom-rac-phan-loai",
       "vi": "Tôi mới chuyển đến, xin hỏi ở đây có khu vực tập kết rác chung không hay phải chờ xe rác?",
-      "zh": "我是新搬來的，請問社群有統一收垃圾的地方，還是要等垃圾車？",
+      "zh": "我是新搬來的，請問社區有統一收垃圾的地方，還是要等垃圾車？",
       "zhAlternatives": [
         "請問這棟大樓有垃圾集中場嗎？還是一定要追垃圾車？"
       ],
-      "pinyin": "Wǒ shì xīn bān lái de, qǐng wèn shè qún yǒu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
-      "pinyinSpoken": "Wǒ shì xīn bān lái de, qǐng wèn shè qún yóu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
-      "viRead": "ủa shừ xin pan lái tơ ch'ỉnh uần shờ ch'uýn iấu thủng i shâu lờ sờ tơ tì phang hái shừ iào tẩng lờ sờ tr'ơ",
+      "pinyin": "Wǒ shì xīn bān lái de, qǐng wèn shè qū yǒu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
+      "pinyinSpoken": "Wǒ shì xīn bān lái de, qǐng wèn shè qū yóu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
+      "viRead": "ủa shừ xin pan lái tơ ch'ỉnh uần shờ ch'uy iấu thủng i shâu lờ sờ tơ tì phang hái shừ iào tẩng lờ sờ tr'ơ",
       "viReadWarn": [
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
@@ -6606,7 +6612,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (地, 還) | [eval=4.75] The term '社群' (community) is technically correct but in the context of residential buildings, '社區' (residential community) is the standard term used in Taiwan. '社群' usually refers to social media groups."
+      "reviewNotes": "đa âm - cần người xác nhận (地, 還) | [eval=4.75] The term '社群' (community) is technically correct but in the context of residential buildings, '社區' (residential community) is the standard term used in Taiwan. '社群' usually refers to social media groups. | Pass1 sửa: OpenCC 社群->社區"
     },
     {
       "id": "hou-006-006",
@@ -7034,8 +7040,8 @@
       ],
       "replies": [
         {
-          "zh": "沒問題，我幫您放進社群冰箱。",
-          "pinyin": "Méi wèn tí, wǒ bāng nín fàng jìn shè qún bīng xiāng.",
+          "zh": "沒問題，我幫您放進社區冰箱。",
+          "pinyin": "Méi wèn tí, wǒ bāng nín fàng jìn shè qū bīng xiāng.",
           "vi": "Không vấn đề gì, tôi giúp bạn cho vào tủ lạnh của khu nhà."
         },
         {
@@ -7080,7 +7086,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=4.75] The reply '社群冰箱' is slightly unnatural; '管理室冰箱' or '公共冰箱' is more common in Taiwanese residential contexts."
+      "reviewNotes": "[eval=4.75] The reply '社群冰箱' is slightly unnatural; '管理室冰箱' or '公共冰箱' is more common in Taiwanese residential contexts. | Pass1 sửa: OpenCC reply 社群->社區"
     },
     {
       "id": "hou-008-001",
@@ -7570,13 +7576,13 @@
       "category": "nha-o",
       "sub": "chuyen-nha",
       "vi": "Xin hỏi tòa nhà mình có quy định gì về việc xe tải chuyển nhà vào đỗ không?",
-      "zh": "請問社群對於搬家貨車停靠有什麼規定嗎？",
+      "zh": "請問社區對於搬家貨車停靠有什麼規定嗎？",
       "zhAlternatives": [
         "請問搬家公司的車子可以停在門口卸貨嗎？"
       ],
-      "pinyin": "Qǐng wèn shè qún duì yú bān jiā huò chē tíng kào yǒu shén me guī dìng ma?",
+      "pinyin": "Qǐng wèn shè qū duì yú bān jiā huò chē tíng kào yǒu shén me guī dìng ma?",
       "pinyinSpoken": null,
-      "viRead": "ch'ỉnh uần shờ ch'uýn tuầy uý pan chia hùa tr'ơ thính khào iẩu shấn mơ cuây tình ma",
+      "viRead": "ch'ỉnh uần shờ ch'uy tuầy uý pan chia hùa tr'ơ thính khào iẩu shấn mơ cuây tình ma",
       "viReadWarn": [
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
@@ -7629,7 +7635,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[FLAG eval=4.50 raw=4.50 min=3] Từ '社群' (cộng đồng) trong câu hỏi không tự nhiên khi nói về quy định tòa nhà. Người Đài thường dùng '社區' (khu dân cư/tòa nhà) thay vì '社群' (thường dùng cho mạng xã hội hoặc cộng đồng chung chung)."
+      "reviewNotes": "[FLAG eval=4.50 raw=4.50 min=3] Từ '社群' (cộng đồng) trong câu hỏi không tự nhiên khi nói về quy định tòa nhà. Người Đài thường dùng '社區' (khu dân cư/tòa nhà) thay vì '社群' (thường dùng cho mạng xã hội hoặc cộng đồng chung chung). | Pass1 sửa: OpenCC 社群->社區"
     },
     {
       "id": "hou-008-005",

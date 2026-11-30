@@ -1,6 +1,6 @@
-// Cấu hình nhẹ cho Alo Đài (có thể thay bằng link Google Form hoặc mailto của bạn)
+// Cấu hình nhẹ cho Alo Đài (để trống để dùng hộp thoại sao chép / chế độ duyệt ?review=1 offline)
 window.ALODAI_CONFIG = {
-  // Đổi sang link Google Form (ví dụ "https://docs.google.com/forms/...") hoặc "mailto:you@example.com"
-  reportFeedbackBaseUrl: "mailto:?subject=",
-  appVersion: "0.1.0-pilot",
+  // Khi có link góp ý thực tế (Google Form hoặc mailto:ban@domain.com), điền vào đây:
+  reportFeedbackBaseUrl: "",
+  appVersion: "1.0.0",
 };

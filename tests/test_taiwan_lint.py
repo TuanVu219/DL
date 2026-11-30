@@ -170,9 +170,11 @@ def test_lint_food_menu_term_and_opencc_protects_caidan() -> None:
         for v in lint_zh_anomalies("不好意思，可以給我選單嗎？", category="an-uong")
     )
     assert lint_zh_anomalies("不好意思，可以給我菜單嗎？", category="an-uong") == []
-    # OpenCC s2twp must NOT turn 菜單 or 菜单 into 選單
+    # OpenCC s2twp must NOT turn 菜單/菜单 into 選單, or 社區/社区 into 社群
     assert normalize_to_taiwan("請給我菜單。") == "請給我菜單。"
     assert normalize_to_taiwan("请给我菜单。") == "請給我菜單。"
+    assert normalize_to_taiwan("請問社區對於搬家貨車停靠有什麼規定嗎？") == "請問社區對於搬家貨車停靠有什麼規定嗎？"
+    assert normalize_to_taiwan("请问社区有统一收垃圾的地方吗？") == "請問社區有統一收垃圾的地方嗎？"
 
 
 def test_lint_safety_cong_viec_and_nha_o() -> None:

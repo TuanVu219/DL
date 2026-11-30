@@ -29,6 +29,19 @@ def test_web_pwa_required_files_and_manifest() -> None:
     manifest = json.loads((WEB_DIR / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["display"] == "standalone"
     assert manifest["short_name"] == "Alo Đài"
+    assert manifest["start_url"].startswith("./")
+    assert manifest["scope"].startswith("./")
+    assert all(ic["src"].startswith("./") for ic in manifest.get("icons", []))
+
+
+def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
+    # Ensure no absolute root-leading asset paths in HTML/CSS/SW so GitHub Pages subpath (/repo/) never 404s
+    html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    assert not re.search(r'(?:href|src)="/', html), "Absolute root path found in web/index.html"
+    css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
+    assert not re.search(r'url\(["\']?/', css), "Absolute root path found in web/styles.css"
+    sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
+    assert not re.search(r'["\']/(?:index|styles|app|data|fonts|icon)', sw), "Absolute root path found in web/sw.js"
 
 
 def test_web_pwa_zero_external_urls_or_tracking() -> None:

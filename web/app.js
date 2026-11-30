@@ -262,7 +262,8 @@
   }
 
   function buildReportUrl(phrase, resolved) {
-    const base = (window.ALODAI_CONFIG && window.ALODAI_CONFIG.reportFeedbackBaseUrl) || "mailto:?subject=";
+    const base = String((window.ALODAI_CONFIG && window.ALODAI_CONFIG.reportFeedbackBaseUrl) || "").trim();
+    if (!base) return "";
     const subject = encodeURIComponent(phrase ? `[Alo Đài] Góp ý câu ${phrase.id}` : "[Alo Đài] Góp ý câu chưa tự nhiên");
     const body = encodeURIComponent(
       phrase ? `ID: ${phrase.id}\nTiếng Việt: ${resolved.vi}\nTiếng Trung: ${resolved.zh}\nGóp ý sửa: ` : "Góp ý sửa câu: "
@@ -270,6 +271,27 @@
     if (base.startsWith("mailto:")) return `${base}${subject}&body=${body}`;
     const sep = base.includes("?") ? "&" : "?";
     return phrase ? `${base}${sep}id=${encodeURIComponent(phrase.id)}` : base;
+  }
+
+  function openFeedbackModal(phrase, resolved) {
+    const modal = document.getElementById("feedback-modal");
+    const textarea = document.getElementById("feedback-copy-text");
+    const copyBtn = document.getElementById("btn-feedback-copy");
+    const extLink = document.getElementById("btn-feedback-external");
+    if (!modal || !textarea) return;
+    textarea.value = phrase && resolved
+      ? `ID: ${phrase.id}\nTiếng Việt: ${resolved.vi}\nTiếng Trung: ${resolved.zh}\nGóp ý sửa: `
+      : "Alo Đài — Góp ý câu chưa tự nhiên:\nID câu: \nGóp ý sửa: ";
+    copyBtn.textContent = "Sao chép nội dung câu";
+    const extUrl = buildReportUrl(phrase, resolved);
+    if (extUrl && extLink) {
+      extLink.href = extUrl;
+      extLink.classList.remove("hidden");
+    } else if (extLink) {
+      extLink.removeAttribute("href");
+      extLink.classList.add("hidden");
+    }
+    modal.classList.remove("hidden");
   }
 
   function getHotlineMap() {
@@ -521,7 +543,7 @@
         hasUnreviewed
           ? `<div class="unreviewed-strip">
               <span class="unreviewed-strip-left"><span class="unreviewed-dot"></span> Câu có chấm vàng đang chờ người Đài duyệt</span>
-              <a class="unreviewed-link" href="${escapeHtml(buildReportUrl(null, null))}" target="_blank" rel="noopener">Góp ý</a>
+              <button type="button" class="unreviewed-link" id="btn-cat-feedback">Góp ý</button>
             </div>`
           : ""
       }
@@ -561,6 +583,8 @@
         renderCategory();
       });
     });
+    const catFb = document.getElementById("btn-cat-feedback");
+    if (catFb) catFb.addEventListener("click", () => openFeedbackModal(null, null));
     bindCommonEvents(main);
   }
 
@@ -575,14 +599,13 @@
 
     const res = resolvePhraseView(phrase, state.selectedSlots);
     state.currentDetailResolved = res;
-    const reportUrl = buildReportUrl(phrase, res);
     const hotlineMap = getHotlineMap();
 
     const unreviewedHtml =
       phrase.reviewed === false
         ? `<div class="unreviewed-strip">
             <span class="unreviewed-strip-left"><span class="unreviewed-dot"></span> Câu này đang chờ người Đài duyệt</span>
-            <a class="unreviewed-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener">Báo chưa tự nhiên</a>
+            <button type="button" class="unreviewed-link" id="btn-detail-feedback">Báo chưa tự nhiên</button>
           </div>`
         : "";
 
@@ -716,6 +739,9 @@
         if (rep) speakZhTW(rep.zh, false);
       });
     });
+
+    const detailFb = document.getElementById("btn-detail-feedback");
+    if (detailFb) detailFb.addEventListener("click", () => openFeedbackModal(phrase, res));
 
     if (state.reviewMode) {
       const updateRev = (patch) => {
@@ -927,6 +953,37 @@
       if (e.target === settingsModal) settingsModal.classList.add("hidden");
     });
 
+    // Feedback modal (offline copy + ?review=1)
+    const feedbackModal = document.getElementById("feedback-modal");
+    if (feedbackModal) {
+      document.getElementById("btn-feedback-close").addEventListener("click", () => feedbackModal.classList.add("hidden"));
+      feedbackModal.addEventListener("click", (e) => {
+        if (e.target === feedbackModal) feedbackModal.classList.add("hidden");
+      });
+      document.getElementById("btn-feedback-copy").addEventListener("click", () => {
+        const ta = document.getElementById("feedback-copy-text");
+        const btn = document.getElementById("btn-feedback-copy");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).catch(() => {
+            ta.select();
+            document.execCommand("copy");
+          });
+        } else {
+          ta.select();
+          document.execCommand("copy");
+        }
+        btn.textContent = "Đã sao chép!";
+      });
+      document.getElementById("btn-feedback-review").addEventListener("click", () => {
+        state.reviewMode = true;
+        const url = new URL(window.location.href);
+        url.searchParams.set("review", "1");
+        window.history.replaceState({}, "", url.toString());
+        feedbackModal.classList.add("hidden");
+        render();
+      });
+    }
+
     // Bottom navigation tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -978,7 +1035,7 @@
     saveSettings();
     setupGlobalControls();
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
     }
     try {
       const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([

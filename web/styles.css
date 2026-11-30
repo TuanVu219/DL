@@ -411,6 +411,28 @@ h1, h2, h3, strong { font-weight: 800; }
   font-weight: 800;
   text-decoration: underline;
   white-space: nowrap;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  font-family: var(--font-vi);
+  font-size: inherit;
+  cursor: pointer;
+}
+.feedback-textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-vi);
+  font-size: 0.9em;
+  padding: 10px 12px;
+  resize: none;
+}
+.feedback-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* Horizontal Scrollable Subcategory Chips */
