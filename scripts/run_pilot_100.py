@@ -199,7 +199,8 @@ def main() -> int:
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    csv_files = export_review_batches(out_json, review_dir=Path("review"), batch_size=100)
+    start_batch = 2 if args.category == "kham-benh" else 1
+    csv_files = export_review_batches(out_json, review_dir=Path("review"), batch_size=100, start_batch_num=start_batch)
 
     phrase_dicts = [p.model_dump(by_alias=True) for p in dataset.phrases]
     polyphone_counts: Counter[str] = Counter()

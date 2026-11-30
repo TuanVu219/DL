@@ -2244,7 +2244,7 @@
       "id": "emg-002-005",
       "category": "khan-cap",
       "sub": "tai-nan-bi-thuong",
-      "vi": "Có người bị xe va chạm ngã văng ra đường, bị gãy xương rồi!",
+      "vi": "Có người bị xe đâm ngã xuống đất, hình như bị gãy xương rồi!",
       "zh": "有人被車撞倒在地，骨折了！",
       "zhAlternatives": [
         "路人被撞倒，好像骨折了，快叫救護車！",
@@ -2304,7 +2304,7 @@
       "pronunciationIssue": "đa âm - cần người xác nhận (倒, 地, 了)",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 地, 了) | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch nhẹ Việt-Trung: vi 'ngã văng ra đường, bị gãy xương rồi' hơi phóng đại/khẳng định chắc so với zh '撞倒在地' và thực tế hiện trường ('好像骨折了')."
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | đa âm - cần người xác nhận (倒, 地, 了) | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch nhẹ Việt-Trung: vi 'ngã văng ra đường, bị gãy xương rồi' hơi phóng đại/khẳng định chắc so với zh '撞倒在地' và thực tế hiện trường ('好像骨折了'). | [vi_fix 2026-11-30] Đã sửa vi khớp '撞倒在地' và không khẳng định chắc gãy xương (giữ nguyên zh chính)"
     },
     {
       "id": "emg-002-006",
@@ -4234,7 +4234,7 @@
       "id": "emg-005-003",
       "category": "khan-cap",
       "sub": "bi-quay-roi-xam-hai",
-      "vi": "Người đàn ông đó vừa đụng chạm thô lỗ vào tôi!",
+      "vi": "Người đàn ông đó vừa sàm sỡ / động chạm vào người tôi!",
       "zh": "那個男人剛剛偷摸我！",
       "zhAlternatives": [
         "那個人剛剛對我性騷擾！",
@@ -4288,7 +4288,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch sắc thái Việt-Trung: vi 'đụng chạm thô lỗ' nhẹ hơn zh '偷摸我' (sàm sỡ/sờ soạng); đề xuất sửa vi rõ mức độ khẩn cấp hơn."
+      "reviewNotes": "đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch sắc thái Việt-Trung: vi 'đụng chạm thô lỗ' nhẹ hơn zh '偷摸我' (sàm sỡ/sờ soạng); đề xuất sửa vi rõ mức độ khẩn cấp hơn. | [vi_fix 2026-11-30] Đã sửa vi rõ mức độ khẩn cấp khớp '偷摸我' (giữ nguyên zh chính)"
     },
     {
       "id": "emg-005-004",
@@ -4874,7 +4874,7 @@
       "id": "emg-006-007",
       "category": "khan-cap",
       "sub": "ep-lam-viec-giu-giay-to-1955",
-      "vi": "Tôi bị đe dọa và can thiệp tự do cá nhân, xin giúp tôi gọi 1955!",
+      "vi": "Tôi bị đe dọa và uy hiếp, xin giúp tôi gọi 1955!",
       "zh": "我受到恐嚇而且被威脅，請幫我打1955求助！",
       "zhAlternatives": [
         "有人威脅我的人身安全，請幫我打1955！",
@@ -4934,7 +4934,7 @@
       "pronunciationIssue": "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận); cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch Việt-Trung: vi có 'can thiệp tự do cá nhân' nhưng zh lặp ý đe dọa ('恐嚇而且被威脅'); đã thêm đề xuất AI vào zhAlternatives, cần người Đài chọn / chốt sửa vi hoặc zh."
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đề xuất AI, cần người Đài chọn | [ai_review 2026-11-30] Lệch Việt-Trung: vi có 'can thiệp tự do cá nhân' nhưng zh lặp ý đe dọa ('恐嚇而且被威脅'); đã thêm đề xuất AI vào zhAlternatives, cần người Đài chọn / chốt sửa vi hoặc zh. | [vi_fix 2026-11-30] Đã sửa vi khớp zh (bỏ 'can thiệp tự do cá nhân', giữ nguyên zh chính)"
     },
     {
       "id": "emg-006-008",

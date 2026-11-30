@@ -29,7 +29,7 @@ from scripts.taiwan_lint import (
     detect_unverified_entities,
     extract_numbers_3plus,
     has_cjk,
-    lint_emergency_safety,
+    lint_safety,
     lint_phrase_records,
     lint_taiwan_text,
     normalize_to_taiwan,
@@ -92,15 +92,33 @@ def build_generation_prompt(
         if allowed_slots
         else "KHÔNG dùng placeholder {slot} trong nhóm con này."
     )
-    emergency_extra = ""
+    cat_extra = ""
     if cat_slug == "khan-cap":
-        emergency_extra = (
+        cat_extra = (
             "\nQUY TẮC RIÊNG CHO NHÓM KHẨN CẤP:\n"
             "- Câu phải ngắn gọn, dứt khoát, dùng được độc lập ngay khi đưa màn hình cho người Đài đọc.\n"
             "- KHÔNG viết '這裡' ngay trước {place} (KHÔNG viết '這裡{place}...'); nếu nêu vị trí hãy tách câu riêng theo mẫu '我在{place}。'.\n"
             "- Với báo cháy, ưu tiên dùng '失火了' hoặc '發生火災了' (tránh dùng '著火' nếu không cần thiết).\n"
             "- CHỈ được phép dùng các số khẩn cấp sau nếu cần: 119, 110, 112, 1955. TUYỆT ĐỐI KHÔNG tự bịa hay sinh bất kỳ số điện thoại, đường dây nóng hay quy định pháp lý nào khác (không 113, 165, 911, 120, 0800...).\n"
             "- AN TOÀN BẮT BUỘC: KHÔNG sinh câu hoặc replies yêu cầu người xung quanh dùng vũ lực, giữ người, vây bắt, chặn hay đối đầu (CẤM 抓住, 抓緊, 圍住, 攔住, 扣住, 制伏, 不要讓那個人走...). CHỈ nhờ báo cảnh sát (110) hoặc gọi nhân viên an ninh/站務人員.\n"
+        )
+    elif cat_slug == "kham-benh":
+        sub_extra = ""
+        if sub_slug == "phu-nu-thai-san":
+            sub_extra = (
+                "- RIÊNG NHÓM 2.6 (Phụ nữ, thai sản): CHỈ sinh câu thông tin ('我懷孕了', '我的月經遲到了') và câu hỏi cho bác sĩ; TUYỆT ĐỐI KHÔNG khuyên hay đánh giá về mang thai/phá thai.\n"
+            )
+        elif sub_slug == "suc-khoe-tinh-than":
+            sub_extra = (
+                "- RIÊNG NHÓM 2.11 (Sức khỏe tinh thần): CHỈ sinh câu người bệnh nói với bác sĩ/nhân viên hỗ trợ ('我覺得很焦慮，睡不著'); TUYỆT ĐỐI KHÔNG miêu tả hành vi tự hại; nếu có câu khủng hoảng chỉ dẫn đến 119 hoặc bác sĩ/nhân viên y tế (KHÔNG tự bịa số đường dây chưa xác minh).\n"
+            )
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM Y TẾ (KHÁM BỆNH):\n"
+            "- Câu ngắn, lịch sự (請問、不好意思、醫生、藥師), dùng được độc lập.\n"
+            "- CHỈ MÔ TẢ triệu chứng hoặc ĐẶT CÂU HỎI cho bác sĩ/dược sĩ.\n"
+            "- TUYỆT ĐỐI KHÔNG nêu tên thuốc/thương hiệu thuốc cụ thể (普拿疼, Paracetamol...), KHÔNG nêu liều lượng hay đơn vị (mg, 毫克, 顆, 一天三次...), KHÔNG chẩn đoán khẳng định (你得了..., 這是...病), KHÔNG khuyên uống/ngừng thuốc trong cả `zh` lẫn `replies`.\n"
+            "- KHÔNG tự bịa tên bệnh viện, tên thương hiệu hay số điện thoại; dùng 台 (không 臺), 皮夾 (không 錢包).\n"
+            f"{sub_extra}"
         )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
@@ -112,7 +130,7 @@ def build_generation_prompt(
         f"- Nhóm lớn: {cat_obj.name_vi} ({cat_slug})\n"
         f"- Nhóm con: {sub_obj.code} {sub_obj.name_vi} ({sub_slug})\n"
         f"- Mức khẩn cấp mặc định: {sub_obj.default_urgency}\n"
-        f"- {slot_hint}{emergency_extra}{avoid_hint}\n"
+        f"- {slot_hint}{cat_extra}{avoid_hint}\n"
         f"Trả về JSON object có khóa 'items' chứa đúng {count} phần tử."
     )
 
@@ -208,20 +226,22 @@ def enrich_raw_llm_item(
     vi = str(raw["vi"]).strip()
     if has_cjk(vi):
         raise ValueError(f"Field 'vi' on {pid} contains forbidden CJK characters: {vi!r}")
+    vi_safety = lint_safety(vi, category=cat_slug, field="vi", phrase_id=pid)
+    if vi_safety:
+        raise TaiwanLintError(f"Field 'vi' on {pid} failed Tier-1 safety lint: {vi_safety}")
 
-    zh = normalize_to_taiwan(str(raw["zh"]).strip())
+    zh = normalize_to_taiwan(str(raw["zh"]).strip()).replace("錢包", "皮夾")
     raw_alts = raw.get("zhAlternatives")
     alts = [
-        normalize_to_taiwan(str(a).strip())
+        normalize_to_taiwan(str(a).strip()).replace("錢包", "皮夾")
         for a in (raw_alts if isinstance(raw_alts, list) else [])
         if isinstance(a, str) and a.strip()
     ]
 
-    # Verify Tier-1 Taiwan lint & emergency safety lint on main zh & alternatives (fail hard if violated)
+    # Verify Tier-1 Taiwan lint & safety lint on main zh & alternatives (fail hard if violated)
     for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
         errs = [v for v in lint_taiwan_text(txt, field=field_name, phrase_id=pid) if v.severity == "error"]
-        if cat_slug == "khan-cap":
-            errs.extend(lint_emergency_safety(txt, field=field_name, phrase_id=pid))
+        errs.extend(lint_safety(txt, category=cat_slug, field=field_name, phrase_id=pid))
         if errs:
             raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
 
@@ -242,15 +262,15 @@ def enrich_raw_llm_item(
     for idx, rep in enumerate(raw_replies):
         if not isinstance(rep, dict):
             raise ValueError(f"Malformed reply[{idx}] on {pid}: expected dict {{zh, vi}}, got {type(rep).__name__}")
-        rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
+        rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip()).replace("錢包", "皮夾")
         rvi = str(rep.get("vi", "")).strip()
         if not rzh or not rvi:
             raise ValueError(f"Empty zh/vi in reply[{idx}] on {pid}")
         if has_cjk(rvi):
             raise ValueError(f"CJK found in replies[{idx}].vi on {pid}: {rvi!r}")
         r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
-        if cat_slug == "khan-cap":
-            r_errs.extend(lint_emergency_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+        r_errs.extend(lint_safety(rzh, category=cat_slug, field=f"replies[{idx}].zh", phrase_id=pid))
+        r_errs.extend(lint_safety(rvi, category=cat_slug, field=f"replies[{idx}].vi", phrase_id=pid))
         if r_errs:
             raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
         replies.append(
@@ -348,13 +368,16 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
     """Return rejection reason if phrase violates hard constraints, else None."""
     if has_cjk(vi):
         return "cjk_in_vi"
-    if cat_slug != "khan-cap":
-        return None
-    if "這裡{place}" in zh:
-        return "bad_slot_pattern_zheli_place"
-    for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
-        if num not in ALLOWED_EMERGENCY_NUMBERS:
-            return f"disallowed_phone_or_number:{num}"
+    if cat_slug == "khan-cap":
+        if "這裡{place}" in zh:
+            return "bad_slot_pattern_zheli_place"
+        for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
+            if num not in ALLOWED_EMERGENCY_NUMBERS:
+                return f"disallowed_phone_or_number:{num}"
+    elif cat_slug == "kham-benh":
+        for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
+            if num != "119":
+                return f"disallowed_medical_number:{num}"
     return None
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from scripts.export_review_csv import CSV_COLUMNS
-from scripts.taiwan_lint import TaiwanLintError, lint_emergency_safety, lint_phrase_records
+from scripts.taiwan_lint import TaiwanLintError, lint_emergency_safety, lint_phrase_records, lint_safety
 
 CSV_PATH = Path("review/review_batch_01.csv")
 JSON_PATH = Path("data/pilot_khan_cap.json")
@@ -108,3 +108,36 @@ def test_emergency_json_official_sources_schema() -> None:
                 assert entry["sourceUrl"] and ".gov.tw" in entry["sourceUrl"], f"Non-official source for {num}.{field}"
     # 1990 languages were not directly readable from official page -> MUST remain null (never guessed!)
     assert hotlines["1990"]["supportedLanguages"]["value"] is None
+
+
+@pytest.mark.parametrize(
+    ("category", "bad_text", "expected_rule"),
+    [
+        ("kham-benh", "發燒可以吃普拿疼退燒。", "medical_drug_name"),
+        ("kham-benh", "請吃500毫克，一天三次。", "medical_dosage"),
+        ("kham-benh", "你得了急性腸胃炎。", "medical_diagnosis"),
+        ("kham-benh", "血壓正常就把藥停掉吧。", "medical_treatment_advice"),
+        ("kham-benh", "懷孕了建議墮胎比較好。", "medical_pregnancy_advice"),
+        ("kham-benh", "我想割腕自殺。", "medical_self_harm"),
+        ("cong-viec", "我們去打老闆討薪水。", "labor_threat_or_violence"),
+        ("cong-viec", "不如直接逃跑離開工廠。", "labor_advise_abscond"),
+        ("cong-viec", "1955保證一定會幫你拿回錢。", "labor_promise_outcome"),
+        ("nha-o", "1955會直接安排你免費住進庇護所。", "unverified_agency_promise"),
+    ],
+)
+def test_expanded_tier1_safety_lint_all_categories(category: str, bad_text: str, expected_rule: str) -> None:
+    errs = lint_safety(bad_text, category=category, field="zh", phrase_id="test-safe")
+    assert any(e.rule == expected_rule and e.severity == "error" for e in errs), (
+        f"Expected {expected_rule} for ({category}, {bad_text}), got {errs}"
+    )
+
+
+def test_medical_safety_lint_allows_symptom_descriptions_and_questions() -> None:
+    safe_samples = [
+        "醫生，我發燒三天了，喉嚨很痛。",
+        "請問這個藥要飯前還是飯後吃？",
+        "我懷孕了，請問可以照X光嗎？",
+        "我覺得很焦慮，最近睡不著。",
+    ]
+    for s in safe_samples:
+        assert lint_safety(s, category="kham-benh") == []

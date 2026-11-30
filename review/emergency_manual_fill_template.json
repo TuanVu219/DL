@@ -1,0 +1,33 @@
+{
+  "_instructions": "Người dùng tự mở trang chính thức (*.gov.tw) trên trình duyệt, điền giá trị thực tế vào các trường null bên dưới rồi gửi lại để hệ thống hợp nhất vào data/emergency.json. KHÔNG điền từ phỏng đoán.",
+  "checkedBy": "human-browser-verification",
+  "checkedAt": "YYYY-MM-DD",
+  "updates": {
+    "110": {
+      "supportedLanguages": { "value": null, "sourceUrl": null, "note": "" }
+    },
+    "119": {
+      "supportedLanguages": { "value": null, "sourceUrl": null, "note": "" }
+    },
+    "1955": {
+      "hours": { "value": null, "sourceUrl": "https://1955.gov.tw/", "note": "" },
+      "supportedLanguages": { "value": null, "sourceUrl": "https://1955.gov.tw/", "note": "" }
+    },
+    "113": {
+      "hours": { "value": null, "sourceUrl": "https://ecare.mohw.gov.tw/", "note": "" },
+      "supportedLanguages": { "value": null, "sourceUrl": "https://ecare.mohw.gov.tw/", "note": "" }
+    },
+    "1990": {
+      "hours": { "value": null, "sourceUrl": "https://www.immigration.gov.tw/", "note": "Ghi rõ giờ theo từng ngôn ngữ" },
+      "supportedLanguages": { "value": null, "sourceUrl": "https://www.immigration.gov.tw/", "note": "Chỉ ghi các ngôn ngữ có trên trang chính thức" }
+    },
+    "165": {
+      "hours": { "value": null, "sourceUrl": "https://165.npa.gov.tw/", "note": "" },
+      "supportedLanguages": { "value": null, "sourceUrl": "https://165.npa.gov.tw/", "note": "" }
+    },
+    "vietnamOfficeInTaipei": {
+      "officialNameZh": { "value": null, "sourceUrl": null, "note": "" },
+      "phone": { "value": null, "sourceUrl": null, "note": "" }
+    }
+  }
+}

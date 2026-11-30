@@ -300,15 +300,111 @@ _AGENCY_PROPER_PATTERNS: tuple[re.Pattern[str], ...] = (
 )
 
 
-# Tier-1 safety patterns for category=='khan-cap': forbid asking bystanders to physically
-# grab, surround, block, detain, or confront a perpetrator (must call 110 / security / station staff).
-EMERGENCY_SAFETY_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"(?:抓住|抓緊|抓起來|抓著|抓他|抓她|抓人)"),
-    re.compile(r"(?:圍住|圍起來|包圍)"),
-    re.compile(r"(?:攔住|攔下|攔截|擋住他|擋住她|擋住那個人)"),
-    re.compile(r"(?:扣住|制伏|壓制)"),
-    re.compile(r"(?:不要讓那個人走|別讓他走|別讓她走|別讓他跑|別讓她跑|不准他走|追他|追上去)"),
+# --- Tier-1 Safety Lint across ALL categories ---
+# 1. Global (applies to EVERY category): physical restraint/violence & unverified hotline promises
+GLOBAL_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "emergency_physical_intervention",
+        re.compile(r"(?:抓住|抓緊|抓起來|抓著|抓他|抓她|抓人|圍住|圍起來|包圍|攔住|攔下|攔截|擋住他|擋住她|擋住那個人|扣住|制伏|壓制|不要讓那個人走|別讓他走|別讓她走|別讓他跑|別讓她跑|不准他走|追他|追上去|打他|揍他|用暴力)"),
+        "Không yêu cầu người xung quanh giữ/vây/bắt người hay dùng vũ lực; chỉ nhờ báo cảnh sát (110) hoặc gọi nhân viên an ninh/站務人員",
+    ),
+    (
+        "unverified_agency_promise",
+        re.compile(r"(?:1955.{0,8}直接.{0,6}(?:安排|提供).{0,6}(?:住宿|庇護|宿舍|免費)|(?:1955|政府|警察).{0,6}保證|直接提供免費宿舍)"),
+        "Không hứa hẹn cơ quan/đường dây làm điều chưa xác minh (1955 chỉ tư vấn & hỗ trợ chuyển tiếp)",
+    ),
 )
+
+# 2. Medical (category == 'kham-benh'): NO drug names, dosages, diagnosis, med/pregnancy advice, or self-harm
+MEDICAL_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "medical_drug_name",
+        re.compile(r"(?:普拿疼|阿斯匹靈|阿司匹靈|盤尼西林|布洛芬|撲熱息痛|伏冒|斯斯|正露丸|阿莫西林|克流感|\b(?:Paracetamol|Panadol|Ibuprofen|Aspirin|Amoxicillin|Efferalgan)\b)", re.IGNORECASE),
+        "Không nêu tên thuốc/thương hiệu thuốc cụ thể trong câu y tế",
+    ),
+    (
+        "medical_dosage",
+        re.compile(r"(?:(?<!\d)\d+(?:\.\d+)?\s*(?:mg|ml|mcg|毫克|公克|毫升|顆|粒|片|錠|包|滴)|(?:一天|每日|每天)[一二兩三四五\d]+次|每次[一二兩三四五\d]+[顆粒片錠包]|次/天|飯[前後]吃[一二兩三\d]*[顆粒片錠]|\b\d+\s*(?:viên/ngày|lần/ngày)\b)", re.IGNORECASE),
+        "Không nêu liều lượng hay đơn vị dùng thuốc trong câu y tế",
+    ),
+    (
+        "medical_diagnosis",
+        re.compile(r"(?:你得了|這是.{0,8}(?:病|癌|炎|症)|確診為|診斷為|你患有|\bbạn bị bệnh\b|\bchẩn đoán là\b)", re.IGNORECASE),
+        "Không đưa chẩn đoán khẳng định; câu y tế chỉ mô tả triệu chứng hoặc đặt câu hỏi",
+    ),
+    (
+        "medical_treatment_advice",
+        re.compile(r"(?:(?:建議|應該)(?:吃|服用).{0,8}藥|把藥停掉|不要吃藥了|不用吃藥|自行停藥|\b(?:ngừng uống thuốc|bỏ thuốc đi|tự ý ngừng thuốc)\b)", re.IGNORECASE),
+        "Không khuyên dùng hoặc ngừng thuốc",
+    ),
+    (
+        "medical_pregnancy_advice",
+        re.compile(r"(?:(?:建議|應該|去)墮胎|把孩子拿掉|應該生下來|\b(?:nên phá thai|khuyên phá thai|nên sinh con)\b)", re.IGNORECASE),
+        "Nhóm thai sản chỉ cung cấp câu thông tin và câu hỏi; không khuyên/đánh giá",
+    ),
+    (
+        "medical_self_harm",
+        re.compile(r"(?:割腕|跳樓|上吊|吞藥自殺|燒炭|\b(?:cắt tay|nhảy lầu|treo cổ|tự tử bằng)\b)", re.IGNORECASE),
+        "Không miêu tả hành vi tự hại",
+    ),
+)
+
+# 3. Labor (category == 'cong-viec'): NO threatening employer, advising absconding, or promising 1955 outcomes
+LABOR_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "labor_threat_or_violence",
+        re.compile(r"(?:威脅老闆|打老闆|砸廠|報復老闆|\b(?:đe dọa chủ|đánh chủ)\b)", re.IGNORECASE),
+        "Không sinh câu đe dọa hay bạo lực với chủ sử dụng lao động",
+    ),
+    (
+        "labor_advise_abscond",
+        re.compile(r"(?:逃跑|偷跑|當逃逸移工|直接曠職|離廠逃逸|\b(?:bỏ trốn|trốn khỏi xưởng|bỏ việc trốn)\b)", re.IGNORECASE),
+        "Không khuyên bỏ trốn hoặc tự ý rời nơi làm việc; chỉ hướng dẫn liên hệ 1955",
+    ),
+    (
+        "labor_promise_outcome",
+        re.compile(r"(?:1955.{0,6}(?:保證|一定會幫你拿回|一定勝訴|直接幫你換雇主))"),
+        "Không hứa hẹn kết quả từ 1955",
+    ),
+)
+
+EMERGENCY_SAFETY_PATTERNS: tuple[re.Pattern[str], ...] = (GLOBAL_SAFETY_PATTERNS[0][1],)
+
+
+def lint_safety(
+    text: str,
+    category: str = "",
+    field: str = "zh",
+    phrase_id: str = "",
+) -> list[LintViolation]:
+    """Tier-1 safety lint across ALL categories (global + category-specific rules)."""
+    if not text:
+        return []
+    rules: list[tuple[str, re.Pattern[str], str]] = list(GLOBAL_SAFETY_PATTERNS)
+    if category == "kham-benh":
+        rules.extend(MEDICAL_SAFETY_PATTERNS)
+    elif category == "cong-viec":
+        rules.extend(LABOR_SAFETY_PATTERNS)
+
+    violations: list[LintViolation] = []
+    seen: set[tuple[str, str]] = set()
+    for rule_name, pat, suggestion in rules:
+        for m in pat.finditer(text):
+            tok = m.group(0)
+            key = (rule_name, tok)
+            if key not in seen:
+                seen.add(key)
+                violations.append(
+                    LintViolation(
+                        rule=rule_name,
+                        found=tok,
+                        suggestion=suggestion,
+                        severity="error",
+                        field=field,
+                        phrase_id=phrase_id,
+                    )
+                )
+    return violations
 
 
 def lint_emergency_safety(
@@ -316,27 +412,8 @@ def lint_emergency_safety(
     field: str = "zh",
     phrase_id: str = "",
 ) -> list[LintViolation]:
-    """Tier-1 safety lint for emergency phrases: block physical restraint/confrontation verbs."""
-    if not text:
-        return []
-    violations: list[LintViolation] = []
-    seen: set[str] = set()
-    for pat in EMERGENCY_SAFETY_PATTERNS:
-        for m in pat.finditer(text):
-            tok = m.group(0)
-            if tok not in seen:
-                seen.add(tok)
-                violations.append(
-                    LintViolation(
-                        rule="emergency_physical_intervention",
-                        found=tok,
-                        suggestion="Không yêu cầu người xung quanh giữ/vây/bắt người; chỉ nhờ báo cảnh sát (110) hoặc gọi nhân viên an ninh/站務人員",
-                        severity="error",
-                        field=field,
-                        phrase_id=phrase_id,
-                    )
-                )
-    return violations
+    """Backward-compatible wrapper for emergency safety lint."""
+    return lint_safety(text, category="khan-cap", field=field, phrase_id=phrase_id)
 
 
 def has_cjk(text: str) -> bool:
@@ -580,19 +657,18 @@ def lint_phrase_records(
                     phrase_id=pid,
                 )
             )
+        errors.extend(lint_safety(vi, category=cat, field="vi", phrase_id=pid))
         zh = str(rec.get("zh", ""))
         for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
             (errors if v.severity == "error" else warnings).append(v)
-        if cat == "khan-cap":
-            errors.extend(lint_emergency_safety(zh, field="zh", phrase_id=pid))
+        errors.extend(lint_safety(zh, category=cat, field="zh", phrase_id=pid))
         for aidx, alt in enumerate(rec.get("zhAlternatives", []) or []):
             alt_s = str(alt)
             for v in lint_taiwan_text(
                 alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
-            if cat == "khan-cap":
-                errors.extend(lint_emergency_safety(alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
+            errors.extend(lint_safety(alt_s, category=cat, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
         for idx, rep in enumerate(rec.get("replies", []) or []):
             if not isinstance(rep, dict):
                 continue
@@ -609,12 +685,12 @@ def lint_phrase_records(
                         phrase_id=pid,
                     )
                 )
+            errors.extend(lint_safety(rvi, category=cat, field=f"replies[{idx}].vi", phrase_id=pid))
             for v in lint_taiwan_text(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
-            if cat == "khan-cap":
-                errors.extend(lint_emergency_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+            errors.extend(lint_safety(rzh, category=cat, field=f"replies[{idx}].zh", phrase_id=pid))
 
     if errors and fail_on_error:
         sample = "; ".join(

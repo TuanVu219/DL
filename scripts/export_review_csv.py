@@ -159,6 +159,7 @@ def export_review_batches(
     dataset_path: Path,
     review_dir: Path = Path("review"),
     batch_size: int = 100,
+    start_batch_num: int = 1,
 ) -> list[Path]:
     """Export prioritized review_batch_XX.csv files (UTF-8 with BOM for Excel compatibility).
 
@@ -173,7 +174,7 @@ def export_review_batches(
     written: list[Path] = []
     for batch_idx in range(0, len(phrases), batch_size):
         chunk = phrases[batch_idx : batch_idx + batch_size]
-        num = (batch_idx // batch_size) + 1
+        num = start_batch_num + (batch_idx // batch_size)
         out_csv = review_dir / f"review_batch_{num:02d}.csv"
         with out_csv.open("w", encoding="utf-8-sig", newline="") as fh:
             writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
