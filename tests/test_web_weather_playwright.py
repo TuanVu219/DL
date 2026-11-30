@@ -16,7 +16,7 @@ MOCK_OPEN_METEO_PAYLOAD = {
     "latitude": 25.0261,
     "longitude": 121.5275,
     "timezone": "Asia/Taipei",
-    "current": {"temperature_2m": 23.4, "weather_code": 61},
+    "current": {"temperature_2m": 23.4, "weather_code": 61, "is_day": 1},
     "daily": {
         "time": [
             "2026-12-01",
@@ -96,25 +96,29 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
             page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
             page.wait_for_selector("#btn-open-weather .weather-temp-now")
 
-            # 1. Unit assertions on window.ALODAI_WEATHER WMO -> SVG + Vietnamese label + advice
+            # 1. Unit assertions on window.ALODAI_WEATHER URL coords + WMO -> SVG + day/night labels + advice
             unit_check = page.evaluate("""() => {
                 const w = window.ALODAI_WEATHER;
                 const cases = [
-                    [0, 'sun', 'Nắng đẹp'],
-                    [1, 'partly-cloudy', 'Nắng nhẹ'],
-                    [2, 'partly-cloudy', 'Ít mây'],
-                    [3, 'cloudy', 'Nhiều mây'],
-                    [45, 'fog', 'Sương mù'],
-                    [51, 'drizzle', 'Mưa phùn'],
-                    [61, 'rain', 'Mưa rào'],
-                    [65, 'heavy-rain', 'Mưa to'],
-                    [95, 'thunder', 'Dông / Sấm sét'],
-                    [71, 'snow', 'Mưa lạnh / Tuyết'],
-                    [999, 'cloudy', 'Nhiều mây'],
+                    [0, 1, 'sun', 'Nắng đẹp'],
+                    [1, 1, 'partly-cloudy', 'Nắng nhẹ'],
+                    [2, 1, 'partly-cloudy', 'Ít mây'],
+                    [0, 0, 'moon', 'Trời quang'],
+                    [1, 0, 'partly-cloudy-night', 'Ít mây'],
+                    [2, 0, 'partly-cloudy-night', 'Ít mây'],
+                    [3, 0, 'cloudy', 'Nhiều mây'],
+                    [3, 1, 'cloudy', 'Nhiều mây'],
+                    [45, 1, 'fog', 'Sương mù'],
+                    [51, 1, 'drizzle', 'Mưa phùn'],
+                    [61, 1, 'rain', 'Mưa rào'],
+                    [65, 1, 'heavy-rain', 'Mưa to'],
+                    [95, 1, 'thunder', 'Dông / Sấm sét'],
+                    [71, 1, 'snow', 'Mưa lạnh / Tuyết'],
+                    [999, 1, 'cloudy', 'Nhiều mây'],
                 ];
-                const mapResults = cases.map(([code, expKey, expLabel]) => {
-                    const got = w.mapWmoCode(code);
-                    return { code, ok: got.key === expKey && got.label === expLabel && got.svg.includes('<svg'), got };
+                const mapResults = cases.map(([code, isDay, expKey, expLabel]) => {
+                    const got = w.mapWmoCode(code, isDay);
+                    return { code, isDay, ok: got.key === expKey && got.label === expLabel && got.svg.includes('<svg'), got };
                 });
                 const advice = {
                     rain: w.getWeatherAdvice(61, 20, 26, 20),
@@ -123,10 +127,12 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
                     hot: w.getWeatherAdvice(0, 25, 33, 10),
                     mild: w.getWeatherAdvice(2, 20, 27, 20),
                 };
-                return { mapResults, advice };
+                return { url: w.WEATHER_URL, mapResults, advice };
             }""")
+            assert "latitude=25.0261&longitude=121.5275" in unit_check["url"]
+            assert "current=temperature_2m,weather_code,is_day" in unit_check["url"]
             for row in unit_check["mapResults"]:
-                assert row["ok"], f"WMO mapping failed for code {row['code']}: {row['got']}"
+                assert row["ok"], f"WMO mapping failed for code {row['code']} (isDay={row['isDay']}): {row['got']}"
             assert unit_check["advice"]["rain"] == "Nhớ mang ô nhé"
             assert unit_check["advice"]["rainProb"] == "Nhớ mang ô nhé"
             assert unit_check["advice"]["cold"] == "Trời lạnh, nhớ mặc áo ấm"

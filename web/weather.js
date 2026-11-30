@@ -3,7 +3,7 @@
   "use strict";
 
   const WEATHER_URL =
-    "https://api.open-meteo.com/v1/forecast?latitude=25.0261&longitude=121.5275&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
+    "https://api.open-meteo.com/v1/forecast?latitude=25.0261&longitude=121.5275&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
   const CACHE_KEY = "alodai_weather_ntnu_v1";
   const CACHE_TTL_MS = 60 * 60 * 1000; // 60 minutes
 
@@ -32,6 +32,16 @@
         <line x1="22.8" y1="8.2" x2="21.2" y2="9.8"/>
       </g>
       <path d="M14 29h15.5a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 16.5 16a5.8 5.8 0 0 0-2.5 13Z" fill="#FFFFFF" stroke="#A4B0BE" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
+    moon: `<svg class="w-ic" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M25.5 28.2A10.5 10.5 0 0 1 15.8 11a10.5 10.5 0 1 0 13.7 13.7 10.4 10.4 0 0 1-4 3.5Z" fill="#F7D774" stroke="#E6B84C" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="28.5" cy="12" r="1.5" fill="#7B61A8" opacity="0.65"/>
+      <circle cx="32" cy="17.5" r="1.1" fill="#F6B93B"/>
+    </svg>`,
+    "partly-cloudy-night": `<svg class="w-ic" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M19.5 19.2a6.6 6.6 0 0 1-5.8-9.8 6.8 6.8 0 1 0 8.8 8.7 6.5 6.5 0 0 1-3 1.1Z" fill="#F7D774" stroke="#E6B84C" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="26.5" cy="10.5" r="1.2" fill="#7B61A8" opacity="0.6"/>
+      <path d="M14 29.5h15.5a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 16.5 16.5a5.8 5.8 0 0 0-2.5 13Z" fill="#FFFFFF" stroke="#A4B0BE" stroke-width="2.2" stroke-linejoin="round"/>
     </svg>`,
     cloudy: `<svg class="w-ic" viewBox="0 0 40 40" aria-hidden="true">
       <path d="M12 22h14a4.5 4.5 0 0 0 .6-8.9A6 6 0 0 0 15 11.5a4.8 4.8 0 0 0-3 10.5Z" fill="#DCE4EC"/>
@@ -93,11 +103,24 @@
 
   const RAIN_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
 
-  function mapWmoCode(code) {
+  function mapWmoCode(code, isDay) {
     const c = Number(code);
-    if (c === 0) return { key: "sun", label: "Nắng đẹp", svg: WEATHER_ICONS.sun };
-    if (c === 1) return { key: "partly-cloudy", label: "Nắng nhẹ", svg: WEATHER_ICONS["partly-cloudy"] };
-    if (c === 2) return { key: "partly-cloudy", label: "Ít mây", svg: WEATHER_ICONS["partly-cloudy"] };
+    const night = isDay === 0 || isDay === false;
+    if (c === 0) {
+      return night
+        ? { key: "moon", label: "Trời quang", svg: WEATHER_ICONS.moon }
+        : { key: "sun", label: "Nắng đẹp", svg: WEATHER_ICONS.sun };
+    }
+    if (c === 1) {
+      return night
+        ? { key: "partly-cloudy-night", label: "Ít mây", svg: WEATHER_ICONS["partly-cloudy-night"] }
+        : { key: "partly-cloudy", label: "Nắng nhẹ", svg: WEATHER_ICONS["partly-cloudy"] };
+    }
+    if (c === 2) {
+      return night
+        ? { key: "partly-cloudy-night", label: "Ít mây", svg: WEATHER_ICONS["partly-cloudy-night"] }
+        : { key: "partly-cloudy", label: "Ít mây", svg: WEATHER_ICONS["partly-cloudy"] };
+    }
     if (c === 3) return { key: "cloudy", label: "Nhiều mây", svg: WEATHER_ICONS.cloudy };
     if (c === 45 || c === 48) return { key: "fog", label: "Sương mù", svg: WEATHER_ICONS.fog };
     if (c === 51 || c === 53 || c === 55 || c === 56 || c === 57) {
@@ -208,7 +231,8 @@
     const cur = d.current || {};
     const today = days[0] || {};
     const curCode = cur.weather_code != null ? cur.weather_code : today.code;
-    const curInfo = mapWmoCode(curCode);
+    const isDay = cur.is_day === 0 ? 0 : 1;
+    const curInfo = mapWmoCode(curCode, isDay);
     const curTemp = cur.temperature_2m != null ? Math.round(Number(cur.temperature_2m)) : today.maxTemp;
     const advice = getWeatherAdvice(curCode, today.minTemp, today.maxTemp, today.precipProb);
 
