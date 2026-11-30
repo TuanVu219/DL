@@ -94,9 +94,14 @@ def select_report_samples(phrases: list[dict], limit: int = 15) -> list[dict]:
 
 
 def summarize_score_distribution(phrases: list[dict]) -> dict:
-    scores = [float(p["evalScore"]) for p in phrases if p.get("evalScore") is not None]
+    excluded = [p["id"] for p in phrases if p.get("evalNotIndependent")]
+    scores = [
+        float(p["evalScore"])
+        for p in phrases
+        if p.get("evalScore") is not None and not p.get("evalNotIndependent")
+    ]
     if not scores:
-        return {"count": 0}
+        return {"count": 0, "excluded_not_independent_count": len(excluded)}
     bands = Counter()
     for s in scores:
         if s >= 4.75:
@@ -111,6 +116,7 @@ def summarize_score_distribution(phrases: list[dict]) -> dict:
             bands["<3.00 (flagged)"] += 1
     return {
         "count": len(scores),
+        "excluded_not_independent_count": len(excluded),
         "avg": round(sum(scores) / len(scores), 2),
         "min": min(scores),
         "max": max(scores),

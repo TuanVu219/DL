@@ -118,9 +118,10 @@ def evaluate_dataset_with_llm(
     client: OpenAICompatibleClient,
     batch_size: int = 10,
     allow_same_model: bool = False,
+    eval_model_override: str | None = None,
 ) -> dict[str, Any]:
-    """Score every phrase independently using LLM_EVAL_MODEL and flag scores < 4.0."""
-    eval_model = client.config.eval_model
+    """Score every phrase independently using LLM_EVAL_MODEL (or override) and flag scores < 4.0."""
+    eval_model = eval_model_override or client.config.eval_model
     if not eval_model:
         raise RuntimeError("LLM_EVAL_MODEL must be configured in .env for independent evaluation.")
     if eval_model == client.config.model and not allow_same_model:
@@ -137,6 +138,7 @@ def evaluate_dataset_with_llm(
     phrase_by_id = {p.id: p for p in dataset.phrases}
     all_scores: list[float] = []
     flagged_ids: list[str] = []
+    not_independent_ids: list[str] = []
 
     for i in range(0, len(dataset.phrases), batch_size):
         batch = dataset.phrases[i : i + batch_size]
@@ -171,7 +173,17 @@ def evaluate_dataset_with_llm(
             effective_score = round(min(raw_avg, min_dim), 2) if min_dim <= 2.0 else raw_avg
             p = phrase_by_id[pid]
             p.evalScore = effective_score
-            all_scores.append(effective_score)
+            gen_model = p.generatorModel or (p.source.author if p.source else "")
+            if gen_model == eval_model:
+                p.evalNotIndependent = True
+                not_independent_ids.append(pid)
+                if "evalNotIndependent" not in p.reviewNotes:
+                    p.reviewNotes = (
+                        f"{p.reviewNotes} | evalNotIndependent (sinh & chấm cùng {eval_model}, không tính thống kê)"
+                    ).strip(" |")
+            else:
+                p.evalNotIndependent = False
+                all_scores.append(effective_score)
             reason = str(item.get("reason", "")).strip()
             if effective_score < 4.0 or min_dim < 4.0:
                 flagged_ids.append(pid)
@@ -188,6 +200,8 @@ def evaluate_dataset_with_llm(
     return {
         "eval_model": eval_model,
         "evaluated_count": len(all_scores),
+        "eval_not_independent_count": len(not_independent_ids),
+        "eval_not_independent_ids": not_independent_ids,
         "average_score": overall_avg,
         "meets_bar_4_3": overall_avg >= 4.3,
         "flagged_count": len(flagged_ids),

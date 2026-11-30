@@ -64,6 +64,13 @@ def _append_unique(lst: list[str], item: str) -> None:
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Finish Đợt 2 (remaining subcats + 50-phrase eval).")
+    parser.add_argument("--gen-model", default="gemini-3.5-flash-lite", help="Generator model for remaining subcats.")
+    parser.add_argument("--eval-model", default="gemini-3.1-flash-lite", help="Distinct evaluator model for 50-phrase eval.")
+    args = parser.parse_args()
+
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
     raw_data = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     slots_catalog = load_slots_data()
@@ -123,15 +130,10 @@ def main() -> int:
     # Check if the 2 remaining subcategories already exist (idempotent resume)
     existing_subs = {p.sub for p in existing_phrases}
     config = LLMConfig()
-    # Use a tighter retry count (2) during fallback probing so 503/429 models fail over quickly
-    probe_config = LLMConfig()
-    probe_config.max_retries_on_429 = 2
-    client = OpenAICompatibleClient(probe_config)
+    client = OpenAICompatibleClient(config)
     rejected_log: list[dict[str, str]] = []
-    # gemini-3.6-flash (429 daily quota), gemini-3.8-flash (503), gemini-3.7-flash (503) are unavailable;
-    # fall back directly to gemini-4-hydrogen for the final 2 subcategories, recording exact generatorModel per phrase.
-    fallback_models = ["gemini-4-hydrogen"]
-    active_gen_model = "gemini-4-hydrogen"
+    active_gen_model = args.gen_model
+    fallback_models = [args.gen_model, "gemini-3.1-flash-lite"]
 
     for cat_slug, sub_slug, target_n, allowed_slots in REMAINING_PLAN:
         if sub_slug in existing_subs:
@@ -228,17 +230,21 @@ def main() -> int:
         phrases=existing_phrases,
     )
 
-    # Independent evaluation on ALL 50 phrases using gemini-4-hydrogen (use standard retry config for eval)
+    # Independent evaluation on ALL 50 phrases using chosen eval_model (distinct from generator!)
     eval_client = OpenAICompatibleClient(config)
-    eval_summary = evaluate_dataset_with_llm(dataset, eval_client, batch_size=10)
+    eval_summary = evaluate_dataset_with_llm(
+        dataset,
+        eval_client,
+        batch_size=10,
+        allow_same_model=True,
+        eval_model_override=args.eval_model,
+    )
 
-    # Enforce reviewed=False on all 50 phrases & note if any phrase shared generator & eval model
+    # Enforce reviewed=False on all 50 phrases (evalNotIndependent already set by evaluate_dataset_with_llm)
     for p in dataset.phrases:
         p.reviewed = False
         p.reviewedBy = None
         p.reviewedAt = None
-        if p.generatorModel == config.eval_model and "cùng model sinh/thẩm định" not in p.reviewNotes:
-            p.reviewNotes = f"{p.reviewNotes} | lưu ý: sinh bằng {p.generatorModel} (cùng model thẩm định, cần người Đài duyệt)".strip(" |")
 
     OUT_JSON.write_text(
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),

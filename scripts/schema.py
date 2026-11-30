@@ -85,6 +85,7 @@ class Phrase(BaseModel):
     source: SourceInfo
     qualityFlag: Literal["ok", "low_value"] = "ok"
     evalScore: float | None = None
+    evalNotIndependent: bool = False
     reviewed: bool = False
     reviewedBy: str | None = None
     reviewedAt: str | None = None

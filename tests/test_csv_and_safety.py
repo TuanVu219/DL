@@ -177,3 +177,29 @@ def test_vi_script_whitelist_blocks_thai_korean_cjk() -> None:
     }
     with pytest.raises(TaiwanLintError, match="non_vietnamese_script_in_vi"):
         lint_phrase_records([rec], fail_on_error=True)
+
+
+def test_review_batch_02_csv_and_mental_health_priority() -> None:
+    csv2 = Path("review/review_batch_02.csv")
+    json2 = Path("data/pilot_kham_benh.json")
+    raw_bytes = csv2.read_bytes()
+    assert raw_bytes.startswith(b"\xef\xbb\xbf")
+    with csv2.open("r", encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.reader(fh))
+    assert len(rows) == 51
+    assert rows[0] == CSV_COLUMNS
+    for r in rows[1:]:
+        assert len(r) == len(CSV_COLUMNS)
+    # Top 5 data rows MUST be 2.11 mental health (med-011-*)
+    top5_ids = [r[0] for r in rows[1:6]]
+    assert all(pid.startswith("med-011-") for pid in top5_ids), f"Expected 2.11 at top, got {top5_ids}"
+
+    data = json.loads(json2.read_text(encoding="utf-8"))
+    assert len(data["phrases"]) == 50
+    for p in data["phrases"]:
+        assert p["reviewed"] is False
+        assert p["evalNotIndependent"] is False
+        assert p["generatorModel"] in ("gemini-3.6-flash", "gemini-3.5-flash-lite")
+        if p["sub"] == "suc-khoe-tinh-than":
+            assert p["urgency"] == "high"
+            assert p["routing"] == ["119", "1925"]

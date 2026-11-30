@@ -29,8 +29,8 @@
       }
     },
     "seed": 42,
-    "generatedAt": "2026-11-30T13:41:31Z",
-    "phase": "B-pilot-kham-benh-partial-45-of-50"
+    "generatedAt": "2026-11-30T13:51:48Z",
+    "phase": "B-pilot-kham-benh-complete"
   },
   "phrases": [
     {
@@ -86,7 +86,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -95,7 +96,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 看)"
+      "reviewNotes": "đa âm - cần người xác nhận (好, 看) | [eval=5.00] None"
     },
     {
       "id": "med-001-002",
@@ -148,7 +149,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -157,7 +159,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] None"
     },
     {
       "id": "med-001-003",
@@ -213,7 +215,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -222,7 +225,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (還, 看)"
+      "reviewNotes": "đa âm - cần người xác nhận (還, 看) | [eval=5.00] None"
     },
     {
       "id": "med-001-004",
@@ -275,7 +278,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -284,7 +288,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần người Đài chọn"
+      "reviewNotes": "cần người Đài chọn | [FLAG eval=4.00 raw=4.00 min=3] The phrase '交給你' (handing it to you) is too blunt and lacks the politeness expected in a medical setting. It should be '請收下' or '這張是我的健保卡'."
     },
     {
       "id": "med-001-005",
@@ -339,7 +343,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 2.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -348,7 +353,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了) | cần người Đài chọn"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | cần người Đài chọn | [FLAG eval=2.00 raw=3.50 min=2] The reply '前面還有三位大友' is incorrect. '大友' is not a standard term for patients/people in this context. It should be '位病患' or just '位'."
     },
     {
       "id": "med-002-001",
@@ -405,7 +410,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -414,7 +420,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (看) | cần người Đài chọn"
+      "reviewNotes": "đa âm - cần người xác nhận (看) | cần người Đài chọn | [eval=5.00] None"
     },
     {
       "id": "med-002-002",
@@ -470,7 +476,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -479,7 +486,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] None"
     },
     {
       "id": "med-002-003",
@@ -533,7 +540,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -542,7 +550,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần người Đài chọn"
+      "reviewNotes": "cần người Đài chọn | [eval=5.00] None"
     },
     {
       "id": "med-002-004",
@@ -596,7 +604,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -605,7 +614,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] None"
     },
     {
       "id": "med-003-001",
@@ -2437,7 +2446,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -2446,7 +2456,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [FLAG eval=4.50 raw=4.50 min=3] The reply '檢檢視看' is grammatically awkward and unnatural. It should be '檢查看看'."
     },
     {
       "id": "med-003-002",
@@ -2737,7 +2747,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -2746,7 +2757,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Câu văn tự nhiên, đúng ngữ cảnh y tế Đài Loan."
     },
     {
       "id": "med-003-003",
@@ -3049,7 +3060,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3058,7 +3070,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sửa lỗi lọt chữ Thái trong vi"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | đã sửa lỗi lọt chữ Thái trong vi | [eval=4.75] Câu '照光檢查' hơi mơ hồ, thường dùng '照X光' (chụp X-quang) sẽ rõ ràng hơn trong ngữ cảnh y tế."
     },
     {
       "id": "med-003-004",
@@ -3114,7 +3126,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3123,7 +3136,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=4.75] Câu '嘴巴張開，我看看喉嚨' hơi thiếu lịch sự, nên thêm '請' (Xin vui lòng) để phù hợp với thái độ bác sĩ Đài Loan."
     },
     {
       "id": "med-003-005",
@@ -3178,7 +3191,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3187,7 +3201,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Tốt, tự nhiên."
     },
     {
       "id": "med-003-006",
@@ -3244,7 +3258,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.25,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3253,7 +3268,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺, 得)"
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得) | [FLAG eval=4.25 raw=4.25 min=3] Từ '疲昏' không phải từ vựng thông dụng ở Đài Loan, nên dùng '疲倦' hoặc '疲勞'. '疲昏' nghe rất lạ."
     },
     {
       "id": "med-003-007",
@@ -3308,7 +3323,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3317,7 +3333,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (發)"
+      "reviewNotes": "đa âm - cần người xác nhận (發) | [eval=5.00] Tốt, tự nhiên."
     },
     {
       "id": "med-003-008",
@@ -3372,7 +3388,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3381,7 +3398,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (發)"
+      "reviewNotes": "đa âm - cần người xác nhận (發) | [eval=5.00] Tốt, tự nhiên."
     },
     {
       "id": "med-004-001",
@@ -3564,7 +3581,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3573,7 +3591,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (發, 了)"
+      "reviewNotes": "đa âm - cần người xác nhận (發, 了) | [eval=5.00] Tốt, tự nhiên."
     },
     {
       "id": "med-004-002",
@@ -3631,7 +3649,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3640,7 +3659,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Tốt, tự nhiên."
     },
     {
       "id": "med-004-003",
@@ -3807,7 +3826,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3816,7 +3836,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=4.75] Câu '請嘴巴張開我檢查一下' hơi thiếu lịch sự, nên dùng '請張開嘴巴，我幫您檢查' sẽ chuyên nghiệp và lịch sự hơn."
     },
     {
       "id": "med-004-004",
@@ -3873,7 +3893,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 3.5,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -3882,7 +3903,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[FLAG eval=3.50 raw=3.50 min=3] Câu gốc '我吃完東西起全身上下起紅疹' bị lặp từ '起' (起...起), ngữ pháp không tự nhiên. Câu trả lời '我開一些止癢的藥給你看' dịch sang tiếng Việt là 'cho bạn xem' (給你看) là sai nghĩa, đúng ra phải là 'cho bạn dùng' (給你用) hoặc 'kê đơn cho bạn' (開藥給你)."
     },
     {
       "id": "med-005-001",
@@ -4056,7 +4077,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4065,7 +4087,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Câu rất tự nhiên, đúng văn phong y tế Đài Loan."
     },
     {
       "id": "med-005-002",
@@ -4123,7 +4145,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4132,7 +4155,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Tốt, tự nhiên và lịch sự."
     },
     {
       "id": "med-005-003",
@@ -4189,7 +4212,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4198,7 +4222,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Tốt, thuật ngữ '處方箋' (đơn thuốc) rất chuẩn xác tại Đài Loan."
     },
     {
       "id": "med-005-004",
@@ -4255,7 +4279,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4264,7 +4289,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Tốt, thuật ngữ '過敏註記' (ghi chú dị ứng) rất chuyên nghiệp."
     },
     {
       "id": "med-006-001",
@@ -4319,7 +4344,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4328,7 +4354,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=4.50] Câu '我的月經已經遲到兩個星期了' hơi văn viết, người Đài thường nói '月經沒來' (kinh nguyệt không đến) hoặc '月經慢了兩個禮拜' sẽ tự nhiên hơn."
     },
     {
       "id": "med-006-002",
@@ -4382,7 +4408,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4391,7 +4418,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Tốt, phản ứng khẩn cấp phù hợp."
     },
     {
       "id": "med-006-003",
@@ -4448,7 +4475,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4457,7 +4485,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Tốt, từ vựng '諮詢' (tư vấn) rất chuẩn."
     },
     {
       "id": "med-006-004",
@@ -4512,7 +4540,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4521,7 +4550,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Tốt, thuật ngữ '媽媽手冊' (sổ thai sản) là từ ngữ đặc thù tại Đài Loan, rất chính xác."
     },
     {
       "id": "med-006-005",
@@ -4579,7 +4608,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 3.5,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4588,7 +4618,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (覺, 得)"
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (覺, 得) | [FLAG eval=3.50 raw=3.50 min=3] Cụm '害喜想吐' (ốm nghén muốn nôn) hơi lặp ý. '害喜' (hài hỉ) là từ cũ, người Đài hiện đại thường dùng '孕吐' (nghén nôn). Tiếng Việt dịch 'nghẹn cổ' không khớp với nghĩa '想吐' (muốn nôn/buồn nôn)."
     },
     {
       "id": "med-007-001",
@@ -4643,7 +4673,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4652,7 +4683,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A"
     },
     {
       "id": "med-007-002",
@@ -4709,7 +4740,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4718,7 +4750,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] N/A"
     },
     {
       "id": "med-007-003",
@@ -4775,7 +4807,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4784,7 +4817,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了)"
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] N/A"
     },
     {
       "id": "med-008-001",
@@ -4844,7 +4877,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4853,7 +4887,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] N/A"
     },
     {
       "id": "med-008-002",
@@ -4910,7 +4944,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 4.25,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4919,7 +4954,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (重)"
+      "reviewNotes": "đa âm - cần người xác nhận (重) | [FLAG eval=4.25 raw=4.25 min=3] Câu trả lời 'ngoan ngoãn khá hơn' trong tiếng Việt là dịch sai ngữ nghĩa, từ 'ngoan ngoãn' không phù hợp trong ngữ cảnh y tế."
     },
     {
       "id": "med-008-003",
@@ -4978,7 +5013,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -4987,7 +5023,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A"
     },
     {
       "id": "med-008-004",
@@ -5045,7 +5081,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5054,7 +5091,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] N/A"
     },
     {
       "id": "med-009-001",
@@ -5110,7 +5147,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5119,7 +5157,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (還)"
+      "reviewNotes": "đa âm - cần người xác nhận (還) | [eval=5.00] N/A"
     },
     {
       "id": "med-009-002",
@@ -5176,7 +5214,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5185,7 +5224,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺)"
+      "reviewNotes": "đa âm - cần người xác nhận (覺) | [eval=5.00] N/A"
     },
     {
       "id": "med-009-003",
@@ -5244,7 +5283,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5253,7 +5293,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好)"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A"
     },
     {
       "id": "med-009-004",
@@ -5309,7 +5349,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5318,7 +5359,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (量)"
+      "reviewNotes": "đa âm - cần người xác nhận (量) | [eval=5.00] Câu hỏi và câu trả lời rất tự nhiên, đúng văn phong y tế Đài Loan."
     },
     {
       "id": "med-009-005",
@@ -5372,7 +5413,8 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
-      "evalScore": null,
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -5381,7 +5423,522 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": ""
+      "reviewNotes": "[eval=5.00] Sử dụng từ vựng chuẩn (外用藥膏, 處方箋), rất phù hợp ngữ cảnh nhà thuốc."
+    },
+    {
+      "id": "med-010-001",
+      "category": "kham-benh",
+      "sub": "giay-kham-nhap-vien-thanh-toan",
+      "vi": "Xin hỏi tôi muốn xin giấy chứng nhận khám bệnh thì làm ở đâu?",
+      "zh": "請問我想申請診斷證明書要在哪裡辦？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn wǒ xiǎng shēn qǐng zhěn duàn zhèng míng shū yào zài nǎ lǐ bàn?",
+      "pinyinSpoken": "Qǐng wèn wó xiǎng shēn qíng zhěn duàn zhèng míng shū yào zài ná lǐ bàn?",
+      "viRead": "ch'ỉnh uần úa xiảng shân ch'ính trẩn toàn trầng mính shu iào tsài ná lỉ pàn",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "請先到批價櫃檯申請。",
+          "pinyin": "Qǐng xiān dào pī jià guì tái shēn qǐng.",
+          "vi": "Xin vui lòng đến quầy thanh toán đăng ký trước."
+        },
+        {
+          "zh": "請拿著醫生開的單子去辦理。",
+          "pinyin": "Qǐng ná zhù yī shēng kāi de dān zi qù bàn lǐ.",
+          "vi": "Xin cầm tờ đơn bác sĩ kê để làm thủ tục."
+        }
+      ],
+      "tags": [
+        "khám bệnh",
+        "giấy chứng nhận",
+        "viện phí",
+        "看病",
+        "診斷證明書"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Sử dụng thuật ngữ chuẩn (診斷證明書, 批價櫃檯), rất rõ ràng."
+    },
+    {
+      "id": "med-010-002",
+      "category": "kham-benh",
+      "sub": "giay-kham-nhap-vien-thanh-toan",
+      "vi": "Xin hỏi thủ tục nhập viện cần mang theo những giấy tờ gì?",
+      "zh": "請問辦理住院手續需要帶什麼證件？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn bàn lǐ zhù yuàn shǒu xù xū yào dài shén me zhèng jiàn?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần pàn lỉ trù uyền shẩu xuỳ xuy iào tài shấn mơ trầng chiền",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')"
+      ],
+      "replies": [
+        {
+          "zh": "請帶健保卡和居留證。",
+          "pinyin": "Qǐng dài jiàn bǎo kǎ hé jū liú zhèng.",
+          "vi": "Xin mang theo thẻ bảo hiểm y tế và thẻ cư trú."
+        },
+        {
+          "zh": "請到櫃檯填寫住院表格。",
+          "pinyin": "Qǐng dào guì tái tián xiě zhù yuàn biǎo gé.",
+          "vi": "Xin đến quầy điền mẫu đơn nhập viện."
+        }
+      ],
+      "tags": [
+        "khám bệnh",
+        "nhập viện",
+        "thủ tục",
+        "住院",
+        "手續"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Từ vựng chính xác (健保卡, 居留證), đúng thực tế tại Đài Loan."
+    },
+    {
+      "id": "med-010-003",
+      "category": "kham-benh",
+      "sub": "giay-kham-nhap-vien-thanh-toan",
+      "vi": "Xin hỏi tôi có thể thanh toán viện phí bằng thẻ được không?",
+      "zh": "請問這裡可以用刷卡付醫療費嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn zhè lǐ kě yǐ yòng shuā kǎ fù yī liáo fèi ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ lỉ khở ỉ iùng shoa khả phù i liáo phầy ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "chuỗi ≥3 thanh 3 liên tiếp '裡可以' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "可以的，請到批價櫃檯刷卡。",
+          "pinyin": "Kě yǐ de, qǐng dào pī jià guì tái shuā kǎ.",
+          "vi": "Được chứ, xin mời ra quầy thanh toán cà thẻ."
+        },
+        {
+          "zh": "不好意思，這裡只收現金。",
+          "pinyin": "Bù hǎo yì si, zhè lǐ zhǐ shōu xiàn jīn.",
+          "vi": "Xin lỗi, ở đây chỉ nhận tiền mặt."
+        }
+      ],
+      "tags": [
+        "khám bệnh",
+        "thanh toán",
+        "viện phí",
+        "付費",
+        "醫療費"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "medical",
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách diễn đạt tự nhiên, lịch sự."
+    },
+    {
+      "id": "med-011-001",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Tôi đang rất lo lắng và mất ngủ mấy ngày nay.",
+      "zh": "我最近一直很焦慮而且睡不著覺。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ zuì jìn yì zhí hěn jiāo lǜ ér qiě shuì bú zhù jué.",
+      "pinyinSpoken": null,
+      "viRead": "ủa tsuầy chìn ì trứ hẩn chiao luỳ ớr ch'iể shuầy pú trù chuyế",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "er (cuốn lưỡi cuối âm)",
+        "đa âm - cần người xác nhận (著, 覺)"
+      ],
+      "replies": [
+        {
+          "zh": "放輕鬆，深呼吸。",
+          "pinyin": "Fàng qīng sōng, shēn hū xī.",
+          "vi": "Thư giãn nhé, hãy hít thở sâu."
+        },
+        {
+          "zh": "你需要我陪你聊聊嗎？",
+          "pinyin": "Nǐ xū yào wǒ péi nǐ liáo liáo ma?",
+          "vi": "Bạn có cần tôi ở cạnh trò chuyện không?"
+        }
+      ],
+      "tags": [
+        "sức khỏe tinh thần",
+        "mất ngủ",
+        "lo lắng",
+        "stress",
+        "suc-khoe-tinh-than",
+        "kham-benh"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (著, 覺) | [eval=5.00] Diễn đạt tâm lý tự nhiên, phù hợp."
+    },
+    {
+      "id": "med-011-002",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Tôi cảm thấy rất cô đơn và buồn bã.",
+      "zh": "我覺得非常孤單和難過。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ jué de fēi cháng gū dān hé nán guò.",
+      "pinyinSpoken": null,
+      "viRead": "ủa chuyế tơ phây tr'áng cu tan hớ nán cùa",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (覺, 得, 單)"
+      ],
+      "replies": [
+        {
+          "zh": "你不是一個人，我在這裡。",
+          "pinyin": "Nǐ bú shì yí gè rén, wǒ zài zhè lǐ.",
+          "vi": "Bạn không cô đơn đâu, tôi ở đây."
+        },
+        {
+          "zh": "我們一起打電話給1925聊聊吧。",
+          "pinyin": "Wǒ men yì qǐ dǎ diàn huà gěi yāo jiǔ èr wǔ liáo liáo ba.",
+          "vi": "Chúng ta cùng gọi số 1925 để trò chuyện nhé."
+        }
+      ],
+      "tags": [
+        "sức khỏe tinh thần",
+        "cô đơn",
+        "buồn bã",
+        "suc-khoe-tinh-than",
+        "kham-benh"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 單) | [eval=5.00] Đề cập đúng số hotline hỗ trợ tâm lý 1925 của Đài Loan."
+    },
+    {
+      "id": "med-011-003",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Tôi đang rất buồn, cần người ở cùng.",
+      "zh": "我現在心情很低落，需要有人陪我。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ xiàn zài xīn qíng hěn dī luò, xū yào yǒu rén péi wǒ.",
+      "pinyinSpoken": null,
+      "viRead": "ủa xiền tsài xin ch'ính hẩn ti lùa xuy iào iẩu rấn p'ấy ủa",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)"
+      ],
+      "replies": [
+        {
+          "zh": "好，我現在過去陪你。",
+          "pinyin": "Hǎo, wǒ xiàn zài guò qù péi nǐ.",
+          "vi": "Được, tôi qua ngay với bạn đây."
+        },
+        {
+          "zh": "不要擔心，保持深呼吸。",
+          "pinyin": "Bú yào dān xīn, bǎo chí shēn hū xī.",
+          "vi": "Đừng lo lắng, hãy giữ nhịp thở sâu."
+        }
+      ],
+      "tags": [
+        "sức khỏe tinh thần",
+        "buồn",
+        "cần người ở cùng",
+        "suc-khoe-tinh-than",
+        "kham-benh"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu từ ngắn gọn, hỗ trợ kịp thời."
+    },
+    {
+      "id": "med-011-004",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Tôi có ý nghĩ làm hại bản thân, xin hãy giúp tôi.",
+      "zh": "我有傷害自己的念頭，請幫幫我。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ yǒu shāng hài zì jǐ de niàn tóu, qǐng bāng bāng wǒ.",
+      "pinyinSpoken": "Wó yǒu shāng hài zì jǐ de niàn tóu, qǐng bāng bāng wǒ.",
+      "viRead": "úa iẩu shang hài tsừ chỉ tơ niền thấu ch'ỉnh pang pang ủa",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "請不要做傻事，我馬上幫你叫119。",
+          "pinyin": "Qǐng bú yào zuò shǎ shì, wǒ mǎ shàng bāng nǐ jiào yāo yāo jiǔ.",
+          "vi": "Xin đừng làm điều dại dột, tôi gọi 119 giúp bạn ngay."
+        },
+        {
+          "zh": "我們趕快撥打1925求助。",
+          "pinyin": "Wǒ men gǎn kuài bō dǎ yāo jiǔ èr wǔ qiú zhù.",
+          "vi": "Chúng ta mau gọi số 1925 để được giúp đỡ."
+        }
+      ],
+      "tags": [
+        "sức khỏe tinh thần",
+        "cầu cứu",
+        "giúp đỡ",
+        "suc-khoe-tinh-than",
+        "kham-benh"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | [eval=5.00] Xử lý tình huống khẩn cấp rất tốt, dùng số 119 và 1925 chính xác."
+    },
+    {
+      "id": "med-011-005",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Áp lực công việc khiến tôi không thở nổi.",
+      "zh": "工作壓力讓我覺得快喘不過氣了。",
+      "zhAlternatives": [],
+      "pinyin": "Gōng zuò yā lì ràng wǒ jué de kuài chuǎn bú guò qì le.",
+      "pinyinSpoken": null,
+      "viRead": "cung tsùa ia lì ràng ủa chuyế tơ khoài tr'oản pú cùa ch'ì lơ",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (覺, 得, 了)"
+      ],
+      "replies": [
+        {
+          "zh": "先放下工作，休息一下吧。",
+          "pinyin": "Xiān fàng xià gōng zuò, xiū xi yí xià ba.",
+          "vi": "Hãy gác công việc lại, nghỉ ngơi một chút đi."
+        },
+        {
+          "zh": "喝杯溫水，放鬆心情。",
+          "pinyin": "Hē bēi wēn shuǐ, fàng sōng xīn qíng.",
+          "vi": "Uống cốc nước ấm và thả lỏng tâm trạng nhé."
+        }
+      ],
+      "tags": [
+        "sức khỏe tinh thần",
+        "áp lực",
+        "stress",
+        "suc-khoe-tinh-than",
+        "kham-benh"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 了) | [eval=5.00] Diễn đạt tự nhiên, không bị cứng nhắc."
     }
   ]
 }
