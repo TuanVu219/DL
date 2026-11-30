@@ -448,9 +448,13 @@
     bindCommonEvents(main);
   }
 
-  function renderSearch() {
-    const main = document.getElementById("main-view");
-    const q = state.searchQuery.trim();
+  function updateSearchResults() {
+    const resultsEl = document.getElementById("search-results");
+    const clr = document.getElementById("btn-clear-search");
+    if (!resultsEl) return;
+
+    const raw = state.searchQuery || "";
+    const q = raw.trim();
     const nq = stripAccents(q);
     const hits = q
       ? state.phrases.filter((p) => {
@@ -459,13 +463,9 @@
         })
       : state.phrases.slice(0, 12);
 
-    main.innerHTML = `
-      <div class="search-wrap">
-        <span class="search-icon">${icon("search", "ic-sm")}</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(q)}">
-        ${q ? `<button id="btn-clear-search" class="search-clear" aria-label="Xóa">${icon("x", "ic-sm")}</button>` : ""}
-      </div>
+    if (clr) clr.classList.toggle("hidden", raw.length === 0);
 
+    resultsEl.innerHTML = `
       <div class="section-label">${q ? `Tìm thấy ${hits.length} câu` : "Gợi ý câu phổ biến"}</div>
 
       ${
@@ -478,22 +478,42 @@
             </div>`
       }
     `;
+    bindCommonEvents(resultsEl);
+  }
+
+  function renderSearch() {
+    const main = document.getElementById("main-view");
+    const raw = state.searchQuery || "";
+
+    main.innerHTML = `
+      <div class="search-wrap">
+        <span class="search-icon">${icon("search", "ic-sm")}</span>
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." autocomplete="off">
+        <button id="btn-clear-search" type="button" class="search-clear ${raw.length ? "" : "hidden"}" aria-label="Xóa">${icon("x", "ic-sm")}</button>
+      </div>
+      <div id="search-results"></div>
+    `;
 
     const input = document.getElementById("search-input");
+    input.value = raw;
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
     input.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
-      renderSearch();
+      updateSearchResults();
     });
+
     const clr = document.getElementById("btn-clear-search");
     if (clr) {
       clr.addEventListener("click", () => {
         state.searchQuery = "";
-        renderSearch();
+        input.value = "";
+        updateSearchResults();
+        input.focus();
       });
     }
-    bindCommonEvents(main);
+
+    updateSearchResults();
   }
 
   function renderEmergencyHub() {

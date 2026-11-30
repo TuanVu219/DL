@@ -46,6 +46,7 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
     css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     assert not re.search(r'url\(["\']?/', css), "Absolute root path found in web/styles.css"
     assert "env(safe-area-inset-bottom)" in css
+    assert "::-webkit-search-cancel-button" in css
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
     assert not re.search(r'["\']/(?:index|styles|app|data|fonts|icon)', sw), "Absolute root path found in web/sw.js"
 
