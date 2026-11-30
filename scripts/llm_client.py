@@ -58,11 +58,19 @@ class LLMConfig:
     eval_model: str = field(default_factory=lambda: os.getenv("LLM_EVAL_MODEL", "").strip())
     api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", "").strip())
     base_url: str = field(default_factory=lambda: os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/"))
-    max_budget_usd: float = field(default_factory=lambda: float(os.getenv("LLM_MAX_BUDGET_USD", "5.0")))
+    max_budget_usd: float = field(
+        default_factory=lambda: float(
+            os.getenv("LLM_BUDGET_USD") or os.getenv("LLM_MAX_BUDGET_USD") or "5.0"
+        )
+    )
 
     @property
     def is_configured(self) -> bool:
         return bool(self.model and self.api_key)
+
+    @property
+    def has_distinct_eval_model(self) -> bool:
+        return bool(self.eval_model and self.eval_model != self.model)
 
 
 class OpenAICompatibleClient:

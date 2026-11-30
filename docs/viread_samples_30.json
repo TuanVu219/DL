@@ -1,0 +1,387 @@
+[
+  {
+    "no": 1,
+    "category": "1. Khẩn cấp",
+    "vi": "Xin giúp tôi gọi xe cứu thương 119!",
+    "zh": "請幫我打119叫救護車！",
+    "pinyin": "Qǐng bāng wǒ dǎ 119 jiào jiù hù chē!",
+    "viRead": "ch'ỉnh pang ủa tả 119 chiào chiều hù tr'ơ",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 2,
+    "category": "1. Khẩn cấp",
+    "vi": "Xin hãy gọi người biết nói tiếng Việt giúp tôi.",
+    "zh": "請幫我找會說越南語的人。",
+    "pinyin": "Qǐng bāng wǒ zhǎo huì shuō yuè nán yǔ de rén.",
+    "viRead": "ch'ỉnh pang ủa trảo huầy sua uyề nán uỷ tơ rấn",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "ü (tròn môi như 'uy')",
+      "r (đọc nhẹ, không rung lưỡi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 3,
+    "category": "1. Khẩn cấp",
+    "vi": "Hộ chiếu và thẻ cư trú của tôi bị mất rồi.",
+    "zh": "我的護照和居留證不見了。",
+    "pinyin": "Wǒ de hù zhào hé jū liú zhèng bú jiàn le.",
+    "viRead": "ủa tơ hù trào hớ chuy liếu trầng pú chiền lơ",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')"
+    ]
+  },
+  {
+    "no": 4,
+    "category": "1. Khẩn cấp",
+    "vi": "Tôi muốn gọi đường dây nóng 1955.",
+    "zh": "我要打1955專線。",
+    "pinyin": "Wǒ yào dǎ 1955 zhuān xiàn.",
+    "viRead": "ủa iào tả 1955 troan xiền",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+    ]
+  },
+  {
+    "no": 5,
+    "category": "2. Y tế",
+    "vi": "Tôi bị đau {body_part} từ hôm qua.",
+    "zh": "我從昨天開始{body_part}痛。",
+    "pinyin": "Wǒ cóng zuó tiān kāi shǐ {body_part} tòng.",
+    "viRead": "ủa ts'úng tsúa thiên khai sử {body_part} thùng",
+    "viReadWarn": [
+      "z/c (đầu lưỡi chạm răng, c bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)"
+    ]
+  },
+  {
+    "no": 6,
+    "category": "2. Y tế",
+    "vi": "Xin hỏi, tôi muốn đăng ký khám, đây là thẻ BHYT của tôi.",
+    "zh": "不好意思，我要掛號，這是我的健保卡。",
+    "pinyin": "Bù hǎo yì si, wǒ yào guà hào, zhè shì wǒ de jiàn bǎo kǎ.",
+    "viRead": "pù hảo ì sư ủa iào cuà hào trờ sừ ủa tơ chiền pảo khả",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 7,
+    "category": "2. Y tế",
+    "vi": "Tôi bị sốt, ho và hơi chóng mặt.",
+    "zh": "我發燒、咳嗽，而且有點頭暈。",
+    "pinyin": "Wǒ fā shāo, ké sòu, ér qiě yǒu diǎn tóu yūn.",
+    "viRead": "ủa pha sao khớ sầu ớ ch'iể iẩu tiển thấu uyn",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "er (cuốn lưỡi cuối âm)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 8,
+    "category": "2. Y tế",
+    "vi": "Tôi đang mang thai, thuốc này có uống được không?",
+    "zh": "我懷孕了，這個藥可以吃嗎？",
+    "pinyin": "Wǒ huái yùn le, zhè gè yào kě yǐ chī ma?",
+    "viRead": "ủa hoái uỳn lơ trờ cờ iào khở ỉ tr'ư ma",
+    "viReadWarn": [
+      "ü (tròn môi như 'uy')",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 9,
+    "category": "2. Y tế",
+    "vi": "Xin hỏi hiệu thuốc nhận thuốc ở đâu?",
+    "zh": "請問領藥的藥局在哪裡？",
+    "pinyin": "Qǐng wèn lǐng yào de yào jú zài nǎ lǐ?",
+    "viRead": "ch'ỉnh uần lỉnh iào tơ iào chuý tsài nả lỉ",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')",
+      "z/c (đầu lưỡi chạm răng, c bật hơi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 10,
+    "category": "3. Nhà ở",
+    "vi": "Chủ nhà ơi, máy lạnh trong phòng bị hỏng rồi.",
+    "zh": "房東，房間的冷氣壞了。",
+    "pinyin": "Fáng dōng, fáng jiān de lěng qì huài le.",
+    "viRead": "pháng tung pháng chiên tơ lẩng ch'ì hoài lơ",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+    ]
+  },
+  {
+    "no": 11,
+    "category": "3. Nhà ở",
+    "vi": "Xin hỏi tiền cọc và phí quản lý tính như thế nào?",
+    "zh": "請問押金和管理費怎麼算？",
+    "pinyin": "Qǐng wèn yā jīn hé guǎn lǐ fèi zěn me suàn?",
+    "viRead": "ch'ỉnh uần ia chin hớ coản lỉ phầy tsẩn mơ soàn",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "z/c (đầu lưỡi chạm răng, c bật hơi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 12,
+    "category": "3. Nhà ở",
+    "vi": "Xin hỏi xe rác mấy giờ đến?",
+    "zh": "請問垃圾車幾點來？",
+    "pinyin": "Qǐng wèn lè sè chē jǐ diǎn lái?",
+    "viRead": "ch'ỉnh uần lờ sờ tr'ơ chỉ tiển lái",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 13,
+    "category": "4. Công việc",
+    "vi": "Hôm nay tôi không khỏe, tôi muốn xin nghỉ ốm.",
+    "zh": "我今天不舒服，想請病假。",
+    "pinyin": "Wǒ jīn tiān bù shū fu, xiǎng qǐng bìng jià.",
+    "viRead": "ủa chin thiên pù su phu xiảng ch'ỉnh pình chià",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 14,
+    "category": "4. Công việc",
+    "vi": "Xin hỏi bảng lương tháng này có đúng không?",
+    "zh": "請問這個月的薪水明細對嗎？",
+    "pinyin": "Qǐng wèn zhè gè yuè de xīn shuǐ míng xì duì ma?",
+    "viRead": "ch'ỉnh uần trờ cờ uyề tơ xin suẩy mính xì tuầy ma",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "ü (tròn môi như 'uy')"
+    ]
+  },
+  {
+    "no": 15,
+    "category": "4. Công việc",
+    "vi": "Ngày mai tôi không thể tăng ca được.",
+    "zh": "我明天沒辦法加班。",
+    "pinyin": "Wǒ míng tiān méi bàn fǎ jiā bān.",
+    "viRead": "ủa mính thiên mấy pàn phả chia pan",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+    ]
+  },
+  {
+    "no": 16,
+    "category": "5. Giao thông",
+    "vi": "Xin lỗi, cho tôi hỏi ga MRT đi đường nào?",
+    "zh": "不好意思，請問捷運站怎麼走？",
+    "pinyin": "Bù hǎo yì si, qǐng wèn jié yùn zhàn zěn me zǒu?",
+    "viRead": "pù hảo ì sư ch'ỉnh uần chiế uỳn tràn tsẩn mơ tsẩu",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "z/c (đầu lưỡi chạm răng, c bật hơi)"
+    ]
+  },
+  {
+    "no": 17,
+    "category": "5. Giao thông",
+    "vi": "Tôi muốn nạp 500 Đài tệ vào thẻ EasyCard.",
+    "zh": "我要用悠遊卡儲值五百元。",
+    "pinyin": "Wǒ yào yòng yōu yóu kǎ chǔ zhí wǔ bǎi yuán.",
+    "viRead": "ủa iào iùng iâu iấu khả tr'ủ trứ ủ pải uyến",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "ü (tròn môi như 'uy')",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 18,
+    "category": "5. Giao thông",
+    "vi": "Tôi muốn mua một vé tàu cao tốc đi Đài Bắc.",
+    "zh": "我要買一張去台北的高鐵票。",
+    "pinyin": "Wǒ yào mǎi yì zhāng qù tái běi de gāo tiě piào.",
+    "viRead": "ủa iào mải ì trang ch'uỳ thái pẩy tơ cao thiể phiào",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')"
+    ]
+  },
+  {
+    "no": 19,
+    "category": "6. Ăn uống",
+    "vi": "Ông chủ ơi, cho tôi một bát mì bò không cay.",
+    "zh": "老闆，我要一碗牛肉麵，不要辣。",
+    "pinyin": "Lǎo bǎn, wǒ yào yì wǎn niú ròu miàn, bú yào là.",
+    "viRead": "lảo pản ủa iào ì oản niếu rầu miền pú iào là",
+    "viReadWarn": [
+      "r (đọc nhẹ, không rung lưỡi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 20,
+    "category": "6. Ăn uống",
+    "vi": "Cho tôi một ly trà sữa trân châu, ít đường, ít đá.",
+    "zh": "我要一杯珍珠奶茶，微糖少冰。",
+    "pinyin": "Wǒ yào yì bēi zhēn zhū nǎi chá, wēi táng shǎo bīng.",
+    "viRead": "ủa iào ì pây trân tru nải tr'á uây tháng sảo pinh",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)"
+    ]
+  },
+  {
+    "no": 21,
+    "category": "6. Ăn uống",
+    "vi": "Tôi ăn chay, không ăn thịt heo và thịt bò.",
+    "zh": "我吃素，不吃豬肉和牛肉。",
+    "pinyin": "Wǒ chī sù, bù chī zhū ròu hé niú ròu.",
+    "viRead": "ủa tr'ư sù pù tr'ư tru rầu hớ niếu rầu",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "r (đọc nhẹ, không rung lưỡi)"
+    ]
+  },
+  {
+    "no": 22,
+    "category": "7. Mua sắm",
+    "vi": "Xin hỏi cái này bao nhiêu tiền? Có rẻ hơn một chút không?",
+    "zh": "請問這個多少錢？可以便宜一點嗎？",
+    "pinyin": "Qǐng wèn zhè gè duō shǎo qián? Kě yǐ pián yi yì diǎn ma?",
+    "viRead": "ch'ỉnh uần trờ cờ tua sảo ch'iến khở ỉ phiến i ì tiển ma",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 23,
+    "category": "7. Mua sắm",
+    "vi": "Phiền bạn hâm nóng giúp tôi, hóa đơn lưu vào mã vạch nhé.",
+    "zh": "麻煩幫我加熱，發票存載具就好。",
+    "pinyin": "Má fan bāng wǒ jiā rè, fā piào cún zài jù jiù hǎo.",
+    "viRead": "má phan pang ủa chia rờ pha phiào ts'uấn tsài chuỳ chiều hảo",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "r (đọc nhẹ, không rung lưỡi)",
+      "z/c (đầu lưỡi chạm răng, c bật hơi)",
+      "ü (tròn môi như 'uy')"
+    ]
+  },
+  {
+    "no": 24,
+    "category": "7. Mua sắm",
+    "vi": "Tôi muốn mua một túi ni-lông và in tài liệu này.",
+    "zh": "我要買一個塑膠袋，還要列印這份文件。",
+    "pinyin": "Wǒ yào mǎi yí gè sù jiāo dài, hái yào liè yìn zhè fèn wén jiàn.",
+    "viRead": "ủa iào mải í cờ sù chiao tài hái iào liề ìn trờ phần uấn chiền",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)"
+    ]
+  },
+  {
+    "no": 25,
+    "category": "8. Ngân hàng/Giấy tờ",
+    "vi": "Tôi muốn chuyển tiền về Việt Nam, phí thủ tục là bao nhiêu?",
+    "zh": "我想匯款回越南，手續費多少？",
+    "pinyin": "Wǒ xiǎng huì kuǎn huí yuè nán, shǒu xù fèi duō shǎo?",
+    "viRead": "ủa xiảng huầy khoản huấy uyề nán sẩu xuỳ phầy tua sảo",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 26,
+    "category": "8. Ngân hàng/Giấy tờ",
+    "vi": "Máy ATM nuốt thẻ tài khoản của tôi rồi!",
+    "zh": "提款機把我的金融卡吃掉了！",
+    "pinyin": "Tí kuǎn jī bǎ wǒ de jīn róng kǎ chī diào le!",
+    "viRead": "thí khoản chi pả ủa tơ chin rúng khả tr'ư tiào lơ",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "r (đọc nhẹ, không rung lưỡi)",
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 27,
+    "category": "8. Ngân hàng/Giấy tờ",
+    "vi": "Tôi đến Sở Di trú để gia hạn thẻ cư trú.",
+    "zh": "我來移民署辦居留證延期。",
+    "pinyin": "Wǒ lái yí mín shǔ bàn jū liú zhèng yán qī.",
+    "viRead": "ủa lái í mín sủ pàn chuy liếu trầng iến ch'i",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "ü (tròn môi như 'uy')"
+    ]
+  },
+  {
+    "no": 28,
+    "category": "10. Xã giao",
+    "vi": "Xin lỗi, tôi không hiểu, bạn có thể nói chậm lại một chút không?",
+    "zh": "不好意思，我聽不懂，可以說慢一點嗎？",
+    "pinyin": "Bù hǎo yì si, wǒ tīng bù dǒng, kě yǐ shuō màn yì diǎn ma?",
+    "viRead": "pù hảo ì sư ủa thinh pù tủng khở ỉ sua màn ì tiển ma",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  },
+  {
+    "no": 29,
+    "category": "10. Xã giao",
+    "vi": "Cảm ơn bạn rất nhiều, phiền bạn quá!",
+    "zh": "非常謝謝你，真不好意思，麻煩你了！",
+    "pinyin": "Fēi cháng xiè xie nǐ, zhēn bù hǎo yì si, má fan nǐ le!",
+    "viRead": "phây tr'áng xiề xiê nỉ trân pù hảo ì sư má phan nỉ lơ",
+    "viReadWarn": [
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+    ]
+  },
+  {
+    "no": 30,
+    "category": "11. Làm đẹp / Khác",
+    "vi": "Tôi muốn cắt ngắn tóc một chút, thứ Hai có mở cửa không?",
+    "zh": "我想把頭髮剪短一點，星期一有開嗎？",
+    "pinyin": "Wǒ xiǎng bǎ tóu fà jiǎn duǎn yì diǎn, xīng qí yī yǒu kāi ma?",
+    "viRead": "ủa xiảng pả thấu phà chiển toản ì tiển xinh ch'í i iẩu khai ma",
+    "viReadWarn": [
+      "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+      "biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"
+    ]
+  }
+]

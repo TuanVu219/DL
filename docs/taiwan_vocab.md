@@ -1,30 +1,31 @@
 # Quy tắc từ vựng và chữ viết tiếng Trung phồn thể Đài Loan (Alo Đài)
 
-Tài liệu này định nghĩa bảng quy chuẩn chữ viết phồn thể Đài Loan và danh sách cấm/thay thế từ vựng Đại lục được áp dụng tự động trong `scripts/taiwan_lint.py`. **Pipeline sẽ FAIL bắt buộc nếu phát hiện bất kỳ ký tự giản thể hoặc từ trong danh sách cấm nào.**
+Tài liệu này định nghĩa hệ thống kiểm tra **2 tầng** cho chữ viết và từ vựng Đài Loan trong `scripts/taiwan_lint.py`:
+- **Tầng 1 — CẤM (`FORBIDDEN`)**: Tự động chuẩn hóa trong bước normalize; **FAIL pipeline bắt buộc** nếu xuất hiện trong dữ liệu đầu ra.
+- **Tầng 2 — CẢNH BÁO (`WARNING`)**: **KHÔNG tự động thay thế** (tránh làm đổi nghĩa hoặc hỏng ngữ cảnh đặc thù Đài Loan); ghi nhận cảnh báo và đưa vào file review cho người Đài kiểm tra.
 
 ---
 
-## 1. Quy tắc chung
-1. **Không còn bất kỳ ký tự giản thể nào**: Kiểm tra theo bảng `STCharacters.txt` của OpenCC (loại trừ các ký tự dùng chung hợp lệ giữa phồn/giản) kết hợp danh sách cụm từ dễ sót giản thể (`里面`→`裡面`, `以后`→`以後`, `然后`→`然後`, `这里`→`這裡`, `那里`→`那裡`, `哪里`→`哪裡`, `怎么`→`怎麼`, `什么`→`什麼`, `头发`→`頭髮`, `面条`→`麵條`, `关系`→`關係`).
-2. **Không dùng từ vựng Đại lục** dù đã chuyển sang chữ phồn thể (ví dụ `地鐵`→`捷運`, `身份證`→`身分證`, `充電寶`→`行動電源`).
-3. **Không dùng âm cuốn lưỡi Bắc Kinh (兒化音)** trong hội thoại đời sống: `這兒`→`這裡`, `那兒`→`那裡`, `哪兒`→`哪裡`, `一點兒`→`一點`, `一會兒`→`一下` / `等一下`, `沒事兒`→`沒事` / `沒關係`.
+## 1. Quy tắc chữ viết (Tầng CẤM)
+1. **Không còn bất kỳ ký tự giản thể nào**: Kiểm tra theo bảng `STCharacters.txt` của OpenCC (loại trừ các chữ dùng chung hợp lệ giữa phồn/giản) kết hợp danh sách cụm từ dễ sót giản thể (`里面`→`裡面`, `以后`→`以後`, `然后`→`然後`, `这里`→`這裡`, `那里`→`那裡`, `哪里`→`哪裡`, `怎么`→`怎麼`, `什么`→`什麼`, `头发`→`頭髮`, `面条`→`麵條`, `关系`→`關係`).
+2. **Không dùng âm cuốn lưỡi Bắc Kinh (兒化音)** trong câu giao tiếp Đài Loan: `這兒`→`這裡`, `那兒`→`那裡`, `哪兒`→`哪裡`, `一點兒`→`一點`, `一會兒`→`一下`, `沒事兒`→`沒關係`.
 
 ---
 
-## 2. Danh sách cấm/thay thế gốc (từ đặc tả Mục 2.1)
+## 2. Tầng CẤM — Danh sách gốc (từ đặc tả Mục 2.1)
 
 | Từ Đại lục (giản/phồn) | Từ chuẩn Đài Loan | Ghi chú |
 |---|---|---|
 | 出租车 / 出租車 | 計程車 | |
 | 地铁 / 地鐵 | 捷運 | |
-| 公交车 / 公交車 / 公交 | 公車 | |
+| 公交车 / 公交車 / 公共汽車 | 公車 | |
 | 外卖 / 外賣 | 外送 | |
 | 视频 / 視頻 | 影片 | |
 | 软件 / 軟件 | 軟體 | |
-| 硬件 / 硬體 (giản: 硬件) | 硬體 | |
+| 硬件 | 硬體 | |
 | 信息 | 資訊 / 訊息 | |
-| 质量 / 質量 | 品質 | Trong đời sống hằng ngày dùng 品質 |
-| 土豆 | 馬鈴薯 | Ở Đài Loan 土豆 nghĩa là đậu phộng (花生) |
+| 质量 / 質量 | 品質 | |
+| 土豆 | 馬鈴薯 | Ở Đài Loan 土豆 là đậu phộng (花生) |
 | 打印 | 列印 | |
 | 网络 / 網絡 | 網路 | |
 | 鼠标 / 鼠標 | 滑鼠 | |
@@ -32,7 +33,7 @@ Tài liệu này định nghĩa bảng quy chuẩn chữ viết phồn thể Đ�
 | 酸奶 | 優格 | |
 | 方便面 / 方便麵 | 泡麵 | |
 | 塑料袋 | 塑膠袋 | |
-| 打车 / 打車 | 叫車 / 搭計程車 | |
+| 打车 / 打車 | 叫車 | |
 | 房东 | 房東 | Chữ giản thể bắt buộc đổi |
 | 租房 | 租屋 | |
 | 小区 / 小區 | 社區 | |
@@ -40,118 +41,49 @@ Tài liệu này định nghĩa bảng quy chuẩn chữ viết phồn thể Đ�
 | 医保 / 醫保 | 健保 | |
 | 居住证 / 居住證 | 居留證 | |
 | 身份证 / 身份證 | 身分證 | Chuẩn Bộ Nội vụ & Bộ Giáo dục Đài Loan |
-| 银行卡 / 銀行卡 | 金融卡 / 提款卡 | |
-| 信用卡 | 信用卡 | Giữ chuẩn phồn thể |
-| 便利店 | 便利商店 / 超商 | |
-| 超市 | 超市 | Giữ chuẩn phồn thể |
+| 银行卡 / 銀行卡 | 金融卡 | |
+| 便利店 | 便利商店 | |
 | 充值 | 儲值 | |
 | 退税 | 退稅 | Chữ giản thể bắt buộc đổi |
-| 快递 | 宅配 / 快遞 | Chữ giản thể bắt buộc đổi; gửi hàng trong nước hay dùng 宅配 |
+| 快递 | 宅配 / 快遞 | Chữ giản thể bắt buộc đổi |
 | 垃圾分类 | 垃圾分類 | Chữ giản thể bắt buộc đổi |
 | 垃圾车 | 垃圾車 | Chữ giản thể bắt buộc đổi |
 
 ---
 
-## 3. Danh sách mở rộng do pipeline bổ sung (bổ sung cho đời sống tại Đài Loan)
+## 3. Tầng CẤM — Danh sách mở rộng (từ đại lục rõ ràng, an toàn khi thay thế)
 
-Các cặp từ dưới đây được bổ sung thêm ngoài danh sách gốc ở Mục 2.1, nhắm vào các tình huống thực tế của người Việt tại Đài Loan (khám bệnh, thuê nhà, đi làm, ăn uống, mua sắm, giao thông, ngân hàng):
-
-### 3.1 Giao thông & đi lại (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
+| Nhóm | Từ cấm (Đại lục) | Từ chuẩn Đài Loan |
 |---|---|---|
-| 摩托車 / 摩托车 | 機車 | Người Đài gần như chỉ nói 機車 |
-| 電瓶車 / 电瓶车 | 電動機車 / 電動自行車 | Phương tiện phổ biến của lao động Việt tại Đài |
-| 打的 | 搭計程車 / 叫車 | Cách gọi taxi kiểu Đại lục |
-| 動車 / 动车 | 高鐵 / 火車 | Đài Loan dùng 高鐵 (HSR) và 台鐵/火車 (TRA) |
-| 大巴 | 遊覽車 / 客運 | Xe khách đường dài tại Đài là 客運 |
-| 站台 / 站臺 | 月台 | Sân ga MRT / TRA / HSR |
-| 駕駛證 / 驾驶证 | 駕照 | Bằng lái xe |
-| 立交橋 / 立交桥 | 交流道 / 高架橋 | Đường cao tốc / cầu vượt |
-| 司機師傅 / 司机师傅 | 司機先生 / 司機大哥 | Xưng hô tự nhiên tại Đài |
-
-### 3.2 Y tế & sức khỏe (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
-|---|---|---|
-| 大夫 | 醫生 / 醫師 | Đài Loan dùng 醫生 hoặc 醫師 |
-| 醫保卡 / 医保卡 | 健保卡 | Thẻ BHYT Đài Loan |
-| 創可貼 / 创可贴 | OK繃 | Băng cá nhân |
-| 掛點滴 / 挂点滴 / 輸液 / 输液 | 打點滴 | Truyền nước tại bệnh viện/phòng khám |
-| 口腔科 | 牙科 | Khoa răng |
-| 衛生院 / 卫生院 | 衛生所 / 診所 | Trạm y tế / phòng khám |
-| B超 | 超音波 | Siêu âm |
-| 住院部 | 病房 | Khu nội trú |
-
-### 3.3 Nhà ở & sinh hoạt (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
-|---|---|---|
-| 空調 / 空调 | 冷氣 | Máy lạnh (rất hay gặp khi báo hỏng nhà trọ) |
-| 衛生間 / 卫生间 | 廁所 / 浴室 | Nhà vệ sinh / phòng tắm |
-| 煤氣 / 煤气 / 燃氣 / 燃气 | 瓦斯 | Bếp gas / bình nóng lạnh dùng gas |
-| 寬帶 / 宽带 | 寬頻 / 網路 | Mạng internet cáp quang |
-| 保安 | 警衛 / 保全 | Bảo vệ tòa nhà |
-| 保潔 / 保洁 | 清潔人員 | Nhân viên vệ sinh |
-| 毛坯房 | 毛胚屋 | Nhà thô chưa nội thất |
-
-### 3.4 Ăn uống & mua sắm (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
-|---|---|---|
-| 服務員 / 服务员 | 店員 / 服務人員 | Gọi 服務員 nghe rất Đại lục; Đài dùng 不好意思 / 店員 |
-| 買單 / 买单 | 結帳 | Tính tiền |
-| 小票 | 明細 / 收據 | Phiếu chi tiết / biên lai (phân biệt với 統一發票) |
-| 收銀台 / 收银台 | 結帳櫃檯 | Quầy thanh toán |
-| 盒飯 / 盒饭 | 便當 | Cơm hộp |
-| 夜宵 | 宵夜 | Ăn khuya |
-| 米飯 / 米饭 | 白飯 | Cơm trắng |
-| 西紅柿 / 西红柿 | 番茄 | Cà chua |
-| 菠蘿 / 菠萝 | 鳳梨 | Dứa / thơm |
-| 芝士 | 起司 | Phô mai |
-| 黃油 / 黄油 | 奶油 | Bơ |
-| 三文魚 / 三文鱼 | 鮭魚 | Cá hồi |
-| 金槍魚 / 金枪鱼 | 鮪魚 | Cá ngừ |
-| 牛油果 | 酪梨 | Quả bơ |
-| 冰激凌 | 冰淇淋 | Kem |
-| 包郵 / 包邮 | 免運 / 免運費 | Miễn phí vận chuyển |
-
-### 3.5 Công việc, giấy tờ, ngân hàng & công nghệ (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
-|---|---|---|
-| 工資 / 工资 | 薪水 / 薪資 | Tiền lương |
-| 社保 | 勞保 / 勞健保 | Bảo hiểm lao động Đài Loan |
-| 五險一金 / 五险一金 | 勞健保 | Hệ thống BHXH Đại lục, không tồn tại ở Đài |
-| 公積金 / 公积金 | 勞退 | Quỹ hưu trí lao động |
-| 公安局 | 警察局 / 派出所 | Cơ quan công an/cảnh sát Đài Loan là 警察局 |
-| 公安 | 警察 | Cảnh sát Đài Loan là 警察 |
-| 暫住證 / 暂住证 | 居留證 | Thẻ cư trú ARC |
-| 戶口本 / 户口本 | 戶口名簿 / 戶籍謄本 | Sổ hộ khẩu |
-| 居委會 / 居委会 | 里長辦公室 / 管委會 | Tổ dân phố / ban quản trị |
-| 取錢 / 取钱 | 領錢 | Rút tiền ATM |
-| 取款機 / 取款机 | 提款機 / ATM | Máy rút tiền |
-| 儲蓄卡 / 储蓄卡 | 金融卡 / 提款卡 | Thẻ ghi nợ / thẻ ATM |
-| 充電寶 / 充电宝 | 行動電源 | Pin sạc dự phòng |
-| 短信 | 簡訊 | Tin nhắn SMS |
-| 話費 / 话费 | 電話費 | Cước điện thoại |
-| 優盤 / 优盘 / U盤 / U盘 | 隨身碟 | USB |
-| 筆記本電腦 / 笔记本电脑 | 筆電 / 筆記型電腦 | Laptop |
-| 數碼 / 数码 | 數位 | Kỹ thuật số |
-| 郵箱 / 邮箱 | 電子信箱 / Email | Ở Đài 郵箱 chỉ hòm thư vật lý |
-| 博客 | 部落格 | Blog |
-| 評論區 / 评论区 | 留言區 | Mục bình luận |
-
-### 3.6 Giao tiếp & xã giao (bổ sung)
-| Từ cấm (Đại lục) | Từ chuẩn Đài Loan | Lý do bổ sung |
-|---|---|---|
-| 早上好 | 早安 | Lời chào buổi sáng chuẩn Đài Loan |
-| 哪兒 / 哪儿 | 哪裡 | Bỏ cuốn lưỡi 兒 |
-| 這兒 / 这儿 | 這裡 | Bỏ cuốn lưỡi 兒 |
-| 那兒 / 那儿 | 那裡 | Bỏ cuốn lưỡi 兒 |
-| 一點兒 / 一点儿 | 一點 | Bỏ cuốn lưỡi 兒 |
-| 一會兒 / 一会儿 | 一下 / 等一下 | Bỏ cuốn lưỡi 兒 |
-| 沒事兒 / 没事儿 | 沒事 / 沒關係 | Bỏ cuốn lưỡi 兒 |
-| 哥們 / 哥们 | 朋友 / 兄弟 | Từ lóng Bắc Kinh |
+| Giao thông | `摩托車`, `電瓶車`, `打的`, `大巴`, `駕駛證`, `立交橋` | `機車`, `電動機車`, `搭計程車`, `客運`, `駕照`, `交流道` |
+| Y tế | `醫保卡`, `創可貼`, `掛點滴`, `輸液`, `口腔科`, `衛生院`, `B超` | `健保卡`, `OK繃`, `打點滴`, `打點滴`, `牙科`, `診所`, `超音波` |
+| Nhà ở | `空調`, `衛生間`, `煤氣`, `燃氣`, `寬帶`, `保潔`, `毛坯房` | `冷氣`, `廁所`, `瓦斯`, `瓦斯`, `寬頻`, `清潔人員`, `毛胚屋` |
+| Ăn uống & mua sắm | `服務員`, `買單`, `小票`, `收銀台`, `盒飯`, `夜宵`, `西紅柿`, `菠蘿`, `芝士`, `黃油`, `三文魚`, `金槍魚`, `牛油果`, `冰激凌`, `包郵` | `店員`, `結帳`, `明細`, `結帳櫃檯`, `便當`, `宵夜`, `番茄`, `鳳梨`, `起司`, `奶油`, `鮭魚`, `鮪魚`, `酪梨`, `冰淇淋`, `免運` |
+| Công việc, giấy tờ, công nghệ | `工資`, `社保`, `公安局`, `公安`, `暫住證`, `戶口本`, `居委會`, `取錢`, `取款機`, `儲蓄卡`, `充電寶`, `短信`, `話費`, `優盤`, `U盤`, `筆記本電腦`, `數碼`, `郵箱`, `博客`, `評論區` | `薪水`, `勞健保`, `警察局`, `警察`, `居留證`, `戶口名簿`, `里長辦公室`, `領錢`, `提款機`, `金融卡`, `行動電源`, `簡訊`, `電話費`, `隨身碟`, `隨身碟`, `筆電`, `數位`, `電子信箱`, `部落格`, `留言區` |
+| Xã giao / cuốn lưỡi | `哪兒`, `這兒`, `那兒`, `一點兒`, `一會兒`, `沒事兒`, `哥們` | `哪裡`, `這裡`, `那裡`, `一點`, `一下`, `沒關係`, `朋友` |
 
 ---
 
-## 4. Thuật ngữ đặc thù Đài Loan khuyến khích sử dụng
+## 4. Tầng CẢNH BÁO (`WARNING` — KHÔNG tự thay thế, đưa vào file review)
+
+Các từ dưới đây **không bị tự động thay** và **không làm FAIL pipeline**, nhưng sẽ được gắn cảnh báo để biên tập viên / người Đài kiểm tra ngữ cảnh:
+
+| Từ cần cảnh báo | Gợi ý tham khảo tại Đài Loan | Lý do để ở tầng CẢNH BÁO |
+|---|---|---|
+| `公積金` | `勞退` | Khái niệm chế độ Đại lục, không tương đương 1-1 với `勞退` Đài Loan |
+| `五險一金` | `勞健保` | Hệ thống bảo hiểm Đại lục; thay thẳng dễ sai ngữ cảnh pháp lý |
+| `動車` | `高鐵` / `火車` | Không đồng nghĩa tuyệt đối với `高鐵` |
+| `司機師傅` | `司機先生` / `司機大哥` | Cách gọi cần tùy ngữ cảnh tôn xưng, không thay mù |
+| `早上好` | `早安` | Người Đài ưu tiên `早安`, nhưng `早上好` vẫn hiểu và đôi khi dùng |
+| `大夫` | `醫生` / `醫師` | Đôi khi vẫn dùng tại Đài Loan (nhất là Đông y / văn nói) |
+| `住院部` | `病房` | Một số bệnh viện tại Đài Loan vẫn dùng biển `住院部` |
+| `保安` | `警衛` / `保全` | Tự thay sẽ làm sai tên riêng tại Đài Loan (ví dụ `保安宮`, `保安街`) |
+| `米飯` | `白飯` | Người Đài vẫn dùng `米飯` trong nhiều ngữ cảnh (ví dụ `米飯類`) |
+| `站台` | `月台` | Tự thay dễ sai nghĩa khi `站台` mang nghĩa "lên sân khấu ủng hộ" |
+
+---
+
+## 5. Thuật ngữ đặc thù Đài Loan khuyến khích sử dụng
 - **Giao thông**: 悠遊卡 (EasyCard), 一卡通 (iPASS), 捷運 (MRT), 台鐵 (TRA), 高鐵 (HSR), YouBike, 公車, 客運, 計程車, 機車, 月台
 - **Y tế**: 健保卡, 診所, 掛號, 領藥, 藥局, 急診, 轉診, OK繃, 打點滴
 - **Giấy tờ & Lao động**: 居留證 (ARC), 身分證, 移民署, 勞動部, 1955專線, 勞健保, 薪水, 仲介

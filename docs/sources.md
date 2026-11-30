@@ -16,19 +16,19 @@ Ngày kiểm tra lần đầu: **2026-11-30**
   > *"Creative Commons Attribution 2.0 France license (CC-BY 2.0 FR) for the use of textual sentences. The BY mention implies a single restriction on the use, reuse, modification and distribution of the sentence: a condition of attribution. That is, using, reusing, modifying and distributing the sentence is only allowed if the name of the author is cited."* (`tatoeba.org/en/terms_of_use`)
   > *"These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0."* (`tatoeba.org/en/downloads`)
 - **Ngày kiểm tra**: `2026-11-30`
-- **Cách ghi công**: Lưu đầy đủ `sentence_id` (tiếng Việt và tiếng Trung), tên tác giả (`username`), giấy phép từng câu (`CC BY 2.0 FR` hoặc `CC0 1.0`), và đường dẫn `https://tatoeba.org/en/sentences/show/<id>` trong `ATTRIBUTION.md` tự sinh và trường `source` của từng câu. Tuyệt đối bỏ qua file audio.
+- **Cách ghi công**: Lưu đầy đủ `sentence_id` (tiếng Việt và tiếng Trung), tên tác giả (`username`), giấy phép từng câu (`CC BY 2.0 FR` hoặc `CC0 1.0`), trường `derivedFrom` (nếu viết lại lịch sự từ câu gốc), và đường dẫn `https://tatoeba.org/en/sentences/show/<id>` trong `ATTRIBUTION.md` và `data/credits.json` (dùng trực tiếp cho màn hình "Ghi công" trong app). Tuyệt đối bỏ qua file audio.
 
 ---
 
 ## 2. CC-CEDICT (MDBG)
-- **Trạng thái**: ĐÃ XÁC MINH — CHỈ DÙNG TRA CỨU / CÓ LƯU Ý SHARE-ALIKE
+- **Trạng thái**: ĐÃ XÁC MINH — **CHỈ TRA CỨU NỘI BỘ, KHÔNG NHÚNG VÀO `phrases.json`**
 - **URL chính thức đã đọc**:
   - `https://www.mdbg.net/chinese/dictionary?page=cc-cedict` (HTTP 200)
 - **Giấy phép**: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
 - **Trích đoạn điều khoản (từ trang chính thức)**:
   > *"This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License. It more or less means that you are allowed to use this data for both non-commercial and commercial purposes provided that you: mention where you got the data from (attribution) and that in case you improve / add to the data you will share these changes under the same license (share alike)."*
 - **Ngày kiểm tra**: `2026-11-30`
-- **Cách ghi công & lưu ý**: Ghi công MDBG / CC-CEDICT contributors cùng liên kết CC BY-SA 4.0. Lưu ý điều khoản **ShareAlike**: chỉ dùng để đối chiếu đọc chữ/đa âm; nếu nhúng trực tiếp dữ liệu phái sinh từ CC-CEDICT thì phần dữ liệu đó phải tuân thủ CC BY-SA 4.0. Hiện chưa tải/nhúng trong Giai đoạn A.
+- **Quy định dự án**: Do điều khoản **ShareAlike (CC BY-SA 4.0)**, **TUYỆT ĐỐI KHÔNG nhúng** dữ liệu CC-CEDICT vào `data/phrases.json`. Chỉ dùng để tra cứu nội bộ (đối chiếu nghĩa/đọc chữ); nếu cần nhúng phải xin xác nhận người dùng trước.
 
 ---
 
@@ -46,7 +46,7 @@ Ngày kiểm tra lần đầu: **2026-11-30**
 ---
 
 ## 4. Wikivoyage — Chinese Phrasebook
-- **Trạng thái**: ĐÃ XÁC MINH — LƯU Ý SHARE-ALIKE (chưa dùng trong Giai đoạn A)
+- **Trạng thái**: ĐÃ XÁC MINH — **CHỈ TRA CỨU NỘI BỘ, KHÔNG NHÚNG VÀO `phrases.json`**
 - **URL chính thức đã đọc**:
   - `https://en.wikivoyage.org/wiki/Chinese_phrasebook` (HTTP 200)
   - `https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft` (HTTP 200)
@@ -54,7 +54,7 @@ Ngày kiểm tra lần đầu: **2026-11-30**
 - **Trích đoạn điều khoản (từ trang chính thức)**:
   > *"All written contributions to this project are automatically licensed under the CC BY-SA 4.0 License... Consequently, all redistributed and derivative works of Wikivoyage text must also be licensed as CC-by-SA 4.0."*
 - **Ngày kiểm tra**: `2026-11-30`
-- **Cách ghi công & lưu ý**: Chỉ tham khảo cấu trúc chủ đề; nếu trích/chuyển thể câu văn bản thì bắt buộc ghi công tác giả Wikivoyage (liên kết trang và lịch sử sửa đổi) và tuân thủ CC BY-SA 4.0.
+- **Quy định dự án**: Do điều khoản **ShareAlike (CC BY-SA 4.0)**, **TUYỆT ĐỐI KHÔNG nhúng** nội dung Wikivoyage vào `data/phrases.json`. Chỉ tham khảo nội bộ; nếu muốn nhúng phải xin xác nhận người dùng trước.
 
 ---
 
@@ -91,9 +91,12 @@ Ngày kiểm tra lần đầu: **2026-11-30**
 - **Cách ghi công**: Ghi rõ nguồn Sở Di trú Bộ Nội vụ Đài Loan (內政部移民署 / National Immigration Agency), URL và ngày kiểm tra.
 
 ### 5.4 Cơ quan Bảo hiểm Y tế Quốc gia Đài Loan (`nhi.gov.tw`)
-- **Trạng thái**: **CHƯA XÁC MINH TRỰC TIẾP — KHÔNG SỬ DỤNG**
-- **URL đã thử đọc**: `https://www.nhi.gov.tw/` (trả về **HTTP 403 Forbidden** khi truy cập trực tiếp bằng công cụ mạng ngày `2026-11-30`).
-- **Lý do chưa sử dụng**: Không đọc trực tiếp được trang tuyên bố mở dữ liệu từ máy chủ chính thức do máy chủ chặn yêu cầu HTTP 403. Theo nguyên tắc dự án, tạm **KHÔNG** sử dụng dữ liệu từ `nhi.gov.tw` cho đến khi xác minh trực tiếp được điều khoản (hoặc trích xuất qua bộ dữ liệu mở tương ứng trên `data.gov.tw` vốn đã xác minh OGDL-Taiwan-1.0).
+- **Trạng thái**: **CẦN NGƯỜI XÁC MINH — KHÔNG SỬ DỤNG**
+- **Các URL đã thử trực tiếp ngày `2026-11-30`**:
+  - `https://www.nhi.gov.tw/` → **HTTP 403 Forbidden**
+  - `https://www.nhi.gov.tw/en/` → **HTTP 403 Forbidden**
+  - `https://english.nhi.gov.tw/` → **DNS không phân giải được (`Could not resolve host`)**
+- **Ghi chú**: `https://data.gov.tw/` truy cập bình thường (HTTP 200, đã xác minh `OGDL-Taiwan-1.0`). Riêng các trang trực tiếp của `nhi.gov.tw` được đánh dấu **cần người xác minh**; KHÔNG sử dụng nguồn trung gian không chính thức.
 
 ---
 

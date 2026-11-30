@@ -20,6 +20,7 @@ class SourceInfo(BaseModel):
     ref: str = ""
     author: str = ""
     license: str = ""
+    derivedFrom: str | None = None
 
 
 class Phrase(BaseModel):
@@ -42,6 +43,7 @@ class Phrase(BaseModel):
     urgency: Literal["emergency", "high", "normal"] = "normal"
     disclaimer: Literal["medical", "legal", "labor"] | None = None
     source: SourceInfo
+    qualityFlag: Literal["ok", "low_value"] = "ok"
     reviewed: bool = False
     reviewedBy: str | None = None
     reviewedAt: str | None = None

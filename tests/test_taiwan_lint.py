@@ -1,4 +1,4 @@
-"""Unit tests for Taiwan Traditional Chinese normalizer & mandatory linter."""
+"""Unit tests for two-tier Taiwan Traditional Chinese normalizer & mandatory linter."""
 
 from __future__ import annotations
 
@@ -51,10 +51,39 @@ def test_valid_taiwan_sentences_pass(valid_tw: str) -> None:
         ("请问医院里面怎么走？", "simplified_compound"),
     ],
 )
-def test_violations_are_caught(bad_text: str, expected_rule: str) -> None:
+def test_tier1_forbidden_caught_as_error(bad_text: str, expected_rule: str) -> None:
     violations = lint_taiwan_text(bad_text)
-    assert len(violations) > 0
-    assert any(v.rule == expected_rule for v in violations)
+    errors = [v for v in violations if v.severity == "error"]
+    assert len(errors) > 0
+    assert any(v.rule == expected_rule for v in errors)
+
+
+@pytest.mark.parametrize(
+    "warn_text,term",
+    [
+        ("請問公積金怎麼算？", "公積金"),
+        ("這份工作有五險一金嗎？", "五險一金"),
+        ("我想搭動車去南部。", "動車"),
+        ("司機師傅，請問到火車站嗎？", "司機師傅"),
+        ("早上好，請問今天有開門嗎？", "早上好"),
+        ("大夫，我喉嚨很痛。", "大夫"),
+        ("請問住院部在哪一樓？", "住院部"),
+        ("請問保安宮怎麼走？", "保安"),
+        ("我喜歡吃米飯。", "米飯"),
+    ],
+)
+def test_tier2_warning_never_auto_replaced_and_does_not_fail(warn_text: str, term: str) -> None:
+    # normalize_to_taiwan must NOT blindly overwrite Tier-2 warning terms
+    normalized = normalize_to_taiwan(warn_text)
+    assert term in normalized
+
+    # lint_phrase_records must NOT raise on Tier-2 warnings
+    errors, warnings = lint_phrase_records(
+        [{"id": "soc-001-001", "zh": normalized, "replies": []}],
+        fail_on_error=True,
+    )
+    assert errors == []
+    assert any(w.found == term and w.severity == "warning" for w in warnings)
 
 
 @pytest.mark.parametrize(
@@ -76,17 +105,11 @@ def test_violations_are_caught(bad_text: str, expected_rule: str) -> None:
 def test_normalize_to_taiwan_produces_lint_clean_output(src: str, expected_substr: str) -> None:
     out = normalize_to_taiwan(src)
     assert expected_substr in out
-    assert lint_taiwan_text(out) == []
+    assert [v for v in lint_taiwan_text(out) if v.severity == "error"] == []
 
 
-def test_lint_phrase_records_fails_hard_on_violation() -> None:
-    bad_records = [
-        {
-            "id": "trn-001-001",
-            "zh": "請問地鐵站在哪裡？",
-            "replies": [],
-        }
-    ]
+def test_lint_phrase_records_fails_hard_on_tier1_violation() -> None:
+    bad_records = [{"id": "trn-001-001", "zh": "請問地鐵站在哪裡？", "replies": []}]
     with pytest.raises(TaiwanLintError):
         lint_phrase_records(bad_records, fail_on_error=True)
 

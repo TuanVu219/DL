@@ -1,10 +1,13 @@
-"""Mandatory Taiwan Traditional Chinese normalizer and linter for Alo Dai.
+"""Two-tier Taiwan Traditional Chinese normalizer and linter for Alo Dai.
 
-Enforces:
-1. ZERO simplified Chinese characters (verified against OpenCC STCharacters.txt).
-2. ZERO ambiguous simplified-written common compounds.
-3. ZERO Mainland China vocabulary (original spec list + extended Taiwan vocab list).
-Pipeline MUST FAIL if any violation is detected.
+Tier 1 — FORBIDDEN (severity="error"):
+  - Simplified characters (OpenCC STCharacters.txt) & ambiguous simplified compounds.
+  - Clear Mainland-only vocabulary (Spec 2.1 + unambiguous extended list).
+  - Auto-replaced in normalize_to_taiwan(); HARD FAIL in lint_phrase_records().
+
+Tier 2 — WARNING (severity="warning"):
+  - Context-dependent terms or terms still occasionally used in Taiwan.
+  - NEVER auto-replaced; NEVER fails pipeline; returned for review export.
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from dataclasses import dataclass
 
 import opencc
 
-# --- 1. Build strict simplified-only character set from OpenCC STCharacters.txt ---
+
 def _load_strict_simplified_chars() -> frozenset[str]:
     dict_dir = pathlib.Path(opencc.__file__).parent / "dictionary"
     st_path = dict_dir / "STCharacters.txt"
@@ -31,10 +34,9 @@ def _load_strict_simplified_chars() -> frozenset[str]:
             if not line or "\t" not in line:
                 continue
             s_char, t_chars_str = line.split("\t", 1)
-            t_chars = t_chars_str.split()
             if len(s_char) == 1:
                 simplified_keys.add(s_char)
-                for tc in t_chars:
+                for tc in t_chars_str.split():
                     if len(tc) == 1:
                         traditional_vals.add(tc)
 
@@ -46,16 +48,13 @@ def _load_strict_simplified_chars() -> frozenset[str]:
             if len(t_char) == 1:
                 traditional_vals.add(t_char)
 
-    # Characters that appear as simplified source in STCharacters and are NEVER a valid traditional char
     strict = simplified_keys - traditional_vals
-    # Exclude Taiwan standard chars that OpenCC may treat specially
-    taiwan_allowed = {"台", "裡", "裏", "線", "麵", "為", "群", "峰", "裡"}
+    taiwan_allowed = {"台", "裡", "裏", "線", "麵", "為", "群", "峰"}
     return frozenset(strict - taiwan_allowed)
 
 
 STRICT_SIMPLIFIED_CHARS: frozenset[str] = _load_strict_simplified_chars()
 
-# --- 2. Common simplified compounds that use dual-purpose chars (not caught by single-char check) ---
 AMBIGUOUS_SIMPLIFIED_COMPOUNDS: dict[str, str] = {
     "里面": "裡面",
     "以后": "以後",
@@ -76,13 +75,9 @@ AMBIGUOUS_SIMPLIFIED_COMPOUNDS: dict[str, str] = {
     "后来": "後來",
     "最后": "最後",
     "后面": "後面",
-    "皇后": "",  # excluded below (valid!)
 }
-# Remove valid traditional word
-AMBIGUOUS_SIMPLIFIED_COMPOUNDS.pop("皇后", None)
 
-# --- 3. Forbidden Mainland China vocabulary -> Taiwan Traditional replacements ---
-# Section A: Required list from Spec 2.1 (both simplified & traditional forms)
+# --- TIER 1 (FORBIDDEN): auto-replaced in normalize + HARD FAIL in lint ---
 CORE_FORBIDDEN_VOCAB: dict[str, str] = {
     "出租车": "計程車",
     "出租車": "計程車",
@@ -136,27 +131,19 @@ CORE_FORBIDDEN_VOCAB: dict[str, str] = {
     "垃圾车": "垃圾車",
 }
 
-# Section B: Extended Taiwan-specific list (Adjustment #9)
 EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
-    # Transport
+    # Transport (unambiguous)
     "摩托车": "機車",
     "摩托車": "機車",
     "电瓶车": "電動機車",
     "電瓶車": "電動機車",
     "打的": "搭計程車",
-    "动车": "高鐵",
-    "動車": "高鐵",
     "大巴": "客運",
-    "站台": "月台",
-    "站臺": "月台",
     "驾驶证": "駕照",
     "駕駛證": "駕照",
     "立交桥": "交流道",
     "立交橋": "交流道",
-    "司机师傅": "司機先生",
-    "司機師傅": "司機先生",
-    # Medical
-    "大夫": "醫生",
+    # Medical (unambiguous)
     "医保卡": "健保卡",
     "醫保卡": "健保卡",
     "创可贴": "OK繃",
@@ -169,8 +156,7 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "卫生院": "診所",
     "衛生院": "診所",
     "B超": "超音波",
-    "住院部": "病房",
-    # Housing
+    # Housing (unambiguous)
     "空调": "冷氣",
     "空調": "冷氣",
     "卫生间": "廁所",
@@ -181,11 +167,10 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "燃氣": "瓦斯",
     "宽带": "寬頻",
     "寬帶": "寬頻",
-    "保安": "警衛",
     "保洁": "清潔人員",
     "保潔": "清潔人員",
     "毛坯房": "毛胚屋",
-    # Food & shopping
+    # Food & shopping (unambiguous)
     "服务员": "店員",
     "服務員": "店員",
     "买单": "結帳",
@@ -196,8 +181,6 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "盒饭": "便當",
     "盒飯": "便當",
     "夜宵": "宵夜",
-    "米饭": "白飯",
-    "米飯": "白飯",
     "西红柿": "番茄",
     "西紅柿": "番茄",
     "菠萝": "鳳梨",
@@ -213,14 +196,10 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "冰激凌": "冰淇淋",
     "包邮": "免運",
     "包郵": "免運",
-    # Work, documents, banking, tech
+    # Work, documents, banking, tech (unambiguous)
     "工资": "薪水",
     "工資": "薪水",
     "社保": "勞健保",
-    "五险一金": "勞健保",
-    "五險一金": "勞健保",
-    "公积金": "勞退",
-    "公積金": "勞退",
     "公安局": "警察局",
     "公安": "警察",
     "暂住证": "居留證",
@@ -253,8 +232,7 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "博客": "部落格",
     "评论区": "留言區",
     "評論區": "留言區",
-    # Social / Erhua
-    "早上好": "早安",
+    # Erhua / Beijing colloquialisms
     "哪儿": "哪裡",
     "哪兒": "哪裡",
     "这儿": "這裡",
@@ -273,9 +251,25 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
 
 FORBIDDEN_VOCAB: dict[str, str] = {**CORE_FORBIDDEN_VOCAB, **EXTENDED_FORBIDDEN_VOCAB}
 
-# Longer keys first so e.g. "医保卡" matches before "医保", "公安局" before "公安"
+# --- TIER 2 (WARNING): NEVER auto-replaced; flagged for human review only ---
+WARNING_VOCAB: dict[str, str] = {
+    "公積金": "勞退（僅供參考，制度不同不可直接代換）",
+    "五險一金": "勞健保（大陸制度名詞，請依台灣語境改寫）",
+    "動車": "高鐵 / 火車（依車型確認，非絕對同義）",
+    "司機師傅": "司機先生 / 司機大哥",
+    "早上好": "早安（台灣較常用早安）",
+    "大夫": "醫生 / 醫師（台灣口語偶見大夫）",
+    "住院部": "病房（部分台灣醫院仍用住院部）",
+    "保安": "警衛 / 保全（注意地名如保安宮不可亂改）",
+    "米飯": "白飯（點餐常用白飯，但米飯在台灣亦通用）",
+    "站台": "月台（注意站台另有「上台助陣」之意）",
+}
+
 _SORTED_FORBIDDEN_KEYS: tuple[str, ...] = tuple(
     sorted(FORBIDDEN_VOCAB.keys(), key=len, reverse=True)
+)
+_SORTED_WARNING_KEYS: tuple[str, ...] = tuple(
+    sorted(WARNING_VOCAB.keys(), key=len, reverse=True)
 )
 _SORTED_AMBIGUOUS_KEYS: tuple[str, ...] = tuple(
     sorted(AMBIGUOUS_SIMPLIFIED_COMPOUNDS.keys(), key=len, reverse=True)
@@ -287,15 +281,16 @@ _SLOT_PATTERN = re.compile(r"\{[a-z0-9_]+\}")
 
 @dataclass(frozen=True)
 class LintViolation:
-    rule: str         # "simplified_char" | "simplified_compound" | "mainland_vocab"
+    rule: str         # "simplified_char" | "simplified_compound" | "mainland_vocab" | "taiwan_vocab_warning"
     found: str
     suggestion: str
+    severity: str = "error"   # "error" (Tier 1 FORBIDDEN) | "warning" (Tier 2 WARNING)
     field: str = "zh"
     phrase_id: str = ""
 
 
 class TaiwanLintError(RuntimeError):
-    """Raised when Taiwan Traditional Chinese lint fails."""
+    """Raised when Tier 1 (FORBIDDEN) Taiwan Traditional Chinese lint fails."""
 
 
 def _strip_slots(text: str) -> str:
@@ -303,14 +298,13 @@ def _strip_slots(text: str) -> str:
 
 
 def normalize_to_taiwan(text: str) -> str:
-    """Convert Simplified Chinese to Taiwan Traditional using OpenCC s2twp + Taiwan vocab rules.
+    """Convert Simplified Chinese to Taiwan Traditional using OpenCC s2twp + Tier 1 FORBIDDEN rules.
 
-    Preserves slot placeholders like {body_part}.
+    Does NOT auto-replace Tier 2 WARNING terms. Preserves {slot} placeholders.
     """
     if not text:
         return text
 
-    # Protect slots from conversion
     slots: list[str] = []
 
     def _save_slot(m: re.Match[str]) -> str:
@@ -320,44 +314,46 @@ def normalize_to_taiwan(text: str) -> str:
     protected = _SLOT_PATTERN.sub(_save_slot, text)
     converted = _OPENCC_S2TWP.convert(protected)
 
-    # Apply Taiwan vocabulary replacements (longest keys first)
     for bad in _SORTED_FORBIDDEN_KEYS:
         if bad in converted:
             converted = converted.replace(bad, FORBIDDEN_VOCAB[bad])
 
-    # Apply common simplified-compound cleanup if any survived
     for bad in _SORTED_AMBIGUOUS_KEYS:
         if bad in converted:
             converted = converted.replace(bad, AMBIGUOUS_SIMPLIFIED_COMPOUNDS[bad].split(" / ")[0])
 
-    # Taiwan standard: normalize 臺 -> 台 in common daily words where both occur? Keep 台灣/台北 consistent
     for i, slot in enumerate(slots):
         converted = converted.replace(f"__SLOT{i}__", slot)
     return converted
 
 
-def lint_taiwan_text(text: str, field: str = "zh", phrase_id: str = "") -> list[LintViolation]:
-    """Check a Chinese text string for simplified chars and forbidden mainland vocabulary."""
+def lint_taiwan_text(
+    text: str,
+    field: str = "zh",
+    phrase_id: str = "",
+    include_warnings: bool = True,
+) -> list[LintViolation]:
+    """Check a Chinese text string for Tier 1 errors and optional Tier 2 warnings."""
     violations: list[LintViolation] = []
     clean = _strip_slots(text)
 
-    # 1. Check strict simplified-only characters
+    # 1. Tier 1: strict simplified-only characters
     seen_chars: set[str] = set()
     for ch in clean:
         if ch in STRICT_SIMPLIFIED_CHARS and ch not in seen_chars:
             seen_chars.add(ch)
-            suggestion = _OPENCC_S2TWP.convert(ch)
             violations.append(
                 LintViolation(
                     rule="simplified_char",
                     found=ch,
-                    suggestion=suggestion,
+                    suggestion=_OPENCC_S2TWP.convert(ch),
+                    severity="error",
                     field=field,
                     phrase_id=phrase_id,
                 )
             )
 
-    # 2. Check ambiguous simplified compounds
+    # 2. Tier 1: ambiguous simplified compounds
     for bad in _SORTED_AMBIGUOUS_KEYS:
         if bad in clean:
             violations.append(
@@ -365,12 +361,13 @@ def lint_taiwan_text(text: str, field: str = "zh", phrase_id: str = "") -> list[
                     rule="simplified_compound",
                     found=bad,
                     suggestion=AMBIGUOUS_SIMPLIFIED_COMPOUNDS[bad],
+                    severity="error",
                     field=field,
                     phrase_id=phrase_id,
                 )
             )
 
-    # 3. Check forbidden mainland vocabulary (avoid overlapping duplicate hits)
+    # 3. Tier 1: forbidden mainland vocabulary
     matched_spans: list[tuple[int, int]] = []
     for bad in _SORTED_FORBIDDEN_KEYS:
         start = 0
@@ -386,35 +383,62 @@ def lint_taiwan_text(text: str, field: str = "zh", phrase_id: str = "") -> list[
                         rule="mainland_vocab",
                         found=bad,
                         suggestion=FORBIDDEN_VOCAB[bad],
+                        severity="error",
                         field=field,
                         phrase_id=phrase_id,
                     )
                 )
             start = end
 
+    # 4. Tier 2: warning-only vocabulary (never auto-replaced, never fails build)
+    if include_warnings:
+        for warn_term in _SORTED_WARNING_KEYS:
+            if warn_term in clean:
+                violations.append(
+                    LintViolation(
+                        rule="taiwan_vocab_warning",
+                        found=warn_term,
+                        suggestion=WARNING_VOCAB[warn_term],
+                        severity="warning",
+                        field=field,
+                        phrase_id=phrase_id,
+                    )
+                )
+
     return violations
 
 
-def lint_phrase_records(records: list[dict], fail_on_error: bool = True) -> list[LintViolation]:
-    """Lint all phrase records (zh and replies[*].zh). Raises TaiwanLintError if fail_on_error."""
-    all_violations: list[LintViolation] = []
+def lint_phrase_records(
+    records: list[dict],
+    fail_on_error: bool = True,
+) -> tuple[list[LintViolation], list[LintViolation]]:
+    """Lint all phrase records (zh and replies[*].zh).
+
+    Returns (errors, warnings). Raises TaiwanLintError ONLY on Tier 1 errors if fail_on_error.
+    """
+    errors: list[LintViolation] = []
+    warnings: list[LintViolation] = []
     for rec in records:
         pid = str(rec.get("id", ""))
         zh = str(rec.get("zh", ""))
-        all_violations.extend(lint_taiwan_text(zh, field="zh", phrase_id=pid))
+        for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
+            (errors if v.severity == "error" else warnings).append(v)
         for idx, rep in enumerate(rec.get("replies", []) or []):
             rzh = str(rep.get("zh", ""))
-            all_violations.extend(lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+            for v in lint_taiwan_text(
+                rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
+            ):
+                (errors if v.severity == "error" else warnings).append(v)
 
-    if all_violations and fail_on_error:
+    if errors and fail_on_error:
         sample = "; ".join(
             f"[{v.phrase_id}:{v.field}] {v.rule} '{v.found}' -> '{v.suggestion}'"
-            for v in all_violations[:10]
+            for v in errors[:10]
         )
         raise TaiwanLintError(
-            f"Taiwan lint FAILED with {len(all_violations)} violation(s): {sample}"
+            f"Taiwan lint FAILED with {len(errors)} Tier-1 violation(s): {sample}"
         )
-    return all_violations
+    return errors, warnings
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -426,8 +450,12 @@ def main(argv: list[str] | None = None) -> int:
     data = json.loads(path.read_text(encoding="utf-8"))
     records = data["phrases"] if isinstance(data, dict) and "phrases" in data else data
     try:
-        lint_phrase_records(records, fail_on_error=True)
-        print(f"PASS: 0 Taiwan lint violations across {len(records)} phrases.")
+        _, warnings = lint_phrase_records(records, fail_on_error=True)
+        print(
+            f"PASS: 0 Tier-1 errors, {len(warnings)} Tier-2 warning(s) across {len(records)} phrases."
+        )
+        for w in warnings[:20]:
+            print(f"  WARN [{w.phrase_id}:{w.field}] '{w.found}' -> {w.suggestion}")
         return 0
     except TaiwanLintError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)

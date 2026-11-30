@@ -57,14 +57,24 @@ def main() -> int:
         fetch_and_pair(force=False)
 
     report = process_tatoeba(seed=args.seed)
-    attr_path = generate_attribution()
-    logger.info("Generated %s", attr_path)
-    logger.info("Phase A completed successfully. Kept=%d, Lint violations=0", report["total_kept"])
+    attr_path, credits_path = generate_attribution()
+    logger.info("Generated %s and %s", attr_path, credits_path)
+    logger.info(
+        "Phase A completed successfully. Supplementary kept=%d (ok=%d, low_value=%d), Tier-1 errors=0, Tier-2 warnings=%d",
+        report["total_kept_supplementary"],
+        report["total_ok"],
+        report["total_low_value"],
+        report["lint_tier2_warnings"],
+    )
     print(json.dumps({
         "total_raw_pairs": report["total_raw_pairs"],
-        "total_kept": report["total_kept"],
+        "total_kept_supplementary": report["total_kept_supplementary"],
+        "total_ok": report["total_ok"],
+        "total_low_value": report["total_low_value"],
+        "total_rewritten_politely": report["total_rewritten_politely"],
         "total_rejected": report["total_rejected"],
-        "lint_violations": report["lint_violations"],
+        "lint_tier1_errors": report["lint_tier1_errors"],
+        "lint_tier2_warnings": report["lint_tier2_warnings"],
         "rejection_reasons": report["rejection_reasons"],
     }, ensure_ascii=False, indent=2))
     return 0

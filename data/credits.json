@@ -1,0 +1,298 @@
+{
+  "project": "Alo Đài",
+  "generatedAt": "2026-11-30T05:57:18Z",
+  "datasetSource": "data/tatoeba_phase_a.json",
+  "policy": {
+    "shareAlikeExcluded": [
+      "CC-CEDICT (CC BY-SA 4.0) — internal lookup only, NOT embedded in phrases.json",
+      "Wikivoyage (CC BY-SA 4.0) — internal reference only, NOT embedded in phrases.json"
+    ]
+  },
+  "datasets": [
+    {
+      "name": "Tatoeba (vie–cmn text sentences only, no audio)",
+      "url": "https://tatoeba.org/en/downloads",
+      "license": "CC BY 2.0 FR / CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sentenceCount": 24
+    }
+  ],
+  "tools": [
+    {
+      "name": "OpenCC (s2twp)",
+      "license": "Apache-2.0",
+      "url": "https://github.com/BYVoid/OpenCC"
+    },
+    {
+      "name": "pypinyin",
+      "license": "MIT",
+      "url": "https://github.com/mozillazg/python-pinyin"
+    }
+  ],
+  "tatoebaEntries": [
+    {
+      "phraseId": "emg-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 9808227,
+      "tatoebaCmnId": 333843,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/9808227",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/333843",
+      "author": "vie:dotheduyet1999; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=9808227,cmn=333843 | original_zh=叫救護車。 | original_vi=Gọi xe cứu thương đi."
+    },
+    {
+      "phraseId": "emg-004-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 9917692,
+      "tatoebaCmnId": 487711,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/9917692",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/487711",
+      "author": "vie:dotheduyet1999; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=9917692,cmn=487711 | original_zh=我的表被偷了。 | original_vi=Đồng hồ của tôi bị trộm mất rồi."
+    },
+    {
+      "phraseId": "med-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 13841695,
+      "tatoebaCmnId": 861132,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/13841695",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/861132",
+      "author": "vie:vexvine; cmn:Martha",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=13841695,cmn=861132 | original_zh=這附近有醫院嗎？ | original_vi=Gần đây có bệnh viện không?"
+    },
+    {
+      "phraseId": "med-001-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 13841671,
+      "tatoebaCmnId": 5842654,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/13841671",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/5842654",
+      "author": "vie:vexvine; cmn:verdastelo9604",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=13841671,cmn=5842654 | original_zh=我得去醫院。 | original_vi=Tôi phải đi bệnh viện."
+    },
+    {
+      "phraseId": "med-003-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3216478,
+      "tatoebaCmnId": 343677,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3216478",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/343677",
+      "author": "vie:trieuho; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=3216478,cmn=343677 | original_zh=我的鼻子沒辦法呼吸了。 | original_vi=Tôi không thể thở bằng mũi."
+    },
+    {
+      "phraseId": "med-003-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3526260,
+      "tatoebaCmnId": 3526259,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3526260",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/3526259",
+      "author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=3526260,cmn=3526259 | original_zh=我太陽穴處疼極了。 | original_vi=Tôi nhức thái dương quá."
+    },
+    {
+      "phraseId": "med-011-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 8991984,
+      "tatoebaCmnId": 889606,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/8991984",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/889606",
+      "author": "vie:dotheduyet1999; cmn:Martha",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": "tatoeba:vie=8991984,cmn=889606 | original_zh=我最近一直睡眠不足。 | original_vi=Dạo này tôi bị mất ngủ."
+    },
+    {
+      "phraseId": "hou-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 593009,
+      "tatoebaCmnId": 332881,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/593009",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/332881",
+      "author": "vie:autuno; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "hou-001-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 13841720,
+      "tatoebaCmnId": 1944852,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/13841720",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/1944852",
+      "author": "vie:vexvine; cmn:bigfatpanda",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "fod-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 510433,
+      "tatoebaCmnId": 334646,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/510433",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/334646",
+      "author": "vie:autuno; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "shp-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 9041129,
+      "tatoebaCmnId": 4761402,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/9041129",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/4761402",
+      "author": "vie:Kenbi93; cmn:billt_estates",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "shp-004-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3537789,
+      "tatoebaCmnId": 3537655,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3537789",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/3537655",
+      "author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "edu-005-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 13841722,
+      "tatoebaCmnId": 769640,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/13841722",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/769640",
+      "author": "vie:vexvine; cmn:Martha",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 5901,
+      "tatoebaCmnId": 75,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/5901",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/75",
+      "author": "vie:khoaharp; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-002-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3537801,
+      "tatoebaCmnId": 3537632,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3537801",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/3537632",
+      "author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-002-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3710653,
+      "tatoebaCmnId": 3710652,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3710653",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/3710652",
+      "author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-003-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 5664,
+      "tatoebaCmnId": 4,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/5664",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/4",
+      "author": "vie:TRANG; cmn:Martha",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-003-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 4936058,
+      "tatoebaCmnId": 4933767,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/4936058",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/4933767",
+      "author": "vie:trieuho; cmn:egg0073",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-004-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 510221,
+      "tatoebaCmnId": 397152,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/510221",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/397152",
+      "author": "vie:autuno; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-004-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 658053,
+      "tatoebaCmnId": 916648,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/658053",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/916648",
+      "author": "vie:Alta; cmn:Martha",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "soc-005-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 5821,
+      "tatoebaCmnId": 73,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/5821",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/73",
+      "author": "vie:khoaharp; cmn:nickyeow",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "bty-001-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 9809952,
+      "tatoebaCmnId": 1066752,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/9809952",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/1066752",
+      "author": "vie:dotheduyet1999; cmn:sysko",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "trv-005-001",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 3344511,
+      "tatoebaCmnId": 343752,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/3344511",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/343752",
+      "author": "vie:ngbaanh; cmn:fucongcong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    },
+    {
+      "phraseId": "trv-005-002",
+      "sourceType": "tatoeba",
+      "tatoebaVieId": 13853119,
+      "tatoebaCmnId": 8969845,
+      "vieUrl": "https://tatoeba.org/en/sentences/show/13853119",
+      "cmnUrl": "https://tatoeba.org/en/sentences/show/8969845",
+      "author": "vie:vexvine; cmn:WilsonWong",
+      "license": "CC BY 2.0 FR",
+      "derivedFrom": null
+    }
+  ]
+}
