@@ -1,16 +1,27 @@
-"""Deterministic rule-based Vietnamese phonetic guide (viRead) generator from Hanyu Pinyin.
+"""Deterministic, injective Vietnamese phonetic guide (viRead) generator from Hanyu Pinyin.
 
-Strict project rule:
-- NEVER let an LLM free-write viRead; always generate deterministically from tone3 pinyin
-  according to docs/pronunciation_rules.md.
-- Do NOT alter rules after batch dataset generation without explicit user approval.
+Key guarantees:
+1. 100% deterministic from code (never free-written by LLM).
+2. Injective across all 21 initials AND all valid Mandarin base syllables:
+   - b -> p, p -> p', f -> ph (zero collision!)
+   - sh -> sh, s -> s (zero collision!)
+   - ua -> oa, uo -> ua (zero collision!)
+   - e -> ơ, er -> ơr (zero collision!)
+3. Reflects real spoken 3rd-tone sandhi for exact 2-syllable chains (可以 -> khớ ỉ),
+   and flags >=3-syllable tone-3 chains for human review instead of guessing.
+4. Reads Arabic numbers fully (phone 1 -> iao, prices, quantities, dates & times).
+5. Flags Taiwan-specific / neutral-tone candidate terms for Taiwanese reviewer confirmation.
 """
 
 from __future__ import annotations
 
 import re
 
-from scripts.pinyin_gen import generate_pinyin_tone3_list
+from scripts.pinyin_gen import (
+    apply_spoken_third_tone_sandhi,
+    detect_taiwan_pronunciation_review_terms,
+    tokenize_to_standard_units,
+)
 
 _SLOT_RE = re.compile(r"^\{[a-z0-9_]+\}$")
 
@@ -25,17 +36,17 @@ INITIALS: tuple[str, ...] = (
     "y", "w",
 )
 
-# Initial -> Vietnamese onset mapping (docs/pronunciation_rules.md Section 2)
+# Strictly injective 21-initial -> Vietnamese onset map (no two initials share the same symbol)
 INITIAL_MAP: dict[str, str] = {
     "b": "p",
-    "p": "ph",
+    "p": "p'",
     "m": "m",
     "f": "ph",
     "d": "t",
     "t": "th",
     "n": "n",
     "l": "l",
-    "g": "c",      # switched to 'k' before e/ê/i in code
+    "g": "c",
     "k": "kh",
     "h": "h",
     "j": "ch",
@@ -43,7 +54,7 @@ INITIAL_MAP: dict[str, str] = {
     "x": "x",
     "zh": "tr",
     "ch": "tr'",
-    "sh": "s",
+    "sh": "sh",
     "r": "r",
     "z": "ts",
     "c": "ts'",
@@ -53,7 +64,7 @@ INITIAL_MAP: dict[str, str] = {
     "": "",
 }
 
-# Vietnamese tone table: index 0=tone1(ngang), 1=tone2(sắc), 2=tone3(hỏi), 3=tone4(huyền), 4=tone5(ngang)
+# Tone index: 0=tone1(ngang), 1=tone2(sắc), 2=tone3(hỏi), 3=tone4(huyền), 4=tone5(ngang)
 _VI_TONE_VOWELS: dict[str, tuple[str, str, str, str, str]] = {
     "a": ("a", "á", "ả", "à", "a"),
     "ă": ("ă", "ắ", "ẳ", "ằ", "ă"),
@@ -69,17 +80,17 @@ _VI_TONE_VOWELS: dict[str, tuple[str, str, str, str, str]] = {
     "y": ("y", "ý", "ỷ", "ỳ", "y"),
 }
 
-# Final -> (vietnamese_rime, vowel_index_to_mark)
-# vowel_index_to_mark is the 0-based index within vietnamese_rime that receives the tone diacritic.
+# Strictly injective final -> (vietnamese_rime, vowel_index_to_mark)
 FINAL_MAP: dict[str, tuple[str, int]] = {
     # Simple vowels
     "a": ("a", 0),
     "o": ("ô", 0),
     "e": ("ơ", 0),
+    "ê": ("ê", 0),
     "i": ("i", 0),
     "u": ("u", 0),
     "ü": ("uy", 1),
-    "er": ("ơ", 0),
+    "er": ("ơr", 0),
     # a-group
     "ai": ("ai", 0),
     "ei": ("ây", 0),
@@ -92,16 +103,18 @@ FINAL_MAP: dict[str, tuple[str, int]] = {
     "ong": ("ung", 0),
     # i-group
     "ia": ("ia", 1),
+    "io": ("iô", 1),
     "ie": ("iê", 1),
     "iao": ("iao", 1),
     "iu": ("iêu", 1),
+    "iou": ("iâu", 1),
     "ian": ("iên", 1),
     "in": ("in", 0),
     "iang": ("iang", 1),
     "ing": ("inh", 0),
     "iong": ("iung", 1),
-    # u-group
-    "ua": ("ua", 1),
+    # u-group (ua -> oa vs uo -> ua are strictly distinct!)
+    "ua": ("oa", 1),
     "uo": ("ua", 0),
     "uai": ("oai", 1),
     "ui": ("uây", 1),
@@ -121,7 +134,6 @@ _PALATAL_INITIALS = frozenset({"j", "q", "x"})
 
 
 def _apply_vi_tone(rime: str, mark_idx: int, tone: int) -> str:
-    """Apply Vietnamese tone mark to rime[mark_idx]. Tone: 1..5."""
     t_idx = tone - 1 if 1 <= tone <= 5 else 4
     ch = rime[mark_idx]
     if ch not in _VI_TONE_VOWELS:
@@ -137,6 +149,10 @@ def split_pinyin_syllable(tone3: str) -> tuple[str, str, int]:
     if s and s[-1].isdigit():
         tone = int(s[-1])
         s = s[:-1]
+
+    # Standalone nasal interjections (m, n, ng, hm, hng)
+    if s in ("m", "n", "ng", "hm", "hng"):
+        return "", s, tone
 
     initial = ""
     for cand in INITIALS:
@@ -161,6 +177,8 @@ def split_pinyin_syllable(tone3: str) -> tuple[str, str, int]:
             final = "iou"
         elif final == "ong":
             final = "iong"
+        elif final == "o":
+            final = "io"
         elif not final.startswith("i"):
             final = "i" + final
     elif initial == "w":
@@ -194,7 +212,6 @@ def syllable_to_viread(tone3: str) -> tuple[str, list[str]]:
     initial, final, tone = split_pinyin_syllable(tone3)
     warns: list[str] = []
 
-    # Detect tricky pronunciation warnings
     if initial in ("zh", "ch", "sh"):
         warns.append("zh/ch/sh (uốn lưỡi nhẹ)")
     elif initial == "r":
@@ -203,79 +220,67 @@ def syllable_to_viread(tone3: str) -> tuple[str, list[str]]:
         warns.append("j/q/x (mặt lưỡi phẳng, q bật hơi)")
     elif initial in ("z", "c"):
         warns.append("z/c (đầu lưỡi chạm răng, c bật hơi)")
+    if initial == "p":
+        warns.append("p' (bật hơi mạnh, phân biệt p của b và ph của f)")
     if final.startswith("ü"):
         warns.append("ü (tròn môi như 'uy')")
     if final == "er":
         warns.append("er (cuốn lưỡi cuối âm)")
 
-    # Special phonetic rimes
+    # Special phonetic rimes (all injective!)
     if final == "i" and initial in _APICAL_INITIALS:
         rime, mark_idx = ("ư", 0)
     elif final == "o" and initial in _LABIAL_INITIALS:
-        # Mandarin bo/po/mo/fo sounds like buo/puo/muo/fuo
-        rime, mark_idx = ("ua", 1)
-    elif final == "iou":
-        # yǒu -> iẩu (whereas jiù/liù -> chiều/liều)
-        rime, mark_idx = ("iâu", 1)
-    elif final == "uo" and initial == "w":
-        # wǒ -> ủa (tone mark on 'u' when no onset, matching spec example "ủa")
+        # Mandarin bo/po/mo/fo sounds like buo/puo/muo/fuo; b/p/m/f never take uo/ua so 0 collision
         rime, mark_idx = ("ua", 0)
-    elif final == "un" and initial == "w":
-        # wèn -> uần
-        rime, mark_idx = ("uân", 1)
-    elif final == "ui" and initial == "w":
-        # wèi -> uầy
-        rime, mark_idx = ("uây", 1)
     elif final in FINAL_MAP:
         rime, mark_idx = FINAL_MAP[final]
     else:
-        # Fallback: preserve raw final safely
         rime, mark_idx = (final or "ơ", 0)
 
     onset = INITIAL_MAP.get(initial, "")
-    # Vietnamese spelling rule: g -> k before i/e/ê, c otherwise
-    if initial == "g" and rime and rime[0] in ("i", "e", "ê"):
-        onset = "k"
-
     marked_rime = _apply_vi_tone(rime, mark_idx, tone)
     return f"{onset}{marked_rime}", warns
 
 
 def generate_viread(zh_text: str) -> tuple[str, list[str]]:
-    """Generate (viRead, viReadWarn) deterministically from Taiwan Traditional Chinese text."""
-    # Split on clause punctuation first so 3rd-tone sandhi warning doesn't cross commas/periods
-    clauses = re.split(r"[，。？！、；：,\.\?\!;:]", zh_text.strip())
+    """Generate (viRead, viReadWarn) deterministically from Taiwan Traditional Chinese text.
+
+    - Applies real spoken 3rd-tone sandhi for exact 2-syllable chains.
+    - Flags >=3-syllable tone-3 chains for human review (does not auto-decide).
+    - Expands Arabic numbers (phone 1->iao, prices, quantities, dates & times).
+    - Flags Taiwan-specific / neutral-tone candidate terms for Taiwanese reviewer confirmation.
+    """
+    units = tokenize_to_standard_units(zh_text)
+    spoken_units, changed_tone3, long_chains = apply_spoken_third_tone_sandhi(units)
+
     vi_tokens: list[str] = []
     warn_set: list[str] = []
-    has_third_tone_pair = False
 
-    for clause in clauses:
-        if not clause.strip():
+    for u in spoken_units:
+        if u.kind == "punct":
             continue
-        tone3_tokens = generate_pinyin_tone3_list(clause)
-        prev_tone = 0
-        for tok in tone3_tokens:
-            if _SLOT_RE.fullmatch(tok):
-                vi_tokens.append(tok)
-                prev_tone = 0
-                continue
-            if re.fullmatch(r"[A-Za-z0-9]+", tok) and not re.fullmatch(r"[a-züv]+[1-5]", tok.lower()):
-                vi_tokens.append(tok.lower())
-                prev_tone = 0
-                continue
+        if u.kind == "slot":
+            vi_tokens.append(u.tone3)
+            continue
+        if u.kind == "raw":
+            vi_tokens.append(u.tone3.lower())
+            continue
+        vi_syl, warns = syllable_to_viread(u.tone3)
+        vi_tokens.append(vi_syl)
+        for w in warns:
+            if w not in warn_set:
+                warn_set.append(w)
 
-            _, _, tone = split_pinyin_syllable(tok)
-            if prev_tone == 3 and tone == 3:
-                has_third_tone_pair = True
-            prev_tone = tone
+    if changed_tone3:
+        warn_set.append("biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)")
+    for chain in long_chains:
+        warn_set.append(f"chuỗi ≥3 thanh 3 liên tiếp '{chain}' (cần người duyệt xác nhận)")
 
-            vi_syl, warns = syllable_to_viread(tok)
-            vi_tokens.append(vi_syl)
-            for w in warns:
-                if w not in warn_set:
-                    warn_set.append(w)
-
-    if has_third_tone_pair:
-        warn_set.append("biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)")
+    tw_terms = detect_taiwan_pronunciation_review_terms(zh_text)
+    if tw_terms:
+        warn_set.append(
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: " + ", ".join(tw_terms)
+        )
 
     return " ".join(vi_tokens), warn_set

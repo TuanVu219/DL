@@ -1,23 +1,34 @@
-"""Standard Hanyu Pinyin generator with Taiwan pronunciation & systematic tone sandhi.
+"""Standard Hanyu Pinyin + Spoken Pinyin generator with number reading and 一/不/3rd-tone sandhi.
 
 Conventions (documented in docs/pronunciation_rules.md):
-1. Records tone sandhi for 不 (bù -> bú before tone 4) and 一 (yī -> yí before tone 4;
-   yī -> yì before tone 1/2/3), while preserving yī in ordinals (第一), dates/days
-   (一月, 星期一, 禮拜一, 週一, 一號, 初一), numbers/counting (一一九, 一二三), and standalone.
-2. Does NOT record 3rd-tone sandhi in pinyin orthography (你好 stays Nǐ hǎo).
-3. Applies documented neutral-tone conventions for particles and common disyllabic words
-   (謝謝, 便宜, 東西, 麻煩, 朋友, 不好意思, 衣服, 時候, 舒服, etc.).
-4. Preserves {slot} placeholders verbatim.
+1. Standard `pinyin`:
+   - Records tone sandhi for 不 (bù -> bú before tone 4) and 一 (yī -> yí before tone 4;
+     yī -> yì before tone 1/2/3), preserving yī in ordinals (第一), dates/weekdays
+     (一月, 星期一, 禮拜一, 週一, 一號, 初一), numbers/counting, and standalone.
+   - Does NOT record 3rd-tone sandhi in standard `pinyin` (你好 stays Nǐ hǎo).
+   - Expands Arabic numbers (phone `1` -> `yāo`, prices, quantities, dates & times) into full pinyin.
+2. Spoken `pinyinSpoken` (and input to `viRead`):
+   - Applies 3rd-tone sandhi ONLY to exact 2-syllable consecutive tone-3 runs within a clause
+     (e.g., 可以 -> Ké yǐ, 老闆 -> Láo bǎn, 五百 -> Wú bǎi, 健保卡 -> Jiàn báo kǎ).
+   - For runs of >=3 consecutive tone-3 syllables (e.g., 我想把, 而且有點), does NOT auto-decide;
+     returns them as reviewer flags.
+3. Neutral-tone & Taiwan-specific pronunciation review terms:
+   - Never silently over-decides Taiwan spoken variants in bulk; flags candidate words
+     (便宜, 這個, 垃圾, 頭髮, 舒服, 知道, 星期, etc.) for Taiwanese reviewer confirmation.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
+
 from pypinyin import Style, load_phrases_dict, pinyin
 
-# --- Phrase overrides (tone3 format for pypinyin; tone sandhi for 一/不 is applied algorithmically) ---
+from scripts.number_reading import number_to_chinese_text
+
+# --- Polyphone & documented neutral-tone dictionary ---
 TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
-    # Taiwan-authentic readings
+    # Taiwan-authentic readings (also tracked in TAIWAN_REVIEW_TERMS for human verification)
     "垃圾": [["lè"], ["sè"]],
     "垃圾車": [["lè"], ["sè"], ["chē"]],
     "垃圾分類": [["lè"], ["sè"], ["fēn"], ["lèi"]],
@@ -70,7 +81,7 @@ TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
     "對不起": [["duì"], ["bu"], ["qǐ"]],
     "知道": [["zhī"], ["dào"]],
     "沒關係": [["méi"], ["guān"], ["xi"]],
-    # Documented neutral-tone disyllabic words
+    # Documented neutral-tone disyllabic words (flagged for Taiwanese review where variants exist)
     "謝謝": [["xiè"], ["xie"]],
     "東西": [["dōng"], ["xi"]],
     "朋友": [["péng"], ["you"]],
@@ -109,8 +120,37 @@ TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
 
 load_phrases_dict(TAIWAN_PHRASES_PINYIN)
 
+# Terms with Taiwan-specific spoken / neutral-tone variation — explicitly flagged for Taiwanese confirmation
+TAIWAN_PRONUNCIATION_REVIEW_TERMS: dict[str, str] = {
+    "便宜": "pián yi / pián yí (thanh nhẹ hay thanh 2 kiểu Đài)",
+    "這個": "zhè gè / khẩu ngữ Đài hay đọc zhèi ge",
+    "那個": "nà gè / khẩu ngữ Đài hay đọc nèi ge",
+    "垃圾": "lè sè (âm Đài, khác Đại lục lājī)",
+    "頭髮": "tóu fà (khẩu ngữ) / từ điển MOE ghi tóu fǎ",
+    "星期": "xīng qí (âm Đài) / xīng qī",
+    "舒服": "shū fu / shū fú",
+    "謝謝": "xiè xie (thanh nhẹ) / xiè xiè",
+    "麻煩": "má fan / má fán",
+    "不好意思": "yì si (thanh nhẹ) / yì sī",
+    "知道": "zhī dào (Đài thường đọc rõ thanh 4) / zhī dao",
+    "咳嗽": "ké sòu (Đài thường đọc thanh 4) / ké sou",
+    "東西": "dōng xi (thanh nhẹ)",
+    "朋友": "péng you / péng yǒu",
+    "衣服": "yī fu / yī fú",
+    "時候": "shí hou / shí hòu",
+    "關係": "guān xi / guān xì",
+    "告訴": "gào su / gào sù",
+    "漂亮": "piào liang / piào liàng",
+    "認識": "rèn shi / rèn shì",
+    "清楚": "qīng chu / qīng chǔ",
+    "休息": "xiū xi / xiū xí",
+}
+
 _SLOT_RE = re.compile(r"(\{[a-z0-9_]+\})")
 _CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+_NUMBER_TOKEN_RE = re.compile(
+    r"(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}|\d{1,2}:\d{2}|0\d{1,3}-\d{3,4}-\d{3,4}|\d+)"
+)
 
 _PUNCT_MAP = {
     "，": ",",
@@ -128,6 +168,8 @@ _PUNCT_MAP = {
     "…": "...",
 }
 
+_CLAUSE_BREAK_CHARS = frozenset("，。？！、；：,.?!;:")
+
 _TONE_MARKS: dict[str, tuple[str, str, str, str]] = {
     "a": ("ā", "á", "ǎ", "à"),
     "e": ("ē", "é", "ě", "è"),
@@ -137,10 +179,25 @@ _TONE_MARKS: dict[str, tuple[str, str, str, str]] = {
     "ü": ("ǖ", "ǘ", "ǚ", "ǜ"),
 }
 
-_DIGIT_CHARS = frozenset("零〇○一二三四五六七八九十百千萬兩0123456789")
 _YI_KEEP_PREV_CHARS = frozenset("第初週周統專唯之萬零〇○一二三四五六七八九十百千")
-_YI_KEEP_NEXT_CHARS = frozenset("月號樓樓層路零〇○一二三四五六七八九十、到至或")
+_YI_KEEP_NEXT_CHARS = frozenset("月號樓層路零〇○一二三四五六七八九十、到至或")
 _YI_KEEP_PREV_TWO = frozenset({"星期", "禮拜", "統一", "萬分"})
+
+
+@dataclass
+class TokenUnit:
+    kind: str       # "syllable" | "phone_syllable" | "slot" | "punct" | "raw"
+    surface: str    # original Chinese char, digit, slot, or punct
+    tone3: str      # tone3 syllable (for kind in syllable/phone_syllable), else raw text
+
+
+def detect_taiwan_pronunciation_review_terms(zh_text: str) -> list[str]:
+    """Return list of Taiwan-specific / neutral-tone terms present in zh_text needing confirmation."""
+    found: list[str] = []
+    for term, note in TAIWAN_PRONUNCIATION_REVIEW_TERMS.items():
+        if term in zh_text:
+            found.append(f"{term} ({note})")
+    return found
 
 
 def tone3_to_tone_mark(syllable: str) -> str:
@@ -153,15 +210,11 @@ def tone3_to_tone_mark(syllable: str) -> str:
     if tone not in (1, 2, 3, 4):
         return base
 
-    # Standard Hanyu Pinyin tone placement rule:
-    # 1. 'a' or 'e' always takes the tone mark
     for vowel in ("a", "e"):
         if vowel in base:
             return base.replace(vowel, _TONE_MARKS[vowel][tone - 1], 1)
-    # 2. 'ou' -> mark on 'o'
     if "ou" in base:
         return base.replace("o", _TONE_MARKS["o"][tone - 1], 1)
-    # 3. Otherwise mark the LAST vowel (handles 'iu'->u, 'ui'->i, 'ü'->ü, single vowels)
     for idx in range(len(base) - 1, -1, -1):
         ch = base[idx]
         if ch in _TONE_MARKS:
@@ -176,9 +229,7 @@ def _extract_tone(syl_tone3: str) -> int:
 
 
 def _should_keep_yi1(chars: list[str], idx: int) -> bool:
-    """Return True when 一 must stay first tone (yī): ordinals, dates, days, numbers, standalone."""
     n = len(chars)
-    # Standalone or end of clause / followed by non-CJK
     if idx + 1 >= n or not _CJK_CHAR_RE.fullmatch(chars[idx + 1]):
         return True
     prev_ch = chars[idx - 1] if idx > 0 else ""
@@ -189,7 +240,6 @@ def _should_keep_yi1(chars: list[str], idx: int) -> bool:
         return True
     if next_ch in _YI_KEEP_NEXT_CHARS:
         return True
-    # Pattern "一 + <punct>" already covered by non-CJK check above
     return False
 
 
@@ -199,7 +249,6 @@ def _apply_yi_bu_sandhi(chars: list[str], tone3_list: list[str]) -> list[str]:
     n = len(chars)
     for i, ch in enumerate(chars):
         if ch == "不":
-            # Respect explicit neutral-tone 'bu5' (e.g. 對不起 duì bu qǐ)
             if _extract_tone(result[i]) == 5:
                 continue
             if i + 1 < n and _CJK_CHAR_RE.fullmatch(chars[i + 1]):
@@ -217,113 +266,199 @@ def _apply_yi_bu_sandhi(chars: list[str], tone3_list: list[str]) -> list[str]:
                 elif next_tone in (1, 2, 3):
                     result[i] = "yi4"
                 else:
-                    # Before neutral tone (e.g. 一個 handled as gè/4; fallback yī if unknown)
                     result[i] = "yi2" if chars[i + 1] in ("個", "下", "樣") else "yi4"
     return result
 
 
-def _segment_to_tone3_tokens(segment: str) -> list[tuple[str, str]]:
-    """Return aligned (original_unit, tone3_or_raw) tokens for a non-slot Chinese segment."""
-    segment = re.sub(r"\s+([，。？！、：；……])", r"\1", segment)
-    # Build character-level list for CJK runs and preserve non-CJK runs cleanly
-    tokens: list[tuple[str, str]] = []
-    # Split into CJK chunks vs non-CJK chunks so pypinyin aligns 1:1 on CJK chunks
-    for m in re.finditer(r"[\u4e00-\u9fff]+|[^\u4e00-\u9fff]+", segment):
-        chunk = m.group(0)
-        if _CJK_CHAR_RE.fullmatch(chunk[0]):
-            syls = [
-                item[0]
-                for item in pinyin(
-                    chunk,
-                    style=Style.TONE3,
-                    neutral_tone_with_five=True,
-                    heteronym=False,
-                    errors="default",
-                )
-            ]
-            chars = list(chunk)
-            if len(syls) == len(chars):
-                syls = _apply_yi_bu_sandhi(chars, syls)
-                for c, s in zip(chars, syls):
-                    tokens.append((c, s))
-            else:
-                for s in syls:
-                    tokens.append((s, s))
+def _expand_numbers_in_segment(segment: str) -> list[tuple[str, str | list[str]]]:
+    """Split a non-slot segment into normal text runs (with non-phone numbers expanded to Han chars)
+    and phone-digit tone3 lists.
+    """
+    pieces: list[tuple[str, str | list[str]]] = []
+    pos = 0
+    buf_text: list[str] = []
+
+    def _flush_buf() -> None:
+        if buf_text:
+            pieces.append(("text", "".join(buf_text)))
+            buf_text.clear()
+
+    for m in _NUMBER_TOKEN_RE.finditer(segment):
+        start, end = m.span()
+        before_raw = segment[:start]
+        after_raw = segment[end:]
+        if start > pos:
+            buf_text.append(segment[pos:start])
+
+        num_tok = m.group(0)
+        zh_equiv, phone_tone3 = number_to_chinese_text(num_tok, before_text=before_raw, after_text=after_raw)
+        if phone_tone3 is not None:
+            _flush_buf()
+            pieces.append(("phone", phone_tone3))
+        elif zh_equiv is not None:
+            buf_text.append(zh_equiv)
         else:
-            tokens.append((chunk, chunk))
-    return tokens
+            buf_text.append(num_tok)
+        pos = end
+
+    if pos < len(segment):
+        buf_text.append(segment[pos:])
+    _flush_buf()
+    return pieces
 
 
-def generate_pinyin_tone3_list(zh_text: str) -> list[str]:
-    """Return list of tone3 syllables / {slot} tokens (used by deterministic viRead engine)."""
-    out: list[str] = []
+def tokenize_to_standard_units(zh_text: str) -> list[TokenUnit]:
+    """Tokenize Chinese text (with numbers and {slots}) into standard Hanyu Pinyin TokenUnits."""
+    units: list[TokenUnit] = []
     for part in _SLOT_RE.split(zh_text.strip()):
         if not part:
             continue
         if _SLOT_RE.fullmatch(part):
-            out.append(part)
+            units.append(TokenUnit(kind="slot", surface=part, tone3=part))
             continue
-        for orig, tok in _segment_to_tone3_tokens(part):
-            if _CJK_CHAR_RE.fullmatch(orig):
-                out.append(tok)
-            else:
-                # Preserve meaningful ASCII/number tokens like 119, 1955, YouBike, MRT
-                for sub in re.findall(r"[A-Za-z0-9]+", orig):
-                    out.append(sub)
-    return out
 
-
-def _segment_pinyin(segment: str) -> str:
-    if not segment:
-        return ""
-    tokens: list[str] = []
-    for orig, tok in _segment_to_tone3_tokens(segment):
-        if _CJK_CHAR_RE.fullmatch(orig):
-            tokens.append(tone3_to_tone_mark(tok))
-        else:
-            # Map punctuation & keep spaces / numbers / Latin clean
-            cleaned = tok
-            for fw, asc in _PUNCT_MAP.items():
-                cleaned = cleaned.replace(fw, asc)
-            cleaned = cleaned.strip()
-            if not cleaned:
+        cleaned_part = re.sub(r"\s+([，。？！、：；……])", r"\1", part)
+        for pkind, payload in _expand_numbers_in_segment(cleaned_part):
+            if pkind == "phone":
+                assert isinstance(payload, list)
+                for syl in payload:
+                    units.append(TokenUnit(kind="phone_syllable", surface=syl, tone3=syl))
                 continue
-            if cleaned in (",", ".", "?", "!", ":", ";", ")", "..."):
-                if tokens:
-                    tokens[-1] = tokens[-1] + cleaned
+
+            assert isinstance(payload, str)
+            for m in re.finditer(r"[\u4e00-\u9fff]+|[^\u4e00-\u9fff]+", payload):
+                chunk = m.group(0)
+                if _CJK_CHAR_RE.fullmatch(chunk[0]):
+                    syls = [
+                        item[0]
+                        for item in pinyin(
+                            chunk,
+                            style=Style.TONE3,
+                            neutral_tone_with_five=True,
+                            heteronym=False,
+                            errors="default",
+                        )
+                    ]
+                    chars = list(chunk)
+                    if len(syls) == len(chars):
+                        syls = _apply_yi_bu_sandhi(chars, syls)
+                        for c, s in zip(chars, syls):
+                            units.append(TokenUnit(kind="syllable", surface=c, tone3=s))
+                    else:
+                        for s in syls:
+                            units.append(TokenUnit(kind="syllable", surface=s, tone3=s))
                 else:
-                    tokens.append(cleaned)
-            else:
-                tokens.append(cleaned)
-    result = " ".join(tokens)
-    result = re.sub(r"\s+([,\.\?\!:;\)])", r"\1", result)
-    result = re.sub(r"\(\s+", "(", result)
-    result = re.sub(r"\s+", " ", result).strip()
-    return result
+                    # Punctuation / Latin words
+                    mapped = chunk
+                    for fw, asc in _PUNCT_MAP.items():
+                        mapped = mapped.replace(fw, asc)
+                    mapped = mapped.strip()
+                    if not mapped:
+                        continue
+                    if all(ch in ",.?!:;()\"" or ch == "." for ch in mapped):
+                        units.append(TokenUnit(kind="punct", surface=chunk, tone3=mapped))
+                    else:
+                        for tok in mapped.split():
+                            if tok in (",", ".", "?", "!", ":", ";", ")", "..."):
+                                units.append(TokenUnit(kind="punct", surface=tok, tone3=tok))
+                            else:
+                                units.append(TokenUnit(kind="raw", surface=tok, tone3=tok))
+    return units
 
 
-def generate_pinyin(zh_text: str) -> str:
-    """Generate accented standard Hanyu Pinyin for Taiwan Traditional Chinese text."""
-    parts = _SLOT_RE.split(zh_text.strip())
-    out_parts: list[str] = []
-    for part in parts:
-        if not part:
-            continue
-        if _SLOT_RE.fullmatch(part):
-            out_parts.append(part)
+def apply_spoken_third_tone_sandhi(
+    units: list[TokenUnit],
+) -> tuple[list[TokenUnit], bool, list[str]]:
+    """Apply real spoken 3rd-tone sandhi to TokenUnits.
+
+    Rules:
+    - Exact 2 consecutive tone-3 syllables (within the same clause, non-phone):
+      first syllable shifts tone 3 -> tone 2.
+    - >=3 consecutive tone-3 syllables: DO NOT auto-decide; keep original tones and
+      record the chain string in `long_chains` for human reviewer confirmation.
+    """
+    out = [TokenUnit(u.kind, u.surface, u.tone3) for u in units]
+    changed = False
+    long_chains: list[str] = []
+
+    i = 0
+    n = len(out)
+    while i < n:
+        if out[i].kind == "syllable" and _extract_tone(out[i].tone3) == 3:
+            j = i
+            while j < n and out[j].kind == "syllable" and _extract_tone(out[j].tone3) == 3:
+                j += 1
+            run_len = j - i
+            if run_len == 2:
+                base = out[i].tone3[:-1]
+                out[i].tone3 = f"{base}2"
+                changed = True
+            elif run_len >= 3:
+                chain_surface = "".join(out[k].surface for k in range(i, j))
+                long_chains.append(chain_surface)
+            i = j
         else:
-            py = _segment_pinyin(part)
-            if py:
-                out_parts.append(py)
-    joined = " ".join(out_parts)
-    joined = re.sub(r"\s+([,\.\?\!:;])", r"\1", joined)
+            i += 1
+    return out, changed, long_chains
+
+
+def _format_units_to_pinyin(units: list[TokenUnit]) -> str:
+    tokens: list[str] = []
+    for u in units:
+        if u.kind in ("syllable", "phone_syllable"):
+            tokens.append(tone3_to_tone_mark(u.tone3))
+        elif u.kind == "slot":
+            tokens.append(u.tone3)
+        elif u.kind == "punct":
+            if tokens:
+                tokens[-1] = tokens[-1] + u.tone3
+            else:
+                tokens.append(u.tone3)
+        else:
+            tokens.append(u.tone3)
+
+    joined = " ".join(tokens)
+    joined = re.sub(r"\s+([,\.\?\!:;\)])", r"\1", joined)
+    joined = re.sub(r"\(\s+", "(", joined)
     joined = re.sub(r"\s+", " ", joined).strip()
     if joined and not joined.startswith("{"):
         joined = joined[0].upper() + joined[1:]
-    # Capitalize start of a new sentence after '.', '?', '!'
     joined = re.sub(
         r"([\.\?\!]\s+)([^\s\{])",
         lambda m: m.group(1) + m.group(2).upper(),
         joined,
     )
     return joined
+
+
+def generate_pinyin(zh_text: str) -> str:
+    """Generate standard Hanyu Pinyin (with 一/不 sandhi & number reading; NO 3rd-tone sandhi)."""
+    units = tokenize_to_standard_units(zh_text)
+    return _format_units_to_pinyin(units)
+
+
+def generate_spoken_pinyin(zh_text: str) -> tuple[str | None, list[str]]:
+    """Generate optional spoken pinyin reflecting exact 2-syllable 3rd-tone sandhi.
+
+    Returns (pinyinSpoken_or_None_if_unchanged, list_of_long_3rd_tone_chains_for_review).
+    """
+    units = tokenize_to_standard_units(zh_text)
+    spoken_units, changed, long_chains = apply_spoken_third_tone_sandhi(units)
+    if not changed:
+        return None, long_chains
+    return _format_units_to_pinyin(spoken_units), long_chains
+
+
+def generate_pinyin_tone3_list(zh_text: str, apply_spoken_sandhi: bool = False) -> list[str]:
+    """Return list of tone3 syllables / {slot} tokens."""
+    units = tokenize_to_standard_units(zh_text)
+    if apply_spoken_sandhi:
+        units, _, _ = apply_spoken_third_tone_sandhi(units)
+    out: list[str] = []
+    for u in units:
+        if u.kind in ("syllable", "phone_syllable", "slot"):
+            out.append(u.tone3)
+        elif u.kind == "raw":
+            for sub in re.findall(r"[A-Za-z0-9]+", u.tone3):
+                out.append(sub)
+    return out

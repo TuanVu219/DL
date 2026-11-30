@@ -1,132 +1,140 @@
-# Quy tắc Pinyin chuẩn và Phiên âm bồi kiểu Việt (`viRead`) — Alo Đài
+# Quy tắc Pinyin chuẩn, Đọc số và Phiên âm bồi kiểu Việt (`viRead`) — Alo Đài
 
 > **Thông báo hiển thị trong ứng dụng (`meta.pronunciationNotice`)**:
 > *"Phiên âm chỉ gần đúng, nghe giọng đọc để chính xác hơn."*
 
-> **Nguyên tắc kỹ thuật**: Cả `pinyin` và `viRead` đều được sinh **100% bằng code xác định** (`scripts/pinyin_gen.py` và `scripts/viread_gen.py`), **KHÔNG** để LLM tự viết rời rạc từng câu, đảm bảo nhất quán tuyệt đối. **Không tự ý thay đổi quy tắc sau khi đã chốt và sinh dữ liệu hàng loạt.**
+> **Nguyên tắc kỹ thuật**: `pinyin`, `pinyinSpoken`, `viRead` và `viReadWarn` đều được sinh **100% bằng code xác định** (`scripts/number_reading.py`, `scripts/pinyin_gen.py`, `scripts/viread_gen.py`), **KHÔNG** để LLM tự viết rời rạc. Mọi cặp `(phụ âm đầu + vần)` trong toàn bộ 415 âm tiết cơ bản tiếng Quan Thoại được kiểm chứng **đơn ánh tuyệt đối (0 xung đột)**. **Không tự ý đổi quy tắc sau khi đã chốt mà chưa báo người dùng.**
 
 ---
 
-## Phần I. Quy ước chính tả Hán ngữ Pinyin (`pinyin`)
+## Phần I. Quy ước Hán ngữ Pinyin (`pinyin`) & Pinyin khẩu ngữ (`pinyinSpoken`)
 
-### 1. Biến điệu `不` và `一` (CÓ ghi trong `pinyin`)
-Áp dụng nhất quán bằng thuật toán trong `scripts/pinyin_gen.py`:
+### 1. Biến điệu `不` và `一` (CÓ ghi trong cả `pinyin` và `pinyinSpoken`)
+- **`不` (nguyên thanh 4 `bù`)**:
+  - Trước thanh 4 → **`bú`** (`不要 bú yào`, `不是 bú shì`, `不錯 bú cuò`, `不用 bú yòng`, `不會 bú huì`, `我不去 wǒ bú qù`).
+  - Trước thanh 1, 2, 3 hoặc đứng riêng/cuối vế → giữ **`bù`** (`不高 bù gāo`, `不行 bù xíng`, `不好 bù hǎo`, `不 bù`). Ngoại lệ cố định: `對不起 duì bu qǐ`.
+- **`一` (nguyên thanh 1 `yī`)**:
+  - Trước thanh 4 → **`yí`** (`一個 yí gè`, `一下 yí xià`, `一樣 yí yàng`, `一輛 yí liàng`, `一定 yí dìng`).
+  - Trước thanh 1, 2, 3 → **`yì`** (`一杯 yì bēi`, `一班 yì bān`, `一年 yì nián`, `一直 yì zhí`, `一點 yì diǎn`, `一起 yì qǐ`).
+  - **GIỮ NGUYÊN `yī`** cho số thứ tự, ngày tháng, thứ, đếm số, đứng riêng/cuối vế: `第一 dì yī`, `一月 yī yuè`, `一號 yī hào`, `星期一 xīng qí yī`, `禮拜一 lǐ bài yī`, `週一 zhōu yī`, `初一 chū yī`, `統一發票 tǒng yī fā piào`, `一、二、三 yī, èr, sān`, `一 yī`.
 
-- **Chữ `不` (nguyên thanh 4 `bù`)**:
-  - Đứng trước âm tiết **thanh 4** → đổi thành **`bú`** (ví dụ: `不要 bú yào`, `不是 bú shì`, `不錯 bú cuò`, `不用 bú yòng`, `不會 bú huì`, `我不去 wǒ bú qù`).
-  - Đứng trước âm tiết **thanh 1, 2, 3** hoặc đứng riêng/cuối vế → giữ **`bù`** (ví dụ: `不高 bù gāo`, `不行 bù xíng`, `不好 bù hǎo`, `不 bù`).
-  - Ngoại lệ thanh nhẹ cố định: `對不起 duì bu qǐ`.
+### 2. Biến điệu thanh 3: tách rõ `pinyin` chuẩn và cách đọc thật (`pinyinSpoken` + `viRead`)
+- **`pinyin`** (chính tả chuẩn): **KHÔNG** ghi biến điệu thanh 3 (`可以 Kě yǐ`, `老闆 Lǎo bǎn`, `五百 Wǔ bǎi`, `健保卡 Jiàn bǎo kǎ`).
+- **`pinyinSpoken` (tùy chọn) & `viRead`** (phản ánh cách đọc thật):
+  - **Chuỗi ĐÚNG 2 âm tiết thanh 3 liền nhau** (trong cùng một vế câu): âm tiết đầu đổi sang đọc như **thanh 2** (dấu sắc trong `viRead`):
+    - `可以` → `Ké yǐ` / `khớ ỉ`
+    - `老闆` → `Láo bǎn` / `láo pản`
+    - `五百` → `Wú bǎi` / `ú pải`
+    - `我想` → `Wó xiǎng` / `úa xiảng`
+    - `哪裡` → `Ná lǐ` / `ná lỉ`
+    - `管理費` → `Guán lǐ fèi` / `coán lỉ phầy`
+    - `想請` → `Xiáng qǐng` / `xiáng ch'ỉnh`
+    - `健保卡` → `Jiàn báo kǎ` / `chiền páo khả`
+  - **Chuỗi từ 3 âm tiết thanh 3 trở lên liên tiếp** (ví dụ `我想把`, `而且有點`): **KHÔNG tự quyết nhịp biến điệu**, giữ nguyên thanh gốc và gắn cờ bắt buộc trong `viReadWarn` (`chuỗi ≥3 thanh 3 liên tiếp '...' (cần người duyệt xác nhận)`).
 
-- **Chữ `一` (nguyên thanh 1 `yī`)**:
-  - Đứng trước âm tiết **thanh 4** → đổi thành **`yí`** (ví dụ: `一個 yí gè`, `一下 yí xià`, `一樣 yí yàng`, `一輛 yí liàng`, `一定 yí dìng`).
-  - Đứng trước âm tiết **thanh 1, 2, 3** → đổi thành **`yì`** (ví dụ: `一杯 yì bēi`, `一班 yì bān`, `一年 yì nián`, `一直 yì zhí`, `一點 yì diǎn`, `一起 yì qǐ`).
-  - **GIỮ NGUYÊN `yī`** trong các trường hợp số thứ tự, ngày tháng, thứ trong tuần, số đếm, số điện thoại/mã số, đứng riêng hoặc cuối vế:
-    - Số thứ tự / cố định: `第一 dì yī`, `統一發票 tǒng yī fā piào`, `初一 chū yī`
-    - Ngày tháng / thứ: `一月 yī yuè`, `一號 yī hào`, `星期一 xīng qí yī`, `禮拜一 lǐ bài yī`, `週一 zhōu yī`
-    - Đếm số / đứng riêng: `一 yī`, `一、二、三 yī, èr, sān`, `一一九 yī yī jiǔ`
+### 3. Quy ước đọc chữ số (`scripts/number_reading.py`)
+Kể cả khi `zh` giữ chữ số Ả Rập cho dễ nhìn trên màn hình, `pinyin` và `viRead` vẫn sinh đầy đủ cách đọc:
+- **Số điện thoại / đường dây nóng**: đọc từng chữ số, số **`1` đọc là `yāo` (`iao`)**:
+  - `119` → `yāo yāo jiǔ` (`iao iao chiểu`)
+  - `1955` → `yāo jiǔ wǔ wǔ` (`iao chiểu ủ ủ`)
+  - `110` → `yāo yāo líng` (`iao iao lính`)
+  - `112` → `yāo yāo èr` (`iao iao ờr`)
+  - Số di động/máy bàn (`0912-345-678`) → đọc từng chữ số (`1` → `yāo`).
+- **Giá tiền & số lượng**: tự áp dụng `兩 (liǎng)` cho `2`, `200`, `2000` trước đơn vị tiền/lượng từ (`200元` → `liǎng bǎi yuán`, `2個` → `liǎng gè`, `500元` → `wǔ bǎi yuán`, `1杯` → `yì bēi`).
+- **Ngày giờ**: năm đọc từng chữ số (`2026年` → `èr líng èr liù nián`), tháng/ngày giữ `1` là `yī` (`1月1號` → `yī yuè yī hào`), giờ dùng `兩點` cho `2點`, `8:30` → `bā diǎn sān shí fēn`, `2:05` → `liǎng diǎn líng wǔ fēn`.
 
-### 2. Biến điệu thanh 3 (KHÔNG ghi trong `pinyin`)
-- Theo chuẩn chính tả Hán ngữ Pinyin, **KHÔNG** đổi dấu thanh 3 trong trường `pinyin` (ví dụ: `你好` viết `Nǐ hǎo`, `可以` viết `Kě yǐ`, `很冷` viết `Hěn lěng`).
-- Khi hai âm tiết thanh 3 đứng liền nhau, hệ thống tự động gắn cảnh báo vào `viReadWarn`: `"biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)"`.
+### 4. Thanh nhẹ và cách đọc đặc thù Đài Loan (CẦN NGƯỜI ĐÀI XÁC NHẬN)
+- Đã kiểm tra giấy phép Từ điển Quốc ngữ Bộ Giáo dục Đài Loan (`language.moe.gov.tw`: **CC BY-ND 3.0 TW**, không nhúng/biên tập lại). Do khác biệt giữa âm văn viết cổ điển trong từ điển (`頭髮 tóu fǎ`) và khẩu ngữ Đài Loan thực tế (`tóu fà`, `這個 zhèi ge`, `便宜 pián yi / pián yí`), pipeline **KHÔNG tự quyết hàng loạt** mà tự động gắn cờ **`cần người Đài xác nhận thanh nhẹ/âm Đài`** cho các từ sau:
 
-### 3. Quy ước thanh nhẹ (khinh thanh — tone 5)
-- **Trợ từ ngữ pháp & hậu tố**: `的 de`, `得 de` (bổ ngữ), `地 de`, `了 le` (trừ `了解 liǎo jiě`, `不得了 bù dé liǎo`), `嗎 ma`, `呢 ne`, `吧 ba`, `啊 a`, `過 guo`, `著 zhe`, `們 men`, hậu tố danh từ `子 zi` (`房子 fáng zi`, `鼻子 bí zi`, `肚子 dù zi`, `杯子 bēi zi`, `鞋子 xié zi`).
-- **Từ song âm tiết phổ biến đọc thanh nhẹ ở âm sau**: `謝謝 xiè xie`, `便宜 pián yi`, `東西 dōng xi`, `朋友 péng you`, `意思 yì si`, `不好意思 bù hǎo yì si`, `麻煩 má fan`, `什麼 shén me`, `怎麼 zěn me`, `客氣 kè qi`, `喜歡 xǐ huan`, `地方 dì fang`, `衣服 yī fu`, `時候 shí hou`, `認識 rèn shi`, `告訴 gào su`, `清楚 qīng chu`, `舒服 shū fu`, `休息 xiū xi`, `先生 xiān sheng`, `小姐 xiǎo jie`, `漂亮 piào liang`, `關係 guān xi`.
-- **Cách đọc chuẩn Đài Loan giữ nguyên trong từ điển ngoại lệ**: `垃圾 lè sè` (không đọc `lājī`), `頭髮 tóu fà` (âm `fà` thanh 4), `銀行 yín háng`, `星期 xīng qí`, `知道 zhī dào` (người Đài đọc rõ thanh 4 `dào`).
-
----
-
-## Phần II. Bảng quy tắc phiên âm bồi kiểu Việt (`viRead`)
-
-### 1. Quy ước định dạng
-- Tách từng âm tiết bằng **khoảng trắng**, mỗi chữ Hán tương ứng đúng **1 âm tiết**, viết **chữ thường**.
-- Giữ nguyên placeholder chỗ trống (ví dụ `{body_part}`) và số/ký hiệu thực tế (ví dụ `119`, `1955`, `atm`, `line`).
-- Ký hiệu dấu nháy đơn **`'`** sau phụ âm đầu (`ch'`, `tr'`, `ts'`) báo hiệu **bật hơi mạnh** (đặt tay trước miệng thấy luồng hơi bật ra).
-
-### 2. Bảng ánh xạ thanh điệu (cố định trên toàn bộ dữ liệu)
-
-| Thanh Pinyin | Mô tả giọng đọc | Ánh xạ dấu tiếng Việt | Ví dụ |
-|---|---|---|---|
-| **Thanh 1** (`ā`) | Cao, đều, kéo ngang | **Thanh ngang** (không dấu) | `kāi` → `khai`, `tiān` → `thiên` |
-| **Thanh 2** (`á`) | Đi lên từ trung lên cao | **Dấu sắc** (`á`) | `lái` → `lái`, `máng` → `máng` |
-| **Thanh 3** (`ǎ`) | Trầm xuống rồi hơi nhấc lên | **Dấu hỏi** (`ả`) | `nǐ` → `nỉ`, `hǎo` → `hảo`, `wǒ` → `ủa` |
-| **Thanh 4** (`à`) | Giáng dứt khoát từ cao xuống thấp | **Dấu huyền** (`à`) | `tòng` → `thùng`, `xiè` → `xiề`, `qù` → `ch'uỳ` |
-| **Thanh nhẹ** (`a`) | Ngắn, nhẹ, không nhấn | **Thanh ngang** (không dấu, đọc lướt) | `xie` → `xiê`, `de` → `tơ`, `ma` → `ma` |
-
-> *Lý do chọn **dấu huyền** cho thanh 4 (thay vì dấu nặng)*: dễ đọc liền mạch, không bị ngắt thanh hầu gắt như dấu nặng tiếng Việt; nhất quán với ví dụ chuẩn `tòng → thùng` trong đặc tả.
-
-### 3. Bảng ánh xạ phụ âm đầu (21 phụ âm + âm đầu `y`/`w`)
-
-| Pinyin | `viRead` | Cách đọc & cảnh báo (`viReadWarn`) |
+| Từ | Cách đọc tạm dùng trong code | Phương án khác / lưu ý cần người Đài xác nhận |
 |---|---|---|
-| `b` | `p` | Không bật hơi (nhẹ hơn "p" bật hơi, gần giữa "b" và "p") |
-| `p` | `ph` | Bật hơi mạnh |
+| `便宜` | `pián yi` | `pián yí` (thanh 2 phổ biến ở Đài) |
+| `這個` / `那個` | `zhè gè` / `nà gè` | Khẩu ngữ Đài thường đọc `zhèi ge` / `nèi ge` |
+| `垃圾` | `lè sè` | Chuẩn Đài Loan (khác Đại lục `lājī`) |
+| `頭髮` | `tóu fà` | Khẩu ngữ dùng `fà` (từ điển MOE ghi `fǎ`) |
+| `星期` | `xīng qí` | Âm Đài `qí` (khác `qī`) |
+| `舒服` | `shū fu` | Đôi khi đọc `shū fú` |
+| `謝謝` | `xiè xie` | Thanh nhẹ `xie` hay thanh 4 `xiè` |
+| `麻煩` | `má fan` | Thanh nhẹ `fan` hay thanh 2 `fán` |
+| `不好意思` | `bù hǎo yì si` | Thanh nhẹ `si` |
+| `知道` | `zhī dào` | Đài thường đọc rõ thanh 4 `dào` |
+| `咳嗽` | `ké sòu` | Đài thường đọc rõ thanh 4 `sòu` |
+| `東西`, `朋友`, `衣服`, `時候`, `關係`, `告訴`, `漂亮`, `認識`, `清楚`, `休息` | thanh nhẹ âm sau | Xác nhận giữ thanh nhẹ hay đọc rõ thanh theo khẩu ngữ Đài |
+
+---
+
+## Phần II. Bảng quy tắc phiên âm bồi kiểu Việt (`viRead`) — Đơn ánh 100%
+
+### 1. Chú giải hiển thị trong app (`meta.legend`)
+- **Dấu nháy đơn `'` sau phụ âm** (`p'`, `ch'`, `tr'`, `ts'`): **BẬT HƠI MẠNH** (đặt tay trước miệng thấy luồng hơi bật ra).
+- **Thanh điệu**: Thanh 1 → **ngang** (`ma`), Thanh 2 → **sắc** (`má`), Thanh 3 → **hỏi** (`mả`), Thanh 4 → **huyền** (`mà`), Thanh nhẹ → **ngang** (`ma`, đọc nhẹ và ngắn).
+- **Âm đặc biệt**: `sh` (uốn lưỡi nhẹ, khác `s`), `r` (nhẹ, không rung lưỡi), `uy` (tròn môi `ü`), `ơr` (cuốn lưỡi cuối âm `er`).
+
+### 2. Bảng 21 phụ âm đầu (21 ký hiệu phân biệt hoàn toàn — 0 xung đột)
+
+| Pinyin | `viRead` | Phân biệt & cách đọc |
+|---|---|---|
+| `b` | `p` | Không bật hơi (nhẹ) |
+| `p` | `p'` | **Bật hơi mạnh** (khác `b→p` và khác `f→ph`) |
 | `m` | `m` | Như "m" tiếng Việt |
 | `f` | `ph` | Môi dưới chạm răng trên, đọc nhẹ |
-| `d` | `t` | Không bật hơi (như "t" tiếng Việt) |
-| `t` | `th` | Bật hơi mạnh (như "th" tiếng Việt) |
+| `d` | `t` | Không bật hơi |
+| `t` | `th` | Bật hơi mạnh |
 | `n` | `n` | Như "n" tiếng Việt |
 | `l` | `l` | Như "l" tiếng Việt |
-| `g` | `c` (`k` trước `e/ê/i`) | Không bật hơi (như "c/k" tiếng Việt) |
-| `k` | `kh` | Bật hơi mạnh (như "kh" tiếng Việt) |
+| `g` | `c` | Không bật hơi |
+| `k` | `kh` | Bật hơi mạnh |
 | `h` | `h` | Như "h" tiếng Việt |
-| `j` | `ch` | **Âm khó (`j/q/x`)**: mặt lưỡi phẳng, không bật hơi |
-| `q` | `ch'` | **Âm khó (`j/q/x`)**: như `j` nhưng **bật hơi mạnh** |
-| `x` | `x` | **Âm khó (`j/q/x`)**: mặt lưỡi phẳng, êm |
-| `zh` | `tr` | **Âm khó (`zh/ch/sh`)**: uốn lưỡi nhẹ (giọng Đài thường nhẹ), không bật hơi |
-| `ch` | `tr'` | **Âm khó (`zh/ch/sh`)**: uốn lưỡi nhẹ + **bật hơi mạnh** |
-| `sh` | `s` | **Âm khó (`zh/ch/sh`)**: uốn lưỡi nhẹ (gần "s" nặng) |
-| `r` | `r` | **Âm khó (`r`)**: đọc nhẹ, không rung lưỡi mạnh |
-| `z` | `ts` | **Âm khó (`z/c`)**: đầu lưỡi chạm răng, không bật hơi (phân biệt với `j→ch`) |
-| `c` | `ts'` | **Âm khó (`z/c`)**: đầu lưỡi chạm răng + **bật hơi mạnh** |
+| `j` | `ch` | Mặt lưỡi phẳng, không bật hơi |
+| `q` | `ch'` | Mặt lưỡi phẳng + **bật hơi mạnh** |
+| `x` | `x` | Mặt lưỡi phẳng, êm |
+| `zh` | `tr` | Uốn lưỡi nhẹ, không bật hơi |
+| `ch` | `tr'` | Uốn lưỡi nhẹ + **bật hơi mạnh** |
+| `sh` | `sh` | Uốn lưỡi nhẹ (phân biệt với `s` phẳng lưỡi) |
+| `r` | `r` | Nhẹ, không rung lưỡi mạnh |
+| `z` | `ts` | Đầu lưỡi chạm răng, không bật hơi |
+| `c` | `ts'` | Đầu lưỡi chạm răng + **bật hơi mạnh** |
 | `s` | `s` | Đầu lưỡi chạm răng, nhẹ |
-| `y`, `w` | *(âm đầu rỗng)* | Chuyển sang vần tương ứng (`yī→i`, `wǒ→ủa`, `yuàn→uyền`) |
+| `y`, `w` | *(rỗng)* | Chuyển thẳng sang vần tương ứng (`yī→i`, `wǒ→ủa`, `yuàn→uyền`) |
 
-### 4. Bảng ánh xạ vần (Finals)
+### 3. Bảng ánh xạ vần (đơn ánh hoàn toàn trên 415 âm tiết cơ bản)
 
 | Nhóm | Pinyin | `viRead` | Ví dụ |
 |---|---|---|---|
 | Vần đơn | `a` | `a` | `mā` → `ma`, `bà` → `pà` |
-| | `o` (sau `b/p/m/f`) / khác | `ua` / `ô` | `bō` → `pua`, `wǒ` → `ủa` |
+| | `o` (sau `b/p/m/f`) / khác | `ua` / `ô` | `bō` → `pua`, `pó` → `p'úa`, `ō` → `ô` |
 | | `e` | `ơ` | `chē` → `tr'ơ`, `hē` → `hơ`, `zhè` → `trờ` |
-| | `i` (sau `zh/ch/sh/r/z/c/s`) | `ư` | `shǐ` → `sử`, `shì` → `sừ`, `sì` → `sừ` |
+| | `er` | `ơr` | `èr` → `ờr`, `ér` → `ớr` (khác `e→ơ`) |
+| | `i` (sau `zh/ch/sh/r/z/c/s`) | `ư` | `shǐ` → `shử`, `shì` → `shừ`, `sì` → `sừ` |
 | | `i` (các âm đầu khác) | `i` | `nǐ` → `nỉ`, `jì` → `chì`, `yī` → `i` |
 | | `u` (không phải sau `j/q/x/y`) | `u` | `bù` → `pù`, `zhù` → `trù`, `wǔ` → `ủ` |
 | | `ü` (và `u` sau `j/q/x/y`) | `uy` | `qù` → `ch'uỳ`, `nǚ` → `nuỷ`, `yǔ` → `uỷ` |
-| | `er` | `ơ` *(kèm warn)* | `èr` → `ờ` |
 | Nhóm `a/e/o` | `ai` | `ai` | `kāi` → `khai`, `zài` → `tsài` |
 | | `ei` | `ây` | `bēi` → `pây`, `méi` → `mấy`, `gěi` → `cẩy` |
 | | `ao` | `ao` | `hǎo` → `hảo`, `jiào` → `chiào` |
-| | `ou` | `âu` | `zǒu` → `tsẩu`, `tóu` → `thấu`, `dōu` → `tâu` |
+| | `ou` | `âu` | `zǒu` → `tsẩu`, `tóu` → `thấu` |
 | | `an` | `an` | `kàn` → `khàn`, `sān` → `san` |
 | | `en` | `ân` | `hěn` → `hẩn`, `wèn` → `uần`, `rén` → `rấn` |
 | | `ang` | `ang` | `bāng` → `pang`, `fáng` → `pháng` |
 | | `eng` | `âng` | `lěng` → `lẩng`, `chéng` → `tr'ấng` |
 | | `ong` | `ung` | `tòng` → `thùng`, `cóng` → `ts'úng`, `dǒng` → `tủng` |
 | Nhóm `i` | `ia` | `ia` | `jiā` → `chia`, `xià` → `xià` |
-| | `ie` | `iê` | `xiè` → `xiề`, `jiě` → `chiể`, `bié` → `piế` |
-| | `iao` | `iao` | `piào` → `phiào`, `yào` → `iào` |
-| | `iu` (`iou`) | `iêu` (`yǒu`→`iẩu`) | `jiù` → `chiều`, `liù` → `liều`, `yǒu` → `iẩu` |
-| | `ian` | `iên` | `tiān` → `thiên`, `diǎn` → `tiển`, `qián` → `ch'iến` |
+| | `ie` | `iê` | `xiè` → `xiề`, `jiě` → `chiể` |
+| | `iao` | `iao` | `piào` → `p'iào`, `yāo` → `iao` |
+| | `iu` / `you` | `iêu` / `iâu` | `jiù` → `chiều`, `yǒu` → `iẩu` |
+| | `ian` | `iên` | `tiān` → `thiên`, `pián` → `p'iến`, `qián` → `ch'iến` |
 | | `in` | `in` | `jīn` → `chin`, `xīn` → `xin` |
 | | `iang` | `iang` | `xiǎng` → `xiảng`, `liǎng` → `liảng` |
-| | `ing` | `inh` | `qǐng` → `ch'ỉnh`, `tīng` → `thinh`, `bìng` → `pình` |
+| | `ing` | `inh` | `qǐng` → `ch'ỉnh`, `tīng` → `thinh` |
 | | `iong` | `iung` | `xióng` → `xiúng`, `yòng` → `iùng` |
-| Nhóm `u` | `ua` / `uo` | `ua` | `zuó` → `tsúa`, `duō` → `tua`, `shuō` → `sua` |
+| Nhóm `u` | `ua` | `oa` | `guà` → `coà`, `huā` → `hoa`, `shuā` → `shoa` (khác `uo→ua`) |
+| | `uo` | `ua` | `zuó` → `tsúa`, `duō` → `tua`, `shuō` → `shua`, `wǒ` → `ủa` |
 | | `uai` | `oai` | `kuài` → `khoài`, `huài` → `hoài` |
-| | `ui` (`uei`) | `uây` | `duì` → `tuầy`, `shuǐ` → `suẩy`, `huì` → `huầy` |
+| | `ui` (`uei`) | `uây` | `duì` → `tuầy`, `shuǐ` → `shuẩy`, `huì` → `huầy` |
 | | `uan` | `oan` | `guān` → `coan`, `huàn` → `hoàn`, `wǎn` → `oản` |
 | | `un` (`uen`) | `uân` | `zhǔn` → `truẩn`, `lún` → `luấn`, `chūn` → `tr'uân` |
 | | `uang` | `oang` | `huáng` → `hoáng`, `chuáng` → `tr'oáng` |
+| | `ueng` | `uâng` | `wēng` → `uâng` |
 | Nhóm `ü` | `üe` | `uyê` | `yuè` → `uyề`, `xué` → `xuyế`, `jué` → `chuyế` |
 | | `üan` | `uyên` | `yuàn` → `uyền`, `quán` → `ch'uyến`, `yuǎn` → `uyển` |
-| | `ün` | `uyn` | `yùn` → `uỳn`, `qún` → `ch'uýn` |
-
-### 5. Danh sách cảnh báo tự động (`viReadWarn`)
-1. `zh/ch/sh (uốn lưỡi nhẹ)`
-2. `r (đọc nhẹ, không rung lưỡi)`
-3. `j/q/x (mặt lưỡi phẳng, q bật hơi)`
-4. `z/c (đầu lưỡi chạm răng, c bật hơi)`
-5. `ü (tròn môi như 'uy')`
-6. `er (cuốn lưỡi cuối âm)`
-7. `biến điệu thanh 3 (hai thanh 3 liền nhau: chữ trước đọc gần thanh 2)`
+| | `ün` | `uyn` | `yùn` → `uỳn`, `xùn` → `xuỳn` |

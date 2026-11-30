@@ -17,6 +17,8 @@ def test_phase_a_dataset_schema_and_lint() -> None:
     raw = json.loads(path.read_text(encoding="utf-8"))
     dataset = PhraseDataset.model_validate(raw)
 
+    assert "aspiration" in dataset.meta.legend
+    assert "'" in dataset.meta.legend["aspiration"]
     assert len(dataset.phrases) > 0
     seen_ids: set[str] = set()
     for p in dataset.phrases:

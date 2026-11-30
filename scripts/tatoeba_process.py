@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts.pinyin_gen import generate_pinyin
+from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
 from scripts.schema import Phrase, PhraseDataset, PhraseDatasetMeta, SourceInfo
 from scripts.taiwan_lint import lint_phrase_records, normalize_to_taiwan
 from scripts.taxonomy import CATEGORY_BY_SLUG, SUB_BY_PAIR, TAXONOMY
@@ -376,6 +376,7 @@ def process_tatoeba(seed: int = 42) -> dict:
             review_note = f"[low_value] {review_note}"
 
         py = generate_pinyin(zh_tw)
+        py_spoken, _ = generate_spoken_pinyin(zh_tw)
         tags = _extract_tags(vi_txt, zh_tw, cat_slug, sub_slug)
 
         lic = (
@@ -392,6 +393,7 @@ def process_tatoeba(seed: int = 42) -> dict:
             vi=vi_txt,
             zh=zh_tw,
             pinyin=py,
+            pinyinSpoken=py_spoken,
             viRead="",
             viReadWarn=[],
             replies=[],

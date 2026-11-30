@@ -98,6 +98,18 @@ Ngày kiểm tra lần đầu: **2026-11-30**
   - `https://english.nhi.gov.tw/` → **DNS không phân giải được (`Could not resolve host`)**
 - **Ghi chú**: `https://data.gov.tw/` truy cập bình thường (HTTP 200, đã xác minh `OGDL-Taiwan-1.0`). Riêng các trang trực tiếp của `nhi.gov.tw` được đánh dấu **cần người xác minh**; KHÔNG sử dụng nguồn trung gian không chính thức.
 
+### 5.5 Từ điển Quốc ngữ Bộ Giáo dục Đài Loan (`language.moe.gov.tw`, `dict.concised.moe.edu.tw`)
+- **Trạng thái**: ĐÃ XÁC MINH — **CHỈ TRA CỨU NỘI BỘ, KHÔNG NHÚNG/BIÊN TẬP LẠI (CC BY-ND)**
+- **URL chính thức đã đọc**:
+  - `https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html` (HTTP 200)
+  - `https://dict.concised.moe.edu.tw/` (HTTP 200)
+  - `https://raw.githubusercontent.com/g0v/moedict-data/master/README.md` (HTTP 200)
+- **Giấy phép**: **創用CC-姓名標示-禁止改作 3.0 臺灣授權條款 (CC BY-ND 3.0 TW)**
+- **Trích đoạn điều khoản (từ trang chính thức `language.moe.gov.tw`)**:
+  > *"相關資料採「創用CC-姓名標示-禁止改作 3.0 臺灣授權條款」釋出。本授權條款允許使用者重製、散布、傳輸著作（包括商業性利用），但不得修改該著作，使用時必須遵照「使用說明」之內容要求。"*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Quy định dự án**: Do điều khoản **禁止改作 (NoDerivatives)** và khác biệt giữa âm đọc văn viết cổ điển trong từ điển (`頭髮 tóu fǎ`) với khẩu ngữ Đài Loan thực tế (`tóu fà`, `這個 zhèi ge`), **KHÔNG nhúng dữ liệu từ điển MOE** và **KHÔNG tự quyết hàng loạt**; các từ có thanh nhẹ/âm đọc đặc thù Đài Loan được đánh dấu **"cần người Đài xác nhận"** trong `docs/pronunciation_rules.md` và file review.
+
 ---
 
 ## 6. Công cụ mã nguồn mở sử dụng trong pipeline
