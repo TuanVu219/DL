@@ -1,0 +1,9 @@
+{
+  "total_cmn_sentences": 89368,
+  "total_vie_sentences": 33327,
+  "cmn_cc0_count": 1,
+  "vie_cc0_count": 0,
+  "raw_vie_cmn_pairs": 798,
+  "unique_vie_ids_in_pairs": 779,
+  "unique_cmn_ids_in_pairs": 667
+}

@@ -1,0 +1,114 @@
+# Nguồn dữ liệu và kiểm tra giấy phép (Alo Đài)
+
+> Tài liệu này ghi nhận kết quả kiểm tra **trực tiếp từ trang chính thức** (không dựa vào trí nhớ). Nguồn nào không xác minh trực tiếp được giấy phép sẽ được đánh dấu **CHƯA SỬ DỤNG**.
+
+Ngày kiểm tra lần đầu: **2026-11-30**
+
+---
+
+## 1. Tatoeba (Văn bản câu và liên kết `vie–cmn`)
+- **Trạng thái**: ĐÃ XÁC MINH — ĐƯỢC PHÉP SỬ DỤNG (chỉ văn bản, **KHÔNG** dùng audio)
+- **URL chính thức đã đọc**:
+  - `https://tatoeba.org/en/terms_of_use` (HTTP 200)
+  - `https://tatoeba.org/en/downloads` (HTTP 200)
+- **Giấy phép**: **CC BY 2.0 FR** (mặc định cho câu văn bản); một phần câu được phát hành theo **CC0 1.0**.
+- **Trích đoạn điều khoản (từ trang chính thức)**:
+  > *"Creative Commons Attribution 2.0 France license (CC-BY 2.0 FR) for the use of textual sentences. The BY mention implies a single restriction on the use, reuse, modification and distribution of the sentence: a condition of attribution. That is, using, reusing, modifying and distributing the sentence is only allowed if the name of the author is cited."* (`tatoeba.org/en/terms_of_use`)
+  > *"These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0."* (`tatoeba.org/en/downloads`)
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công**: Lưu đầy đủ `sentence_id` (tiếng Việt và tiếng Trung), tên tác giả (`username`), giấy phép từng câu (`CC BY 2.0 FR` hoặc `CC0 1.0`), và đường dẫn `https://tatoeba.org/en/sentences/show/<id>` trong `ATTRIBUTION.md` tự sinh và trường `source` của từng câu. Tuyệt đối bỏ qua file audio.
+
+---
+
+## 2. CC-CEDICT (MDBG)
+- **Trạng thái**: ĐÃ XÁC MINH — CHỈ DÙNG TRA CỨU / CÓ LƯU Ý SHARE-ALIKE
+- **URL chính thức đã đọc**:
+  - `https://www.mdbg.net/chinese/dictionary?page=cc-cedict` (HTTP 200)
+- **Giấy phép**: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
+- **Trích đoạn điều khoản (từ trang chính thức)**:
+  > *"This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License. It more or less means that you are allowed to use this data for both non-commercial and commercial purposes provided that you: mention where you got the data from (attribution) and that in case you improve / add to the data you will share these changes under the same license (share alike)."*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công & lưu ý**: Ghi công MDBG / CC-CEDICT contributors cùng liên kết CC BY-SA 4.0. Lưu ý điều khoản **ShareAlike**: chỉ dùng để đối chiếu đọc chữ/đa âm; nếu nhúng trực tiếp dữ liệu phái sinh từ CC-CEDICT thì phần dữ liệu đó phải tuân thủ CC BY-SA 4.0. Hiện chưa tải/nhúng trong Giai đoạn A.
+
+---
+
+## 3. Mozilla Common Voice (`zh-TW`, chỉ phần văn bản câu)
+- **Trạng thái**: ĐÃ XÁC MINH (từ kho mã nguồn chính thức trên GitHub) — CHƯA SỬ DỤNG TRONG GIAI ĐOẠN A
+- **URL chính thức đã đọc**:
+  - `https://commonvoice.mozilla.org/en/terms` (HTTP 200, trang SPA)
+  - `https://raw.githubusercontent.com/common-voice/common-voice/main/README.md` (HTTP 200)
+- **Giấy phép**: **CC0 1.0 Public Domain** (cho văn bản câu trong `/server/data` và bộ dữ liệu đóng góp; riêng mã nguồn web app dùng MPL 2.0).
+- **Trích đoạn điều khoản (từ kho chính thức `common-voice/common-voice`)**:
+  > *"The majority of our sentence text in `/server/data` comes directly from user submissions in our Sentence Collector or they are scraped from Wikipedia using our extractor tool, and are released under a CC0 public domain Creative Commons license."*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công**: Ghi nhận nguồn Mozilla Common Voice (`zh-TW`, CC0 1.0) nếu dùng văn bản câu ở giai đoạn sau. Lưu ý kiểm tra riêng từng file câu trong `zh-TW` (không dùng các tệp ngoại lệ như Europarl).
+
+---
+
+## 4. Wikivoyage — Chinese Phrasebook
+- **Trạng thái**: ĐÃ XÁC MINH — LƯU Ý SHARE-ALIKE (chưa dùng trong Giai đoạn A)
+- **URL chính thức đã đọc**:
+  - `https://en.wikivoyage.org/wiki/Chinese_phrasebook` (HTTP 200)
+  - `https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft` (HTTP 200)
+- **Giấy phép**: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (một phần lịch sử có thể mang CC BY-SA 3.0).
+- **Trích đoạn điều khoản (từ trang chính thức)**:
+  > *"All written contributions to this project are automatically licensed under the CC BY-SA 4.0 License... Consequently, all redistributed and derivative works of Wikivoyage text must also be licensed as CC-by-SA 4.0."*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công & lưu ý**: Chỉ tham khảo cấu trúc chủ đề; nếu trích/chuyển thể câu văn bản thì bắt buộc ghi công tác giả Wikivoyage (liên kết trang và lịch sử sửa đổi) và tuân thủ CC BY-SA 4.0.
+
+---
+
+## 5. Nguồn chính thức Chính phủ Đài Loan (chỉ lấy SỰ KIỆN cho Giai đoạn E)
+
+### 5.1 Nền tảng dữ liệu mở Đài Loan (`data.gov.tw`)
+- **Trạng thái**: ĐÃ XÁC MINH
+- **URL chính thức đã đọc**: `https://data.gov.tw/license` (HTTP 200)
+- **Giấy phép**: **政府資料開放授權條款－第1版 (Open Government Data License, version 1.0 / OGDL-Taiwan-1.0)** — tương thích **CC BY 4.0**.
+- **Trích đoạn điều khoản**:
+  > *"(一)各機關所提供之開放資料，授權使用者不限目的、時間及地域、非專屬、不可撤回、免授權金進行利用... (二)使用者利用依本條款提供之開放資料，及後續之衍生物，應以符合附件所示「顯名聲明」要求之方式，明確標示原資料提供機關之相關聲明。"*
+  > *"4.2. The License is compatible with the Creative Commons Attribution License 4.0 International."*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công**: Ghi rõ tên cơ quan cung cấp dữ liệu, URL trang nguồn, ngày kiểm tra và tuyên bố OGDL-Taiwan-1.0.
+
+### 5.2 Bộ Lao động Đài Loan (`mol.gov.tw` và `english.mol.gov.tw`)
+- **Trạng thái**: ĐÃ XÁC MINH
+- **URL chính thức đã đọc**:
+  - `https://www.mol.gov.tw/2578/2584/3276/post` (HTTP 200)
+  - `https://english.mol.gov.tw/21139/21145/57100/post` (HTTP 200)
+- **Giấy phép**: **Open Government Data License, version 1.0 (OGDL-Taiwan-1.0)** (trừ logo cơ quan, nhãn hiệu, hoặc tác phẩm có ghi chú riêng cần xin phép).
+- **Trích đoạn điều khoản**:
+  > *"all of data and materials on the Ministry of Labor website, which are deemed as protected under copyrights and published publicly, are provided under 'Open Government Data License, version 1.0' in a free of charge, non-exclusive, and sublicensable method for the public... However, the attribution shall be provided in the further application."*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công**: Ghi rõ nguồn Bộ Lao động Đài Loan (勞動部 / Ministry of Labor, Taiwan), URL chính xác của sự kiện và ngày kiểm tra.
+
+### 5.3 Sở Di trú Đài Loan (`immigration.gov.tw`)
+- **Trạng thái**: ĐÃ XÁC MINH
+- **URL chính thức đã đọc**: `https://www.immigration.gov.tw/6614/6673/15856/` (HTTP 200)
+- **Giấy phép**: **政府資料開放授權條款－第1版 (OGDL-Taiwan-1.0)**.
+- **Trích đoạn điều khoản**:
+  > *"內政部移民署網站上刊載之所有資料與素材，其得受著作權保護之範圍，採政府資料開放授權條款-第1版發布，以無償、非專屬、得由使用者再授權之方式提供公眾使用... 然使用時應註明出處。"*
+- **Ngày kiểm tra**: `2026-11-30`
+- **Cách ghi công**: Ghi rõ nguồn Sở Di trú Bộ Nội vụ Đài Loan (內政部移民署 / National Immigration Agency), URL và ngày kiểm tra.
+
+### 5.4 Cơ quan Bảo hiểm Y tế Quốc gia Đài Loan (`nhi.gov.tw`)
+- **Trạng thái**: **CHƯA XÁC MINH TRỰC TIẾP — KHÔNG SỬ DỤNG**
+- **URL đã thử đọc**: `https://www.nhi.gov.tw/` (trả về **HTTP 403 Forbidden** khi truy cập trực tiếp bằng công cụ mạng ngày `2026-11-30`).
+- **Lý do chưa sử dụng**: Không đọc trực tiếp được trang tuyên bố mở dữ liệu từ máy chủ chính thức do máy chủ chặn yêu cầu HTTP 403. Theo nguyên tắc dự án, tạm **KHÔNG** sử dụng dữ liệu từ `nhi.gov.tw` cho đến khi xác minh trực tiếp được điều khoản (hoặc trích xuất qua bộ dữ liệu mở tương ứng trên `data.gov.tw` vốn đã xác minh OGDL-Taiwan-1.0).
+
+---
+
+## 6. Công cụ mã nguồn mở sử dụng trong pipeline
+
+### 6.1 OpenCC (`opencc-python-reimplemented`, cấu hình `s2twp`)
+- **Trạng thái**: ĐÃ XÁC MINH
+- **URL chính thức đã đọc**: `https://raw.githubusercontent.com/BYVoid/OpenCC/master/LICENSE` (HTTP 200)
+- **Giấy phép**: **Apache License 2.0**
+- **Trích đoạn điều khoản**: *"Apache License, Version 2.0, January 2004"*
+- **Ngày kiểm tra**: `2026-11-30`
+
+### 6.2 pypinyin
+- **Trạng thái**: ĐÃ XÁC MINH
+- **URL chính thức đã đọc**: `https://raw.githubusercontent.com/mozillazg/python-pinyin/master/LICENSE.txt` (HTTP 200)
+- **Giấy phép**: **MIT License**
+- **Trích đoạn điều khoản**: *"The MIT License (MIT) — Permission is hereby granted, free of charge, to any person obtaining a copy of this software..."*
+- **Ngày kiểm tra**: `2026-11-30`

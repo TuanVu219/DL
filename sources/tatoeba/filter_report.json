@@ -1,0 +1,327 @@
+{
+  "seed": 42,
+  "total_raw_pairs": 798,
+  "total_kept": 60,
+  "total_rejected": 738,
+  "lint_violations": 0,
+  "rejection_reasons": {
+    "off_topic_not_everyday_taiwan": 400,
+    "third_person_or_non_standalone": 176,
+    "textbook_proper_noun": 40,
+    "too_long_zh": 38,
+    "too_short_zh": 26,
+    "duplicate_pair": 23,
+    "sensitive_idiom_or_unsuitable": 15,
+    "multi_turn_or_quoted_dialogue": 10,
+    "mixed_latin_in_zh": 9,
+    "too_long_vi": 1
+  },
+  "category_distribution": [
+    {
+      "index": 1,
+      "slug": "khan-cap",
+      "name_vi": "Khẩn cấp",
+      "target": 130,
+      "tatoeba_kept": 2
+    },
+    {
+      "index": 2,
+      "slug": "kham-benh",
+      "name_vi": "Đi khám bệnh",
+      "target": 190,
+      "tatoeba_kept": 5
+    },
+    {
+      "index": 3,
+      "slug": "nha-o",
+      "name_vi": "Nhà ở",
+      "target": 110,
+      "tatoeba_kept": 5
+    },
+    {
+      "index": 4,
+      "slug": "cong-viec",
+      "name_vi": "Công việc",
+      "target": 150,
+      "tatoeba_kept": 5
+    },
+    {
+      "index": 5,
+      "slug": "giao-thong",
+      "name_vi": "Giao thông",
+      "target": 110,
+      "tatoeba_kept": 7
+    },
+    {
+      "index": 6,
+      "slug": "an-uong",
+      "name_vi": "Ăn uống",
+      "target": 120,
+      "tatoeba_kept": 3
+    },
+    {
+      "index": 7,
+      "slug": "mua-sam",
+      "name_vi": "Mua sắm",
+      "target": 120,
+      "tatoeba_kept": 5
+    },
+    {
+      "index": 8,
+      "slug": "giay-to-ngan-hang",
+      "name_vi": "Ngân hàng, bưu điện, giấy tờ",
+      "target": 130,
+      "tatoeba_kept": 0
+    },
+    {
+      "index": 9,
+      "slug": "truong-hoc",
+      "name_vi": "Trường học và con cái",
+      "target": 70,
+      "tatoeba_kept": 2
+    },
+    {
+      "index": 10,
+      "slug": "xa-giao",
+      "name_vi": "Làm quen và xã giao",
+      "target": 130,
+      "tatoeba_kept": 21
+    },
+    {
+      "index": 11,
+      "slug": "lam-dep",
+      "name_vi": "Làm đẹp",
+      "target": 50,
+      "tatoeba_kept": 1
+    },
+    {
+      "index": 12,
+      "slug": "du-lich",
+      "name_vi": "Du lịch và đi chơi",
+      "target": 80,
+      "tatoeba_kept": 4
+    }
+  ],
+  "sample_20": [
+    {
+      "id": "emg-001-001",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Gọi xe cứu thương đi.",
+      "zh": "叫救護車。",
+      "pinyin": "Jiào jiù hù chē.",
+      "source_ref": "tatoeba:vie=9808227,cmn=333843",
+      "source_author": "vie:dotheduyet1999; cmn:fucongcong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "med-001-001",
+      "category": "kham-benh",
+      "sub": "dang-ky-kham-bhyt",
+      "vi": "Gần đây có bệnh viện không?",
+      "zh": "這附近有醫院嗎？",
+      "pinyin": "Zhè fù jìn yǒu yī yuàn ma?",
+      "source_ref": "tatoeba:vie=13841695,cmn=861132",
+      "source_author": "vie:vexvine; cmn:Martha",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "hou-001-003",
+      "category": "nha-o",
+      "sub": "tim-nha-xem-nha",
+      "vi": "Căn phòng này của bạn rất đẹp!",
+      "zh": "你這房子真不錯！",
+      "pinyin": "Nǐ zhè fáng zi zhēn bú cuò!",
+      "source_ref": "tatoeba:vie=3537788,cmn=3537658",
+      "source_author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "wrk-001-002",
+      "category": "cong-viec",
+      "sub": "nhan-viec-phong-van",
+      "vi": "Tôi đã bị sa thải hồi hôm qua.",
+      "zh": "我昨天被解僱了。",
+      "pinyin": "Wǒ zuó tiān bèi jiě gù le.",
+      "source_ref": "tatoeba:vie=3340026,cmn=777587",
+      "source_author": "vie:trieuho; cmn:DaoSeng",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "trn-003-001",
+      "category": "giao-thong",
+      "sub": "youbike-xe-may",
+      "vi": "Tôi mua được một cái mô-tô mới.",
+      "zh": "我買到了一輛新機車。",
+      "pinyin": "Wǒ mǎi dào le yī liàng xīn jī chē.",
+      "source_ref": "tatoeba:vie=3537849,cmn=3537848",
+      "source_author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "fod-001-001",
+      "category": "an-uong",
+      "sub": "goi-mon-menu",
+      "vi": "Làm ơn cho tôi một cốc nước.",
+      "zh": "請你給我一杯水。",
+      "pinyin": "Qǐng nǐ gěi wǒ yī bēi shuǐ.",
+      "source_ref": "tatoeba:vie=510433,cmn=334646",
+      "source_author": "vie:autuno; cmn:fucongcong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "shp-001-001",
+      "category": "mua-sam",
+      "sub": "sieu-thi-hoi-gia",
+      "vi": "Không rẻ 1 tí nào, đắt khủng khiếp.",
+      "zh": "一點也不便宜，貴得不得了。",
+      "pinyin": "Yì diǎn yě bù pián yí, guì de bù dé liǎo.",
+      "source_ref": "tatoeba:vie=1508090,cmn=420262",
+      "source_author": "vie:nevergetup; cmn:sysko",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "edu-005-001",
+      "category": "truong-hoc",
+      "sub": "du-hoc-sinh",
+      "vi": "Tôi chúc bạn thi cử thuận lợi.",
+      "zh": "我祝你考試順利。",
+      "pinyin": "Wǒ zhù nǐ kǎo shì shùn lì.",
+      "source_ref": "tatoeba:vie=13841722,cmn=769640",
+      "source_author": "vie:vexvine; cmn:Martha",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "soc-005-001",
+      "category": "xa-giao",
+      "sub": "van-hoa-dai-le-tet",
+      "vi": "Chúc mừng giáng sinh!",
+      "zh": "聖誕節快樂！",
+      "pinyin": "Shèng dàn jié kuài lè!",
+      "source_ref": "tatoeba:vie=5821,cmn=73",
+      "source_author": "vie:khoaharp; cmn:nickyeow",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "bty-001-001",
+      "category": "lam-dep",
+      "sub": "tiem-toc",
+      "vi": "Tôi chưa gội đầu.",
+      "zh": "我沒洗頭髮。",
+      "pinyin": "Wǒ méi xǐ tóu fǎ.",
+      "source_ref": "tatoeba:vie=9809952,cmn=1066752",
+      "source_author": "vie:dotheduyet1999; cmn:sysko",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "trv-005-001",
+      "category": "du-lich",
+      "sub": "thoi-tiet-suoi-nuoc-nong-nui",
+      "vi": "Hôm nay cực nóng.",
+      "zh": "今天很熱。",
+      "pinyin": "Jīn tiān hěn rè.",
+      "source_ref": "tatoeba:vie=3344511,cmn=343752",
+      "source_author": "vie:ngbaanh; cmn:fucongcong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "med-001-002",
+      "category": "kham-benh",
+      "sub": "dang-ky-kham-bhyt",
+      "vi": "Tôi phải đi bệnh viện.",
+      "zh": "我得去醫院。",
+      "pinyin": "Wǒ děi qù yī yuàn.",
+      "source_ref": "tatoeba:vie=13841671,cmn=5842654",
+      "source_author": "vie:vexvine; cmn:verdastelo9604",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "hou-001-001",
+      "category": "nha-o",
+      "sub": "tim-nha-xem-nha",
+      "vi": "Số phòng của tôi là số nào?",
+      "zh": "我的房間號是多少？",
+      "pinyin": "Wǒ de fáng jiān hào shì duō shǎo?",
+      "source_ref": "tatoeba:vie=593009,cmn=332881",
+      "source_author": "vie:autuno; cmn:fucongcong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "trn-002-001",
+      "category": "giao-thong",
+      "sub": "xe-buyt",
+      "vi": "Nhanh lên không bạn lỡ xe buýt.",
+      "zh": "趕快點，否則要錯過公車了。",
+      "pinyin": "Gǎn kuài diǎn, fǒu zé yào cuò guò gōng chē le.",
+      "source_ref": "tatoeba:vie=684853,cmn=1779299",
+      "source_author": "vie:Alta; cmn:mywuhuaguo",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "trn-004-001",
+      "category": "giao-thong",
+      "sub": "tau-tra-hsr",
+      "vi": "Tôi vừa kịp lúc bắt chuyến xe lửa cuối cùng.",
+      "zh": "我正好趕上了最後一班火車。",
+      "pinyin": "Wǒ zhèng hǎo gǎn shàng le zuì hòu yī bān huǒ chē.",
+      "source_ref": "tatoeba:vie=1509566,cmn=335240",
+      "source_author": "vie:trieuho; cmn:fucongcong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "soc-002-005",
+      "category": "xa-giao",
+      "sub": "cam-on-xin-loi-nho-giup",
+      "vi": "Không, cám ơn.",
+      "zh": "不用了，謝謝。",
+      "pinyin": "Bú yòng le, xiè xie.",
+      "source_ref": "tatoeba:vie=3710653,cmn=3710652",
+      "source_author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "soc-003-006",
+      "category": "xa-giao",
+      "sub": "cuu-nguy-giao-tiep",
+      "vi": "Tôi đã biết tiếng Anh rồi.",
+      "zh": "我已經會英語了。",
+      "pinyin": "Wǒ yǐ jīng huì yīng yǔ le.",
+      "source_ref": "tatoeba:vie=3526254,cmn=3526253",
+      "source_author": "vie:trieuho; cmn:trieuho",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "trv-005-004",
+      "category": "du-lich",
+      "sub": "thoi-tiet-suoi-nuoc-nong-nui",
+      "vi": "Tối nay trời sẽ trở lạnh.",
+      "zh": "今晚天氣會變冷。",
+      "pinyin": "Jīn wǎn tiān qì huì biàn lěng.",
+      "source_ref": "tatoeba:vie=13853119,cmn=8969845",
+      "source_author": "vie:vexvine; cmn:WilsonWong",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "soc-003-003",
+      "category": "xa-giao",
+      "sub": "cuu-nguy-giao-tiep",
+      "vi": "Tôi hết lời để nói.",
+      "zh": "我不知道應該說什麼才好。",
+      "pinyin": "Wǒ bù zhī dào yīng gāi shuō shén me cái hǎo.",
+      "source_ref": "tatoeba:vie=5671,cmn=11",
+      "source_author": "vie:evaZ; cmn:CynthiaGAN",
+      "license": "CC BY 2.0 FR"
+    },
+    {
+      "id": "wrk-008-001",
+      "category": "cong-viec",
+      "sub": "giao-tiep-quan-ly-dong-nghiep",
+      "vi": "Tối nay tôi muốn cùng sếp ăn cơm.",
+      "zh": "今晚我要和我的老闆吃飯。",
+      "pinyin": "Jīn wǎn wǒ yào hé wǒ de lǎo bǎn chī fàn.",
+      "source_ref": "tatoeba:vie=9010910,cmn=6005051",
+      "source_author": "vie:Kenbi93; cmn:xjjAstrus",
+      "license": "CC BY 2.0 FR"
+    }
+  ]
+}

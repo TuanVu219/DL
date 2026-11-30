@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+
+# Large raw downloaded archives (reproducible via pipeline)
+sources/tatoeba/raw/*.bz2
+sources/tatoeba/raw/*.tsv
+sources/tatoeba/raw/*.tar.bz2
+sources/cedict/raw/*
+sources/commonvoice/raw/*
+
+# Logs
+logs/*.log

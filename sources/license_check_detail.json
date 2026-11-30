@@ -1,0 +1,200 @@
+{
+  "tatoeba_terms": {
+    "status": 200,
+    "cc_lines": [
+      "Despite our efforts, Tatoeba will not always have the means to put in place technical measures to ensure the complete compliance of licenses. We encourage you to be vigilant and honest about this topic.",
+      "or if such reuse of such content is permitted under the license associated with it, and if such license is compatible with those we manage.",
+      "6.2. Creative Commons licenses applicable to sentences",
+      "Creative Commons",
+      "licenses",
+      "are part of the free distribution licenses, also known as open licenses. This means that licenses are granted by which the author grants some rights of use, reuse, dissemination, modification. This flexible vision of intellectual property rights corresponds to the values we place on openness of data and free circulation of contents.",
+      "Creative Commons Attribution 2.0",
+      "France license (CC-BY 2.0 FR) for the use of textual sentences. The BY mention implies a single restriction on the use, reuse, modification and distribution of the sentence: a condition of attribution. That is, using, reusing, modifying and distributing the sentence is only allowed if the name of the author is cited.",
+      "Creative Commons",
+      "licenses, involving other conditions. Exceptionally, audio sentences may be under other licenses than",
+      "Creative Commons",
+      "6.3. Apply a license to a sentence",
+      "When you submit a sentence that you own on our Website as an author, you assign a license to this sentence.",
+      "When submitting a sentence on your Website that you do not own, you must specify the license under which this sentence exists. This license must be compatible with those managed by our infrastructure.",
+      "Tatoeba allows licensing each text sentence, and applying the same license for all the audio contributions of the same contributor.",
+      "6.4. Edit the license of a sentence",
+      "If we want to make it possible to modify the license of a sentence, we must not overlook the fact that this sentence may already have been reused under the old license. The implications of this change will not necessarily be retroactive.",
+      "Creative Commons",
+      "license, but it is forbidden to remove them. This means that it is possible to modify such a license only to a more restrictive license.",
+      "It is authorized to use a sentence under CC0 license, to modify it, and to add it on our site, either by preserving this same CC0 license, or by choosing a license CC-BY which implies the condition that your author's name must now be quoted with this sentence."
+    ]
+  },
+  "tatoeba_downloads": {
+    "status": 200,
+    "license_lines": [
+      "Creative commons",
+      "These files are released under CC BY 2.0 FR.",
+      "A part of our sentences are also available under CC0 1.0.",
+      "Licenses covering audio",
+      "The license covering an audio file is chosen by the contributor, and is indicated on the page that lists the audio files that he or she has contributed.",
+      "Sentences (CC0)",
+      "{{sentencesCC0 | filename}}",
+      "Contains all the sentences available under CC0.",
+      "Links",
+      "links.tar.bz2",
+      "Contains the links between the sentences.",
+      "Contains the ids of the sentences, in all languages, for which audio is available. Other fields indicate who recorded the audio, its license and a URL to attribute the author. If the license field is empty, you may not reuse the audio outside the Tatoeba project.",
+      "License",
+      "Our data is released under various Creative Commons licenses."
+    ],
+    "download_links": [
+      {
+        "text": "Show random sentence",
+        "href": "/en/sentences/show/random"
+      },
+      {
+        "text": "Browse by language",
+        "href": "/en/sentences/index"
+      },
+      {
+        "text": "Browse by list",
+        "href": "/en/sentences_lists/index"
+      },
+      {
+        "text": "Advanced search",
+        "href": "/en/sentences/advanced_search"
+      },
+      {
+        "text": "sentence lists",
+        "href": "/en/sentences_lists/index"
+      },
+      {
+        "text": "sentences_base.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/sentences_base.tar.bz2"
+      },
+      {
+        "text": "links.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/links.tar.bz2"
+      },
+      {
+        "text": "tags.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/tags.tar.bz2"
+      },
+      {
+        "text": "user_lists.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/user_lists.tar.bz2"
+      },
+      {
+        "text": "sentence lists",
+        "href": "/en/sentences_lists/index"
+      },
+      {
+        "text": "sentences_in_lists.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/sentences_in_lists.tar.bz2"
+      },
+      {
+        "text": "jpn_indices.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2"
+      },
+      {
+        "text": "sentences_with_audio.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/sentences_with_audio.tar.bz2"
+      },
+      {
+        "text": "user_languages.tar.bz2",
+        "href": "https://downloads.tatoeba.org/exports/user_languages.tar.bz2"
+      },
+      {
+        "text": "users_sentences.csv",
+        "href": "https://downloads.tatoeba.org/exports/users_sentences.csv"
+      }
+    ]
+  },
+  "data_gov_tw": {
+    "status": 200,
+    "key_lines": [
+      "政府資料開放授權條款－第1版 ｜ 政府資料開放平臺",
+      "政府資料開放授權條款－第1版",
+      "政府資料開放授權條款－第1版",
+      "(三)開放資料：指資料提供機關擁有完整著作財產權，或經授權得再轉授權第三人利用之資料，並以公開、可修改，且無不必要技術限制之格式提供者，包括但不限於下列著作：",
+      "(一)各機關所提供之開放資料，授權使用者不限目的、時間及地域、非專屬、不可撤回、免授權金進行利用，利用之方式包括重製、散布、公開傳輸、公開播送、公開口述、公開上映、公開演出、編輯、改作，包括但不限於開發各種產品或服務型態之衍生物。",
+      "(二)使用者利用依本條款提供之開放資料，及後續之衍生物，應以符合附件所示「顯名聲明」要求之方式，明確標示原資料提供機關之相關聲明；未盡顯名標示義務者，視為自始未取得開放資料之授權。",
+      "(二)本條款與「創用CC授權 姓名標示 4.0 國際版本」相容，使用者依本條款利用開放資料，如後續以「創用CC授權 姓名標示 4.0 國際版本」規定之方式利用，視為符合本條款之規定。",
+      "附件：顯名聲明",
+      "此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。",
+      "政府資料開放授權條款：",
+      "4.2. The License is compatible with the Creative Commons Attribution License 4.0 International. This means that when the Open Data is provided under the License, User automatically satisfies the conditions of this License when he/she makes use of the Open Data in compliance with the Creative Commons Attribution License 4.0 International thereafter."
+    ]
+  },
+  "immigration_gov_tw": {
+    "status": 200,
+    "key_lines": [
+      "移民署中文網-政府網站資料開放宣告",
+      "政府網站資料開放宣告",
+      "政府網站資料開放宣告",
+      "為利各界廣為利用網站資料，內政部移民署網站上刊載之所有資料與素材，其得受著作權保護之範圍，採政府資料開放授權條款-第1版發布，以無償、非專屬、得由使用者再授權之方式提供公眾使用，使用者得不限時間及地域，重製、改作、編輯、公開傳輸或為其他方式之利用，開發各種產品或服務（簡稱加值衍生物），此一授權行為不會嗣後撤回，使用者亦無須取得本機關之書面或其他方式授權；然使用時應註明出處。",
+      "(一) 本宣告範圍僅及於著作權保護之範圍，不及於其他智慧財產權利（包括但不限於專利、商標、及機關標誌之提供）。",
+      "政府資料開放授權條款",
+      "政府網站資料開放宣告"
+    ]
+  },
+  "mol_gov_tw": {
+    "status": 200,
+    "open_links": [
+      {
+        "text": "政府網站資料開放宣告",
+        "href": "https://www.mol.gov.tw/2578/2584/3276/post"
+      }
+    ],
+    "declaration_url": "https://www.mol.gov.tw/2578/2584/3276/post",
+    "declaration_status": 200,
+    "declaration_lines": [
+      "授權方式及範圍",
+      "政府資料開放授權條款",
+      "-第1版發布，以無償、非專屬、得由使用者再授權之方式提供公眾使用，使用者得不限時間及地域，重製、改作、編輯、公開傳輸或為其他方式之利用，開發各種產品或服務（簡稱加值衍生物），此一授權行為不會嗣後撤回，使用者亦無須取得本機關之書面或其他方式授權；然使用時應註明出處。"
+    ]
+  },
+  "english_mol_gov_tw": {
+    "status": 200,
+    "open_links": [
+      {
+        "text": "Open Data Statement",
+        "href": "https://english.mol.gov.tw/21139/21145/57100/post"
+      }
+    ],
+    "declaration_url": "https://english.mol.gov.tw/21139/21145/57100/post",
+    "declaration_status": 200,
+    "declaration_lines": [
+      "License Grant and Scope",
+      "To facilitate the widely diverse utilization of the website data, all of data and materials on the Ministry of Labor (organization’s name) website, which are deemed as protected under copyrights and published publicly, are provided under ”Open Government Data License, version 1.0 (",
+      "-1.0)” in a free of charge, non-exclusive, and sublicensable method for the public. The users are granted a perpetual, worldwide, license to the data and materials for reproducing, adapting, compiling, publicly transmitting, or applying it on other methods, and as well as developing various products or services based on it (herein known as derivative works). This license is irrevocable, and the users do not have to require any additional written offer or other formality for it. However, the attribution shall be provided in the further application.",
+      "This statement is only applied for copyrights, it does not cover other intellectual property rights, including but not limited to the grant of patent, trademark and entity logo.",
+      "Part of the videos, photos, sheet music, project outcomes, special topics, or other works by named authors, respectively marked as additional approval required for the utilization by the entity, are not in the license scope of this statement. For the further use of those excluded works, the users shall require an additional permission from the entity."
+    ]
+  },
+  "nhi_gov_tw": {
+    "status": 403,
+    "open_links": []
+  },
+  "common_voice_github_legal": {
+    "status": 403,
+    "body_preview": "{\"message\":\"API rate limit exceeded for 104.28.249.53. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n"
+  },
+  "common_voice_terms_md": {
+    "status": 404,
+    "preview": "404: Not Found"
+  },
+  "common_voice_readme": {
+    "status": 200,
+    "cc_lines": [
+      "This is the web app for [Mozilla Common Voice](https://commonvoice.mozilla.org), a platform for collecting speech donations in order to create public domain datasets for training voice recognition-related tools.",
+      "| Dataset          | Quarterly | [Dataset metadata](https://github.com/common-voice/cv-dataset/) |",
+      "- [Discourse forum](https://discourse.mozilla-community.org/c/voice)",
+      "- [Matrix chat](https://chat.mozilla.org/#/room/#common-voice:mozilla.org)",
+      "- [License](./LICENSE)",
+      "- To add or correct the translation of the web interface, please use the [Mozilla localization platform Pontoon](https://pontoon.mozilla.org/projects/common-voice/). Please note, we do **not** accept any direct pull requests for changing localization content.",
+      "For more general guidance on building your own language community using Mozilla voice tools, please refer to the [Mozilla Voice Community Playbook](https://common-voice.github.io/community-playbook/).",
+      "For general discussion (feedback, ideas, random musings), head to our [Discourse Category](https://discourse.mozilla-community.org/c/voice).",
+      "For bug reports or specific feature, please use the [GitHub issue tracker](https://github.com/mozilla/common-voice/issues).",
+      "For live chat, [join us on Matrix](https://chat.mozilla.org/#/room/#common-voice:mozilla.org).",
+      "This repository is released under [MPL (Mozilla Public License) 2.0](LICENSE).",
+      "The majority of our sentence text in `/server/data` comes directly from user submissions in our [Sentence Collector](https://github.com/Common-Voice/sentence-collector/) or they are scraped from Wikipedia using our [extractor tool](https://github.com/Common-Voice/cv-sentence-extractor), and are released under a [CC0 public domain Creative Commons license](https://creativecommons.org/share-your-work/public-domain/cc0/).",
+      "Any files that follow the pattern `europarl-VERSION-LANG.txt` (such as [europarl-v7-de.txt](https://github.com/mozilla/common-voice/blob/main/server/data/de/europarl-v7-de.txt)) were extracted with our thanks from the [Europarl Corpus](http://www.statmt.org/europarl/), which features transcripts from proceedings in the European parliament."
+    ]
+  }
+}

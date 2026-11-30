@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Tatoeba Terms of Use",
+    "url": "https://tatoeba.org/en/terms_of_use",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://tatoeba.org/en/terms_of_use",
+    "relevant_links": [
+      {
+        "text": "Content under copyright",
+        "href": "https://tatoeba.org/en/terms_of_use#section-6-6"
+      },
+      {
+        "text": "Terms of use",
+        "href": "https://tatoeba.org/en/terms_of_use"
+      }
+    ],
+    "snippets": [
+      "Browse audio",
+      "Our content mainly includes sentences, but also comments, public messages, etc. This includes text, graphic, image, and audio format data. These works of the mind are part of a paternity system which is the subject of the section",
+      "Moreover, no professional intervention controls the audio recordings of reading sentences. Thus, we cannot guarantee their fidelity to the written word, nor the clarity of their enunciation. We also note that speakers of the same language can express themselves in different ways, which we do not seek to prioritize.",
+      "Despite our efforts, Tatoeba will not always have the means to put in place technical measures to ensure the complete compliance of licenses. We encourage you to be vigilant and honest about this topic.",
+      "or if such reuse of such content is permitted under the license associated with it, and if such license is compatible with those we manage.",
+      "6.2. Creative Commons licenses applicable to sentences",
+      "Creative Commons",
+      "licenses"
+    ]
+  },
+  {
+    "name": "Tatoeba Downloads",
+    "url": "https://tatoeba.org/en/downloads",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://tatoeba.org/en/downloads",
+    "relevant_links": [
+      {
+        "text": "Terms of use",
+        "href": "https://tatoeba.org/en/terms_of_use"
+      }
+    ],
+    "snippets": [
+      "Download sentences - Tatoeba",
+      "If you simply want sentences that you can use to learn a language, check out the",
+      "Many of the Japanese and English sentences are from the",
+      "Creative commons",
+      "These files are released under CC BY 2.0 FR.",
+      "A part of our sentences are also available under CC0 1.0.",
+      "Licenses covering audio",
+      "The license covering an audio file is chosen by the contributor, and is indicated on the page that lists the audio files that he or she has contributed."
+    ]
+  },
+  {
+    "name": "CC-CEDICT (MDBG)",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+    "relevant_links": [
+      {
+        "text": "Creative Commons Attribution-ShareAlike 4.0 International License",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "text": "CHDICT - Chinese-Hungarian open-source dictionary",
+        "href": "https://chdict.zydeo.net/en/"
+      }
+    ],
+    "snippets": [
+      "This work is licensed under a",
+      "Creative Commons Attribution-ShareAlike 4.0 International License",
+      "It more or less means that you are allowed to use this data for both non-commercial and commercial purposes provided that you: mention where you got the data from (attribution) and that in case you improve / add to the data you will share these changes under the same license (share alike)."
+    ]
+  },
+  {
+    "name": "Mozilla Common Voice Legal Terms",
+    "url": "https://commonvoice.mozilla.org/en/terms",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://commonvoice.mozilla.org/en/terms",
+    "relevant_links": [],
+    "snippets": [],
+    "head": [
+      "Common Voice"
+    ]
+  },
+  {
+    "name": "Mozilla Common Voice GitHub Legal Terms",
+    "url": "https://raw.githubusercontent.com/common-voice/common-voice/main/web/locales/common-voice/en/pages/terms.ftl",
+    "checked_at": "2026-11-30",
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Wikivoyage Chinese Phrasebook",
+    "url": "https://en.wikivoyage.org/wiki/Chinese_phrasebook",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://en.wikivoyage.org/wiki/Chinese_phrasebook",
+    "relevant_links": [
+      {
+        "text": "Creative Commons Attribution-ShareAlike 3.0 Licensed",
+        "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "text": "Creative Commons Attribution-ShareAlike License",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "text": "Terms of Use",
+        "href": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use"
+      }
+    ],
+    "snippets": [
+      "Creative Commons Attribution-ShareAlike 3.0 Licensed",
+      "Creative Commons Attribution-ShareAlike License"
+    ]
+  },
+  {
+    "name": "Wikivoyage Copyleft",
+    "url": "https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft",
+    "relevant_links": [
+      {
+        "text": "4.6 How should I ask for permission to use a copyrighted work on Wikivoyage?",
+        "href": "https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft#How_should_I_ask_for_permission_to_use_a_copyrighted_work_on_Wikivoyage?"
+      },
+      {
+        "text": "full text of the Attribution-ShareAlike 4.0 license",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+      },
+      {
+        "text": "Project:Image policy#Copyleft license",
+        "href": "https://en.wikivoyage.org/wiki/Wikivoyage:Image_policy#Copyleft_license"
+      },
+      {
+        "text": "Project:Mapmaking Expedition#Copyrights",
+        "href": "https://en.wikivoyage.org/wiki/Wikivoyage:Mapmaking_Expedition#Copyrights"
+      },
+      {
+        "text": "Creative Commons Attribution-ShareAlike 3.0 Licensed",
+        "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "text": "Creative Commons Attribution-ShareAlike License",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "text": "Terms of Use",
+        "href": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use"
+      }
+    ],
+    "snippets": [
+      "All written contributions to this project are automatically licensed under the CC BY-SA 4.0 License. All content added to Wikivoyage articles must be original work or from a source that has been explicitly licensed under CC BY-SA or a compatible licence.",
+      "Creative Commons Attribution-ShareAlike",
+      "to Wikivoyage are and must be licensed under Creative Commons Attribution-ShareAlike 4.0 (",
+      "CC-by-SA 4.0",
+      ") or a compatible license (e.g. CC-by-SA any or a dual license allowing distribution according to it) or it must be in the public domain. Consequently, all redistributed and derivative works of Wikivoyage text must also be licensed as CC-by-SA 4.0.",
+      "Attribution-ShareAlike 4.0",
+      "(often abbreviated as \"CC BY-SA 4.0\") by the great people at",
+      "Creative Commons"
+    ]
+  },
+  {
+    "name": "Taiwan Government Open Data License (data.gov.tw)",
+    "url": "https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://data.gov.tw/license",
+    "relevant_links": [
+      {
+        "text": "授權條款",
+        "href": "https://data.gov.tw/licenses"
+      },
+      {
+        "text": "https://data.gov.tw/license",
+        "href": "https://data.gov.tw/license"
+      },
+      {
+        "text": "https://data.gov.tw/license",
+        "href": "https://data.gov.tw/license"
+      },
+      {
+        "text": "授權條款",
+        "href": "https://data.gov.tw/licenses"
+      }
+    ],
+    "snippets": [
+      "政府資料開放授權條款－第1版 ｜ 政府資料開放平臺",
+      "授權條款",
+      "政府資料開放授權條款－第1版",
+      "(二)使用者：指依本條款規定取得開放資料，並對其利用之自然人、法人或團體，包括依本條款授權使用者再轉授權利用之人或團體。",
+      "(三)開放資料：指資料提供機關擁有完整著作財產權，或經授權得再轉授權第三人利用之資料，並以公開、可修改，且無不必要技術限制之格式提供者，包括但不限於下列著作：",
+      "(一)各機關所提供之開放資料，授權使用者不限目的、時間及地域、非專屬、不可撤回、免授權金進行利用，利用之方式包括重製、散布、公開傳輸、公開播送、公開口述、公開上映、公開演出、編輯、改作，包括但不限於開發各種產品或服務型態之衍生物。",
+      "(二)使用者得再轉授權他人為前項之利用。",
+      "(三)使用者依本條款規定利用開放資料，無須另行取得各資料提供機關之書面或其他方式授權。"
+    ]
+  },
+  {
+    "name": "Taiwan Ministry of Labor (mol.gov.tw)",
+    "url": "https://www.mol.gov.tw/",
+    "checked_at": "2026-11-30",
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+  },
+  {
+    "name": "Taiwan Ministry of Labor English (english.mol.gov.tw)",
+    "url": "https://english.mol.gov.tw/",
+    "checked_at": "2026-11-30",
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+  },
+  {
+    "name": "Taiwan National Immigration Agency (immigration.gov.tw)",
+    "url": "https://www.immigration.gov.tw/",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://www.immigration.gov.tw/",
+    "relevant_links": [
+      {
+        "text": "政府網站資料開放宣告",
+        "href": "https://www.immigration.gov.tw/6614/6673/15856/"
+      }
+    ],
+    "snippets": [
+      "政府網站資料開放宣告"
+    ]
+  },
+  {
+    "name": "Taiwan National Health Insurance Administration (nhi.gov.tw)",
+    "url": "https://www.nhi.gov.tw/",
+    "checked_at": "2026-11-30",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "OpenCC License (GitHub)",
+    "url": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/LICENSE",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/LICENSE",
+    "snippets": [
+      "Apache License",
+      "Version 2.0, January 2004"
+    ]
+  },
+  {
+    "name": "pypinyin License (GitHub)",
+    "url": "https://raw.githubusercontent.com/mozillazg/python-pinyin/master/LICENSE.txt",
+    "checked_at": "2026-11-30",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/mozillazg/python-pinyin/master/LICENSE.txt",
+    "snippets": [
+      "The MIT License (MIT)",
+      "Permission is hereby granted, free of charge, to any person obtaining a copy of"
+    ]
+  }
+]
