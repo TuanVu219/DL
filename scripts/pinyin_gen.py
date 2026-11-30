@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 from pypinyin import Style, load_phrases_dict, pinyin
 
-from scripts.number_reading import number_to_chinese_text
+from scripts.number_reading import number_to_chinese_text, read_phone_digits_detailed
 
 # --- Polyphone & documented neutral-tone dictionary ---
 TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
@@ -115,6 +115,7 @@ TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
     "筷子": [["kuài"], ["zi"]],
     "杯子": [["bēi"], ["zi"]],
     "鞋子": [["xié"], ["zi"]],
+    "耳朵": [["ěr"], ["duo"]],
     "一個": [["yí"], ["gè"]],
 }
 
@@ -144,6 +145,7 @@ TAIWAN_PRONUNCIATION_REVIEW_TERMS: dict[str, str] = {
     "認識": "rèn shi / rèn shì",
     "清楚": "qīng chu / qīng chǔ",
     "休息": "xiū xi / xiū xí",
+    "耳朵": "ěr duo / ěr duǒ",
 }
 
 _SLOT_RE = re.compile(r"(\{[a-z0-9_]+\})")
@@ -294,7 +296,7 @@ def _expand_numbers_in_segment(segment: str) -> list[tuple[str, str | list[str]]
         zh_equiv, phone_tone3 = number_to_chinese_text(num_tok, before_text=before_raw, after_text=after_raw)
         if phone_tone3 is not None:
             _flush_buf()
-            pieces.append(("phone", phone_tone3))
+            pieces.append(("phone", read_phone_digits_detailed(num_tok)))
         elif zh_equiv is not None:
             buf_text.append(zh_equiv)
         else:
@@ -321,8 +323,8 @@ def tokenize_to_standard_units(zh_text: str) -> list[TokenUnit]:
         for pkind, payload in _expand_numbers_in_segment(cleaned_part):
             if pkind == "phone":
                 assert isinstance(payload, list)
-                for syl in payload:
-                    units.append(TokenUnit(kind="phone_syllable", surface=syl, tone3=syl))
+                for surf, syl in payload:
+                    units.append(TokenUnit(kind="phone_syllable", surface=surf, tone3=syl))
                 continue
 
             assert isinstance(payload, str)
@@ -369,24 +371,26 @@ def tokenize_to_standard_units(zh_text: str) -> list[TokenUnit]:
 def apply_spoken_third_tone_sandhi(
     units: list[TokenUnit],
 ) -> tuple[list[TokenUnit], bool, list[str]]:
-    """Apply real spoken 3rd-tone sandhi to TokenUnits.
+    """Apply real spoken 3rd-tone sandhi to TokenUnits (including phone/number digits!).
 
     Rules:
-    - Exact 2 consecutive tone-3 syllables (within the same clause, non-phone):
-      first syllable shifts tone 3 -> tone 2.
-    - >=3 consecutive tone-3 syllables: DO NOT auto-decide; keep original tones and
-      record the chain string in `long_chains` for human reviewer confirmation.
+    - Exact 2 consecutive tone-3 syllables (within the same clause, across both regular
+      syllables and digit/phone syllables): first syllable shifts tone 3 -> tone 2.
+    - >=3 consecutive tone-3 syllables (including e.g. 1955 -> 九五五, 595 -> 五九五):
+      DO NOT auto-decide; keep original tones and record the chain in `long_chains`
+      for human reviewer confirmation.
     """
     out = [TokenUnit(u.kind, u.surface, u.tone3) for u in units]
     changed = False
     long_chains: list[str] = []
+    spoken_kinds = ("syllable", "phone_syllable")
 
     i = 0
     n = len(out)
     while i < n:
-        if out[i].kind == "syllable" and _extract_tone(out[i].tone3) == 3:
+        if out[i].kind in spoken_kinds and _extract_tone(out[i].tone3) == 3:
             j = i
-            while j < n and out[j].kind == "syllable" and _extract_tone(out[j].tone3) == 3:
+            while j < n and out[j].kind in spoken_kinds and _extract_tone(out[j].tone3) == 3:
                 j += 1
             run_len = j - i
             if run_len == 2:

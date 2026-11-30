@@ -5,6 +5,7 @@
     "category": "1. Khẩn cấp",
     "vi": "Xin giúp tôi gọi xe cứu thương 119!",
     "zh": "請幫我打119叫救護車！",
+    "zhAlternatives": [],
     "pinyin": "Qǐng bāng wǒ dǎ yāo yāo jiǔ jiào jiù hù chē!",
     "pinyinSpoken": "Qǐng bāng wó dǎ yāo yāo jiǔ jiào jiù hù chē!",
     "viRead": "ch'ỉnh pang úa tả iao iao chiểu chiào chiều hù tr'ơ",
@@ -13,7 +14,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "2",
@@ -21,6 +26,7 @@
     "category": "1. Khẩn cấp",
     "vi": "Xin hãy gọi người biết nói tiếng Việt giúp tôi.",
     "zh": "請幫我找會說越南語的人。",
+    "zhAlternatives": [],
     "pinyin": "Qǐng bāng wǒ zhǎo huì shuō yuè nán yǔ de rén.",
     "pinyinSpoken": "Qǐng bāng wó zhǎo huì shuō yuè nán yǔ de rén.",
     "viRead": "ch'ỉnh pang úa trảo huầy shua uyề nán uỷ tơ rấn",
@@ -31,7 +37,11 @@
       "r (đọc nhẹ, không rung lưỡi)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "3",
@@ -39,6 +49,7 @@
     "category": "1. Khẩn cấp",
     "vi": "Hộ chiếu và thẻ cư trú của tôi bị mất rồi.",
     "zh": "我的護照和居留證不見了。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ de hù zhào hé jū liú zhèng bú jiàn le.",
     "pinyinSpoken": null,
     "viRead": "ủa tơ hù trào hớ chuy liếu trầng pú chiền lơ",
@@ -47,7 +58,11 @@
       "j/q/x (mặt lưỡi phẳng, q bật hơi)",
       "ü (tròn môi như 'uy')"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "4",
@@ -55,14 +70,22 @@
     "category": "1. Khẩn cấp",
     "vi": "Tôi muốn gọi đường dây nóng 1955.",
     "zh": "我要打1955專線。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ yào dǎ yāo jiǔ wǔ wǔ zhuān xiàn.",
     "pinyinSpoken": null,
     "viRead": "ủa iào tả iao chiểu ủ ủ troan xiền",
     "viReadWarn": [
       "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-      "zh/ch/sh (uốn lưỡi nhẹ)"
+      "zh/ch/sh (uốn lưỡi nhẹ)",
+      "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [
+      "九五五"
+    ],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "5",
@@ -70,6 +93,7 @@
     "category": "2. Y tế",
     "vi": "Tôi bị đau {body_part} từ hôm qua.",
     "zh": "我從昨天開始{body_part}痛。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ cóng zuó tiān kāi shǐ {body_part} tòng.",
     "pinyinSpoken": null,
     "viRead": "ủa ts'úng tsúa thiên khai shử {body_part} thùng",
@@ -77,7 +101,235 @@
       "z/c (đầu lưỡi chạm răng, c bật hơi)",
       "zh/ch/sh (uốn lưỡi nhẹ)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 15,
+    "slotVariants": [
+      {
+        "slotValues": {
+          "body_part": "head"
+        },
+        "vi": "Tôi bị đau đầu từ hôm qua.",
+        "zh": "我從昨天開始頭痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ tóu tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử thấu thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "throat"
+        },
+        "vi": "Tôi bị đau họng từ hôm qua.",
+        "zh": "我從昨天開始喉嚨痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ hóu lóng tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử hấu lúng thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "chest"
+        },
+        "vi": "Tôi bị đau ngực từ hôm qua.",
+        "zh": "我從昨天開始胸口痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ xiōng kǒu tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử xiung khẩu thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "stomach"
+        },
+        "vi": "Tôi bị đau bụng từ hôm qua.",
+        "zh": "我從昨天開始肚子痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ dù zi tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử tù tsư thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "back"
+        },
+        "vi": "Tôi bị đau lưng từ hôm qua.",
+        "zh": "我從昨天開始背痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ bèi tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử pầy thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "waist"
+        },
+        "vi": "Tôi bị đau thắt lưng từ hôm qua.",
+        "zh": "我從昨天開始腰痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ yāo tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử iao thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "hand"
+        },
+        "vi": "Tôi bị đau tay từ hôm qua.",
+        "zh": "我從昨天開始手痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ shǒu tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí shǒu tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ shẩu thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "foot"
+        },
+        "vi": "Tôi bị đau chân từ hôm qua.",
+        "zh": "我從昨天開始腳痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ jiǎo tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí jiǎo tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ chiảo thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "mouth"
+        },
+        "vi": "Tôi bị đau miệng từ hôm qua.",
+        "zh": "我從昨天開始嘴痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ zuǐ tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí zuǐ tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ tsuẩy thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "eye"
+        },
+        "vi": "Tôi bị đau mắt từ hôm qua.",
+        "zh": "我從昨天開始眼睛痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ yǎn jīng tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí yǎn jīng tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ iển chinh thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "ear"
+        },
+        "vi": "Tôi bị đau tai từ hôm qua.",
+        "zh": "我從昨天開始耳朵痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ ěr duo tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí ěr duo tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ ởr tua thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "er (cuốn lưỡi cuối âm)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+          "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "tooth"
+        },
+        "vi": "Tôi bị đau răng từ hôm qua.",
+        "zh": "我從昨天開始牙齒痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ yá chǐ tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử iá tr'ử thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "skin"
+        },
+        "vi": "Tôi bị đau da từ hôm qua.",
+        "zh": "我從昨天開始皮膚痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ pí fū tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử p'í phu thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "p' (bật hơi mạnh, phân biệt p của b và ph của f)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "wrist"
+        },
+        "vi": "Tôi bị đau cổ tay từ hôm qua.",
+        "zh": "我從昨天開始手腕痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ shǒu wàn tòng.",
+        "pinyinSpoken": "Wǒ cóng zuó tiān kāi shí shǒu wàn tòng.",
+        "viRead": "ủa ts'úng tsúa thiên khai shứ shẩu oàn thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "slotValues": {
+          "body_part": "finger"
+        },
+        "vi": "Tôi bị đau ngón tay từ hôm qua.",
+        "zh": "我從昨天開始手指痛。",
+        "pinyin": "Wǒ cóng zuó tiān kāi shǐ shǒu zhǐ tòng.",
+        "pinyinSpoken": null,
+        "viRead": "ủa ts'úng tsúa thiên khai shử shẩu trử thùng",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "chuỗi ≥3 thanh 3 liên tiếp '始手指' (cần người duyệt xác nhận)"
+        ]
+      }
+    ],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "6",
@@ -85,6 +337,7 @@
     "category": "2. Y tế",
     "vi": "Xin hỏi, tôi muốn đăng ký khám, đây là thẻ BHYT của tôi.",
     "zh": "不好意思，我要掛號，這是我的健保卡。",
+    "zhAlternatives": [],
     "pinyin": "Bù hǎo yì si, wǒ yào guà hào, zhè shì wǒ de jiàn bǎo kǎ.",
     "pinyinSpoken": "Bù hǎo yì si, wǒ yào guà hào, zhè shì wǒ de jiàn báo kǎ.",
     "viRead": "pù hảo ì sư ủa iào coà hào trờ shừ ủa tơ chiền páo khả",
@@ -94,7 +347,11 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "7",
@@ -102,6 +359,7 @@
     "category": "2. Y tế",
     "vi": "Tôi bị sốt, ho và hơi chóng mặt.",
     "zh": "我發燒、咳嗽，而且有點頭暈。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ fā shāo, ké sòu, ér qiě yǒu diǎn tóu yūn.",
     "pinyinSpoken": null,
     "viRead": "ủa pha shao khớ sầu ớr ch'iể iẩu tiển thấu uyn",
@@ -115,7 +373,11 @@
     ],
     "longTone3Chains": [
       "且有點"
-    ]
+    ],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "8",
@@ -123,6 +385,7 @@
     "category": "2. Y tế",
     "vi": "Tôi đang mang thai, thuốc này có uống được không?",
     "zh": "我懷孕了，這個藥可以吃嗎？",
+    "zhAlternatives": [],
     "pinyin": "Wǒ huái yùn le, zhè gè yào kě yǐ chī ma?",
     "pinyinSpoken": "Wǒ huái yùn le, zhè gè yào ké yǐ chī ma?",
     "viRead": "ủa hoái uỳn lơ trờ cờ iào khớ ỉ tr'ư ma",
@@ -132,7 +395,11 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "9",
@@ -140,6 +407,7 @@
     "category": "2. Y tế",
     "vi": "Xin hỏi hiệu thuốc nhận thuốc ở đâu?",
     "zh": "請問領藥的藥局在哪裡？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn lǐng yào de yào jú zài nǎ lǐ?",
     "pinyinSpoken": "Qǐng wèn lǐng yào de yào jú zài ná lǐ?",
     "viRead": "ch'ỉnh uần lỉnh iào tơ iào chuý tsài ná lỉ",
@@ -149,7 +417,11 @@
       "z/c (đầu lưỡi chạm răng, c bật hơi)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "10",
@@ -157,13 +429,18 @@
     "category": "3. Nhà ở",
     "vi": "Chủ nhà ơi, máy lạnh trong phòng bị hỏng rồi.",
     "zh": "房東，房間的冷氣壞了。",
+    "zhAlternatives": [],
     "pinyin": "Fáng dōng, fáng jiān de lěng qì huài le.",
     "pinyinSpoken": null,
     "viRead": "pháng tung pháng chiên tơ lẩng ch'ì hoài lơ",
     "viReadWarn": [
       "j/q/x (mặt lưỡi phẳng, q bật hơi)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "11",
@@ -171,6 +448,7 @@
     "category": "3. Nhà ở",
     "vi": "Xin hỏi tiền cọc và phí quản lý tính như thế nào?",
     "zh": "請問押金和管理費怎麼算？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn yā jīn hé guǎn lǐ fèi zěn me suàn?",
     "pinyinSpoken": "Qǐng wèn yā jīn hé guán lǐ fèi zěn me suàn?",
     "viRead": "ch'ỉnh uần ia chin hớ coán lỉ phầy tsẩn mơ soàn",
@@ -179,7 +457,11 @@
       "z/c (đầu lưỡi chạm răng, c bật hơi)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "12",
@@ -187,6 +469,7 @@
     "category": "3. Nhà ở",
     "vi": "Xin hỏi xe rác mấy giờ đến?",
     "zh": "請問垃圾車幾點來？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn lè sè chē jǐ diǎn lái?",
     "pinyinSpoken": "Qǐng wèn lè sè chē jí diǎn lái?",
     "viRead": "ch'ỉnh uần lờ sờ tr'ơ chí tiển lái",
@@ -196,7 +479,11 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 垃圾 (lè sè (âm Đài, khác Đại lục lājī))"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "13",
@@ -204,6 +491,7 @@
     "category": "4. Công việc",
     "vi": "Hôm nay tôi không khỏe, tôi muốn xin nghỉ ốm.",
     "zh": "我今天不舒服，想請病假。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ jīn tiān bù shū fu, xiǎng qǐng bìng jià.",
     "pinyinSpoken": "Wǒ jīn tiān bù shū fu, xiáng qǐng bìng jià.",
     "viRead": "ủa chin thiên pù shu phu xiáng ch'ỉnh pình chià",
@@ -213,7 +501,11 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "14",
@@ -221,6 +513,7 @@
     "category": "4. Công việc",
     "vi": "Xin hỏi bảng lương tháng này có đúng không?",
     "zh": "請問這個月的薪資明細對嗎？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn zhè gè yuè de xīn zī míng xì duì ma?",
     "pinyinSpoken": null,
     "viRead": "ch'ỉnh uần trờ cờ uyề tơ xin tsư mính xì tuầy ma",
@@ -231,7 +524,11 @@
       "z/c (đầu lưỡi chạm răng, c bật hơi)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "15",
@@ -239,13 +536,18 @@
     "category": "4. Công việc",
     "vi": "Ngày mai tôi không thể tăng ca được.",
     "zh": "我明天沒辦法加班。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ míng tiān méi bàn fǎ jiā bān.",
     "pinyinSpoken": null,
     "viRead": "ủa mính thiên mấy pàn phả chia pan",
     "viReadWarn": [
       "j/q/x (mặt lưỡi phẳng, q bật hơi)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "16",
@@ -253,6 +555,7 @@
     "category": "5. Giao thông",
     "vi": "Xin lỗi, cho tôi hỏi ga MRT đi đường nào?",
     "zh": "不好意思，請問捷運站怎麼走？",
+    "zhAlternatives": [],
     "pinyin": "Bù hǎo yì si, qǐng wèn jié yùn zhàn zěn me zǒu?",
     "pinyinSpoken": null,
     "viRead": "pù hảo ì sư ch'ỉnh uần chiế uỳn tràn tsẩn mơ tsẩu",
@@ -263,7 +566,11 @@
       "z/c (đầu lưỡi chạm răng, c bật hơi)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "17",
@@ -271,6 +578,9 @@
     "category": "5. Giao thông",
     "vi": "Tôi muốn nạp 500 Đài tệ vào thẻ EasyCard.",
     "zh": "我要儲值悠遊卡五百元。",
+    "zhAlternatives": [
+      "我要加值悠遊卡五百元。"
+    ],
     "pinyin": "Wǒ yào chǔ zhí yōu yóu kǎ wǔ bǎi yuán.",
     "pinyinSpoken": null,
     "viRead": "ủa iào tr'ủ trứ iâu iấu khả ủ pải uyến",
@@ -281,7 +591,11 @@
     ],
     "longTone3Chains": [
       "卡五百"
-    ]
+    ],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "cần người Đài xác nhận (儲值 vs 加值; chuỗi ≥3 thanh 3: 卡五百)",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "18",
@@ -289,6 +603,9 @@
     "category": "5. Giao thông",
     "vi": "Tôi muốn mua một vé tàu cao tốc đi Đài Bắc.",
     "zh": "我要買一張去台北的高鐵票。",
+    "zhAlternatives": [
+      "我要買一張到台北的高鐵票。"
+    ],
     "pinyin": "Wǒ yào mǎi yì zhāng qù tái běi de gāo tiě piào.",
     "pinyinSpoken": null,
     "viRead": "ủa iào mải ì trang ch'uỳ thái pẩy tơ cao thiể p'iào",
@@ -298,7 +615,11 @@
       "ü (tròn môi như 'uy')",
       "p' (bật hơi mạnh, phân biệt p của b và ph của f)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "cần người Đài xác nhận (去台北 vs 到台北)",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "19",
@@ -306,6 +627,7 @@
     "category": "6. Ăn uống",
     "vi": "Ông chủ ơi, cho tôi một bát mì bò không cay.",
     "zh": "老闆，我要一碗牛肉麵，不要辣。",
+    "zhAlternatives": [],
     "pinyin": "Lǎo bǎn, wǒ yào yì wǎn niú ròu miàn, bú yào là.",
     "pinyinSpoken": "Láo bǎn, wǒ yào yì wǎn niú ròu miàn, bú yào là.",
     "viRead": "láo pản ủa iào ì oản niếu rầu miền pú iào là",
@@ -313,7 +635,11 @@
       "r (đọc nhẹ, không rung lưỡi)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "20",
@@ -321,13 +647,18 @@
     "category": "6. Ăn uống",
     "vi": "Cho tôi một ly trà sữa trân châu, ít đường, ít đá.",
     "zh": "我要一杯珍珠奶茶，微糖少冰。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ yào yì bēi zhēn zhū nǎi chá, wēi táng shǎo bīng.",
     "pinyinSpoken": null,
     "viRead": "ủa iào ì pây trân tru nải tr'á uây tháng shảo pinh",
     "viReadWarn": [
       "zh/ch/sh (uốn lưỡi nhẹ)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "21a",
@@ -335,6 +666,7 @@
     "category": "6. Ăn uống",
     "vi": "Xin lỗi, tôi ăn chay.",
     "zh": "不好意思，我吃素。",
+    "zhAlternatives": [],
     "pinyin": "Bù hǎo yì si, wǒ chī sù.",
     "pinyinSpoken": null,
     "viRead": "pù hảo ì sư ủa tr'ư sù",
@@ -342,7 +674,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "21b",
@@ -350,6 +686,7 @@
     "category": "6. Ăn uống",
     "vi": "Tôi không ăn thịt heo và thịt bò.",
     "zh": "我不吃豬肉和牛肉。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ bù chī zhū ròu hé niú ròu.",
     "pinyinSpoken": null,
     "viRead": "ủa pù tr'ư tru rầu hớ niếu rầu",
@@ -357,7 +694,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "r (đọc nhẹ, không rung lưỡi)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "22",
@@ -365,6 +706,7 @@
     "category": "7. Mua sắm",
     "vi": "Xin hỏi cái này bao nhiêu tiền? Có rẻ hơn một chút không?",
     "zh": "請問這個多少錢？可以便宜一點嗎？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn zhè gè duō shǎo qián? Kě yǐ pián yi yì diǎn ma?",
     "pinyinSpoken": "Qǐng wèn zhè gè duō shǎo qián? Ké yǐ pián yi yì diǎn ma?",
     "viRead": "ch'ỉnh uần trờ cờ tua shảo ch'iến khớ ỉ p'iến i ì tiển ma",
@@ -375,14 +717,19 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 便宜 (pián yi / pián yí (thanh nhẹ hay thanh 2 kiểu Đài)), 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "23",
     "origNo": 23,
     "category": "7. Mua sắm",
-    "vi": "Phiền bạn hâm nóng giúp tôi, hóa đơn lưu vào mã vạch nhé.",
+    "vi": "Phiền bạn hâm nóng giúp tôi, lưu hóa đơn vào mã vạch điện thoại (載具) nhé.",
     "zh": "麻煩幫我加熱，發票存載具就好。",
+    "zhAlternatives": [],
     "pinyin": "Má fan bāng wǒ jiā rè, fā piào cún zài jù jiù hǎo.",
     "pinyinSpoken": null,
     "viRead": "má phan pang ủa chia rờ pha p'iào ts'uấn tsài chuỳ chiều hảo",
@@ -394,7 +741,11 @@
       "ü (tròn môi như 'uy')",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 麻煩 (má fan / má fán)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "cần người Đài xác nhận (lưu hóa đơn vào mã vạch điện thoại 載具)",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "24a",
@@ -402,13 +753,18 @@
     "category": "7. Mua sắm",
     "vi": "Tôi muốn mua một túi ni-lông.",
     "zh": "我要買一個塑膠袋。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ yào mǎi yí gè sù jiāo dài.",
     "pinyinSpoken": null,
     "viRead": "ủa iào mải í cờ sù chiao tài",
     "viReadWarn": [
       "j/q/x (mặt lưỡi phẳng, q bật hơi)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "24b",
@@ -416,6 +772,7 @@
     "category": "7. Mua sắm",
     "vi": "Xin hỏi có thể giúp tôi in tài liệu này không?",
     "zh": "請問可以幫我列印這份文件嗎？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn kě yǐ bāng wǒ liè yìn zhè fèn wén jiàn ma?",
     "pinyinSpoken": "Qǐng wèn ké yǐ bāng wǒ liè yìn zhè fèn wén jiàn ma?",
     "viRead": "ch'ỉnh uần khớ ỉ pang ủa liề ìn trờ phần uấn chiền ma",
@@ -424,7 +781,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "25",
@@ -432,6 +793,7 @@
     "category": "8. Ngân hàng/Giấy tờ",
     "vi": "Tôi muốn chuyển tiền về Việt Nam, phí thủ tục là bao nhiêu?",
     "zh": "我想匯款回越南，手續費多少？",
+    "zhAlternatives": [],
     "pinyin": "Wǒ xiǎng huì kuǎn huí yuè nán, shǒu xù fèi duō shǎo?",
     "pinyinSpoken": "Wó xiǎng huì kuǎn huí yuè nán, shǒu xù fèi duō shǎo?",
     "viRead": "úa xiảng huầy khoản huấy uyề nán shẩu xuỳ phầy tua shảo",
@@ -441,7 +803,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "26",
@@ -449,6 +815,9 @@
     "category": "8. Ngân hàng/Giấy tờ",
     "vi": "Máy ATM nuốt thẻ tài khoản của tôi rồi!",
     "zh": "提款機把我的金融卡吃掉了！",
+    "zhAlternatives": [
+      "不好意思，提款機把我的金融卡吃掉了，可以請你幫我嗎？"
+    ],
     "pinyin": "Tí kuǎn jī bǎ wǒ de jīn róng kǎ chī diào le!",
     "pinyinSpoken": "Tí kuǎn jī bá wǒ de jīn róng kǎ chī diào le!",
     "viRead": "thí khoản chi pá ủa tơ chin rúng khả tr'ư tiào lơ",
@@ -458,7 +827,11 @@
       "zh/ch/sh (uốn lưỡi nhẹ)",
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "cần người Đài xác nhận (câu ngắn khẩn cấp vs câu lịch sự nhờ giúp)",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "27",
@@ -466,6 +839,7 @@
     "category": "8. Ngân hàng/Giấy tờ",
     "vi": "Tôi đến Sở Di trú để gia hạn thẻ cư trú.",
     "zh": "我來移民署辦居留證延期。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ lái yí mín shǔ bàn jū liú zhèng yán qī.",
     "pinyinSpoken": null,
     "viRead": "ủa lái í mín shủ pàn chuy liếu trầng iến ch'i",
@@ -474,7 +848,11 @@
       "j/q/x (mặt lưỡi phẳng, q bật hơi)",
       "ü (tròn môi như 'uy')"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "28",
@@ -482,6 +860,7 @@
     "category": "10. Xã giao",
     "vi": "Xin lỗi, tôi không hiểu, bạn có thể nói chậm lại một chút không?",
     "zh": "不好意思，我聽不懂，可以說慢一點嗎？",
+    "zhAlternatives": [],
     "pinyin": "Bù hǎo yì si, wǒ tīng bù dǒng, kě yǐ shuō màn yì diǎn ma?",
     "pinyinSpoken": "Bù hǎo yì si, wǒ tīng bù dǒng, ké yǐ shuō màn yì diǎn ma?",
     "viRead": "pù hảo ì sư ủa thinh pù tủng khớ ỉ shua màn ì tiển ma",
@@ -490,7 +869,11 @@
       "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "29",
@@ -498,6 +881,7 @@
     "category": "10. Xã giao",
     "vi": "Cảm ơn bạn rất nhiều, phiền bạn quá!",
     "zh": "非常謝謝你，真不好意思，麻煩你了！",
+    "zhAlternatives": [],
     "pinyin": "Fēi cháng xiè xie nǐ, zhēn bù hǎo yì si, má fan nǐ le!",
     "pinyinSpoken": null,
     "viRead": "phây tr'áng xiề xiê nỉ trân pù hảo ì sư má phan nỉ lơ",
@@ -506,7 +890,11 @@
       "j/q/x (mặt lưỡi phẳng, q bật hơi)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 謝謝 (xiè xie (thanh nhẹ) / xiè xiè), 麻煩 (má fan / má fán), 不好意思 (yì si (thanh nhẹ) / yì sī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "30a",
@@ -514,6 +902,7 @@
     "category": "11. Làm đẹp",
     "vi": "Tôi muốn cắt ngắn tóc một chút.",
     "zh": "我想把頭髮剪短一點。",
+    "zhAlternatives": [],
     "pinyin": "Wǒ xiǎng bǎ tóu fà jiǎn duǎn yì diǎn.",
     "pinyinSpoken": "Wǒ xiǎng bǎ tóu fà jián duǎn yì diǎn.",
     "viRead": "ủa xiảng pả thấu phà chiến toản ì tiển",
@@ -525,7 +914,11 @@
     ],
     "longTone3Chains": [
       "我想把"
-    ]
+    ],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   },
   {
     "cardNo": "30b",
@@ -533,6 +926,7 @@
     "category": "11. Làm đẹp",
     "vi": "Xin hỏi thứ Hai tiệm có mở cửa không?",
     "zh": "請問星期一有開嗎？",
+    "zhAlternatives": [],
     "pinyin": "Qǐng wèn xīng qí yī yǒu kāi ma?",
     "pinyinSpoken": null,
     "viRead": "ch'ỉnh uần xinh ch'í i iẩu khai ma",
@@ -540,6 +934,10 @@
       "j/q/x (mặt lưỡi phẳng, q bật hơi)",
       "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
     ],
-    "longTone3Chains": []
+    "longTone3Chains": [],
+    "slotVariantsCount": 0,
+    "slotVariants": [],
+    "reviewNotes": "",
+    "viReadVersion": "1.0.0"
   }
 ]

@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+VIREAD_VERSION = "1.0.0"
+
 DISCLAIMER_TEXT_VI = "Đây là câu giao tiếp hỗ trợ, không thay thế tư vấn chuyên môn."
 PRONUNCIATION_META_VI = "Phiên âm chỉ gần đúng, nghe giọng đọc để chính xác hơn."
 
@@ -46,6 +48,16 @@ class SourceInfo(BaseModel):
     derivedFrom: str | None = None
 
 
+class SlotVariantRendered(BaseModel):
+    slotValues: dict[str, str]
+    vi: str
+    zh: str
+    pinyin: str
+    pinyinSpoken: str | None = None
+    viRead: str
+    viReadWarn: list[str] = Field(default_factory=list)
+
+
 class Phrase(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
@@ -54,6 +66,7 @@ class Phrase(BaseModel):
     sub: str
     vi: str
     zh: str
+    zhAlternatives: list[str] = Field(default_factory=list)
     pinyin: str
     pinyinSpoken: str | None = None
     viRead: str = ""
@@ -61,6 +74,7 @@ class Phrase(BaseModel):
     replies: list[ReplyItem] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
     slots: list[str] = Field(default_factory=list)
+    slotVariants: list[SlotVariantRendered] = Field(default_factory=list)
     speech_register: Literal["formal", "polite", "casual", "urgent"] = Field(
         default="polite", alias="register", serialization_alias="register"
     )
@@ -68,6 +82,7 @@ class Phrase(BaseModel):
     disclaimer: Literal["medical", "legal", "labor"] | None = None
     source: SourceInfo
     qualityFlag: Literal["ok", "low_value"] = "ok"
+    evalScore: float | None = None
     reviewed: bool = False
     reviewedBy: str | None = None
     reviewedAt: str | None = None
@@ -83,6 +98,7 @@ class Phrase(BaseModel):
 
 class PhraseDatasetMeta(BaseModel):
     project: str = "Alo Đài"
+    viReadVersion: str = VIREAD_VERSION
     pronunciationNotice: str = PRONUNCIATION_META_VI
     disclaimerText: str = DISCLAIMER_TEXT_VI
     legend: dict[str, dict[str, str]] = Field(default_factory=lambda: DEFAULT_VIREAD_LEGEND)

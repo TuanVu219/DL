@@ -1,9 +1,12 @@
 # Quy tắc Pinyin chuẩn, Đọc số và Phiên âm bồi kiểu Việt (`viRead`) — Alo Đài
 
+> **Phiên bản khóa (`meta.viReadVersion`)**: **`1.0.0`** (đã khóa chuẩn v1).
+> **Chính sách phiên bản**: Mọi thay đổi quy tắc sau khi khóa v1 bắt buộc phải tăng `VIREAD_VERSION` và chạy lại toàn bộ pipeline sinh `pinyin`, `pinyinSpoken`, `viRead`, `slotVariants`.
+
 > **Thông báo hiển thị trong ứng dụng (`meta.pronunciationNotice`)**:
 > *"Phiên âm chỉ gần đúng, nghe giọng đọc để chính xác hơn."*
 
-> **Nguyên tắc kỹ thuật**: `pinyin`, `pinyinSpoken`, `viRead` và `viReadWarn` đều được sinh **100% bằng code xác định** (`scripts/number_reading.py`, `scripts/pinyin_gen.py`, `scripts/viread_gen.py`), **KHÔNG** để LLM tự viết rời rạc. Mọi cặp `(phụ âm đầu + vần)` trong toàn bộ 415 âm tiết cơ bản tiếng Quan Thoại được kiểm chứng **đơn ánh tuyệt đối (0 xung đột)**. **Không tự ý đổi quy tắc sau khi đã chốt mà chưa báo người dùng.**
+> **Nguyên tắc kỹ thuật**: `pinyin`, `pinyinSpoken`, `viRead`, `viReadWarn` và `slotVariants` đều được sinh **100% bằng code xác định** (`scripts/number_reading.py`, `scripts/pinyin_gen.py`, `scripts/viread_gen.py`, `scripts/slot_render.py`), **KHÔNG** để LLM tự viết rời rạc. Mọi cặp `(phụ âm đầu + vần)` trong toàn bộ 415 âm tiết cơ bản tiếng Quan Thoại được kiểm chứng **đơn ánh tuyệt đối (0 xung đột)**.
 
 ---
 
@@ -34,12 +37,13 @@
 
 ### 3. Quy ước đọc chữ số (`scripts/number_reading.py`)
 Kể cả khi `zh` giữ chữ số Ả Rập cho dễ nhìn trên màn hình, `pinyin` và `viRead` vẫn sinh đầy đủ cách đọc:
-- **Số điện thoại / đường dây nóng**: đọc từng chữ số, số **`1` đọc là `yāo` (`iao`)**:
-  - `119` → `yāo yāo jiǔ` (`iao iao chiểu`)
-  - `1955` → `yāo jiǔ wǔ wǔ` (`iao chiểu ủ ủ`)
-  - `110` → `yāo yāo líng` (`iao iao lính`)
-  - `112` → `yāo yāo èr` (`iao iao ờr`)
-  - Số di động/máy bàn (`0912-345-678`) → đọc từng chữ số (`1` → `yāo`).
+- **Số điện thoại / đường dây nóng**: đọc từng chữ số, số **`1` đọc là `yāo` (`iao`)**, và **vẫn đi qua bước kiểm tra biến điệu & chuỗi ≥ 3 thanh 3 liền nhau**:
+  - `119` → `yāo yāo jiǔ` (`iao iao chiểu`) — không có chuỗi thanh 3.
+  - `1955` → `yāo jiǔ wǔ wǔ` (`iao chiểu ủ ủ`) — **có chuỗi 3 thanh 3 `九五五`**, giữ nguyên và **gắn cờ cho người duyệt**, không tự quyết.
+  - `110` → `yāo yāo líng` (`iao iao lính`) — không có chuỗi thanh 3.
+  - `112` → `yāo yāo èr` (`iao iao ờr`) — không có chuỗi thanh 3.
+  - Số di động (`09xx-xxx-xxx`): cặp 2 chữ số thanh 3 liền nhau (`九五`, `五五`) áp dụng biến điệu chữ đầu sang thanh 2; chuỗi ≥ 3 chữ số thanh 3 liền nhau (`九五五`, `五九五`) giữ nguyên và gắn cờ cho người duyệt.
+- **Câu có slot (`data/slots.json` + `scripts/slot_render.py`)**: biến điệu thanh 3 và `一`/`不` phụ thuộc trực tiếp âm tiết đứng trước và sau slot (ví dụ `開始 + 手 → kāi shí shǒu`, `開始 + 手指 → cờ ≥3 thanh 3 '始手指'`). Mọi tổ hợp slot được sinh `slotVariants` đầy đủ (`pinyin`, `pinyinSpoken`, `viRead`, `viReadWarn`) và chạy Taiwan lint bắt buộc.
 - **Giá tiền & số lượng**: tự áp dụng `兩 (liǎng)` cho `2`, `200`, `2000` trước đơn vị tiền/lượng từ (`200元` → `liǎng bǎi yuán`, `2個` → `liǎng gè`, `500元` → `wǔ bǎi yuán`, `1杯` → `yì bēi`).
 - **Ngày giờ**: năm đọc từng chữ số (`2026年` → `èr líng èr liù nián`), tháng/ngày giữ `1` là `yī` (`1月1號` → `yī yuè yī hào`), giờ dùng `兩點` cho `2點`, `8:30` → `bā diǎn sān shí fēn`, `2:05` → `liǎng diǎn líng wǔ fēn`.
 

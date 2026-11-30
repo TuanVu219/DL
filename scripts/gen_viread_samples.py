@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 
 from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
+from scripts.schema import VIREAD_VERSION
+from scripts.slot_render import render_slot_variants, write_slots_json
 from scripts.taiwan_lint import lint_taiwan_text
 from scripts.viread_gen import generate_viread
 
@@ -39,7 +41,7 @@ SAMPLE_CARDS: list[tuple[str, int, str, str, str]] = [
     ("21a", 21, "6. Ăn uống", "Xin lỗi, tôi ăn chay.", "不好意思，我吃素。"),
     ("21b", 21, "6. Ăn uống", "Tôi không ăn thịt heo và thịt bò.", "我不吃豬肉和牛肉。"),
     ("22", 22, "7. Mua sắm", "Xin hỏi cái này bao nhiêu tiền? Có rẻ hơn một chút không?", "請問這個多少錢？可以便宜一點嗎？"),
-    ("23", 23, "7. Mua sắm", "Phiền bạn hâm nóng giúp tôi, hóa đơn lưu vào mã vạch nhé.", "麻煩幫我加熱，發票存載具就好。"),
+    ("23", 23, "7. Mua sắm", "Phiền bạn hâm nóng giúp tôi, lưu hóa đơn vào mã vạch điện thoại (載具) nhé.", "麻煩幫我加熱，發票存載具就好。"),
     ("24a", 24, "7. Mua sắm", "Tôi muốn mua một túi ni-lông.", "我要買一個塑膠袋。"),
     ("24b", 24, "7. Mua sắm", "Xin hỏi có thể giúp tôi in tài liệu này không?", "請問可以幫我列印這份文件嗎？"),
     ("25", 25, "8. Ngân hàng/Giấy tờ", "Tôi muốn chuyển tiền về Việt Nam, phí thủ tục là bao nhiêu?", "我想匯款回越南，手續費多少？"),
@@ -50,6 +52,26 @@ SAMPLE_CARDS: list[tuple[str, int, str, str, str]] = [
     ("30a", 30, "11. Làm đẹp", "Tôi muốn cắt ngắn tóc một chút.", "我想把頭髮剪短一點。"),
     ("30b", 30, "11. Làm đẹp", "Xin hỏi thứ Hai tiệm có mở cửa không?", "請問星期一有開嗎？"),
 ]
+
+# Optional zhAlternatives & reviewer notes per user review (do NOT alter main zh)
+SAMPLE_ALTERNATIVES: dict[str, tuple[list[str], str]] = {
+    "17": (
+        ["我要加值悠遊卡五百元。"],
+        "cần người Đài xác nhận (儲值 vs 加值; chuỗi ≥3 thanh 3: 卡五百)",
+    ),
+    "18": (
+        ["我要買一張到台北的高鐵票。"],
+        "cần người Đài xác nhận (去台北 vs 到台北)",
+    ),
+    "23": (
+        [],
+        "cần người Đài xác nhận (lưu hóa đơn vào mã vạch điện thoại 載具)",
+    ),
+    "26": (
+        ["不好意思，提款機把我的金融卡吃掉了，可以請你幫我嗎？"],
+        "cần người Đài xác nhận (câu ngắn khẩn cấp vs câu lịch sự nhờ giúp)",
+    ),
+}
 
 
 def _load_previous_samples() -> dict[int, dict]:
@@ -68,6 +90,7 @@ def _load_previous_samples() -> dict[int, dict]:
 
 
 def main() -> None:
+    slots_catalog = write_slots_json()["slots"]
     prev_by_no = _load_previous_samples()
     rows = []
     diffs = []
@@ -76,9 +99,15 @@ def main() -> None:
         errors = [v for v in lint_taiwan_text(zh) if v.severity == "error"]
         assert not errors, f"Sample {card_no} failed Taiwan lint: {errors}"
 
+        alts, rev_note = SAMPLE_ALTERNATIVES.get(card_no, ([], ""))
+        for alt_zh in alts:
+            alt_errs = [v for v in lint_taiwan_text(alt_zh) if v.severity == "error"]
+            assert not alt_errs, f"Alternative '{alt_zh}' on {card_no} failed Taiwan lint: {alt_errs}"
+
         py = generate_pinyin(zh)
         py_spoken, long_chains = generate_spoken_pinyin(zh)
         viread, warns = generate_viread(zh)
+        slot_variants = render_slot_variants(vi, zh, slots_catalog=slots_catalog) if "{" in zh else []
 
         row = {
             "cardNo": card_no,
@@ -86,11 +115,16 @@ def main() -> None:
             "category": cat,
             "vi": vi,
             "zh": zh,
+            "zhAlternatives": alts,
             "pinyin": py,
             "pinyinSpoken": py_spoken,
             "viRead": viread,
             "viReadWarn": warns,
             "longTone3Chains": long_chains,
+            "slotVariantsCount": len(slot_variants),
+            "slotVariants": slot_variants,
+            "reviewNotes": rev_note,
+            "viReadVersion": VIREAD_VERSION,
         }
         rows.append(row)
 

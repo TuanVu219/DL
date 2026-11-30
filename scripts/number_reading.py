@@ -39,6 +39,20 @@ _TIME_RE = re.compile(r"^(\d{1,2}):(\d{2})$")
 _DATE_SLASH_RE = re.compile(r"^(?:(\d{4})[/-])?(\d{1,2})[/-](\d{1,2})$")
 
 
+DIGIT_HAN: dict[str, str] = {
+    "0": "零",
+    "1": "幺",
+    "2": "二",
+    "3": "三",
+    "4": "四",
+    "5": "五",
+    "6": "六",
+    "7": "七",
+    "8": "八",
+    "9": "九",
+}
+
+
 def read_phone_digits(num_str: str) -> list[str]:
     """Read phone/hotline digits one by one, with '1' pronounced 'yāo' (yao1)."""
     out: list[str] = []
@@ -47,6 +61,17 @@ def read_phone_digits(num_str: str) -> list[str]:
             out.append("yao1")
         elif ch in DIGIT_TONE3:
             out.append(DIGIT_TONE3[ch])
+    return out
+
+
+def read_phone_digits_detailed(num_str: str) -> list[tuple[str, str]]:
+    """Return list of (han_digit_surface, tone3) pairs for phone/hotline numbers."""
+    out: list[tuple[str, str]] = []
+    for ch in num_str:
+        if ch == "1":
+            out.append(("幺", "yao1"))
+        elif ch in DIGIT_TONE3:
+            out.append((DIGIT_HAN[ch], DIGIT_TONE3[ch]))
     return out
 
 

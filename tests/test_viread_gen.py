@@ -156,21 +156,32 @@ def test_viread_three_third_tones_flagged_not_guessed() -> None:
     assert any("chuỗi ≥3 thanh 3" in w for w in warns)
 
 
-# --- 5. Full number reading in viRead (phone yāo, prices, quantities, time) ---
+# --- 5. Full number reading in viRead (phone yāo, >=3 tone-3 flag on digits, 09xx 五五/九五/五九五) ---
 @pytest.mark.parametrize(
-    "zh,expected_viread",
+    "zh,expected_viread,expected_flag_chain",
     [
-        ("請幫我打119叫救護車！", "ch'ỉnh pang úa tả iao iao chiểu chiào chiều hù tr'ơ"),
-        ("我要打1955專線。", "ủa iào tả iao chiểu ủ ủ troan xiền"),
-        ("請幫我打110。", "ch'ỉnh pang úa tả iao iao lính"),
-        ("打112求救。", "tả iao iao ờr ch'iếu chiều"),
-        ("我要儲值500元。", "ủa iào tr'ủ trứ ú pải uyến"),
-        ("早上8:30。", "tsảo shàng pa tiển san shứ phân"),
+        ("請幫我打119叫救護車！", "ch'ỉnh pang úa tả iao iao chiểu chiào chiều hù tr'ơ", None),
+        ("我要打1955專線。", "ủa iào tả iao chiểu ủ ủ troan xiền", "九五五"),
+        ("請幫我打110。", "ch'ỉnh pang úa tả iao iao lính", None),
+        ("打112求救。", "tả iao iao ờr ch'iếu chiều", None),
+        ("我要儲值500元。", "ủa iào tr'ủ trứ ú pải uyến", None),
+        ("早上8:30。", "tsảo shàng pa tiển san shứ phân", None),
+        # Mobile 09xx: 五五 (2 tone 3s -> sandhi), 九五 (2 tone 3s -> sandhi), 五九五 (3 tone 3s -> FLAGGED!)
+        ("我的電話是0912-355-678。", "ủa tơ tiền hoà shừ lính chiểu iao ờr san ú ủ liều ch'i pa", None),
+        ("我的電話是0951-234-678。", "ủa tơ tiền hoà shừ lính chiếu ủ iao ờr san sừ liều ch'i pa", None),
+        ("我的電話是0912-595-678。", "ủa tơ tiền hoà shừ lính chiểu iao ờr ủ chiểu ủ liều ch'i pa", "五九五"),
+        ("我的電話是0955-123-467。", "ủa tơ tiền hoà shừ lính chiểu ủ ủ iao ờr san sừ liều ch'i", "九五五"),
     ],
 )
-def test_viread_numbers_fully_spoken(zh: str, expected_viread: str) -> None:
-    vr, _ = generate_viread(zh)
+def test_viread_numbers_fully_spoken(
+    zh: str, expected_viread: str, expected_flag_chain: str | None
+) -> None:
+    vr, warns = generate_viread(zh)
     assert vr == expected_viread
+    if expected_flag_chain is not None:
+        assert any(expected_flag_chain in w for w in warns), f"Expected '{expected_flag_chain}' in {warns}"
+    else:
+        assert not any("chuỗi ≥3 thanh 3" in w for w in warns), f"Unexpected >=3 chain warn in {warns}"
 
 
 # --- 6. Slots & Taiwan pronunciation review flags ---

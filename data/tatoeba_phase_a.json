@@ -1,6 +1,7 @@
 {
   "meta": {
     "project": "Alo Đài",
+    "viReadVersion": "1.0.0",
     "pronunciationNotice": "Phiên âm chỉ gần đúng, nghe giọng đọc để chính xác hơn.",
     "disclaimerText": "Đây là câu giao tiếp hỗ trợ, không thay thế tư vấn chuyên môn.",
     "legend": {
@@ -26,7 +27,7 @@
       }
     },
     "seed": 42,
-    "generatedAt": "2026-11-30T06:06:04Z",
+    "generatedAt": "2026-11-30T06:15:24Z",
     "phase": "A-supplementary"
   },
   "phrases": [
@@ -36,6 +37,7 @@
       "sub": "goi-119-110",
       "vi": "Làm ơn giúp tôi gọi xe cứu thương!",
       "zh": "請幫我叫救護車！",
+      "zhAlternatives": [],
       "pinyin": "Qǐng bāng wǒ jiào jiù hù chē!",
       "pinyinSpoken": null,
       "viRead": "",
@@ -54,6 +56,7 @@
         "救護車"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "urgent",
       "urgency": "emergency",
       "disclaimer": null,
@@ -65,6 +68,7 @@
         "derivedFrom": "tatoeba:vie=9808227,cmn=333843 | original_zh=叫救護車。 | original_vi=Gọi xe cứu thương đi."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -76,6 +80,7 @@
       "sub": "mat-giay-to-do",
       "vi": "Xin lỗi, đồng hồ của tôi bị trộm mất rồi.",
       "zh": "不好意思，我的手錶被偷了。",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, wǒ de shǒu biǎo bèi tōu le.",
       "pinyinSpoken": "Bù hǎo yì si, wǒ de shóu biǎo bèi tōu le.",
       "viRead": "",
@@ -94,6 +99,7 @@
         "我的手錶"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "high",
       "disclaimer": "legal",
@@ -105,6 +111,7 @@
         "derivedFrom": "tatoeba:vie=9917692,cmn=487711 | original_zh=我的表被偷了。 | original_vi=Đồng hồ của tôi bị trộm mất rồi."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -116,6 +123,7 @@
       "sub": "dang-ky-kham-bhyt",
       "vi": "Xin hỏi, gần đây có bệnh viện không?",
       "zh": "不好意思，請問這附近有醫院嗎？",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè fù jìn yǒu yī yuàn ma?",
       "pinyinSpoken": null,
       "viRead": "",
@@ -134,6 +142,7 @@
         "請問這附"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
@@ -145,6 +154,7 @@
         "derivedFrom": "tatoeba:vie=13841695,cmn=861132 | original_zh=這附近有醫院嗎？ | original_vi=Gần đây có bệnh viện không?"
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -156,6 +166,7 @@
       "sub": "dang-ky-kham-bhyt",
       "vi": "Xin lỗi, tôi cần đi bệnh viện.",
       "zh": "不好意思，我需要去醫院。",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, wǒ xū yào qù yī yuàn.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -174,6 +185,7 @@
         "我需要去"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
@@ -185,6 +197,7 @@
         "derivedFrom": "tatoeba:vie=13841671,cmn=5842654 | original_zh=我得去醫院。 | original_vi=Tôi phải đi bệnh viện."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -196,6 +209,7 @@
       "sub": "trieu-chung-bo-phan",
       "vi": "Xin lỗi, mũi tôi không thở được.",
       "zh": "不好意思，我的鼻子沒辦法呼吸了。",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, wǒ de bí zi méi bàn fǎ hū xī le.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -213,6 +227,7 @@
         "沒辦法呼"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
@@ -224,6 +239,7 @@
         "derivedFrom": "tatoeba:vie=3216478,cmn=343677 | original_zh=我的鼻子沒辦法呼吸了。 | original_vi=Tôi không thể thở bằng mũi."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -235,6 +251,7 @@
       "sub": "trieu-chung-bo-phan",
       "vi": "Xin lỗi, tôi bị đau vùng thái dương rất nhiều.",
       "zh": "不好意思，我太陽穴這邊很痛。",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, wǒ tài yáng xué zhè biān hěn tòng.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -253,6 +270,7 @@
         "我太陽穴"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
@@ -264,6 +282,7 @@
         "derivedFrom": "tatoeba:vie=3526260,cmn=3526259 | original_zh=我太陽穴處疼極了。 | original_vi=Tôi nhức thái dương quá."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -275,6 +294,7 @@
       "sub": "suc-khoe-tinh-than",
       "vi": "Dạo này tôi bị mất ngủ, ngủ không đủ giấc.",
       "zh": "不好意思，我最近一直失眠，睡眠不足。",
+      "zhAlternatives": [],
       "pinyin": "Bù hǎo yì si, wǒ zuì jìn yì zhí shī mián, shuì mián bù zú.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -293,6 +313,7 @@
         "我最近一"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": "medical",
@@ -304,6 +325,7 @@
         "derivedFrom": "tatoeba:vie=8991984,cmn=889606 | original_zh=我最近一直睡眠不足。 | original_vi=Dạo này tôi bị mất ngủ."
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -315,6 +337,7 @@
       "sub": "tim-nha-xem-nha",
       "vi": "Số phòng của tôi là số nào?",
       "zh": "我的房間號是多少？",
+      "zhAlternatives": [],
       "pinyin": "Wǒ de fáng jiān hào shì duō shǎo?",
       "pinyinSpoken": null,
       "viRead": "",
@@ -329,6 +352,7 @@
         "號是多少"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -340,6 +364,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "low_value",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -351,6 +376,7 @@
       "sub": "tim-nha-xem-nha",
       "vi": "Giúp tôi tìm một căn phòng trống.",
       "zh": "幫我找間空房間。",
+      "zhAlternatives": [],
       "pinyin": "Bāng wǒ zhǎo jiān kōng fáng jiān.",
       "pinyinSpoken": "Bāng wó zhǎo jiān kōng fáng jiān.",
       "viRead": "",
@@ -369,6 +395,7 @@
         "空房間"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -380,6 +407,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "low_value",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -391,6 +419,7 @@
       "sub": "goi-mon-menu",
       "vi": "Làm ơn cho tôi một cốc nước.",
       "zh": "請你給我一杯水。",
+      "zhAlternatives": [],
       "pinyin": "Qǐng nǐ gěi wǒ yì bēi shuǐ.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -407,6 +436,7 @@
         "一杯水"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": null,
@@ -418,6 +448,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -429,6 +460,7 @@
       "sub": "sieu-thi-hoi-gia",
       "vi": "Nhưng mà nó đắt quá!",
       "zh": "可是太貴了！",
+      "zhAlternatives": [],
       "pinyin": "Kě shì tài guì le!",
       "pinyinSpoken": null,
       "viRead": "",
@@ -444,6 +476,7 @@
         "可是太貴"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -455,6 +488,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -466,6 +500,7 @@
       "sub": "quan-ao-doi-tra",
       "vi": "Bộ đồ này rất đẹp.",
       "zh": "這件衣服真漂亮。",
+      "zhAlternatives": [],
       "pinyin": "Zhè jiàn yī fu zhēn piào liang.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -480,6 +515,7 @@
         "真漂亮"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -491,6 +527,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -502,6 +539,7 @@
       "sub": "du-hoc-sinh",
       "vi": "Tôi chúc bạn thi cử thuận lợi.",
       "zh": "我祝你考試順利。",
+      "zhAlternatives": [],
       "pinyin": "Wǒ zhù nǐ kǎo shì shùn lì.",
       "pinyinSpoken": "Wǒ zhù ní kǎo shì shùn lì.",
       "viRead": "",
@@ -520,6 +558,7 @@
         "我祝你考"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -531,6 +570,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -542,6 +582,7 @@
       "sub": "chao-hoi-gioi-thieu",
       "vi": "Bạn đến từ nước nào vậy?",
       "zh": "你是從哪個國家來的？",
+      "zhAlternatives": [],
       "pinyin": "Nǐ shì cóng nǎ gè guó jiā lái de?",
       "pinyinSpoken": null,
       "viRead": "",
@@ -556,6 +597,7 @@
         "個國家來"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -567,6 +609,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -578,6 +621,7 @@
       "sub": "cam-on-xin-loi-nho-giup",
       "vi": "Thật ngại quá, để ông chờ lâu.",
       "zh": "真不好意思，讓您久等了。",
+      "zhAlternatives": [],
       "pinyin": "Zhēn bù hǎo yì si, ràng nín jiǔ děng le.",
       "pinyinSpoken": "Zhēn bù hǎo yì si, ràng nín jiú děng le.",
       "viRead": "",
@@ -596,6 +640,7 @@
         "讓您久等"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": null,
@@ -607,6 +652,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -618,6 +664,7 @@
       "sub": "cam-on-xin-loi-nho-giup",
       "vi": "Không, cám ơn.",
       "zh": "不用了，謝謝。",
+      "zhAlternatives": [],
       "pinyin": "Bú yòng le, xiè xie.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -632,6 +679,7 @@
         "謝謝"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "polite",
       "urgency": "normal",
       "disclaimer": null,
@@ -643,6 +691,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -654,6 +703,7 @@
       "sub": "cuu-nguy-giao-tiep",
       "vi": "Cái này là gì?",
       "zh": "這是什麼啊？",
+      "zhAlternatives": [],
       "pinyin": "Zhè shì shén me a?",
       "pinyinSpoken": null,
       "viRead": "",
@@ -667,6 +717,7 @@
         "這是什麼"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -678,6 +729,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -689,6 +741,7 @@
       "sub": "cuu-nguy-giao-tiep",
       "vi": "Tiếng Anh của tôi rất tệ.",
       "zh": "我的英文很差。",
+      "zhAlternatives": [],
       "pinyin": "Wǒ de yīng wén hěn chà.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -703,6 +756,7 @@
         "很差"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -714,6 +768,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -725,6 +780,7 @@
       "sub": "ket-ban-tu-choi-kheo",
       "vi": "Tôi muốn đi cùng với bạn.",
       "zh": "我想和你一起去。",
+      "zhAlternatives": [],
       "pinyin": "Wǒ xiǎng hé nǐ yì qǐ qù.",
       "pinyinSpoken": "Wó xiǎng hé nǐ yì qǐ qù.",
       "viRead": "",
@@ -741,6 +797,7 @@
         "一起去"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -752,6 +809,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -763,6 +821,7 @@
       "sub": "ket-ban-tu-choi-kheo",
       "vi": "Đêm nay tôi rảnh rỗi.",
       "zh": "我今晚有空。",
+      "zhAlternatives": [],
       "pinyin": "Wǒ jīn wǎn yǒu kòng.",
       "pinyinSpoken": "Wǒ jīn wán yǒu kòng.",
       "viRead": "",
@@ -780,6 +839,7 @@
         "我今晚有"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -791,6 +851,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -802,6 +863,7 @@
       "sub": "van-hoa-dai-le-tet",
       "vi": "Chúc mừng giáng sinh!",
       "zh": "聖誕節快樂！",
+      "zhAlternatives": [],
       "pinyin": "Shèng dàn jié kuài lè!",
       "pinyinSpoken": null,
       "viRead": "",
@@ -819,6 +881,7 @@
         "聖誕節快"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -830,6 +893,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -841,6 +905,7 @@
       "sub": "tiem-toc",
       "vi": "Tôi chưa gội đầu.",
       "zh": "我沒洗頭髮。",
+      "zhAlternatives": [],
       "pinyin": "Wǒ méi xǐ tóu fà.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -858,6 +923,7 @@
         "我沒洗頭"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -869,6 +935,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "ok",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -880,6 +947,7 @@
       "sub": "thoi-tiet-suoi-nuoc-nong-nui",
       "vi": "Hôm nay cực nóng.",
       "zh": "今天很熱。",
+      "zhAlternatives": [],
       "pinyin": "Jīn tiān hěn rè.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -895,6 +963,7 @@
         "今天很熱"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -906,6 +975,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "low_value",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
@@ -917,6 +987,7 @@
       "sub": "thoi-tiet-suoi-nuoc-nong-nui",
       "vi": "Tối nay trời sẽ trở lạnh.",
       "zh": "今晚天氣會變冷。",
+      "zhAlternatives": [],
       "pinyin": "Jīn wǎn tiān qì huì biàn lěng.",
       "pinyinSpoken": null,
       "viRead": "",
@@ -935,6 +1006,7 @@
         "會變冷"
       ],
       "slots": [],
+      "slotVariants": [],
       "register": "casual",
       "urgency": "normal",
       "disclaimer": null,
@@ -946,6 +1018,7 @@
         "derivedFrom": null
       },
       "qualityFlag": "low_value",
+      "evalScore": null,
       "reviewed": false,
       "reviewedBy": null,
       "reviewedAt": null,
