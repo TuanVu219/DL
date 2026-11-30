@@ -159,6 +159,7 @@ def render_slot_variants(
     zh_template: str,
     slots_catalog: dict[str, list[dict]] | None = None,
     max_combinations: int = 40,
+    number_one_reading: str = "yao",
 ) -> list[dict]:
     """Render all slot combinations for a phrase template, lint each one, and compute context-accurate
     pinyin, pinyinSpoken, viRead, and viReadWarn.
@@ -191,9 +192,9 @@ def render_slot_variants(
                 f"Rendered slot variant '{zh_rendered}' failed Taiwan lint: {errors}"
             )
 
-        py = generate_pinyin(zh_rendered)
-        py_spoken, _ = generate_spoken_pinyin(zh_rendered)
-        vr, warns = generate_viread(zh_rendered)
+        py = generate_pinyin(zh_rendered, number_one_reading=number_one_reading)  # type: ignore[arg-type]
+        py_spoken, _ = generate_spoken_pinyin(zh_rendered, number_one_reading=number_one_reading)  # type: ignore[arg-type]
+        vr, warns = generate_viread(zh_rendered, number_one_reading=number_one_reading)
         variants.append(
             {
                 "slotValues": slot_values,

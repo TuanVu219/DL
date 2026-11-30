@@ -277,6 +277,87 @@ _SORTED_AMBIGUOUS_KEYS: tuple[str, ...] = tuple(
 
 _OPENCC_S2TWP = opencc.OpenCC("s2twp")
 _SLOT_PATTERN = re.compile(r"\{[a-z0-9_]+\}")
+_CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_NUMBER_3PLUS_RE = re.compile(r"(?<!\d)(?:0\d{1,3}-\d{3,4}-\d{3,4}|\d{3,})(?!\d)")
+
+_DEFAULT_VERIFIED_ENTITIES_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "verified_entities.json"
+
+# Known commercial brand / store / telecom / bank / app names to catch unverified proper nouns
+_BRAND_PROPER_NOUNS: tuple[str, ...] = (
+    "路易莎", "星巴克", "7-11", "7-Eleven", "統一超商", "全家", "萊爾富", "OK超商",
+    "麥當勞", "肯德基", "全聯", "家樂福", "好市多", "屈臣氏", "康是美",
+    "蝦皮", "Uber", "Foodpanda", "momo", "PChome", "中油",
+    "中華電信", "台灣大哥大", "遠傳", "台灣之星", "台哥大",
+    "國泰世華", "中國信託", "玉山銀行", "台灣銀行", "富邦銀行", "華南銀行", "兆豐銀行",
+)
+
+# Regex patterns for official agencies / diplomatic offices / named orgs
+_AGENCY_PROPER_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"駐[^\s，。！？、,!?]{1,16}(?:辦事處|代表處|大使館|領事館)"),
+    re.compile(r"(?:越南|台灣|台北|高雄)[^\s，。！？、,!?]{0,12}(?:辦事處|代表處|大使館|領事館)"),
+    re.compile(r"(?:勞動部|內政部|外交部|衛福部|教育部|移民署|健保署|警政署|社會局|勞工局|衛生局|消防局|警廣|紅十字會)"),
+    re.compile(r"[\u4e00-\u9fff]{2,10}(?:協會|基金會)"),
+)
+
+
+def has_cjk(text: str) -> bool:
+    """Return True if text contains any CJK Unified Ideograph."""
+    return bool(_CJK_RE.search(text or ""))
+
+
+def find_cjk_chars(text: str) -> list[str]:
+    """Return unique CJK characters found in text (order preserved)."""
+    return list(dict.fromkeys(_CJK_RE.findall(text or "")))
+
+
+def extract_numbers_3plus(text: str) -> list[str]:
+    """Extract all >=3-digit numbers and hyphenated phone numbers even when adjacent to CJK."""
+    return list(dict.fromkeys(_NUMBER_3PLUS_RE.findall(text or "")))
+
+
+def load_verified_entities(path: pathlib.Path | None = None) -> dict[str, set[str]]:
+    """Load verified entity sets from data/verified_entities.json."""
+    target = path or _DEFAULT_VERIFIED_ENTITIES_PATH
+    if not target.exists():
+        return {"verifiedEntities": set(), "verifiedHotlines": set(), "genericAllowedTerms": set()}
+    data = json.loads(target.read_text(encoding="utf-8"))
+    return {
+        "verifiedEntities": set(data.get("verifiedEntities") or []),
+        "verifiedHotlines": set(data.get("verifiedHotlines") or []),
+        "genericAllowedTerms": set(data.get("genericAllowedTerms") or []),
+    }
+
+
+def detect_unverified_entities(
+    text: str,
+    verified_path: pathlib.Path | None = None,
+) -> list[str]:
+    """Return list of unverified brand/store/agency/org proper nouns found in text."""
+    if not text:
+        return []
+    clean = _strip_slots(text)
+    verified_cfg = load_verified_entities(verified_path)
+    allowed = verified_cfg["verifiedEntities"] | verified_cfg["genericAllowedTerms"]
+
+    found: list[str] = []
+    seen: set[str] = set()
+
+    def _record(token: str) -> None:
+        tok = token.strip()
+        if not tok or tok in allowed or tok in seen:
+            return
+        seen.add(tok)
+        found.append(tok)
+
+    for brand in _BRAND_PROPER_NOUNS:
+        if brand in clean:
+            _record(brand)
+
+    for pat in _AGENCY_PROPER_PATTERNS:
+        for m in pat.finditer(clean):
+            _record(m.group(0))
+
+    return found
 
 
 @dataclass(frozen=True)
@@ -313,6 +394,8 @@ def normalize_to_taiwan(text: str) -> str:
 
     protected = _SLOT_PATTERN.sub(_save_slot, text)
     converted = _OPENCC_S2TWP.convert(protected)
+    # Unify 臺 -> 台 across standard phrasebook text
+    converted = converted.replace("臺", "台")
 
     for bad in _SORTED_FORBIDDEN_KEYS:
         if bad in converted:
@@ -332,10 +415,24 @@ def lint_taiwan_text(
     field: str = "zh",
     phrase_id: str = "",
     include_warnings: bool = True,
+    allow_official_tai: bool = False,
 ) -> list[LintViolation]:
     """Check a Chinese text string for Tier 1 errors and optional Tier 2 warnings."""
     violations: list[LintViolation] = []
     clean = _strip_slots(text)
+
+    # 0. Tier 1: unify 臺 -> 台 unless explicitly marked official agency from Phase E
+    if not allow_official_tai and "臺" in clean:
+        violations.append(
+            LintViolation(
+                rule="tai_variant",
+                found="臺",
+                suggestion="台",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
 
     # 1. Tier 1: strict simplified-only characters
     seen_chars: set[str] = set()
@@ -390,7 +487,7 @@ def lint_taiwan_text(
                 )
             start = end
 
-    # 4. Tier 2: warning-only vocabulary (never auto-replaced, never fails build)
+    # 4. Tier 2: warning-only vocabulary & unverified proper nouns (never auto-replaced, never fails build)
     if include_warnings:
         for warn_term in _SORTED_WARNING_KEYS:
             if warn_term in clean:
@@ -404,6 +501,17 @@ def lint_taiwan_text(
                         phrase_id=phrase_id,
                     )
                 )
+        for ent in detect_unverified_entities(clean):
+            violations.append(
+                LintViolation(
+                    rule="unverified_entity",
+                    found=ent,
+                    suggestion="tên riêng chưa xác minh (kiểm tra data/verified_entities.json hoặc thay bằng từ chung)",
+                    severity="warning",
+                    field=field,
+                    phrase_id=phrase_id,
+                )
+            )
 
     return violations
 
@@ -412,7 +520,7 @@ def lint_phrase_records(
     records: list[dict],
     fail_on_error: bool = True,
 ) -> tuple[list[LintViolation], list[LintViolation]]:
-    """Lint all phrase records (zh and replies[*].zh).
+    """Lint all phrase records (vi CJK check, zh, zhAlternatives, replies[*].zh, replies[*].vi).
 
     Returns (errors, warnings). Raises TaiwanLintError ONLY on Tier 1 errors if fail_on_error.
     """
@@ -420,11 +528,42 @@ def lint_phrase_records(
     warnings: list[LintViolation] = []
     for rec in records:
         pid = str(rec.get("id", ""))
+        vi = str(rec.get("vi", ""))
+        if has_cjk(vi):
+            errors.append(
+                LintViolation(
+                    rule="cjk_in_vi",
+                    found="".join(find_cjk_chars(vi)),
+                    suggestion="vi không được chứa chữ Hán (kể cả trong ngoặc)",
+                    severity="error",
+                    field="vi",
+                    phrase_id=pid,
+                )
+            )
         zh = str(rec.get("zh", ""))
         for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
             (errors if v.severity == "error" else warnings).append(v)
+        for aidx, alt in enumerate(rec.get("zhAlternatives", []) or []):
+            for v in lint_taiwan_text(
+                str(alt), field=f"zhAlternatives[{aidx}]", phrase_id=pid, include_warnings=True
+            ):
+                (errors if v.severity == "error" else warnings).append(v)
         for idx, rep in enumerate(rec.get("replies", []) or []):
+            if not isinstance(rep, dict):
+                continue
             rzh = str(rep.get("zh", ""))
+            rvi = str(rep.get("vi", ""))
+            if has_cjk(rvi):
+                errors.append(
+                    LintViolation(
+                        rule="cjk_in_vi",
+                        found="".join(find_cjk_chars(rvi)),
+                        suggestion="replies[*].vi không được chứa chữ Hán",
+                        severity="error",
+                        field=f"replies[{idx}].vi",
+                        phrase_id=pid,
+                    )
+                )
             for v in lint_taiwan_text(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
             ):

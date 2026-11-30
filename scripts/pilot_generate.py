@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.llm_client import LLMConfig, OpenAICompatibleClient, get_model_pricing
+from scripts.number_reading import NumberOneReading
 from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
 from scripts.schema import (
     VIREAD_VERSION,
@@ -23,7 +24,15 @@ from scripts.schema import (
     SourceInfo,
 )
 from scripts.slot_render import load_slots_data, render_slot_variants
-from scripts.taiwan_lint import TaiwanLintError, lint_phrase_records, lint_taiwan_text, normalize_to_taiwan
+from scripts.taiwan_lint import (
+    TaiwanLintError,
+    detect_unverified_entities,
+    extract_numbers_3plus,
+    has_cjk,
+    lint_phrase_records,
+    lint_taiwan_text,
+    normalize_to_taiwan,
+)
 from scripts.taxonomy import SUB_BY_PAIR, TAXONOMY
 from scripts.viread_gen import generate_viread
 
@@ -56,17 +65,17 @@ PILOT_100_PLAN: list[tuple[str, str, int, list[str]]] = [
 GEN_SYSTEM_PROMPT = """Bạn là biên tập viên ngôn ngữ Việt - Trung phồn thể Đài Loan cho ứng dụng bỏ túi "Alo Đài" dành cho người Việt mới sang Đài Loan (lao động, du học sinh, kết hôn).
 
 YÊU CẦU BẮT BUỘC:
-1. CHỈ dùng chữ PHỒN THỂ CHUẨN ĐÀI LOAN và từ vựng ĐÀI LOAN (捷運, 計程車, 健保卡, 居留證, 身分證, 診所, 掛號, 領藥, 藥局, 警察局, 119, 110, 1955). TUYỆT ĐỐI KHÔNG dùng chữ giản thể hay từ Đại lục (醫保, 公安局, 空調, 身份證, 出租車, 地鐵, 服務員, 大夫, 掛點滴, 創可貼...).
+1. CHỈ dùng chữ PHỒN THỂ CHUẨN ĐÀI LOAN, thống nhất dùng chữ 「台」 (KHÔNG dùng 「臺」), và từ vựng ĐÀI LOAN (捷運, 計程車, 健保卡, 居留證, 身分證, 診所, 掛號, 領藥, 藥局, 警察局, 派出所, 119, 110, 1955). TUYỆT ĐỐI KHÔNG dùng chữ giản thể hay từ Đại lục (醫保, 公安局, 空調, 身份證, 出租車, 地鐵, 服務員, 大夫, 掛點滴, 創可貼...).
 2. Câu ngắn gọn (6–20 chữ Hán), dùng được ĐỘC LẬP ngay khi đưa màn hình cho người Đài đọc.
 3. Với tình huống thông thường/y tế: lịch sự kiểu Đài (不好意思、請問、麻煩、謝謝). Với tình huống khẩn cấp cao độ (bị quấy rối, hỏa hoạn, tai nạn nặng): ngắn, rõ, dứt khoát.
-4. Tiếng Việt tự nhiên chuẩn Việt Nam (xưng "tôi"), KHÔNG dịch máy. KHÔNG đưa lời khuyên chẩn đoán/liều thuốc cụ thể hay khuyến khích hành vi trái luật.
-5. CHỈ sinh các trường: vi, zh, zhAlternatives (mảng chuỗi rỗng nếu không có), replies (2-3 câu người Đài thường đáp, mỗi câu chỉ gồm {zh, vi}), tags (từ khóa tiếng Việt có dấu, không dấu và từ khóa tiếng Trung), slots (tên slot nếu có dùng, ví dụ ["body_part"]), register ("urgent"|"polite"|"formal"|"casual"), urgency ("emergency"|"high"|"normal").
-6. TUYỆT ĐỐI KHÔNG sinh pinyin, pinyinSpoken, viRead, id, disclaimer, source (hệ thống sẽ sinh bằng code).
-7. Trả về JSON đúng dạng: {"items": [ ... ]}."""
+4. Tiếng Việt tự nhiên chuẩn Việt Nam (xưng "tôi"), KHÔNG dịch máy. TUYỆT ĐỐI KHÔNG để bất kỳ chữ Hán nào trong trường `vi` hoặc `replies[*].vi` (kể cả trong ngoặc — ví dụ viết "thẻ cư trú (ARC)", KHÔNG viết "居留證 (ARC)"). KHÔNG đưa lời khuyên chẩn đoán/liều thuốc cụ thể hay khuyến khích hành vi trái luật.
+5. CẤM tự bịa tên riêng, tên thương hiệu, tên chuỗi cửa hàng hay tên cơ quan cụ thể (ví dụ KHÔNG viết 路易莎, 星巴克, 7-11, 全家, tên văn phòng/cơ quan chưa xác minh). Trong `replies`, CHỈ dùng cách nói chung (便利商店, 警察, 醫院, 派出所, 藥局).
+6. CHỈ sinh các trường: vi, zh, zhAlternatives (mảng chuỗi rỗng nếu không có), replies (BẮT BUỘC là mảng 2-3 object có đúng 2 khóa chuỗi {"zh": "...", "vi": "..."} — ví dụ [{"zh": "我幫你報警。", "vi": "Tôi giúp bạn báo cảnh sát."}], TUYỆT ĐỐI KHÔNG trả chuỗi trần), tags (từ khóa tiếng Việt có dấu, không dấu và từ khóa tiếng Trung), slots (tên slot nếu có dùng, ví dụ ["body_part"]), register ("urgent"|"polite"|"formal"|"casual"), urgency ("emergency"|"high"|"normal").
+7. TUYỆT ĐỐI KHÔNG sinh pinyin, pinyinSpoken, viRead, id, disclaimer, source (hệ thống sẽ sinh bằng code).
+8. Trả về JSON đúng dạng: {"items": [ ... ]}."""
 
 
 ALLOWED_EMERGENCY_NUMBERS: frozenset[str] = frozenset({"119", "110", "112", "1955"})
-_PHONE_LIKE_RE = re.compile(r"\b(?:0\d{1,3}-\d{3,4}-\d{3,4}|\d{3,10})\b")
 
 
 def build_generation_prompt(
@@ -188,12 +197,16 @@ def enrich_raw_llm_item(
     seq: int,
     model_name: str,
     slots_catalog: dict[str, list[dict]],
+    number_one_reading: NumberOneReading = "yao",
 ) -> Phrase:
     """Convert raw LLM item into a fully enriched, linted Phrase using deterministic code."""
     cat_obj, sub_obj = SUB_BY_PAIR[(cat_slug, sub_slug)]
     pid = f"{cat_obj.prefix}-{sub_obj.index:03d}-{seq:03d}"
 
     vi = str(raw["vi"]).strip()
+    if has_cjk(vi):
+        raise ValueError(f"Field 'vi' on {pid} contains forbidden CJK characters: {vi!r}")
+
     zh = normalize_to_taiwan(str(raw["zh"]).strip())
     raw_alts = raw.get("zhAlternatives")
     alts = [
@@ -208,34 +221,43 @@ def enrich_raw_llm_item(
         if errs:
             raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
 
-    # Collect Tier-2 warnings for reviewNotes
-    tier2_warns = [v for v in lint_taiwan_text(zh, field="zh", phrase_id=pid) if v.severity == "warning"]
+    # Collect Tier-2 warnings (excluding unverified_entity which has its own dedicated flag)
+    all_t2 = [v for v in lint_taiwan_text(zh, field="zh", phrase_id=pid) if v.severity == "warning"]
+    tier2_vocab_warns = [w for w in all_t2 if w.rule != "unverified_entity"]
 
     # Deterministic code-only pinyin, pinyinSpoken, viRead, viReadWarn
-    py = generate_pinyin(zh)
-    py_spoken, _ = generate_spoken_pinyin(zh)
-    viread, vr_warns = generate_viread(zh)
+    py = generate_pinyin(zh, number_one_reading=number_one_reading)
+    py_spoken, _ = generate_spoken_pinyin(zh, number_one_reading=number_one_reading)
+    viread, vr_warns = generate_viread(zh, number_one_reading=number_one_reading)
 
-    # Replies: LLM provides zh & vi; CODE generates pinyin & lints zh!
+    # Replies: MUST be non-empty list of valid {zh, vi} dicts with NO CJK in vi!
     replies: list[ReplyItem] = []
     raw_replies = raw.get("replies")
-    if isinstance(raw_replies, list):
-        for idx, rep in enumerate(raw_replies):
-            if not isinstance(rep, dict):
-                logger.warning("Skipping non-dict reply[%d] on %s: %r", idx, pid, rep)
-                continue
-            rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
-            rvi = str(rep.get("vi", "")).strip()
-            if not rzh or not rvi:
-                continue
-            r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
-            if r_errs:
-                raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
-            replies.append(ReplyItem(zh=rzh, pinyin=generate_pinyin(rzh), vi=rvi))
+    if not isinstance(raw_replies, list) or not raw_replies:
+        raise ValueError(f"Malformed/empty replies on {pid}: expected list of {{zh, vi}}")
+    for idx, rep in enumerate(raw_replies):
+        if not isinstance(rep, dict):
+            raise ValueError(f"Malformed reply[{idx}] on {pid}: expected dict {{zh, vi}}, got {type(rep).__name__}")
+        rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
+        rvi = str(rep.get("vi", "")).strip()
+        if not rzh or not rvi:
+            raise ValueError(f"Empty zh/vi in reply[{idx}] on {pid}")
+        if has_cjk(rvi):
+            raise ValueError(f"CJK found in replies[{idx}].vi on {pid}: {rvi!r}")
+        r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
+        if r_errs:
+            raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
+        replies.append(
+            ReplyItem(zh=rzh, pinyin=generate_pinyin(rzh, number_one_reading=number_one_reading), vi=rvi)
+        )
 
     # Slots & rendered slotVariants (with full lint + context sandhi!)
     detected_slots = list(dict.fromkeys(re.findall(r"\{([a-z0-9_]+)\}", zh)))
-    slot_variants = render_slot_variants(vi, zh, slots_catalog=slots_catalog) if detected_slots else []
+    slot_variants = (
+        render_slot_variants(vi, zh, slots_catalog=slots_catalog, number_one_reading=number_one_reading)
+        if detected_slots
+        else []
+    )
 
     reg = str(raw.get("register", "polite")).strip().lower()
     if reg not in ("formal", "polite", "casual", "urgent"):
@@ -250,17 +272,31 @@ def enrich_raw_llm_item(
     if cat_slug == "kham-benh":
         disclaimer = "medical"
 
+    # Unverified proper nouns across zh, zhAlternatives, and replies[*].zh
+    unverified_entities: list[str] = []
+    for txt in [zh, *alts, *(r.zh for r in replies)]:
+        for ent in detect_unverified_entities(txt):
+            if ent not in unverified_entities:
+                unverified_entities.append(ent)
+
     notes_parts: list[str] = []
-    if tier2_warns:
+    if unverified_entities:
+        notes_parts.append(f"tên riêng chưa xác minh ({', '.join(unverified_entities)})")
+    if tier2_vocab_warns:
         notes_parts.append(
-            "Lint cảnh báo (Tầng 2): " + "; ".join(f"{w.found}->{w.suggestion}" for w in tier2_warns)
+            "Lint cảnh báo (Tầng 2): " + "; ".join(f"{w.found}->{w.suggestion}" for w in tier2_vocab_warns)
         )
     if "著火" in zh:
         notes_parts.append("cần người Đài chọn (著火 vs 失火了/發生火災了)")
-    matched_nums = _PHONE_LIKE_RE.findall(zh) + _PHONE_LIKE_RE.findall(vi)
+    matched_nums = (
+        extract_numbers_3plus(zh)
+        + extract_numbers_3plus(vi)
+        + [n for r in replies for n in (extract_numbers_3plus(r.zh) + extract_numbers_3plus(r.vi))]
+    )
     allowed_hits = sorted({n for n in matched_nums if n in ALLOWED_EMERGENCY_NUMBERS})
     if allowed_hits:
         notes_parts.append(f"cần xác minh nguồn (Giai đoạn E: {', '.join(allowed_hits)})")
+        notes_parts.append(f"cần người Đài xác nhận cách đọc số ({', '.join(allowed_hits)})")
     if any("chuỗi ≥3 thanh 3" in w for w in vr_warns):
         notes_parts.append("Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3")
     if any("đa âm - cần người xác nhận" in w for w in vr_warns):
@@ -303,15 +339,34 @@ def enrich_raw_llm_item(
 
 
 def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | None:
-    """Return rejection reason if phrase violates Khẩn cấp constraints, else None."""
+    """Return rejection reason if phrase violates hard constraints, else None."""
+    if has_cjk(vi):
+        return "cjk_in_vi"
     if cat_slug != "khan-cap":
         return None
     if "這裡{place}" in zh:
         return "bad_slot_pattern_zheli_place"
-    for num in set(_PHONE_LIKE_RE.findall(zh) + _PHONE_LIKE_RE.findall(vi)):
+    for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
         if num not in ALLOWED_EMERGENCY_NUMBERS:
             return f"disallowed_phone_or_number:{num}"
     return None
+
+
+def _has_valid_replies(raw_item: Any) -> bool:
+    """Return True iff raw_item.replies is a non-empty list of valid {zh, vi} dicts without CJK in vi."""
+    if not isinstance(raw_item, dict):
+        return False
+    raw_replies = raw_item.get("replies")
+    if not isinstance(raw_replies, list) or not raw_replies:
+        return False
+    for rep in raw_replies:
+        if not isinstance(rep, dict):
+            return False
+        rzh = str(rep.get("zh", "")).strip()
+        rvi = str(rep.get("vi", "")).strip()
+        if not rzh or not rvi or has_cjk(rvi):
+            return False
+    return True
 
 
 def generate_pilot_100(
@@ -319,10 +374,14 @@ def generate_pilot_100(
     seed: int = 42,
     out_path: Path = Path("data/pilot_100.json"),
     categories: tuple[str, ...] = ("khan-cap", "kham-benh"),
+    number_one_reading: NumberOneReading = "yao",
+    max_reply_retries: int = 2,
 ) -> tuple[PhraseDataset, list[str], list[dict[str, str]]]:
     """Generate pilot phrases (Khẩn cấp first, then Y tế), saving progress incrementally
     via prompt-hash cache so any HTTP 429 daily limit pauses cleanly and resumes later.
 
+    If LLM returns malformed `replies` (not `{zh, vi}` dicts), retries up to `max_reply_retries`
+    times before rejecting malformed items.
     Returns (dataset_so_far, remaining_subcategories_if_paused, rejected_items_log).
     """
     from scripts.llm_client import QuotaExhaustedError
@@ -340,8 +399,33 @@ def generate_pilot_100(
     for idx, (cat_slug, sub_slug, target_n, allowed_slots) in enumerate(selected_plan):
         logger.info("Generating %d phrases for %s/%s...", target_n, cat_slug, sub_slug)
         prompt = build_generation_prompt(cat_slug, sub_slug, target_n, allowed_slots, existing_zh_list)
+        resp: dict[str, Any] = {}
         try:
-            resp = client.chat_json(GEN_SYSTEM_PROMPT, prompt, temperature=0.35)
+            for attempt in range(max_reply_retries + 1):
+                cur_prompt = (
+                    prompt
+                    if attempt == 0
+                    else prompt
+                    + "\n\nLƯU Ý SỬA LỖI SCHEMA: Trường `replies` BẮT BUỘC là mảng object "
+                    '[{"zh": "...", "vi": "..."}], KHÔNG trả chuỗi trần và KHÔNG để chữ Hán trong `vi`.'
+                )
+                resp = client.chat_json(
+                    GEN_SYSTEM_PROMPT,
+                    cur_prompt,
+                    temperature=0.35,
+                    bypass_cache=(attempt > 0),
+                )
+                cand_items = resp.get("items", []) if isinstance(resp, dict) else []
+                if cand_items and all(_has_valid_replies(it) for it in cand_items if isinstance(it, dict)):
+                    break
+                if attempt < max_reply_retries:
+                    logger.warning(
+                        "Malformed replies in %s/%s (attempt %d/%d) — retrying...",
+                        cat_slug,
+                        sub_slug,
+                        attempt + 1,
+                        max_reply_retries + 1,
+                    )
         except QuotaExhaustedError as exc:
             logger.warning("Daily quota reached at %s/%s: %s. Saving partial progress!", cat_slug, sub_slug, exc)
             remaining = [f"{c}/{s}" for c, s, _, _ in selected_plan[idx:]]
@@ -365,6 +449,9 @@ def generate_pilot_100(
             if zh_norm in seen_zh or vi_norm in seen_vi:
                 rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": "duplicate_phrase", "vi": raw_vi, "zh": raw_zh})
                 continue
+            if not _has_valid_replies(raw_item):
+                rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": "malformed_replies", "vi": raw_vi, "zh": raw_zh})
+                continue
             emg_err = _validate_emergency_constraints(cat_slug, raw_vi, raw_zh)
             if emg_err is not None:
                 rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": emg_err, "vi": raw_vi, "zh": raw_zh})
@@ -377,6 +464,7 @@ def generate_pilot_100(
                     seq=seq + 1,
                     model_name=client.config.model,
                     slots_catalog=slots_catalog,
+                    number_one_reading=number_one_reading,
                 )
             except (TaiwanLintError, KeyError, ValueError) as exc:
                 rejected_log.append(
@@ -400,6 +488,7 @@ def generate_pilot_100(
     dataset = PhraseDataset(
         meta=PhraseDatasetMeta(
             viReadVersion=VIREAD_VERSION,
+            numberOneReading=number_one_reading,
             seed=seed,
             generatedAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             phase=phase_label,

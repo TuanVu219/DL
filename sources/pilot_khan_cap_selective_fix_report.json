@@ -1,0 +1,55 @@
+{
+  "archived_to": "data/archive/pilot_khan_cap_v1.json",
+  "updated_file": "data/pilot_khan_cap.json",
+  "total_phrases": 50,
+  "all_reviewed_false": true,
+  "tier1_errors": 0,
+  "tier2_warnings": 6,
+  "unverified_entity_warnings": [
+    {
+      "id": "emg-004-002",
+      "field": "replies[1].zh",
+      "found": "警廣"
+    },
+    {
+      "id": "emg-008-001",
+      "field": "zh",
+      "found": "駐台北越南經濟文化辦事處"
+    },
+    {
+      "id": "emg-008-001",
+      "field": "zh",
+      "found": "台北越南經濟文化辦事處"
+    },
+    {
+      "id": "emg-008-002",
+      "field": "replies[0].zh",
+      "found": "社會局"
+    },
+    {
+      "id": "emg-008-005",
+      "field": "zh",
+      "found": "駐台北越南辦事處"
+    },
+    {
+      "id": "emg-008-005",
+      "field": "zh",
+      "found": "台北越南辦事處"
+    }
+  ],
+  "regenerated_007_replies_counts": {
+    "emg-007-001": 2,
+    "emg-007-002": 2,
+    "emg-007-003": 2,
+    "emg-007-004": 2,
+    "emg-007-005": 2,
+    "emg-007-006": 2
+  },
+  "regenerated_vi": {
+    "emg-001-006": "Tôi bị mất ví và thẻ cư trú (ARC), làm ơn đưa tôi đến đồn cảnh sát gần nhất!",
+    "emg-004-006": "Tôi để quên túi xách và thẻ bảo hiểm y tế (BHYT) trên xe buýt, xin hỏi làm sao để liên hệ trạm xe buýt ạ?",
+    "emg-006-001": "Chủ lao động giữ hộ chiếu và thẻ cư trú (ARC) của tôi, làm ơn giúp tôi gọi 1955 để khiếu nại!"
+  },
+  "llm_calls": 2,
+  "cache_hits": 0
+}

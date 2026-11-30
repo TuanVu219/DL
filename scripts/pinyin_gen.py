@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 from pypinyin import Style, load_phrases_dict, load_single_dict, pinyin
 
-from scripts.number_reading import number_to_chinese_text, read_phone_digits_detailed
+from scripts.number_reading import NumberOneReading, number_to_chinese_text, read_phone_digits_detailed
 
 # --- Polyphone & documented neutral-tone dictionary ---
 TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
@@ -318,7 +318,10 @@ def _apply_yi_bu_sandhi(chars: list[str], tone3_list: list[str]) -> list[str]:
     return result
 
 
-def _expand_numbers_in_segment(segment: str) -> list[tuple[str, str | list[str]]]:
+def _expand_numbers_in_segment(
+    segment: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> list[tuple[str, str | list[str]]]:
     """Split a non-slot segment into normal text runs (with non-phone numbers expanded to Han chars)
     and phone-digit tone3 lists.
     """
@@ -339,10 +342,17 @@ def _expand_numbers_in_segment(segment: str) -> list[tuple[str, str | list[str]]
             buf_text.append(segment[pos:start])
 
         num_tok = m.group(0)
-        zh_equiv, phone_tone3 = number_to_chinese_text(num_tok, before_text=before_raw, after_text=after_raw)
+        zh_equiv, phone_tone3 = number_to_chinese_text(
+            num_tok,
+            before_text=before_raw,
+            after_text=after_raw,
+            number_one_reading=number_one_reading,
+        )
         if phone_tone3 is not None:
             _flush_buf()
-            pieces.append(("phone", read_phone_digits_detailed(num_tok)))
+            pieces.append(
+                ("phone", read_phone_digits_detailed(num_tok, number_one_reading=number_one_reading))
+            )
         elif zh_equiv is not None:
             buf_text.append(zh_equiv)
         else:
@@ -355,7 +365,10 @@ def _expand_numbers_in_segment(segment: str) -> list[tuple[str, str | list[str]]
     return pieces
 
 
-def tokenize_to_standard_units(zh_text: str) -> list[TokenUnit]:
+def tokenize_to_standard_units(
+    zh_text: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> list[TokenUnit]:
     """Tokenize Chinese text (with numbers and {slots}) into standard Hanyu Pinyin TokenUnits."""
     units: list[TokenUnit] = []
     for part in _SLOT_RE.split(zh_text.strip()):
@@ -366,7 +379,7 @@ def tokenize_to_standard_units(zh_text: str) -> list[TokenUnit]:
             continue
 
         cleaned_part = re.sub(r"\s+([，。？！、：；……])", r"\1", part)
-        for pkind, payload in _expand_numbers_in_segment(cleaned_part):
+        for pkind, payload in _expand_numbers_in_segment(cleaned_part, number_one_reading=number_one_reading):
             if pkind == "phone":
                 assert isinstance(payload, list)
                 for surf, syl in payload:
@@ -481,27 +494,42 @@ def _format_units_to_pinyin(units: list[TokenUnit]) -> str:
     return joined
 
 
-def generate_pinyin(zh_text: str) -> str:
+def generate_pinyin(
+    zh_text: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> str:
     """Generate standard Hanyu Pinyin (with 一/不 sandhi & number reading; NO 3rd-tone sandhi)."""
-    units = tokenize_to_standard_units(zh_text)
+    units = tokenize_to_standard_units(zh_text, number_one_reading=number_one_reading)
     return _format_units_to_pinyin(units)
 
 
-def generate_spoken_pinyin(zh_text: str) -> tuple[str | None, list[str]]:
-    """Generate optional spoken pinyin reflecting exact 2-syllable 3rd-tone sandhi.
+def generate_spoken_pinyin(
+    zh_text: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> tuple[str | None, list[str]]:
+    """Generate optional spoken pinyin reflecting exact 2-syllable 3rd-tone sandhi
+    and configured numberOneReading ('yao' vs 'yi').
 
     Returns (pinyinSpoken_or_None_if_unchanged, list_of_long_3rd_tone_chains_for_review).
     """
-    units = tokenize_to_standard_units(zh_text)
+    units = tokenize_to_standard_units(zh_text, number_one_reading=number_one_reading)
     spoken_units, changed, long_chains = apply_spoken_third_tone_sandhi(units)
-    if not changed:
+    has_phone_one = any(
+        u.kind == "phone_syllable" and u.tone3 in ("yao1", "yi1")
+        for u in spoken_units
+    )
+    if not changed and not (has_phone_one and number_one_reading == "yi"):
         return None, long_chains
     return _format_units_to_pinyin(spoken_units), long_chains
 
 
-def generate_pinyin_tone3_list(zh_text: str, apply_spoken_sandhi: bool = False) -> list[str]:
+def generate_pinyin_tone3_list(
+    zh_text: str,
+    apply_spoken_sandhi: bool = False,
+    number_one_reading: NumberOneReading = "yao",
+) -> list[str]:
     """Return list of tone3 syllables / {slot} tokens."""
-    units = tokenize_to_standard_units(zh_text)
+    units = tokenize_to_standard_units(zh_text, number_one_reading=number_one_reading)
     if apply_spoken_sandhi:
         units, _, _ = apply_spoken_third_tone_sandhi(units)
     out: list[str] = []

@@ -99,6 +99,11 @@ class Phrase(BaseModel):
 class PhraseDatasetMeta(BaseModel):
     project: str = "Alo Đài"
     viReadVersion: str = VIREAD_VERSION
+    numberOneReading: Literal["yao", "yi"] = "yao"
+    ttsNote: str = (
+        "Giọng zh-TW của trình duyệt tự đọc chữ số theo bộ máy TTS thiết bị "
+        "(có thể đọc 1 là yī hoặc yāo); cần thử trên thiết bị thật."
+    )
     pronunciationNotice: str = PRONUNCIATION_META_VI
     disclaimerText: str = DISCLAIMER_TEXT_VI
     legend: dict[str, dict[str, str]] = Field(default_factory=lambda: DEFAULT_VIREAD_LEGEND)

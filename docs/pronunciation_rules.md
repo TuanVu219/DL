@@ -142,3 +142,11 @@ Kể cả khi `zh` giữ chữ số Ả Rập cho dễ nhìn trên màn hình, `
 | Nhóm `ü` | `üe` | `uyê` | `yuè` → `uyề`, `xué` → `xuyế`, `jué` → `chuyế` |
 | | `üan` | `uyên` | `yuàn` → `uyền`, `quán` → `ch'uyến`, `yuǎn` → `uyển` |
 | | `ün` | `uyn` | `yùn` → `uỳn`, `xùn` → `xuỳn` |
+
+## 8. Cấu hình đọc số `1` trong số điện thoại (`numberOneReading`) & ghi chú TTS
+- Tham số `numberOneReading` nhận `"yao"` (mặc định) hoặc `"yi"`, lưu trong `meta.numberOneReading` của bộ dữ liệu.
+- `pinyin`, `pinyinSpoken` và `viRead` cho các số điện thoại / đường dây nóng (`119`, `110`, `112`, `1955`, `09xx-...`) được tính tự động theo tham số này:
+  - `"yao"` (mặc định): `119` → `yāo yāo jiǔ` / `iao iao chiểu`; `1955` → `yāo jiǔ wǔ wǔ` / `iao chiểu ủ ủ`.
+  - `"yi"`: `119` → `yī yī jiǔ` / `i i chiểu`; `1955` → `yī jiǔ wǔ wǔ` / `i chiểu ủ ủ`.
+- Mọi câu chứa `119`, `110`, `112`, `1955` đều tự động gắn cờ **"cần người Đài xác nhận"** trong `viReadWarn` và `reviewNotes` (vì thực tế tại Đài Loan nhiều người đọc `119/110` là `yī yī jiǔ / yī yī líng` hơn là `yāo`).
+- **Lưu ý TTS (`zh-TW`)**: Giọng đọc `zh-TW` của trình duyệt/hệ điều hành tự đọc chữ số Ả Rập trong chuỗi `zh` theo bộ máy TTS trên thiết bị (có thể đọc `1` là `yī` hoặc `yāo`, không phụ thuộc `viRead`). **Cần thử nghiệm trực tiếp trên thiết bị thật (iOS/Android/Chrome)** để đảm bảo giọng đọc khớp kỳ vọng của người dùng.

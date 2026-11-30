@@ -244,15 +244,19 @@ def syllable_to_viread(tone3: str) -> tuple[str, list[str]]:
     return f"{onset}{marked_rime}", warns
 
 
-def generate_viread(zh_text: str) -> tuple[str, list[str]]:
+def generate_viread(
+    zh_text: str,
+    number_one_reading: str = "yao",
+) -> tuple[str, list[str]]:
     """Generate (viRead, viReadWarn) deterministically from Taiwan Traditional Chinese text.
 
     - Applies real spoken 3rd-tone sandhi for exact 2-syllable chains.
     - Flags >=3-syllable tone-3 chains for human review (does not auto-decide).
-    - Expands Arabic numbers (phone 1->iao, prices, quantities, dates & times).
+    - Expands Arabic numbers using `number_one_reading` ('yao' default or 'yi').
+    - Flags emergency hotlines (119, 110, 112, 1955) for Taiwanese reviewer confirmation.
     - Flags Taiwan-specific / neutral-tone candidate terms for Taiwanese reviewer confirmation.
     """
-    units = tokenize_to_standard_units(zh_text)
+    units = tokenize_to_standard_units(zh_text, number_one_reading=number_one_reading)  # type: ignore[arg-type]
     spoken_units, changed_tone3, long_chains = apply_spoken_third_tone_sandhi(units)
 
     vi_tokens: list[str] = []
@@ -277,6 +281,12 @@ def generate_viread(zh_text: str) -> tuple[str, list[str]]:
         warn_set.append("biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)")
     for chain in long_chains:
         warn_set.append(f"chuỗi ≥3 thanh 3 liên tiếp '{chain}' (cần người duyệt xác nhận)")
+
+    hotline_hits = sorted(set(re.findall(r"(?<!\d)(?:119|110|112|1955)(?!\d)", zh_text)))
+    if hotline_hits:
+        warn_set.append(
+            f"cần người Đài xác nhận cách đọc số ({', '.join(hotline_hits)}: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)"
+        )
 
     polyphones = detect_polyphone_watchlist(zh_text)
     if polyphones:

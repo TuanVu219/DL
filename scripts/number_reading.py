@@ -10,6 +10,9 @@ Supports 4 real-life contexts (even when display `zh` keeps Arabic digits):
 from __future__ import annotations
 
 import re
+from typing import Literal
+
+NumberOneReading = Literal["yao", "yi"]
 
 DIGIT_TONE3: dict[str, str] = {
     "0": "ling2",
@@ -53,23 +56,35 @@ DIGIT_HAN: dict[str, str] = {
 }
 
 
-def read_phone_digits(num_str: str) -> list[str]:
-    """Read phone/hotline digits one by one, with '1' pronounced 'yāo' (yao1)."""
+def read_phone_digits(
+    num_str: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> list[str]:
+    """Read phone/hotline digits one by one, with '1' configured as 'yao' (default) or 'yi'."""
+    if number_one_reading not in ("yao", "yi"):
+        raise ValueError(f"Invalid number_one_reading: {number_one_reading!r} (expected 'yao' or 'yi')")
+    one_tone = "yao1" if number_one_reading == "yao" else "yi1"
     out: list[str] = []
     for ch in num_str:
         if ch == "1":
-            out.append("yao1")
+            out.append(one_tone)
         elif ch in DIGIT_TONE3:
             out.append(DIGIT_TONE3[ch])
     return out
 
 
-def read_phone_digits_detailed(num_str: str) -> list[tuple[str, str]]:
+def read_phone_digits_detailed(
+    num_str: str,
+    number_one_reading: NumberOneReading = "yao",
+) -> list[tuple[str, str]]:
     """Return list of (han_digit_surface, tone3) pairs for phone/hotline numbers."""
+    if number_one_reading not in ("yao", "yi"):
+        raise ValueError(f"Invalid number_one_reading: {number_one_reading!r} (expected 'yao' or 'yi')")
+    one_pair = ("幺", "yao1") if number_one_reading == "yao" else ("一", "yi1")
     out: list[tuple[str, str]] = []
     for ch in num_str:
         if ch == "1":
-            out.append(("幺", "yao1"))
+            out.append(one_pair)
         elif ch in DIGIT_TONE3:
             out.append((DIGIT_HAN[ch], DIGIT_TONE3[ch]))
     return out
@@ -146,6 +161,7 @@ def number_to_chinese_text(
     before_text: str = "",
     after_text: str = "",
     mode: str = "auto",
+    number_one_reading: NumberOneReading = "yao",
 ) -> tuple[str | None, list[str] | None]:
     """Convert an Arabic numeric token into either Chinese chars (for normal sandhi) or direct tone3 list.
 
@@ -200,7 +216,7 @@ def number_to_chinese_text(
         )
     )
     if is_phone:
-        return None, read_phone_digits(digits_only)
+        return None, read_phone_digits(digits_only, number_one_reading=number_one_reading)
 
     # 4. Year followed by 年 (e.g. 2026年 -> 二零二六年)
     if len(digits_only) == 4 and after_text.startswith("年"):
