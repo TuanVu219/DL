@@ -1,18 +1,36 @@
-/* Alo Đài — Static Offline-First PWA (Zero backend, zero tracking, zero external APIs) */
+/* Alo Đài — Static Offline-First PWA (Notebook + Taiwan Street-Sign UI, zero emojis, zero tracking) */
 (function () {
   "use strict";
 
   const STORAGE_SETTINGS_KEY = "alodai_settings_v1";
   const STORAGE_REVIEWS_KEY = "alodai_reviews_v1";
 
-  const CATEGORY_META = {
-    "khan-cap": { name: "Khẩn cấp", emoji: "🚨", css: "cat-emergency", desc: "119, 110, 1955, tai nạn, lạc đường" },
-    "kham-benh": { name: "Y tế / Khám bệnh", emoji: "🏥", css: "cat-medical", desc: "Đăng ký khám, triệu chứng, hiệu thuốc, tâm lý" },
-    "cong-viec": { name: "Công việc", emoji: "💼", css: "cat-disabled", desc: "Sắp ra mắt" },
-    "nha-o": { name: "Nhà ở", emoji: "🏠", css: "cat-disabled", desc: "Sắp ra mắt" },
-    "giao-thong": { name: "Giao thông", emoji: "🚇", css: "cat-disabled", desc: "Sắp ra mắt" },
-    "an-uong": { name: "Ăn uống", emoji: "🍜", css: "cat-disabled", desc: "Sắp ra mắt" },
+  // Unified monoline SVG icon set (24x24, 1.75px stroke, zero emojis)
+  const SVG_ICONS = {
+    alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    medical: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+    search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    chevron: '<polyline points="9 18 15 12 9 6"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    slow: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+    screen: '<rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="8 9 11 9 11 12"/><polyline points="16 15 13 15 13 12"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   };
+
+  function icon(name, cls) {
+    const body = SVG_ICONS[name] || SVG_ICONS.book;
+    return `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+  }
+
+  const CATEGORY_META = {
+    "kham-benh": { name: "Y tế / Khám bệnh", icon: "medical" },
+    "khan-cap": { name: "Khẩn cấp", icon: "alert" },
+  };
+
+  const UPCOMING_CATEGORIES = ["Công việc", "Nhà ở", "Giao thông", "Ăn uống"];
 
   const SUB_LABELS = {
     "goi-119-110": "Gọi 119 / 110",
@@ -51,11 +69,11 @@
     emergency: null,
     routing: null,
     slots: {},
-    view: "home", // "home" | "category" | "detail" | "emergency"
+    view: "home",
     activeCategory: null,
     activeSub: "all",
     activePhraseId: null,
-    selectedSlots: {}, // { slotName: slotKey }
+    selectedSlots: {},
     searchQuery: "",
     reviewMode: new URLSearchParams(window.location.search).get("review") === "1",
     settings: loadSettings(),
@@ -113,7 +131,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Adjust phone-digit '1' reading (yāo/iao -> yī/i) when user selects numberOneReading="yi"
   function applyNumberOneReading(text, kind) {
     if (!text || state.settings.numberOneReading !== "yi") return text;
     if (kind === "pinyin") {
@@ -125,7 +142,6 @@
     return text;
   }
 
-  // Always resolve a phrase so {slot} NEVER appears in rendered UI
   function resolvePhraseView(phrase, slotSelection) {
     if (!phrase.slots || phrase.slots.length === 0 || !phrase.slotVariants || phrase.slotVariants.length === 0) {
       return {
@@ -206,7 +222,7 @@
     return map;
   }
 
-  function renderHotlineCard(route, hotlineMap) {
+  function renderHotlineRow(route, hotlineMap) {
     const emg = hotlineMap[route.hotline];
     const verifiedHours = emg && emg.hours && emg.hours.value ? emg.hours.value : null;
     const verifiedLangs =
@@ -215,17 +231,19 @@
         : null;
 
     const metaParts = [];
-    if (verifiedHours) metaParts.push(`🕒 ${escapeHtml(verifiedHours)}`);
-    if (verifiedLangs) metaParts.push(`🌐 Ngôn ngữ đã xác minh: ${escapeHtml(verifiedLangs)}`);
+    if (verifiedHours) metaParts.push(`Giờ hoạt động: ${escapeHtml(verifiedHours)}`);
+    if (verifiedLangs) metaParts.push(`Ngôn ngữ đã xác minh: ${escapeHtml(verifiedLangs)}`);
 
     return `
-      <div class="hotline-card">
+      <div class="hotline-row">
         <div class="hotline-top">
           <div>
             <div class="hotline-name">${escapeHtml(route.labelVi)}</div>
-            <span class="pill pill-teal">${escapeHtml(route.scope)}</span>
+            <span class="tag tag-neutral">${escapeHtml(route.scope)}</span>
           </div>
-          <a class="hotline-num" href="tel:${escapeHtml(route.hotline)}" aria-label="Gọi ${escapeHtml(route.hotline)}">📞 ${escapeHtml(route.hotline)}</a>
+          <a class="hotline-call" href="tel:${escapeHtml(route.hotline)}" aria-label="Gọi ${escapeHtml(route.hotline)}">
+            ${icon("phone", "ic-sm")} ${escapeHtml(route.hotline)}
+          </a>
         </div>
         <div class="hotline-desc">${escapeHtml(route.whenToUseVi)}</div>
         ${metaParts.length ? `<div class="hotline-meta">${metaParts.join(" • ")}</div>` : ""}
@@ -235,24 +253,24 @@
 
   function renderPhraseRow(phrase) {
     const res = resolvePhraseView(phrase, initDefaultSlots(phrase));
-    const badges = [];
-    if (phrase.sub === "suc-khoe-tinh-than") badges.push(`<span class="pill pill-danger">🚨 Tâm lý / 119 & 1925</span>`);
-    if (phrase.slots && phrase.slots.length) badges.push(`<span class="pill pill-slot">🧩 Chọn từ ghép</span>`);
-    if (phrase.reviewed === false) badges.push(`<span class="pill pill-warn">⏳ Chờ người Đài duyệt</span>`);
+    const tags = [];
+    if (phrase.sub === "suc-khoe-tinh-than") tags.push(`<span class="tag tag-red">Tâm lý • 119 / 1925</span>`);
+    if (phrase.slots && phrase.slots.length) tags.push(`<span class="tag tag-green">Có từ thay thế</span>`);
+    if (phrase.reviewed === false) tags.push(`<span class="tag tag-note">Chờ người Đài duyệt</span>`);
     if (state.reviewMode && state.reviews[phrase.id]) {
       const rv = state.reviews[phrase.id];
-      badges.push(
+      tags.push(
         rv.status === "ok"
-          ? `<span class="pill pill-teal">✓ Đã chấm: Tự nhiên</span>`
-          : `<span class="pill pill-danger">✎ Đã đánh dấu: Cần sửa</span>`
+          ? `<span class="tag tag-green">Đã chấm: Tự nhiên</span>`
+          : `<span class="tag tag-red">Đã đánh dấu: Cần sửa</span>`
       );
     }
     return `
-      <button class="phrase-row-card" data-open-phrase="${escapeHtml(phrase.id)}">
-        <div class="phrase-row-vi">${escapeHtml(res.vi)}</div>
+      <button class="phrase-row" data-open-phrase="${escapeHtml(phrase.id)}">
         <div class="phrase-row-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
-        <div class="phrase-row-viread">🗣️ ${escapeHtml(res.viRead)}</div>
-        ${badges.length ? `<div class="badge-row">${badges.join("")}</div>` : ""}
+        <div class="phrase-row-vi">${escapeHtml(res.vi)}</div>
+        <div class="phrase-row-viread">${escapeHtml(res.viRead)}</div>
+        ${tags.length ? `<div class="tag-row">${tags.join("")}</div>` : ""}
       </button>
     `;
   }
@@ -265,55 +283,69 @@
       counts[p.category] = (counts[p.category] || 0) + 1;
     });
 
-    let searchHtml = "";
+    let bodyHtml = "";
     if (q) {
       const nq = stripAccents(q);
       const hits = state.phrases.filter((p) => {
         const hay = stripAccents([p.vi, p.zh, p.pinyin, p.viRead, ...(p.tags || [])].join(" "));
         return hay.includes(nq);
       });
-      searchHtml = `
-        <div class="section-title">Kết quả tìm kiếm (${hits.length} câu)</div>
-        <div class="phrase-list">
-          ${hits.length ? hits.map(renderPhraseRow).join("") : `<p class="hotline-desc">Không tìm thấy câu phù hợp với "${escapeHtml(q)}".</p>`}
-        </div>
+      bodyHtml = `
+        <div class="section-label">Kết quả tìm kiếm (${hits.length} câu)</div>
+        ${
+          hits.length
+            ? `<div class="notebook-list">${hits.map(renderPhraseRow).join("")}</div>`
+            : `<p class="upcoming-line">Không tìm thấy câu phù hợp với "${escapeHtml(q)}".</p>`
+        }
       `;
     } else {
-      const catCards = Object.entries(CATEGORY_META)
-        .map(([slug, meta]) => {
-          const n = counts[slug] || 0;
-          const disabled = n === 0;
-          return `
-            <button class="cat-card ${meta.css}" ${disabled ? "disabled" : `data-open-cat="${slug}"`}>
-              <span class="cat-emoji">${meta.emoji}</span>
-              <span class="cat-name">${escapeHtml(meta.name)}</span>
-              <span class="cat-count">${disabled ? "Sắp ra mắt" : `${n} câu giao tiếp`}</span>
+      // Show ONLY active non-emergency categories in the notebook list (Emergency is the single top strip!)
+      const activeCats = Object.entries(CATEGORY_META).filter(
+        ([slug]) => slug !== "khan-cap" && (counts[slug] || 0) > 0
+      );
+      const rowsHtml = activeCats
+        .map(
+          ([slug, meta]) => `
+            <button class="cat-row" data-open-cat="${slug}">
+              <span class="cat-row-left">
+                <span class="cat-row-icon">${icon(meta.icon, "ic-lg")}</span>
+                <span class="cat-row-name">${escapeHtml(meta.name)}</span>
+              </span>
+              <span class="cat-row-right">
+                <span>${counts[slug]} câu</span>
+                ${icon("chevron", "ic-sm")}
+              </span>
             </button>
-          `;
-        })
+          `
+        )
         .join("");
 
-      searchHtml = `
-        <div class="section-title">Chủ đề giao tiếp</div>
-        <div class="cat-grid">${catCards}</div>
+      bodyHtml = `
+        <div class="section-label">Chủ đề</div>
+        <div class="notebook-list">${rowsHtml}</div>
+        <p class="upcoming-line">Sắp có: ${UPCOMING_CATEGORIES.join(", ")}.</p>
       `;
     }
 
     main.innerHTML = `
-      <button class="btn-emergency-hero" id="btn-open-emergency">
-        <div>
-          <span class="emergency-hero-title">🚨 Khẩn cấp — Số gọi & Câu cầu cứu</span>
-          <span class="emergency-hero-sub">119 Cấp cứu • 110 Cảnh sát • 1955 Lao động • 1925 Tâm lý</span>
+      <button class="emergency-strip" id="btn-open-emergency">
+        <div class="emergency-strip-left">
+          ${icon("alert", "ic-lg")}
+          <div>
+            <div class="emergency-strip-title">Khẩn cấp</div>
+            <div class="emergency-strip-nums">119 / 110 / 1955 • ${counts["khan-cap"] || 0} câu</div>
+          </div>
         </div>
-        <span class="emergency-hero-badge">Mở ngay</span>
+        ${icon("chevron", "ic-sm")}
       </button>
 
       <div class="search-wrap">
-        <input id="search-input" class="search-input" type="search" placeholder="🔍 Tìm bằng tiếng Việt (vd: đau bụng, mất hộ chiếu, 119)..." value="${escapeHtml(q)}">
-        ${q ? `<button id="btn-clear-search" class="search-clear" aria-label="Xóa tìm kiếm">✕</button>` : ""}
+        <span class="search-icon">${icon("search", "ic-sm")}</span>
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(q)}">
+        ${q ? `<button id="btn-clear-search" class="search-clear" aria-label="Xóa tìm kiếm">${icon("close", "ic-sm")}</button>` : ""}
       </div>
 
-      ${searchHtml}
+      ${bodyHtml}
     `;
 
     document.getElementById("btn-open-emergency").addEventListener("click", () => {
@@ -347,22 +379,23 @@
     const emgPhrases = state.phrases.filter((p) => p.category === "khan-cap");
 
     main.innerHTML = `
-      <div class="crisis-banner">
-        <div>🚨 Nguy hiểm ngay lập tức: gọi 119 (Cấp cứu / Cháy) hoặc 110 (Cảnh sát)</div>
-        <div class="crisis-links">
-          <a class="btn btn-sm btn-danger" href="tel:119">📞 Gọi 119</a>
-          <a class="btn btn-sm btn-danger" href="tel:110">📞 Gọi 110</a>
-          <a class="btn btn-sm btn-outline" href="tel:112">📞 112 (Không sóng)</a>
+      <div class="crisis-bar">
+        <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay lập tức: gọi 119 hoặc 110</div>
+        <div class="crisis-actions">
+          <a class="btn btn-sm btn-danger" href="tel:119">${icon("phone", "ic-sm")} Gọi 119</a>
+          <a class="btn btn-sm btn-danger" href="tel:110">${icon("phone", "ic-sm")} Gọi 110</a>
+          <a class="btn btn-sm btn-outline" href="tel:112">112 (Không sóng)</a>
         </div>
       </div>
 
-      <div class="section-title">Chọn số đường dây theo tình huống</div>
-      <div class="phrase-list">
-        ${routes.map((r) => renderHotlineCard(r, hotlineMap)).join("")}
-      </div>
+      <button class="btn btn-primary btn-full" data-open-cat="khan-cap">
+        Xem toàn bộ ${emgPhrases.length} câu giao tiếp Khẩn cấp ${icon("chevron", "ic-sm")}
+      </button>
 
-      <div class="section-title">Câu giao tiếp Khẩn cấp (${emgPhrases.length} câu)</div>
-      <button class="btn btn-primary btn-full" data-open-cat="khan-cap">Xem toàn bộ ${emgPhrases.length} câu Khẩn cấp →</button>
+      <div class="section-label">Chọn số theo tình huống</div>
+      <div class="notebook-list">
+        ${routes.map((r) => renderHotlineRow(r, hotlineMap)).join("")}
+      </div>
     `;
     bindCommonListEvents(main);
   }
@@ -370,11 +403,10 @@
   function renderCategory() {
     const main = document.getElementById("main-view");
     const cat = state.activeCategory;
-    const meta = CATEGORY_META[cat] || { name: cat, emoji: "📘" };
+    const meta = CATEGORY_META[cat] || { name: cat, icon: "book" };
     const catPhrases = state.phrases.filter((p) => p.category === cat);
     const subs = Array.from(new Set(catPhrases.map((p) => p.sub)));
 
-    // Put mental health (2.11) first in medical chips so it's easy to reach
     subs.sort((a, b) => (a === "suc-khoe-tinh-than" ? -1 : b === "suc-khoe-tinh-than" ? 1 : 0));
 
     const filtered =
@@ -386,7 +418,7 @@
     );
 
     main.innerHTML = `
-      <div class="section-title">${meta.emoji} ${escapeHtml(meta.name)} (${filtered.length} câu)</div>
+      <div class="section-label">${escapeHtml(meta.name)} (${filtered.length} câu)</div>
 
       <div class="chip-row">
         <button class="chip ${state.activeSub === "all" ? "active" : ""}" data-sub="all">Tất cả (${catPhrases.length})</button>
@@ -400,24 +432,24 @@
 
       ${
         state.activeSub === "suc-khoe-tinh-than"
-          ? `<div class="crisis-banner">
-              <div>🚨 Nguy hiểm ngay: gọi 119</div>
-              <div class="crisis-links">
-                <a class="btn btn-sm btn-danger" href="tel:119">📞 Gọi 119</a>
-                <a class="btn btn-sm btn-primary" href="tel:1925">📞 Gọi 1925 (Tư vấn tâm lý)</a>
+          ? `<div class="crisis-bar">
+              <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
+              <div class="crisis-actions">
+                <a class="btn btn-sm btn-danger" href="tel:119">${icon("phone", "ic-sm")} Gọi 119</a>
+                <a class="btn btn-sm btn-primary" href="tel:1925">${icon("phone", "ic-sm")} Gọi 1925 (Tư vấn tâm lý)</a>
               </div>
             </div>`
           : ""
       }
 
-      <div class="phrase-list">
+      <div class="notebook-list">
         ${filtered.map(renderPhraseRow).join("")}
       </div>
 
       ${
         relevantRoutes.length
-          ? `<div class="section-title">Số hỗ trợ theo tình huống</div>
-             <div class="phrase-list">${relevantRoutes.map((r) => renderHotlineCard(r, hotlineMap)).join("")}</div>`
+          ? `<div class="section-label">Số hỗ trợ theo tình huống</div>
+             <div class="notebook-list">${relevantRoutes.map((r) => renderHotlineRow(r, hotlineMap)).join("")}</div>`
           : ""
       }
     `;
@@ -444,7 +476,6 @@
     const reportUrl = buildReportUrl(phrase, res);
     const hotlineMap = getHotlineMap();
 
-    // Slot selector HTML
     let slotsHtml = "";
     if (phrase.slots && phrase.slots.length) {
       const groups = phrase.slots
@@ -453,12 +484,12 @@
           const curVal = state.selectedSlots[slotName];
           return `
             <div>
-              <div class="slot-group-label">🧩 ${escapeHtml(SLOT_LABELS[slotName] || slotName)}</div>
+              <div class="slot-group-label">${escapeHtml(SLOT_LABELS[slotName] || slotName)}</div>
               <div class="slot-chips">
                 ${items
                   .map(
                     (item) =>
-                      `<button class="slot-chip ${curVal === item.key ? "active" : ""}" data-slot-name="${escapeHtml(slotName)}" data-slot-key="${escapeHtml(item.key)}">${escapeHtml(item.vi)} (${escapeHtml(item.zh)})</button>`
+                      `<button class="slot-chip ${curVal === item.key ? "active" : ""}" data-slot-name="${escapeHtml(slotName)}" data-slot-key="${escapeHtml(item.key)}">${escapeHtml(item.vi)}<span class="slot-chip-zh" lang="zh-Hant-TW"> ${escapeHtml(item.zh)}</span></button>`
                   )
                   .join("")}
               </div>
@@ -469,37 +500,37 @@
       slotsHtml = `<div class="slot-box">${groups}</div>`;
     }
 
-    // Mental health 2.11 mandatory crisis banner
     const isMentalHealth = phrase.sub === "suc-khoe-tinh-than";
     const crisisHtml = isMentalHealth
-      ? `<div class="crisis-banner">
-          <div>🚨 Nguy hiểm ngay: gọi 119</div>
-          <div class="crisis-links">
+      ? `<div class="crisis-bar">
+          <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
+          <div class="crisis-actions">
             ${(phrase.routing || ["119", "1925"])
               .filter((num) => hotlineMap[num])
               .map(
                 (num) =>
-                  `<a class="btn btn-sm ${num === "119" ? "btn-danger" : "btn-primary"}" href="tel:${escapeHtml(num)}">📞 Gọi ${escapeHtml(num)}</a>`
+                  `<a class="btn btn-sm ${num === "119" ? "btn-danger" : "btn-primary"}" href="tel:${escapeHtml(num)}">${icon("phone", "ic-sm")} Gọi ${escapeHtml(num)}</a>`
               )
               .join("")}
           </div>
         </div>`
       : "";
 
-    // Unreviewed fixed banner
     const unreviewedHtml =
       phrase.reviewed === false
-        ? `<div class="unreviewed-banner">
-            <span>⏳ <strong>Câu này đang chờ người Đài duyệt</strong></span>
-            <a class="btn btn-sm btn-outline" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener">Báo câu chưa tự nhiên</a>
+        ? `<div class="unreviewed-bar">
+            <span>Câu này đang chờ người Đài duyệt</span>
+            <a class="unreviewed-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener">Báo câu chưa tự nhiên</a>
           </div>`
         : "";
 
-    // Replies (clearly separated as the other person's possible replies)
     const repliesHtml =
       phrase.replies && phrase.replies.length
         ? `<section class="replies-box" aria-label="Người kia có thể trả lời">
-            <div class="replies-title">💬 Người kia có thể trả lời <span class="pill pill-teal">Vai: Người Đài / Bác sĩ</span></div>
+            <div class="replies-header">
+              <span class="replies-header-left">${icon("chat", "ic-sm")} Người kia có thể trả lời</span>
+              <span class="tag tag-neutral">Vai: Người đối diện</span>
+            </div>
             ${phrase.replies
               .map(
                 (r, idx) => `
@@ -509,34 +540,33 @@
                     <div class="reply-pinyin">${escapeHtml(applyNumberOneReading(r.pinyin, "pinyin"))}</div>
                     <div class="reply-vi">${escapeHtml(r.vi)}</div>
                   </div>
-                  <button class="icon-btn" data-speak-reply="${idx}" aria-label="Nghe câu trả lời">🔊</button>
+                  <button class="icon-btn" data-speak-reply="${idx}" aria-label="Nghe câu trả lời">${icon("volume", "ic-sm")}</button>
                 </div>`
               )
               .join("")}
           </section>`
         : "";
 
-    // Review Mode (?review=1) panel
     let reviewPanelHtml = "";
     if (state.reviewMode) {
       const rv = state.reviews[phrase.id] || { status: "", rating: "", correctedZh: "", note: "" };
       const alts = phrase.zhAlternatives || [];
       reviewPanelHtml = `
         <section class="review-panel" aria-label="Khung duyệt cho người Đài">
-          <div class="review-panel-title">📝 Đánh giá câu (${escapeHtml(phrase.id)})</div>
+          <div class="review-panel-title">Đánh giá câu (${escapeHtml(phrase.id)})</div>
           ${
             alts.length
               ? `<div>
-                  <div class="setting-label">Phương án khác (chạm để chọn vào ô sửa):</div>
-                  <div class="phrase-list">
-                    ${alts.map((a) => `<button type="button" class="alt-chip" data-pick-alt="${escapeHtml(a)}">${escapeHtml(a)}</button>`).join("")}
+                  <div class="setting-label">Phương án khác (chạm để điền vào ô sửa):</div>
+                  <div class="slot-chips">
+                    ${alts.map((a) => `<button type="button" class="alt-chip" data-pick-alt="${escapeHtml(a)}" lang="zh-Hant-TW">${escapeHtml(a)}</button>`).join("")}
                   </div>
                 </div>`
               : `<div class="setting-hint">Chưa có phương án khác (zhAlternatives).</div>`
           }
           <div class="review-btn-row">
-            <button type="button" id="rv-btn-ok" class="review-toggle-btn ${rv.status === "ok" ? "active-ok" : ""}">✓ Tự nhiên</button>
-            <button type="button" id="rv-btn-fix" class="review-toggle-btn ${rv.status === "fix" ? "active-fix" : ""}">✎ Cần sửa</button>
+            <button type="button" id="rv-btn-ok" class="review-toggle-btn ${rv.status === "ok" ? "active-ok" : ""}">Tự nhiên</button>
+            <button type="button" id="rv-btn-fix" class="review-toggle-btn ${rv.status === "fix" ? "active-fix" : ""}">Cần sửa</button>
           </div>
           <div>
             <label class="setting-label" for="rv-rating">Độ tự nhiên (1–5)</label>
@@ -546,12 +576,12 @@
             </select>
           </div>
           <div>
-            <label class="setting-label" for="rv-corrected">Câu tiếng Trung sửa lại (nếu cần)</label>
+            <label class="setting-label" for="rv-corrected">Câu tiếng Trung sửa lại</label>
             <input id="rv-corrected" class="input-text" type="text" placeholder="Nhập câu tự nhiên kiểu Đài Loan..." value="${escapeHtml(rv.correctedZh || "")}">
           </div>
           <div>
             <label class="setting-label" for="rv-note">Ghi chú thêm</label>
-            <input id="rv-note" class="input-text" type="text" placeholder="Ví dụ: khẩu ngữ Đài Loan hay nói..." value="${escapeHtml(rv.note || "")}">
+            <input id="rv-note" class="input-text" type="text" placeholder="Ghi chú cho biên tập viên..." value="${escapeHtml(rv.note || "")}">
           </div>
         </section>
       `;
@@ -562,26 +592,28 @@
       ${crisisHtml}
 
       <article class="detail-card">
-        <div class="detail-vi">${escapeHtml(res.vi)}</div>
         <div class="detail-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
-        <div class="detail-pinyin">${escapeHtml(res.pinyin)}</div>
+        <div class="detail-vi">${escapeHtml(res.vi)}</div>
 
-        <div class="detail-viread-box">
-          <div class="detail-viread-label">Cách đọc bồi gần đúng (${state.settings.numberOneReading === "yi" ? "1 = yī" : "1 = yāo"})</div>
-          <div class="detail-viread">${escapeHtml(res.viRead)}</div>
-          ${
-            res.viReadWarn && res.viReadWarn.length
-              ? `<ul class="detail-warn-list">${res.viReadWarn.slice(0, 3).map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`
-              : ""
-          }
+        <div class="detail-pron-block">
+          <div class="detail-pinyin">${escapeHtml(res.pinyin)}</div>
+          <div class="detail-viread-box">
+            <div class="detail-viread-label">Cách đọc (${state.settings.numberOneReading === "yi" ? "1 = yī" : "1 = yāo"})</div>
+            <div class="detail-viread">${escapeHtml(res.viRead)}</div>
+            ${
+              res.viReadWarn && res.viReadWarn.length
+                ? `<ul class="detail-warn-list">${res.viReadWarn.slice(0, 3).map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`
+                : ""
+            }
+          </div>
         </div>
 
         ${slotsHtml}
 
         <div class="action-bar">
-          <button id="btn-show-full" class="btn btn-primary btn-show-full">📱 Đưa cho họ xem (Toàn màn hình)</button>
-          <button id="btn-speak-normal" class="btn btn-speak">🔊 Đọc (zh-TW)</button>
-          <button id="btn-speak-slow" class="btn btn-outline">🐢 Đọc chậm</button>
+          <button id="btn-show-full" class="btn btn-primary btn-show-full">${icon("screen", "ic-sm")} Đưa cho họ xem</button>
+          <button id="btn-speak-normal" class="btn btn-outline">${icon("volume", "ic-sm")} Đọc</button>
+          <button id="btn-speak-slow" class="btn btn-outline">${icon("slow", "ic-sm")} Đọc chậm</button>
         </div>
       </article>
 
@@ -589,7 +621,6 @@
       ${reviewPanelHtml}
     `;
 
-    // Bind detail events
     document.getElementById("btn-show-full").addEventListener("click", () => openShowModal(res));
     document.getElementById("btn-speak-normal").addEventListener("click", () => speakZhTW(res.zh, false));
     document.getElementById("btn-speak-slow").addEventListener("click", () => speakZhTW(res.zh, true));
@@ -759,7 +790,6 @@
       render();
     });
 
-    // Show modal controls
     document.getElementById("btn-show-close").addEventListener("click", closeShowModal);
     document.getElementById("btn-show-speak").addEventListener("click", () => {
       if (state.currentShowData) speakZhTW(state.currentShowData.zh, false);
@@ -768,7 +798,6 @@
       if (state.currentShowData) speakZhTW(state.currentShowData.zh, true);
     });
 
-    // Settings modal controls
     const settingsModal = document.getElementById("settings-modal");
     const numOneEl = document.getElementById("setting-number-one");
     const fontEl = document.getElementById("setting-font-scale");
@@ -817,7 +846,6 @@
     document.getElementById("btn-export-csv").addEventListener("click", exportReviewCSV);
     document.getElementById("btn-export-json").addEventListener("click", exportReviewJSON);
 
-    // Offline indicator
     const updateOnline = () => {
       document.getElementById("offline-pill").classList.toggle("hidden", navigator.onLine);
     };
@@ -848,9 +876,9 @@
       const slotsData = await slotsResp.json();
       state.slots = slotsData.slots || {};
       render();
-    } catch (err) {
+    } catch {
       document.getElementById("main-view").innerHTML = `
-        <div class="crisis-banner">Không tải được dữ liệu cục bộ. Vui lòng mở ứng dụng qua máy chủ tĩnh (HTTP/HTTPS).</div>
+        <div class="crisis-bar">Không tải được dữ liệu cục bộ. Vui lòng mở ứng dụng qua máy chủ tĩnh (HTTP/HTTPS).</div>
       `;
     }
   }

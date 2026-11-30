@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#0F766E"/>
-  <circle cx="64" cy="56" r="34" fill="#FFFBF5"/>
-  <path d="M44 82 L36 102 L58 88 Z" fill="#FFFBF5"/>
-  <text x="64" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#0F766E">台</text>
-  <circle cx="96" cy="30" r="14" fill="#F97316"/>
-  <text x="96" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">VN</text>
+  <rect width="128" height="128" rx="20" fill="#14532D"/>
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="none" stroke="#FAF7F0" stroke-width="3" opacity="0.45"/>
+  <text x="64" y="82" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-weight="700" font-size="56" fill="#FAF7F0">台</text>
+  <rect x="88" y="16" width="24" height="24" rx="5" fill="#A61C1C"/>
+  <text x="100" y="33" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#FAF7F0">VN</text>
 </svg>
