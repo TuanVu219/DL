@@ -3883,9 +3883,9 @@
           "vi": "Có thấy khó thở không?"
         },
         {
-          "zh": "我開一些止癢的藥給你用。",
-          "pinyin": "Wǒ kāi yì xiē zhǐ yǎng de yào gěi nǐ yòng.",
-          "vi": "Tôi kê cho bạn ít thuốc giảm ngứa để dùng."
+          "zh": "我幫你檢查一下。",
+          "pinyin": "Wǒ bāng nǐ jiǎn chá yí xià.",
+          "vi": "Để tôi kiểm tra cho bạn một chút."
         }
       ],
       "tags": [
@@ -3924,7 +3924,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[FLAG eval=3.50 raw=3.50 min=3] Câu gốc '我吃完東西起全身上下起紅疹' bị lặp từ '起' (起...起), ngữ pháp không tự nhiên. Câu trả lời '我開一些止癢的藥給你看' dịch sang tiếng Việt là 'cho bạn xem' (給你看) là sai nghĩa, đúng ra phải là 'cho bạn dùng' (給你用) hoặc 'kê đơn cho bạn' (開藥給你). | [fix_dot2 2026-11-30] Đã bỏ lặp 起...起 và sửa reply 給你看→給你用"
+      "reviewNotes": "[FLAG eval=3.50 raw=3.50 min=3] Câu gốc '我吃完東西起全身上下起紅疹' bị lặp từ '起' (起...起), ngữ pháp không tự nhiên. Câu trả lời '我開一些止癢的藥給你看' dịch sang tiếng Việt là 'cho bạn xem' (給你看) là sai nghĩa, đúng ra phải là 'cho bạn dùng' (給你用) hoặc 'kê đơn cho bạn' (開藥給你). | [fix_dot2 2026-11-30] Đã bỏ lặp 起...起 và sửa reply 給你看→給你用 | [reply_fix 2026-11-30] Đổi reply kê thuốc sang câu trung tính 我幫你檢查一下。"
     },
     {
       "id": "med-005-001",
@@ -4670,9 +4670,9 @@
       ],
       "replies": [
         {
-          "zh": "好的，開藥時我會特別注意。",
-          "pinyin": "Hǎo de, kāi yào shí wǒ huì tè bié zhù yì.",
-          "vi": "Được rồi, khi kê đơn thuốc tôi sẽ đặc biệt chú ý."
+          "zh": "好的，我會幫你記錄下來，看診時會特別注意。",
+          "pinyin": "Hǎo de, wǒ huì bāng nǐ jì lù xià lái, kàn zhěn shí huì tè bié zhù yì.",
+          "vi": "Được rồi, tôi sẽ ghi nhận lại và đặc biệt lưu ý khi khám cho bạn."
         },
         {
           "zh": "請你填寫這張過敏紀錄表。",
@@ -4716,7 +4716,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A | [reply_fix 2026-11-30] Đổi reply nhắc kê thuốc sang ghi nhận dị ứng trung tính"
     },
     {
       "id": "med-007-002",
@@ -4944,14 +4944,14 @@
       ],
       "replies": [
         {
-          "zh": "只是輕微發炎，別太擔心。",
-          "pinyin": "Zhǐ shì qīng wēi fā yán, bié tài dān xīn.",
-          "vi": "Chỉ là viêm nhẹ thôi, đừng quá lo lắng."
+          "zh": "我們先做檢查再評估，請不要太緊張。",
+          "pinyin": "Wǒ men xiān zuò jiǎn chá zài píng gū, qǐng bú yào tài jǐn zhāng.",
+          "vi": "Chúng tôi kiểm tra và đánh giá trước đã, xin bạn đừng quá căng thẳng."
         },
         {
-          "zh": "需要多休息，按時服藥就會好轉。",
-          "pinyin": "Xū yào duō xiū xi, àn shí fú yào jiù huì hǎo zhuǎn.",
-          "vi": "Cần nghỉ ngơi nhiều, uống thuốc đúng giờ bệnh sẽ dần khá hơn."
+          "zh": "請先完成詳細檢查，再依檢查結果討論後續處理。",
+          "pinyin": "Qǐng xiān wán chéng xiáng xì jiǎn chá, zài yī jiǎn chá jié guǒ tǎo lùn hòu xù chù lǐ.",
+          "vi": "Xin hoàn thành kiểm tra chi tiết trước, rồi tùy kết quả kiểm tra để trao đổi hướng xử lý tiếp theo."
         }
       ],
       "tags": [
@@ -4991,7 +4991,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (重) | [FLAG eval=4.25 raw=4.25 min=3] Câu trả lời 'ngoan ngoãn khá hơn' trong tiếng Việt là dịch sai ngữ nghĩa, từ 'ngoan ngoãn' không phù hợp trong ngữ cảnh y tế. | [fix_dot2 2026-11-30] Đã sửa lỗi dịch vi reply ('ngoan ngoãn khá hơn')"
+      "reviewNotes": "đa âm - cần người xác nhận (重) | [FLAG eval=4.25 raw=4.25 min=3] Câu trả lời 'ngoan ngoãn khá hơn' trong tiếng Việt là dịch sai ngữ nghĩa, từ 'ngoan ngoãn' không phù hợp trong ngữ cảnh y tế. | [fix_dot2 2026-11-30] Đã sửa lỗi dịch vi reply ('ngoan ngoãn khá hơn') | [reply_fix 2026-11-30] Đổi reply không hứa tiên lượng"
     },
     {
       "id": "med-008-003",
@@ -5015,9 +5015,9 @@
       ],
       "replies": [
         {
-          "zh": "大約吃藥三到五天就會好轉了。",
-          "pinyin": "Dà yuē chī yào sān dào wǔ tiān jiù huì hǎo zhuǎn le.",
-          "vi": "Khoảng ba đến năm ngày uống thuốc là sẽ đỡ thôi."
+          "zh": "每個人恢復時間不同，請依檢查結果與回診追蹤為主。",
+          "pinyin": "Měi gè rén huī fù shí jiān bù tóng, qǐng yī jiǎn chá jié guǒ yǔ huí zhěn zhuī zōng wèi zhǔ.",
+          "vi": "Thời gian hồi phục tùy từng người, xin theo dõi theo kết quả khám và lịch tái khám."
         },
         {
           "zh": "這需要比較長的時間調養。",
@@ -5061,7 +5061,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A"
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] N/A | [reply_fix 2026-11-30] Đổi reply không hứa tiên lượng"
     },
     {
       "id": "med-008-004",
@@ -5992,7 +5992,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 了) | [eval=5.00] Diễn đạt tự nhiên, không bị cứng nhắc. | [fix_dot2 2026-11-30] Đã thay bằng câu cầu cứu rõ ràng | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 了) | [eval=5.00] Diễn đạt tự nhiên, không bị cứng nhắc. | [fix_dot2 2026-11-30] Đã thay bằng câu cầu cứu rõ ràng | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng) | cần người Đài xem kỹ: 撐不下去了 mơ hồ"
     },
     {
       "id": "med-011-006",

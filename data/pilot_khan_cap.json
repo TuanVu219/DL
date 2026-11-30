@@ -4742,7 +4742,7 @@
       "category": "khan-cap",
       "sub": "ep-lam-viec-giu-giay-to-1955",
       "vi": "Tôi bị nhốt và không cho đi ra ngoài, xin hãy gọi 110 giúp tôi!",
-      "zh": "我被限制自由不準出去，請快幫我打110！",
+      "zh": "我被限制自由不准出去，請快幫我打110！",
       "zhAlternatives": [
         "我被關起來了，請幫我打110報警！"
       ],
@@ -4800,7 +4800,7 @@
       "pronunciationIssue": "cần người Đài xác nhận cách đọc số 1 (yao vs yi)",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110)"
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | cần người Đài xác nhận cách đọc số (110) | [opencc_fix 2026-11-30] Đã sửa 不準→不准"
     },
     {
       "id": "emg-006-006",

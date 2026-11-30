@@ -1,0 +1,17 @@
+{
+  "output": "data/app/phrases.json",
+  "total_exported": 100,
+  "total_blocked": 2,
+  "blocked": [
+    {
+      "id": "emg-008-001",
+      "reason": "placeholder_found:zhAlternatives[0]:＿＿＿",
+      "zh": "我現在有危險，請幫我聯絡駐台北越南經濟文化辦事處！"
+    },
+    {
+      "id": "emg-008-005",
+      "reason": "placeholder_found:zhAlternatives[0]:＿＿＿",
+      "zh": "請借我電話，我要打給駐台北越南辦事處！"
+    }
+  ]
+}

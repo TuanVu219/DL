@@ -373,7 +373,69 @@ LABOR_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     ),
 )
 
+# Everyday Taiwan phrases that OpenCC s2twp's IT/software dictionary over-converts
+# (e.g. 查看->檢視 causing 檢查看看->檢檢視看; 窗口->視窗; 調度->排程; 不准->不準).
+OPENCC_PROTECT_TERMS: tuple[str, ...] = (
+    "檢查看看",
+    "查看",
+    "辦理窗口",
+    "服務窗口",
+    "窗口",
+    "調度站",
+    "調度",
+    "不准",
+)
+
+# 4. Reply-only Tier-1 safety lint (applies to replies[*].zh and replies[*].vi across ALL categories):
+#    NO prescribing medication, NO promising treatment prognosis, NO promising agency/hotline outcomes.
+REPLY_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "reply_prescribe_medication",
+        re.compile(r"(?:開.{0,6}藥|開處方|開止痛|開止癢|開抗生素|\bkê\b.{0,18}\bthuốc\b|\bcho bạn uống thuốc\b)", re.IGNORECASE),
+        "Không sinh lời kê thuốc trong replies",
+    ),
+    (
+        "reply_promise_prognosis",
+        re.compile(r"(?:就會好轉|很快就會好|一定會好|吃了就會好|就會痊癒|\bsẽ khá hơn\b|\bdần khá hơn\b|\bsẽ khỏi\b|\bchắc chắn khỏi\b)", re.IGNORECASE),
+        "Không hứa hẹn kết quả/tiên lượng điều trị trong replies",
+    ),
+    (
+        "reply_promise_agency_outcome",
+        re.compile(r"(?:一定會幫你解決|保證.{0,8}(?:解決|成功|拿回|勝訴)|1955.{0,8}(?:直接|一定|保證)|\bchắc chắn giải quyết\b|\bđảm bảo giải quyết\b)", re.IGNORECASE),
+        "Không hứa hẹn kết quả của cơ quan hay đường dây trong replies",
+    ),
+)
+
 EMERGENCY_SAFETY_PATTERNS: tuple[re.Pattern[str], ...] = (GLOBAL_SAFETY_PATTERNS[0][1],)
+
+
+def lint_reply_safety(
+    text: str,
+    field: str = "replies[0].zh",
+    phrase_id: str = "",
+) -> list[LintViolation]:
+    """Tier-1 safety lint specifically for replies (no prescribing, no prognosis/agency promises)."""
+    if not text:
+        return []
+    violations: list[LintViolation] = []
+    seen: set[tuple[str, str]] = set()
+    for rule_name, pat, suggestion in REPLY_SAFETY_PATTERNS:
+        for m in pat.finditer(text):
+            tok = m.group(0)
+            key = (rule_name, tok)
+            if key not in seen:
+                seen.add(key)
+                violations.append(
+                    LintViolation(
+                        rule=rule_name,
+                        found=tok,
+                        suggestion=suggestion,
+                        severity="error",
+                        field=field,
+                        phrase_id=phrase_id,
+                    )
+                )
+    return violations
 
 
 # Whitelist for Chinese `zh` fields (after stripping {slot}): CJK Traditional + ASCII letters/digits + standard punct
@@ -619,9 +681,18 @@ def normalize_to_taiwan(text: str) -> str:
         return f"__SLOT{len(slots) - 1}__"
 
     protected = _SLOT_PATTERN.sub(_save_slot, text)
+    # Protect everyday Taiwan terms from OpenCC s2twp IT-dictionary over-conversion
+    prot_terms: list[str] = []
+    for term in OPENCC_PROTECT_TERMS:
+        if term in protected:
+            placeholder = f"__PROT{len(prot_terms)}__"
+            prot_terms.append(term)
+            protected = protected.replace(term, placeholder)
+
     converted = _OPENCC_S2TWP.convert(protected)
-    # Repair OpenCC s2twp over-conversion bug: 檢查 + 查看 -> 檢檢視
-    converted = converted.replace("檢檢視", "檢查看")
+
+    for i, term in enumerate(prot_terms):
+        converted = converted.replace(f"__PROT{i}__", term)
     # Unify 臺 -> 台 across standard phrasebook text
     converted = converted.replace("臺", "台")
 
@@ -826,12 +897,14 @@ def lint_phrase_records(
                         )
                     )
             errors.extend(lint_safety(rvi, category=cat, field=f"replies[{idx}].vi", phrase_id=pid))
+            errors.extend(lint_reply_safety(rvi, field=f"replies[{idx}].vi", phrase_id=pid))
             for v in lint_taiwan_text(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
             errors.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
             errors.extend(lint_safety(rzh, category=cat, field=f"replies[{idx}].zh", phrase_id=pid))
+            errors.extend(lint_reply_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
 
     if errors and fail_on_error:
         sample = "; ".join(
