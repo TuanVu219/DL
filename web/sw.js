@@ -1,4 +1,4 @@
-const CACHE_NAME = "alodai-pwa-v3";
+const CACHE_NAME = "alodai-pwa-v4";
 const ASSETS = [
   "./",
   "./index.html",

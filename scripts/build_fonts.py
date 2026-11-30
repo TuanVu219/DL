@@ -78,7 +78,26 @@ def _subset_to_woff2(src_path: Path, dst_path: Path, unicodes_or_text: str, is_t
     return dst_path.stat().st_size
 
 
+def rebuild_noto_tc_subsets() -> dict[str, int]:
+    """Rebuild ONLY NotoSansTC-400.woff2 and NotoSansTC-700.woff2 from all CJK chars in web/data/*.json."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    cjk_text = _collect_cjk_chars()
+    summary: dict[str, int] = {"cjk_unique_chars": len(cjk_text)}
+    for name, url in NOTO_TC_URLS.items():
+        raw = _download(url, CACHE_DIR / f"{name}.otf")
+        out = OUT_DIR / f"{name}.woff2"
+        size = _subset_to_woff2(raw, out, cjk_text, is_text=True)
+        summary[out.name] = size
+    return summary
+
+
 def main() -> int:
+    import sys
+
+    if "--noto-only" in sys.argv[1:]:
+        print(json.dumps(rebuild_noto_tc_subsets(), ensure_ascii=False, indent=2))
+        return 0
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     summary: dict[str, int | str] = {}
 

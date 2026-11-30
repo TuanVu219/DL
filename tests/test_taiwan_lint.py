@@ -124,3 +124,52 @@ def test_lint_phrase_records_checks_replies_too() -> None:
     ]
     with pytest.raises(TaiwanLintError):
         lint_phrase_records(bad_reply_records, fail_on_error=True)
+
+
+def test_lint_zh_blocks_stray_latin_allows_whitelist() -> None:
+    from scripts.taiwan_lint import lint_zh_anomalies
+
+    # Blocked stray Latin inside Hanzi
+    assert any(v.rule == "stray_latin_in_zh" for v in lint_zh_anomalies("不好意思，我把東西g落車上了。"))
+    assert any(v.rule == "stray_latin_in_zh" for v in lint_zh_anomalies("這道菜is招牌菜。"))
+
+    # Allowed whitelist tokens + {slot}
+    assert lint_zh_anomalies("請問YouBike站在哪裡？") == []
+    assert lint_zh_anomalies("請問附近有ATM或7-11嗎？") == []
+    assert lint_zh_anomalies("請問去{place}要搭MRT嗎？") == []
+    assert lint_zh_anomalies("請問可以照X光嗎？") == []
+
+
+def test_lint_zh_blocks_stray_spaces_and_slot_spaces() -> None:
+    from scripts.taiwan_lint import lint_zh_anomalies
+
+    assert any(v.rule == "stray_space_between_cjk" for v in lint_zh_anomalies("請問入境 登記表在哪裡填寫？"))
+    assert any(v.rule == "stray_space_between_cjk" for v in lint_zh_anomalies("請直 走到底。"))
+    assert any(v.rule == "stray_space_around_slot" for v in lint_zh_anomalies("請問這道 {food} 有豬肉嗎？"))
+    assert lint_zh_anomalies("請問這道{food}有豬肉嗎？") == []
+
+
+def test_lint_zh_blocks_repeated_punctuation_allows_ellipsis() -> None:
+    from scripts.taiwan_lint import lint_zh_anomalies
+
+    assert any(v.rule == "repeated_punctuation" for v in lint_zh_anomalies("好的,,馬上送到。"))
+    assert any(v.rule == "repeated_punctuation" for v in lint_zh_anomalies("好的，,放門口了。"))
+    assert any(v.rule == "repeated_punctuation" for v in lint_zh_anomalies("請問在哪裡？？"))
+    assert any(v.rule == "repeated_punctuation" for v in lint_zh_anomalies("謝謝。。"))
+    # Standard ellipsis must be allowed
+    assert lint_zh_anomalies("請問……這是什麼？") == []
+    assert lint_zh_anomalies("請問...這是什麼？") == []
+
+
+def test_lint_food_menu_term_and_opencc_protects_caidan() -> None:
+    from scripts.taiwan_lint import lint_zh_anomalies
+
+    # 選單 forbidden in an-uong, allowed in non-food UI context
+    assert any(
+        v.rule == "food_menu_term"
+        for v in lint_zh_anomalies("不好意思，可以給我選單嗎？", category="an-uong")
+    )
+    assert lint_zh_anomalies("不好意思，可以給我菜單嗎？", category="an-uong") == []
+    # OpenCC s2twp must NOT turn 菜單 or 菜单 into 選單
+    assert normalize_to_taiwan("請給我菜單。") == "請給我菜單。"
+    assert normalize_to_taiwan("请给我菜单。") == "請給我菜單。"

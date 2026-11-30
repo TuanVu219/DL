@@ -30,7 +30,8 @@
     },
     "seed": 42,
     "generatedAt": "2026-11-30T15:06:39Z",
-    "phase": "B-pilot-giao-thong-an-uong"
+    "phase": "B-pilot-giao-thong-an-uong",
+    "updatedAt": "2026-11-30T15:23:36Z"
   },
   "phrases": [
     {
@@ -1129,7 +1130,10 @@
       "sub": "xe-buyt",
       "vi": "Xin hỏi xe buýt này có đến {place} không?",
       "zh": "請問這輛公車有到{place}嗎？",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "請問這班公車有到{place}嗎？",
+        "請問這台公車有到{place}嗎？"
+      ],
       "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào {place} ma?",
       "pinyinSpoken": null,
       "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào {place} ma",
@@ -1391,7 +1395,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Câu chuẩn xác, tự nhiên."
+      "reviewNotes": "[eval=5.00] Câu chuẩn xác, tự nhiên. | cần người Đài chọn (這輛公車 vs 這班公車 / 這台公車)"
     },
     {
       "id": "trn-002-002",
@@ -1417,7 +1421,7 @@
           "vi": "Đón xe ở trạm đối diện."
         },
         {
-          "zh": "往前走就會看到站 牌。",
+          "zh": "往前走就會看到站牌。",
           "pinyin": "Wǎng qián zǒu jiù huì kàn dào zhàn pái.",
           "vi": "Đi thẳng lên trước sẽ thấy trạm xe."
         }
@@ -2163,7 +2167,9 @@
       "vi": "Xin hỏi trạm thuê xe đạp ở đâu vậy?",
       "zh": "請問借車的地方在哪裡？",
       "zhAlternatives": [
-        "請問腳踏車租借站在哪裡？"
+        "請問腳踏車租借站在哪裡？",
+        "請問租腳踏車的地方在哪裡？",
+        "請問YouBike站在哪裡？"
       ],
       "pinyin": "Qǐng wèn jiè chē de dì fang zài nǎ lǐ?",
       "pinyinSpoken": "Qǐng wèn jiè chē de dì fang zài ná lǐ?",
@@ -2220,7 +2226,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (地) | [eval=4.50] Câu hỏi '借車' (mượn xe) hơi chung chung, người Đài thường dùng '租車' (thuê xe) hoặc '借YouBike' sẽ rõ nghĩa hơn trong ngữ cảnh này."
+      "reviewNotes": "đa âm - cần người xác nhận (地) | [eval=4.50] Câu hỏi '借車' (mượn xe) hơi chung chung, người Đài thường dùng '租車' (thuê xe) hoặc '借YouBike' sẽ rõ nghĩa hơn trong ngữ cảnh này. | cần người Đài chọn (借車的地方 vs 租腳踏車的地方 / YouBike站)"
     },
     {
       "id": "trn-003-002",
@@ -7529,15 +7535,17 @@
       "category": "giao-thong",
       "sub": "di-nham-quen-do",
       "vi": "Xin lỗi, tôi bỏ quên đồ trên xe này rồi.",
-      "zh": "不好意思，我把東西g落車上了。",
+      "zh": "不好意思，我把東西忘在車上了。",
       "zhAlternatives": [
+        "不好意思，我把東西遺落在車上了。",
         "不好意思，我的東西掉在車上了。"
       ],
-      "pinyin": "Bù hǎo yì si, wǒ bǎ dōng xi g luò chē shàng le.",
-      "pinyinSpoken": "Bù hǎo yì si, wó bǎ dōng xi g luò chē shàng le.",
-      "viRead": "pù hảo ì sư úa pả tung xi g lùa tr'ơ shàng lơ",
+      "pinyin": "Bù hǎo yì si, wǒ bǎ dōng xi wàng zài chē shàng le.",
+      "pinyinSpoken": "Bù hǎo yì si, wó bǎ dōng xi wàng zài chē shàng le.",
+      "viRead": "pù hảo ì sư úa pả tung xi oàng tsài tr'ơ shàng lơ",
       "viReadWarn": [
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
         "đa âm - cần người xác nhận (好, 了)",
@@ -7590,7 +7598,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=2.00 min=1] Câu tiếng Trung bị lỗi ký tự 'g' (lỗi font hoặc gõ sai) ở từ '遺' (遺落). Cần sửa thành '不好意思，我把東西遺落在車上了。'"
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=2.00 min=1] Câu tiếng Trung bị lỗi ký tự 'g' (lỗi font hoặc gõ sai) ở từ '遺' (遺落). Cần sửa thành '不好意思，我把東西遺落在車上了。' | Pass1 sửa: lỗi ký tự 'g落'->'忘在車上了', chuyển 遺落在車上了 vào zhAlternatives"
     },
     {
       "id": "trn-007-003",
@@ -7909,7 +7917,7 @@
       ],
       "replies": [
         {
-          "zh": "下一站是轉 運站。",
+          "zh": "下一站是轉運站。",
           "pinyin": "Xià yí zhàn shì zhuǎn yùn zhàn.",
           "vi": "Trạm tiếp theo là trạm trung chuyển."
         },
@@ -8027,13 +8035,13 @@
       "category": "giao-thong",
       "sub": "di-nham-quen-do",
       "vi": "Xin lỗi, tôi vừa bỏ quên ví tiền trên xe.",
-      "zh": "不好意思，我剛剛把皮夾g在車上了。",
+      "zh": "不好意思，我剛剛把皮夾掉在車上了。",
       "zhAlternatives": [
-        "不好意思，我剛剛把皮夾g在車上。"
+        "不好意思，我剛剛把皮夾遺落在車上了。"
       ],
-      "pinyin": "Bù hǎo yì si, wǒ gāng gāng bǎ pí jiā g zài chē shàng le.",
+      "pinyin": "Bù hǎo yì si, wǒ gāng gāng bǎ pí jiā diào zài chē shàng le.",
       "pinyinSpoken": null,
-      "viRead": "pù hảo ì sư ủa cang cang pả p'í chia g tsài tr'ơ shàng lơ",
+      "viRead": "pù hảo ì sư ủa cang cang pả p'í chia tiào tsài tr'ơ shàng lơ",
       "viReadWarn": [
         "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
@@ -8088,7 +8096,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=4.00 min=1] Câu zh có lỗi đánh máy nghiêm trọng 'g' thừa ở giữa câu (皮夾g在車上), cần sửa thành '皮夾遺落在車上了' hoặc '皮夾掉在車上了'."
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=4.00 min=1] Câu zh có lỗi đánh máy nghiêm trọng 'g' thừa ở giữa câu (皮夾g在車上), cần sửa thành '皮夾遺落在車上了' hoặc '皮夾掉在車上了'. | Pass1 sửa: lỗi ký tự '皮夾g在'->'皮夾掉在車上了', chuyển 遺落在車上了 vào zhAlternatives"
     },
     {
       "id": "trn-007-007",
@@ -8473,7 +8481,7 @@
       ],
       "replies": [
         {
-          "zh": "請看頭 頂的螢幕顯示。",
+          "zh": "請看頭頂的螢幕顯示。",
           "pinyin": "Qǐng kàn tóu dǐng de yíng mù xiǎn shì.",
           "vi": "Xin hãy xem màn hình hiển thị phía trên."
         },
@@ -8524,7 +8532,7 @@
       "category": "giao-thong",
       "sub": "san-bay-nhap-canh",
       "vi": "Xin hỏi tờ khai nhập cảnh điền ở đâu?",
-      "zh": "請問入境 登記表在哪裡填寫？",
+      "zh": "請問入境登記表在哪裡填寫？",
       "zhAlternatives": [],
       "pinyin": "Qǐng wèn rù jìng dēng jì biǎo zài nǎ lǐ tián xiě?",
       "pinyinSpoken": "Qǐng wèn rù jìng dēng jì biǎo zài ná lǐ tián xiě?",
@@ -8664,7 +8672,7 @@
       ],
       "replies": [
         {
-          "zh": "請直 走到底就是了。",
+          "zh": "請直走到底就是了。",
           "pinyin": "Qǐng zhí zǒu dào dǐ jiù shì le.",
           "vi": "Xin đi thẳng đến cuối đường là tới."
         },
@@ -8916,27 +8924,26 @@
       "category": "an-uong",
       "sub": "goi-mon-menu",
       "vi": "Xin lỗi, cho tôi xem menu được không?",
-      "zh": "不好意思，可以給我選單嗎？",
+      "zh": "不好意思，可以給我菜單嗎？",
       "zhAlternatives": [],
-      "pinyin": "Bù hǎo yì si, kě yǐ gěi wǒ xuǎn dān ma?",
+      "pinyin": "Bù hǎo yì si, kě yǐ gěi wǒ cài dān ma?",
       "pinyinSpoken": null,
-      "viRead": "pù hảo ì sư khở ỉ cẩy ủa xuyển tan ma",
+      "viRead": "pù hảo ì sư khở ỉ cẩy ủa ts'ài tan ma",
       "viReadWarn": [
-        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-        "ü (tròn môi như 'uy')",
-        "chuỗi ≥3 thanh 3 liên tiếp '可以給我選' (cần người duyệt xác nhận)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '可以給我' (cần người duyệt xác nhận)",
         "đa âm - cần người xác nhận (好, 單)",
         "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
       ],
       "replies": [
         {
-          "zh": "好的，請看選單。",
-          "pinyin": "Hǎo de, qǐng kàn xuǎn dān.",
-          "vi": "Vợ ơi, xin mời xem menu."
+          "zh": "好的，請看菜單。",
+          "pinyin": "Hǎo de, qǐng kàn cài dān.",
+          "vi": "Vâng, xin mời xem menu."
         },
         {
-          "zh": "我們有紙 選單。",
-          "pinyin": "Wǒ men yǒu zhǐ xuǎn dān.",
+          "zh": "我們有紙本菜單。",
+          "pinyin": "Wǒ men yǒu zhǐ běn cài dān.",
           "vi": "Chúng tôi có menu giấy."
         }
       ],
@@ -8971,7 +8978,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好, 單) | [FLAG eval=1.00 raw=2.50 min=1] Câu trả lời 'Vợ ơi, xin mời xem menu' dịch sai hoàn toàn (Vợ ơi là '老婆', không liên quan gì đến ngữ cảnh). Câu zh '我們有紙 選單' bị lỗi khoảng trắng vô lý giữa '紙' và '選單'."
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好, 單) | [FLAG eval=1.00 raw=2.50 min=1] Câu trả lời 'Vợ ơi, xin mời xem menu' dịch sai hoàn toàn (Vợ ơi là '老婆', không liên quan gì đến ngữ cảnh). Câu zh '我們有紙 選單' bị lỗi khoảng trắng vô lý giữa '紙' và '選單'. | Pass1 sửa: 選單->菜單, 紙 選單->紙本菜單, sửa dịch reply 'Vợ ơi'->'Vâng'"
     },
     {
       "id": "fod-001-003",
@@ -10274,9 +10281,9 @@
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
       "vi": "Xin lỗi, món {food} này có chứa thịt heo không?",
-      "zh": "不好意思，請問這道 {food} 有豬肉嗎？",
+      "zh": "不好意思，請問這道{food}有豬肉嗎？",
       "zhAlternatives": [
-        "不好意思，請問這個 {food} 有豬肉成分嗎？"
+        "不好意思，請問這個{food}有豬肉成分嗎？"
       ],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} yǒu zhū ròu ma?",
       "pinyinSpoken": null,
@@ -10323,7 +10330,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 牛肉麵 有豬肉嗎？",
+          "zh": "不好意思，請問這道牛肉麵有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền iẩu tru rầu ma",
@@ -10340,7 +10347,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 滷肉飯 有豬肉嗎？",
+          "zh": "不好意思，請問這道滷肉飯有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn iẩu tru rầu ma",
@@ -10357,7 +10364,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 炒飯 有豬肉嗎？",
+          "zh": "不好意思，請問這道炒飯有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn iẩu tru rầu ma",
@@ -10374,7 +10381,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 水餃 有豬肉嗎？",
+          "zh": "不好意思，請問這道水餃有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy chiảo iẩu tru rầu ma",
@@ -10392,7 +10399,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 便當 有豬肉嗎？",
+          "zh": "不好意思，請問這道便當有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang iẩu tru rầu ma",
@@ -10409,7 +10416,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 珍珠奶茶 有豬肉嗎？",
+          "zh": "不好意思，請問這道珍珠奶茶有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á iẩu tru rầu ma",
@@ -10426,7 +10433,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 紅茶 有豬肉嗎？",
+          "zh": "不好意思，請問這道紅茶有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á iẩu tru rầu ma",
@@ -10443,7 +10450,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 綠茶 有豬肉嗎？",
+          "zh": "不好意思，請問這道綠茶有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á iẩu tru rầu ma",
@@ -10461,7 +10468,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 水 有豬肉嗎？",
+          "zh": "不好意思，請問這道水有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ yǒu zhū ròu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào shuí yǒu zhū ròu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuấy iẩu tru rầu ma",
@@ -10479,7 +10486,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này có chứa thịt heo không?",
-          "zh": "不好意思，請問這道 湯 有豬肉嗎？",
+          "zh": "不好意思，請問這道湯有豬肉嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng yǒu zhū ròu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang iẩu tru rầu ma",
@@ -10522,36 +10529,30 @@
       "id": "fod-004-002",
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
-      "vi": "Xin lỗi, món {food} này là món đặc sản gì vậy?",
-      "zh": "不好意思，請問這道 {food} 是什麼特色菜？",
+      "vi": "Xin lỗi, món {food} này bên trong có những gì vậy?",
+      "zh": "不好意思，請問這道{food}裡面有什麼？",
       "zhAlternatives": [
-        "不好意思，請問這個 {food} 是招牌菜嗎？"
+        "不好意思，請問這道{food}是什麼味道？"
       ],
-      "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} shì shén me tè sè cài?",
+      "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} lǐ miàn yǒu shén me?",
       "pinyinSpoken": null,
-      "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào {food} shừ shấn mơ thờ sờ ts'ài",
+      "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào {food} lỉ miền iẩu shấn mơ",
       "viReadWarn": [
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
-        "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "đa âm - cần người xác nhận (好)",
         "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
       ],
       "replies": [
         {
-          "zh": "這是我們店裡的招牌特is色菜。",
-          "pinyin": "Zhè shì wǒ men diàn lǐ de zhāo pái tè is sè cài.",
+          "zh": "這是我們店裡的招牌特色菜。",
+          "pinyin": "Zhè shì wǒ men diàn lǐ de zhāo pái tè sè cài.",
           "vi": "Đây là món đặc trưng của quán chúng tôi."
         },
         {
-          "zh": "這是台灣的傳統小吃。",
-          "pinyin": "Zhè shì tái wān de chuán tǒng xiǎo chī.",
-          "vi": "Đây là món ăn vặt truyền thống của Đài Loan."
-        },
-        {
-          "zh": "我幫您介紹一下這道菜。",
-          "pinyin": "Wǒ bāng nín jiè shào yí xià zhè dào cài.",
-          "vi": "Tôi giới thiệu cho bạn về món này nhé."
+          "zh": "我幫您介紹一下裡面的食材。",
+          "pinyin": "Wǒ bāng nín jiè shào yí xià lǐ miàn de shí cái.",
+          "vi": "Tôi giới thiệu qua nguyên liệu bên trong cho bạn nhé."
         }
       ],
       "tags": [
@@ -10570,16 +10571,15 @@
           "slotValues": {
             "food": "beef_noodle"
           },
-          "vi": "Xin lỗi, món mì bò này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 牛肉麵 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món mì bò này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道牛肉麵裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "r (đọc nhẹ, không rung lưỡi)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10588,16 +10588,15 @@
           "slotValues": {
             "food": "braised_pork_rice"
           },
-          "vi": "Xin lỗi, món cơm thịt kho này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 滷肉飯 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món cơm thịt kho này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道滷肉飯裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "r (đọc nhẹ, không rung lưỡi)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10606,15 +10605,14 @@
           "slotValues": {
             "food": "fried_rice"
           },
-          "vi": "Xin lỗi, món cơm chiên này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 炒飯 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món cơm chiên này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道炒飯裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10623,16 +10621,15 @@
           "slotValues": {
             "food": "dumplings"
           },
-          "vi": "Xin lỗi, món sủi cảo này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 水餃 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo shì shén me tè sè cài?",
-          "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào shuí jiǎo shì shén me tè sè cài?",
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuấy chiảo shừ shấn mơ thờ sờ ts'ài",
+          "vi": "Xin lỗi, món sủi cảo này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道水餃裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo lǐ miàn yǒu shén me?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy chiảo lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
-            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "chuỗi ≥3 thanh 3 liên tiếp '水餃裡' (cần người duyệt xác nhận)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10641,15 +10638,14 @@
           "slotValues": {
             "food": "bento"
           },
-          "vi": "Xin lỗi, món cơm hộp này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 便當 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món cơm hộp này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道便當裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好, 便)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10658,15 +10654,14 @@
           "slotValues": {
             "food": "bubble_tea"
           },
-          "vi": "Xin lỗi, món trà sữa trân châu này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 珍珠奶茶 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món trà sữa trân châu này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道珍珠奶茶裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10675,15 +10670,14 @@
           "slotValues": {
             "food": "black_tea"
           },
-          "vi": "Xin lỗi, món trà đen này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 紅茶 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món trà đen này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道紅茶裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10692,16 +10686,15 @@
           "slotValues": {
             "food": "green_tea"
           },
-          "vi": "Xin lỗi, món trà xanh này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 綠茶 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món trà xanh này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道綠茶裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
             "ü (tròn môi như 'uy')",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10710,15 +10703,15 @@
           "slotValues": {
             "food": "water"
           },
-          "vi": "Xin lỗi, món nước lọc này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 水 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ shì shén me tè sè cài?",
-          "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy shừ shấn mơ thờ sờ ts'ài",
+          "vi": "Xin lỗi, món nước lọc này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道水裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ lǐ miàn yǒu shén me?",
+          "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào shuí lǐ miàn yǒu shén me?",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuấy lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10727,15 +10720,14 @@
           "slotValues": {
             "food": "soup"
           },
-          "vi": "Xin lỗi, món canh này là món đặc sản gì vậy?",
-          "zh": "不好意思，請問這道 湯 是什麼特色菜？",
-          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng shì shén me tè sè cài?",
+          "vi": "Xin lỗi, món canh này bên trong có những gì vậy?",
+          "zh": "不好意思，請問這道湯裡面有什麼？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng lǐ miàn yǒu shén me?",
           "pinyinSpoken": null,
-          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang shừ shấn mơ thờ sờ ts'ài",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang lỉ miền iẩu shấn mơ",
           "viReadWarn": [
             "j/q/x (mặt lưỡi phẳng, q bật hơi)",
             "zh/ch/sh (uốn lưỡi nhẹ)",
-            "z/c (đầu lưỡi chạm răng, c bật hơi)",
             "đa âm - cần người xác nhận (好)",
             "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
           ]
@@ -10765,16 +10757,16 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好) | [FLAG eval=4.25 raw=4.25 min=3] Câu hỏi 'đây là món đặc sản gì' đối với một món đã biết tên (mì bò) nghe rất lạ và không tự nhiên. Người Đài sẽ hỏi 'món này có gì đặc biệt' (這道菜有什麼特色) thay vì hỏi nó là đặc sản gì."
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [FLAG eval=4.25 raw=4.25 min=3] Câu hỏi 'đây là món đặc sản gì' đối với một món đã biết tên (mì bò) nghe rất lạ và không tự nhiên. Người Đài sẽ hỏi 'món này có gì đặc biệt' (這道菜有什麼特色) thay vì hỏi nó là đặc sản gì. | Pass1 sửa: bỏ khoảng trắng quanh {food}, viết lại câu hỏi tự nhiên, sửa lỗi '特is色菜' trong reply"
     },
     {
       "id": "fod-004-003",
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
       "vi": "Xin lỗi, món {food} này được làm từ nguyên liệu gì thế?",
-      "zh": "不好意思，請問這個 {food} 是用什麼食材做的？",
+      "zh": "不好意思，請問這個{food}是用什麼食材做的？",
       "zhAlternatives": [
-        "不好意思，請問這道 {food} 裡面有哪些食材？"
+        "不好意思，請問這道{food}裡面有哪些食材？"
       ],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè {food} shì yòng shén me shí cái zuò de?",
       "pinyinSpoken": null,
@@ -10820,7 +10812,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 牛肉麵 是用什麼食材做的？",
+          "zh": "不好意思，請問這個牛肉麵是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè niú ròu miàn shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ niếu rầu miền shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10838,7 +10830,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 滷肉飯 是用什麼食材做的？",
+          "zh": "不好意思，請問這個滷肉飯是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǔ ròu fàn shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ lủ rầu phàn shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10856,7 +10848,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 炒飯 是用什麼食材做的？",
+          "zh": "不好意思，請問這個炒飯是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè chǎo fàn shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ tr'ảo phàn shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10873,7 +10865,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 水餃 是用什麼食材做的？",
+          "zh": "不好意思，請問這個水餃是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ jiǎo shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè shuí jiǎo shì yòng shén me shí cái zuò de?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuấy chiảo shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10891,7 +10883,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 便當 是用什麼食材做的？",
+          "zh": "不好意思，請問這個便當是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè biàn dāng shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ piền tang shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10908,7 +10900,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 珍珠奶茶 是用什麼食材做的？",
+          "zh": "不好意思，請問這個珍珠奶茶是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè zhēn zhū nǎi chá shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ trân tru nải tr'á shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10925,7 +10917,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 紅茶 是用什麼食材做的？",
+          "zh": "不好意思，請問這個紅茶是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè hóng chá shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ húng tr'á shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10942,7 +10934,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 綠茶 是用什麼食材做的？",
+          "zh": "不好意思，請問這個綠茶是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǜ chá shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ luỳ tr'á shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10960,7 +10952,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 水 是用什麼食材做的？",
+          "zh": "不好意思，請問這個水是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuẩy shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -10977,7 +10969,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này được làm từ nguyên liệu gì thế?",
-          "zh": "不好意思，請問這個 湯 是用什麼食材做的？",
+          "zh": "不好意思，請問這個湯是用什麼食材做的？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè tāng shì yòng shén me shí cái zuò de?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ thang shừ iùng shấn mơ shứ ts'ái tsùa tơ",
@@ -11021,9 +11013,9 @@
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
       "vi": "Xin lỗi, món {food} này có vị cay không?",
-      "zh": "不好意思，請問這個 {food} 會辣嗎？",
+      "zh": "不好意思，請問這個{food}會辣嗎？",
       "zhAlternatives": [
-        "不好意思，請問這道 {food} 是辣的嗎？"
+        "不好意思，請問這道{food}是辣的嗎？"
       ],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè {food} huì là ma?",
       "pinyinSpoken": null,
@@ -11068,7 +11060,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này có vị cay không?",
-          "zh": "不好意思，請問這個 牛肉麵 會辣嗎？",
+          "zh": "不好意思，請問這個牛肉麵會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè niú ròu miàn huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ niếu rầu miền huầy là ma",
@@ -11085,7 +11077,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này có vị cay không?",
-          "zh": "不好意思，請問這個 滷肉飯 會辣嗎？",
+          "zh": "不好意思，請問這個滷肉飯會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǔ ròu fàn huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ lủ rầu phàn huầy là ma",
@@ -11102,7 +11094,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này có vị cay không?",
-          "zh": "不好意思，請問這個 炒飯 會辣嗎？",
+          "zh": "不好意思，請問這個炒飯會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè chǎo fàn huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ tr'ảo phàn huầy là ma",
@@ -11118,7 +11110,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này có vị cay không?",
-          "zh": "不好意思，請問這個 水餃 會辣嗎？",
+          "zh": "不好意思，請問這個水餃會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ jiǎo huì là ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè shuí jiǎo huì là ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuấy chiảo huầy là ma",
@@ -11135,7 +11127,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này có vị cay không?",
-          "zh": "不好意思，請問這個 便當 會辣嗎？",
+          "zh": "不好意思，請問這個便當會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè biàn dāng huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ piền tang huầy là ma",
@@ -11151,7 +11143,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này có vị cay không?",
-          "zh": "不好意思，請問這個 珍珠奶茶 會辣嗎？",
+          "zh": "不好意思，請問這個珍珠奶茶會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè zhēn zhū nǎi chá huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ trân tru nải tr'á huầy là ma",
@@ -11167,7 +11159,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này có vị cay không?",
-          "zh": "不好意思，請問這個 紅茶 會辣嗎？",
+          "zh": "不好意思，請問這個紅茶會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè hóng chá huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ húng tr'á huầy là ma",
@@ -11183,7 +11175,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này có vị cay không?",
-          "zh": "不好意思，請問這個 綠茶 會辣嗎？",
+          "zh": "不好意思，請問這個綠茶會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǜ chá huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ luỳ tr'á huầy là ma",
@@ -11200,7 +11192,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này có vị cay không?",
-          "zh": "不好意思，請問這個 水 會辣嗎？",
+          "zh": "不好意思，請問這個水會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuẩy huầy là ma",
@@ -11216,7 +11208,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này có vị cay không?",
-          "zh": "不好意思，請問這個 湯 會辣嗎？",
+          "zh": "不好意思，請問這個湯會辣嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè tāng huì là ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ thang huầy là ma",
@@ -11259,9 +11251,9 @@
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
       "vi": "Xin lỗi, món {food} này có thể làm thành đồ ăn chay được không?",
-      "zh": "不好意思，請問這道 {food} 可以做素食的嗎？",
+      "zh": "不好意思，請問這道{food}可以做素食的嗎？",
       "zhAlternatives": [
-        "不好意思，請問這個 {food} 有素食口味嗎？"
+        "不好意思，請問這個{food}有素食口味嗎？"
       ],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} kě yǐ zuò sù shí de ma?",
       "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào {food} ké yǐ zuò sù shí de ma?",
@@ -11308,7 +11300,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 牛肉麵 可以做素食的嗎？",
+          "zh": "不好意思，請問這道牛肉麵可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền khớ ỉ tsùa sù shứ tơ ma",
@@ -11327,7 +11319,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 滷肉飯 可以做素食的嗎？",
+          "zh": "不好意思，請問這道滷肉飯可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn khớ ỉ tsùa sù shứ tơ ma",
@@ -11346,7 +11338,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 炒飯 可以做素食的嗎？",
+          "zh": "不好意思，請問這道炒飯可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn khớ ỉ tsùa sù shứ tơ ma",
@@ -11364,7 +11356,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 水餃 可以做素食的嗎？",
+          "zh": "不好意思，請問這道水餃可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy chiảo khở ỉ tsùa sù shứ tơ ma",
@@ -11382,7 +11374,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 便當 可以做素食的嗎？",
+          "zh": "不好意思，請問這道便當可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang khớ ỉ tsùa sù shứ tơ ma",
@@ -11400,7 +11392,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 珍珠奶茶 可以做素食的嗎？",
+          "zh": "不好意思，請問這道珍珠奶茶可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á khớ ỉ tsùa sù shứ tơ ma",
@@ -11418,7 +11410,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 紅茶 可以做素食的嗎？",
+          "zh": "不好意思，請問這道紅茶可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á khớ ỉ tsùa sù shứ tơ ma",
@@ -11436,7 +11428,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 綠茶 可以做素食的嗎？",
+          "zh": "不好意思，請問這道綠茶可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á khớ ỉ tsùa sù shứ tơ ma",
@@ -11455,7 +11447,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 水 可以做素食的嗎？",
+          "zh": "不好意思，請問這道水可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy khở ỉ tsùa sù shứ tơ ma",
@@ -11473,7 +11465,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này có thể làm thành đồ ăn chay được không?",
-          "zh": "不好意思，請問這道 湯 可以做素食的嗎？",
+          "zh": "不好意思，請問這道湯可以做素食的嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng kě yǐ zuò sù shí de ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào tāng ké yǐ zuò sù shí de ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang khớ ỉ tsùa sù shứ tơ ma",
@@ -11518,9 +11510,9 @@
       "category": "an-uong",
       "sub": "nguyen-lieu-dac-san",
       "vi": "Xin lỗi, món {food} này có dùng dầu đậu phộng không?",
-      "zh": "不好意思，請問這個 {food} 有使用花生油嗎？",
+      "zh": "不好意思，請問這個{food}有使用花生油嗎？",
       "zhAlternatives": [
-        "不好意思，請問這道 {food} 會碰到花生嗎？"
+        "不好意思，請問這道{food}會碰到花生嗎？"
       ],
       "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè {food} yǒu shǐ yòng huā shēng yóu ma?",
       "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè {food} yóu shǐ yòng huā shēng yóu ma?",
@@ -11566,7 +11558,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 牛肉麵 有使用花生油嗎？",
+          "zh": "不好意思，請問這個牛肉麵有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè niú ròu miàn yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè niú ròu miàn yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ niếu rầu miền iấu shử iùng hoa shâng iấu ma",
@@ -11584,7 +11576,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 滷肉飯 有使用花生油嗎？",
+          "zh": "不好意思，請問這個滷肉飯有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǔ ròu fàn yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè lǔ ròu fàn yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ lủ rầu phàn iấu shử iùng hoa shâng iấu ma",
@@ -11602,7 +11594,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 炒飯 有使用花生油嗎？",
+          "zh": "不好意思，請問這個炒飯有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè chǎo fàn yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè chǎo fàn yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ tr'ảo phàn iấu shử iùng hoa shâng iấu ma",
@@ -11619,7 +11611,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 水餃 有使用花生油嗎？",
+          "zh": "不好意思，請問這個水餃有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ jiǎo yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuẩy chiảo iẩu shử iùng hoa shâng iấu ma",
@@ -11636,7 +11628,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 便當 有使用花生油嗎？",
+          "zh": "不好意思，請問這個便當有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè biàn dāng yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè biàn dāng yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ piền tang iấu shử iùng hoa shâng iấu ma",
@@ -11653,7 +11645,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 珍珠奶茶 有使用花生油嗎？",
+          "zh": "不好意思，請問這個珍珠奶茶有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè zhēn zhū nǎi chá yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè zhēn zhū nǎi chá yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ trân tru nải tr'á iấu shử iùng hoa shâng iấu ma",
@@ -11670,7 +11662,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 紅茶 有使用花生油嗎？",
+          "zh": "不好意思，請問這個紅茶有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè hóng chá yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè hóng chá yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ húng tr'á iấu shử iùng hoa shâng iấu ma",
@@ -11687,7 +11679,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 綠茶 有使用花生油嗎？",
+          "zh": "不好意思，請問這個綠茶有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè lǜ chá yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè lǜ chá yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ luỳ tr'á iấu shử iùng hoa shâng iấu ma",
@@ -11705,7 +11697,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 水 有使用花生油嗎？",
+          "zh": "不好意思，請問這個水有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè shuǐ yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ shuẩy iẩu shử iùng hoa shâng iấu ma",
@@ -11722,7 +11714,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này có dùng dầu đậu phộng không?",
-          "zh": "不好意思，請問這個 湯 有使用花生油嗎？",
+          "zh": "不好意思，請問這個湯有使用花生油嗎？",
           "pinyin": "Bù hǎo yì si, qǐng wèn zhè gè tāng yǒu shǐ yòng huā shēng yóu ma?",
           "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè gè tāng yóu shǐ yòng huā shēng yóu ma?",
           "viRead": "pù hảo ì sư ch'ỉnh uần trờ cờ thang iấu shử iùng hoa shâng iấu ma",
@@ -12091,13 +12083,13 @@
       ],
       "replies": [
         {
-          "zh": "好的，,放門口了，,再幫我確認一下。",
-          "pinyin": "Hǎo de,, fàng mén kǒu le,, zài bāng wǒ què rèn yí xià.",
+          "zh": "好的，放門口了，再幫我確認一下。",
+          "pinyin": "Hǎo de, fàng mén kǒu le, zài bāng wǒ què rèn yí xià.",
           "vi": "Vâng, đã đặt ở cửa rồi, bạn kiểm tra lại giúp nhé."
         },
         {
-          "zh": "好，,我到了會傳訊息通知您。",
-          "pinyin": "Hǎo,, wǒ dào le huì chuán xùn xī tōng zhī nín.",
+          "zh": "好，我到了會傳訊息通知您。",
+          "pinyin": "Hǎo, wǒ dào le huì chuán xùn xī tōng zhī nín.",
           "vi": "Được, tôi đến nơi sẽ nhắn tin thông báo cho bạn."
         }
       ],
@@ -12134,7 +12126,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=4.50 raw=4.50 min=3] Câu trả lời (replies) chứa dấu phẩy thừa (,,) và khoảng trắng không cần thiết, cần chỉnh sửa lại định dạng."
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=4.50 raw=4.50 min=3] Câu trả lời (replies) chứa dấu phẩy thừa (,,) và khoảng trắng không cần thiết, cần chỉnh sửa lại định dạng. | Pass1 sửa: xóa dấu phẩy lặp '，,' trong replies"
     },
     {
       "id": "fod-006-002",
@@ -12270,9 +12262,9 @@
       "category": "an-uong",
       "sub": "phan-nan-mon-an",
       "vi": "Xin lỗi, món {food} này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-      "zh": "不好意思，這個 {food} 已經冷了，可以幫我加熱一下嗎？",
+      "zh": "不好意思，這個{food}已經冷了，可以幫我加熱一下嗎？",
       "zhAlternatives": [
-        "不好意思，這個 {food} 涼掉了，可以麻煩加熱嗎？"
+        "不好意思，這個{food}涼掉了，可以麻煩加熱嗎？"
       ],
       "pinyin": "Bù hǎo yì si, zhè gè {food} yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
       "pinyinSpoken": "Bù hǎo yì si, zhè gè {food} yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
@@ -12313,7 +12305,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 牛肉麵 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個牛肉麵已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè niú ròu miàn yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè niú ròu miàn yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ niếu rầu miền ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12331,7 +12323,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 滷肉飯 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個滷肉飯已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè lǔ ròu fàn yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè lǔ ròu fàn yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ lủ rầu phàn ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12349,7 +12341,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 炒飯 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個炒飯已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè chǎo fàn yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè chǎo fàn yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ tr'ảo phàn ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12367,7 +12359,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 水餃 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個水餃已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ jiǎo yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè shuǐ jiǎo yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ shuẩy chiảo ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12386,7 +12378,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 便當 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個便當已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè biàn dāng yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè biàn dāng yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ piền tang ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12404,7 +12396,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 珍珠奶茶 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個珍珠奶茶已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè zhēn zhū nǎi chá yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè zhēn zhū nǎi chá yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ trân tru nải tr'á ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12422,7 +12414,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 紅茶 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個紅茶已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè hóng chá yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè hóng chá yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ húng tr'á ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12440,7 +12432,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 綠茶 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個綠茶已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè lǜ chá yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè lǜ chá yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ luỳ tr'á ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12459,7 +12451,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 水 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個水已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè shuí yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ shuấy ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12477,7 +12469,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này bị nguội rồi, có thể hâm nóng lại giúp tôi không?",
-          "zh": "不好意思，這個 湯 已經冷了，可以幫我加熱一下嗎？",
+          "zh": "不好意思，這個湯已經冷了，可以幫我加熱一下嗎？",
           "pinyin": "Bù hǎo yì si, zhè gè tāng yǐ jīng lěng le, kě yǐ bāng wǒ jiā rè yí xià ma?",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè tāng yǐ jīng lěng le, ké yǐ bāng wǒ jiā rè yí xià ma?",
           "viRead": "pù hảo ì sư trờ cờ thang ỉ chinh lẩng lơ khớ ỉ pang ủa chia rờ í xià ma",
@@ -12522,9 +12514,9 @@
       "category": "an-uong",
       "sub": "phan-nan-mon-an",
       "vi": "Xin lỗi, món {food} này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-      "zh": "不好意思，我的 {food} 等很久了怎麼還沒好？",
+      "zh": "不好意思，我的{food}等很久了怎麼還沒好？",
       "zhAlternatives": [
-        "不好意思，請問 {food} 還需要等多久？"
+        "不好意思，請問{food}還需要等多久？"
       ],
       "pinyin": "Bù hǎo yì si, wǒ de {food} děng hěn jiǔ le zěn me hái méi hǎo?",
       "pinyinSpoken": null,
@@ -12564,7 +12556,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 牛肉麵 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的牛肉麵等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de niú ròu miàn děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ niếu rầu miền tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12582,7 +12574,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 滷肉飯 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的滷肉飯等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de lǔ ròu fàn děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ lủ rầu phàn tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12600,7 +12592,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 炒飯 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的炒飯等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de chǎo fàn děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ tr'ảo phàn tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12618,7 +12610,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 水餃 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的水餃等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de shuǐ jiǎo děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ shuẩy chiảo tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12636,7 +12628,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 便當 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的便當等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de biàn dāng děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ piền tang tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12653,7 +12645,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 珍珠奶茶 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的珍珠奶茶等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de zhēn zhū nǎi chá děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ trân tru nải tr'á tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12671,7 +12663,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 紅茶 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的紅茶等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de hóng chá děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ húng tr'á tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12689,7 +12681,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 綠茶 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的綠茶等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de lǜ chá děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ luỳ tr'á tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12708,7 +12700,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 水 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的水等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de shuǐ děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ shuẩy tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12726,7 +12718,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này tôi chờ rất lâu rồi mà vẫn chưa ra.",
-          "zh": "不好意思，我的 湯 等很久了怎麼還沒好？",
+          "zh": "不好意思，我的湯等很久了怎麼還沒好？",
           "pinyin": "Bù hǎo yì si, wǒ de tāng děng hěn jiǔ le zěn me hái méi hǎo?",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư ủa tơ thang tẩng hẩn chiểu lơ tsẩn mơ hái mấy hảo",
@@ -12770,9 +12762,9 @@
       "category": "an-uong",
       "sub": "phan-nan-mon-an",
       "vi": "Xin lỗi, món {food} này hình như bị giao nhầm rồi.",
-      "zh": "不好意思，這個 {food} 好像送錯了。",
+      "zh": "不好意思，這個{food}好像送錯了。",
       "zhAlternatives": [
-        "不好意思，我們沒有點這個 {food}。"
+        "不好意思，我們沒有點這個{food}。"
       ],
       "pinyin": "Bù hǎo yì si, zhè gè {food} hǎo xiàng sòng cuò le.",
       "pinyinSpoken": null,
@@ -12812,7 +12804,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, món mì bò này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 牛肉麵 好像送錯了。",
+          "zh": "不好意思，這個牛肉麵好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè niú ròu miàn hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ niếu rầu miền hảo xiàng sùng ts'ùa lơ",
@@ -12830,7 +12822,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, món cơm thịt kho này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 滷肉飯 好像送錯了。",
+          "zh": "不好意思，這個滷肉飯好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè lǔ ròu fàn hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ lủ rầu phàn hảo xiàng sùng ts'ùa lơ",
@@ -12848,7 +12840,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, món cơm chiên này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 炒飯 好像送錯了。",
+          "zh": "不好意思，這個炒飯好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè chǎo fàn hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ tr'ảo phàn hảo xiàng sùng ts'ùa lơ",
@@ -12865,7 +12857,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, món sủi cảo này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 水餃 好像送錯了。",
+          "zh": "不好意思，這個水餃好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ jiǎo hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ shuẩy chiảo hảo xiàng sùng ts'ùa lơ",
@@ -12883,7 +12875,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, món cơm hộp này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 便當 好像送錯了。",
+          "zh": "不好意思，這個便當好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè biàn dāng hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ piền tang hảo xiàng sùng ts'ùa lơ",
@@ -12900,7 +12892,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, món trà sữa trân châu này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 珍珠奶茶 好像送錯了。",
+          "zh": "不好意思，這個珍珠奶茶好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè zhēn zhū nǎi chá hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ trân tru nải tr'á hảo xiàng sùng ts'ùa lơ",
@@ -12917,7 +12909,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, món trà đen này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 紅茶 好像送錯了。",
+          "zh": "不好意思，這個紅茶好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè hóng chá hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ húng tr'á hảo xiàng sùng ts'ùa lơ",
@@ -12934,7 +12926,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, món trà xanh này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 綠茶 好像送錯了。",
+          "zh": "不好意思，這個綠茶好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè lǜ chá hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ luỳ tr'á hảo xiàng sùng ts'ùa lơ",
@@ -12952,7 +12944,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, món nước lọc này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 水 好像送錯了。",
+          "zh": "不好意思，這個水好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ hǎo xiàng sòng cuò le.",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè shuí hǎo xiàng sòng cuò le.",
           "viRead": "pù hảo ì sư trờ cờ shuấy hảo xiàng sùng ts'ùa lơ",
@@ -12970,7 +12962,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, món canh này hình như bị giao nhầm rồi.",
-          "zh": "不好意思，這個 湯 好像送錯了。",
+          "zh": "不好意思，這個湯好像送錯了。",
           "pinyin": "Bù hǎo yì si, zhè gè tāng hǎo xiàng sòng cuò le.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ thang hảo xiàng sùng ts'ùa lơ",
@@ -13014,9 +13006,9 @@
       "category": "an-uong",
       "sub": "phan-nan-mon-an",
       "vi": "Xin lỗi, phần {food} này thiếu mất một món rồi.",
-      "zh": "不好意思，這個 {food} 少了一道菜。",
+      "zh": "不好意思，這個{food}少了一道菜。",
       "zhAlternatives": [
-        "不好意思，我們點的 {food} 還沒全部上齊。"
+        "不好意思，我們點的{food}還沒全部上齊。"
       ],
       "pinyin": "Bù hǎo yì si, zhè gè {food} shǎo le yí dào cài.",
       "pinyinSpoken": null,
@@ -13055,7 +13047,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, phần mì bò này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 牛肉麵 少了一道菜。",
+          "zh": "不好意思，這個牛肉麵少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè niú ròu miàn shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ niếu rầu miền shảo lơ í tào ts'ài",
@@ -13072,7 +13064,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, phần cơm thịt kho này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 滷肉飯 少了一道菜。",
+          "zh": "不好意思，這個滷肉飯少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè lǔ ròu fàn shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ lủ rầu phàn shảo lơ í tào ts'ài",
@@ -13089,7 +13081,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, phần cơm chiên này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 炒飯 少了一道菜。",
+          "zh": "不好意思，這個炒飯少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè chǎo fàn shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ tr'ảo phàn shảo lơ í tào ts'ài",
@@ -13105,7 +13097,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, phần sủi cảo này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 水餃 少了一道菜。",
+          "zh": "不好意思，這個水餃少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ jiǎo shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ shuẩy chiảo shảo lơ í tào ts'ài",
@@ -13123,7 +13115,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, phần cơm hộp này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 便當 少了一道菜。",
+          "zh": "不好意思，這個便當少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè biàn dāng shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ piền tang shảo lơ í tào ts'ài",
@@ -13139,7 +13131,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, phần trà sữa trân châu này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 珍珠奶茶 少了一道菜。",
+          "zh": "不好意思，這個珍珠奶茶少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè zhēn zhū nǎi chá shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ trân tru nải tr'á shảo lơ í tào ts'ài",
@@ -13155,7 +13147,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, phần trà đen này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 紅茶 少了一道菜。",
+          "zh": "不好意思，這個紅茶少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè hóng chá shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ húng tr'á shảo lơ í tào ts'ài",
@@ -13171,7 +13163,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, phần trà xanh này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 綠茶 少了一道菜。",
+          "zh": "不好意思，這個綠茶少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè lǜ chá shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ luỳ tr'á shảo lơ í tào ts'ài",
@@ -13188,7 +13180,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, phần nước lọc này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 水 少了一道菜。",
+          "zh": "不好意思，這個水少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè shuǐ shǎo le yí dào cài.",
           "pinyinSpoken": "Bù hǎo yì si, zhè gè shuí shǎo le yí dào cài.",
           "viRead": "pù hảo ì sư trờ cờ shuấy shảo lơ í tào ts'ài",
@@ -13205,7 +13197,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, phần canh này thiếu mất một món rồi.",
-          "zh": "不好意思，這個 湯 少了一道菜。",
+          "zh": "不好意思，這個湯少了一道菜。",
           "pinyin": "Bù hǎo yì si, zhè gè tāng shǎo le yí dào cài.",
           "pinyinSpoken": null,
           "viRead": "pù hảo ì sư trờ cờ thang shảo lơ í tào ts'ài",
@@ -13248,9 +13240,9 @@
       "category": "an-uong",
       "sub": "phan-nan-mon-an",
       "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món {food} trước rồi.",
-      "zh": "不好意思，隔壁桌比我們晚來卻先拿到 {food} 了。",
+      "zh": "不好意思，隔壁桌比我們晚來卻先拿到{food}了。",
       "zhAlternatives": [
-        "不好意思，我們的 {food} 怎麼比後面的人還慢？"
+        "不好意思，我們的{food}怎麼比後面的人還慢？"
       ],
       "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào {food} le.",
       "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào {food} le.",
@@ -13291,7 +13283,7 @@
             "food": "beef_noodle"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món mì bò trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 牛肉麵 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到牛肉麵了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào niú ròu miàn le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào niú ròu miàn le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào niếu rầu miền lơ",
@@ -13310,7 +13302,7 @@
             "food": "braised_pork_rice"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món cơm thịt kho trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 滷肉飯 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到滷肉飯了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào lǔ ròu fàn le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào lǔ ròu fàn le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào lủ rầu phàn lơ",
@@ -13329,7 +13321,7 @@
             "food": "fried_rice"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món cơm chiên trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 炒飯 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到炒飯了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào chǎo fàn le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào chǎo fàn le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào tr'ảo phàn lơ",
@@ -13347,7 +13339,7 @@
             "food": "dumplings"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món sủi cảo trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 水餃 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到水餃了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào shuǐ jiǎo le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào shuí jiǎo le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào shuấy chiảo lơ",
@@ -13365,7 +13357,7 @@
             "food": "bento"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món cơm hộp trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 便當 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到便當了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào biàn dāng le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào biàn dāng le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào piền tang lơ",
@@ -13383,7 +13375,7 @@
             "food": "bubble_tea"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món trà sữa trân châu trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 珍珠奶茶 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到珍珠奶茶了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào zhēn zhū nǎi chá le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào zhēn zhū nǎi chá le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào trân tru nải tr'á lơ",
@@ -13401,7 +13393,7 @@
             "food": "black_tea"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món trà đen trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 紅茶 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到紅茶了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào hóng chá le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào hóng chá le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào húng tr'á lơ",
@@ -13419,7 +13411,7 @@
             "food": "green_tea"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món trà xanh trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 綠茶 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到綠茶了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào lǜ chá le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào lǜ chá le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào luỳ tr'á lơ",
@@ -13437,7 +13429,7 @@
             "food": "water"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món nước lọc trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 水 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到水了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào shuǐ le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào shuǐ le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào shuẩy lơ",
@@ -13455,7 +13447,7 @@
             "food": "soup"
           },
           "vi": "Xin lỗi, bàn bên cạnh đến sau nhưng đã có món canh trước rồi.",
-          "zh": "不好意思，隔壁桌比我們晚來卻先拿到 湯 了。",
+          "zh": "不好意思，隔壁桌比我們晚來卻先拿到湯了。",
           "pinyin": "Bù hǎo yì si, gé bì zhuō bǐ wǒ men wǎn lái què xiān ná dào tāng le.",
           "pinyinSpoken": "Bù hǎo yì si, gé bì zhuō bí wǒ men wǎn lái què xiān ná dào tāng le.",
           "viRead": "pù hảo ì sư cớ pì trua pí ủa mân oản lái ch'uyề xiên ná tào thang lơ",

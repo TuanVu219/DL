@@ -284,7 +284,7 @@ def enrich_raw_llm_item(
     # Verify Tier-1 Taiwan lint & safety lint on main zh & alternatives (fail hard if violated)
     for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
         errs = [v for v in lint_taiwan_text(txt, field=field_name, phrase_id=pid) if v.severity == "error"]
-        errs.extend(lint_zh_anomalies(txt, field=field_name, phrase_id=pid))
+        errs.extend(lint_zh_anomalies(txt, field=field_name, phrase_id=pid, category=cat_slug))
         errs.extend(lint_safety(txt, category=cat_slug, field=field_name, phrase_id=pid))
         if errs:
             raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
@@ -313,7 +313,7 @@ def enrich_raw_llm_item(
         if has_cjk(rvi) or not is_valid_vi_script(rvi):
             raise ValueError(f"Disallowed non-Vietnamese script in replies[{idx}].vi on {pid}: {rvi!r}")
         r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
-        r_errs.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+        r_errs.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid, category=cat_slug))
         r_errs.extend(lint_safety(rzh, category=cat_slug, field=f"replies[{idx}].zh", phrase_id=pid))
         r_errs.extend(lint_safety(rvi, category=cat_slug, field=f"replies[{idx}].vi", phrase_id=pid))
         r_errs.extend(lint_reply_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))

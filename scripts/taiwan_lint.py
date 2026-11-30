@@ -384,6 +384,7 @@ OPENCC_PROTECT_TERMS: tuple[str, ...] = (
     "調度站",
     "調度",
     "不准",
+    "菜單",
 )
 
 # 4. Reply-only Tier-1 safety lint (applies to replies[*].zh and replies[*].vi across ALL categories):
@@ -457,14 +458,61 @@ _VALID_COMPOUND_OVERLAPS: tuple[str, ...] = (
 )
 _ADJ_DUP_HANZI_RE = re.compile(r"([\u4e00-\u9fff])\1")
 _CLAUSE_DUP_QI_RE = re.compile(r"起[^，。！？、,!?]{1,8}起")
+_STRAY_ASCII_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9\-]*")
+_STRAY_SPACE_CJK_RE = re.compile(r"[\u4e00-\u9fff]\s+[\u4e00-\u9fff]")
+_STRAY_SPACE_SLOT_RE = re.compile(r"(?:\s+\{[a-z0-9_]+\}|\{[a-z0-9_]+\}\s+)")
+_REPEATED_PUNCT_RE = re.compile(r"(?:[，,]{2,}|。。|[？?]{2,}|[！!]{2,}|、、|[；;]{2,}|[：:]{2,})")
+
+# Explicit whitelist of legitimate ASCII tokens allowed inside Taiwan Traditional Chinese strings
+ZH_ALLOWED_ASCII_TOKENS: frozenset[str] = frozenset(
+    {
+        "YouBike",
+        "MRT",
+        "ARC",
+        "NHI",
+        "ATM",
+        "SIM",
+        "WiFi",
+        "Wi-Fi",
+        "LINE",
+        "Line",
+        "QR",
+        "App",
+        "APP",
+        "OK",
+        "X",
+        "TRA",
+        "HSR",
+        "Uber",
+        "EasyCard",
+        "iPASS",
+        "USB",
+        "GPS",
+        "ICU",
+        "ER",
+        "CT",
+        "MRI",
+        "COVID",
+        "COVID-19",
+        "SOS",
+        "7-11",
+        "ID",
+        "PIN",
+        "VIP",
+        "PDF",
+        "SMS",
+        "NFC",
+    }
+)
 
 
 def lint_zh_anomalies(
     text: str,
     field: str = "zh",
     phrase_id: str = "",
+    category: str = "",
 ) -> list[LintViolation]:
-    """Tier-1 lint for abnormal character duplication (e.g. 檢檢, 掉掉, 起...起) and foreign chars in zh."""
+    """Tier-1 lint for zh anomalies: foreign/stray Latin chars, stray spaces, repeated punct, char dup, food 選單."""
     if not text:
         return []
     clean = _strip_slots(text)
@@ -484,6 +532,75 @@ def lint_zh_anomalies(
                     phrase_id=phrase_id,
                 )
             )
+
+    # 1b. Stray Latin tokens not in explicit whitelist (e.g. 'g落', '皮夾g在', 'is')
+    seen_latin: set[str] = set()
+    for m in _STRAY_ASCII_TOKEN_RE.finditer(clean):
+        tok = m.group(0)
+        if tok not in ZH_ALLOWED_ASCII_TOKENS and tok not in seen_latin:
+            seen_latin.add(tok)
+            violations.append(
+                LintViolation(
+                    rule="stray_latin_in_zh",
+                    found=tok,
+                    suggestion=f"Ký tự/từ Latin '{tok}' không thuộc whitelist cho phép trong tiếng Trung",
+                    severity="error",
+                    field=field,
+                    phrase_id=phrase_id,
+                )
+            )
+
+    # 1c. Stray whitespace between two Hanzi chars (e.g. '頭 頂', '入境 登記表')
+    for m in _STRAY_SPACE_CJK_RE.finditer(text):
+        violations.append(
+            LintViolation(
+                rule="stray_space_between_cjk",
+                found=m.group(0),
+                suggestion="Không để khoảng trắng thừa giữa hai chữ Hán",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
+
+    # 1d. Stray whitespace directly around {slot} inside zh (e.g. '這道 {food} 有')
+    for m in _STRAY_SPACE_SLOT_RE.finditer(text):
+        violations.append(
+            LintViolation(
+                rule="stray_space_around_slot",
+                found=m.group(0),
+                suggestion="Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
+
+    # 1e. Abnormal repeated punctuation (,, / ，， / 。。 / ?? / ！！), excluding standard ellipsis (... / ……)
+    for m in _REPEATED_PUNCT_RE.finditer(clean):
+        violations.append(
+            LintViolation(
+                rule="repeated_punctuation",
+                found=m.group(0),
+                suggestion=f"Dấu câu lặp bất thường '{m.group(0)}'",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
+
+    # 1f. Category-specific terminology: 選單 is UI menu, restaurant menu in an-uong must be 菜單
+    if category == "an-uong" and "選單" in clean:
+        violations.append(
+            LintViolation(
+                rule="food_menu_term",
+                found="選單",
+                suggestion="菜單",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
 
     # 2. Abnormal adjacent Hanzi duplication (e.g. 檢檢, 掉掉), excluding valid compound overlaps
     masked = clean
@@ -681,6 +798,8 @@ def normalize_to_taiwan(text: str) -> str:
         return f"__SLOT{len(slots) - 1}__"
 
     protected = _SLOT_PATTERN.sub(_save_slot, text)
+    # Normalize simplified 菜单 -> 菜單 BEFORE OpenCC s2twp so it is protected from becoming IT '選單'
+    protected = protected.replace("菜单", "菜單")
     # Protect everyday Taiwan terms from OpenCC s2twp IT-dictionary over-conversion
     prot_terms: list[str] = []
     for term in OPENCC_PROTECT_TERMS:
@@ -857,7 +976,7 @@ def lint_phrase_records(
         zh = str(rec.get("zh", ""))
         for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
             (errors if v.severity == "error" else warnings).append(v)
-        errors.extend(lint_zh_anomalies(zh, field="zh", phrase_id=pid))
+        errors.extend(lint_zh_anomalies(zh, field="zh", phrase_id=pid, category=cat))
         errors.extend(lint_safety(zh, category=cat, field="zh", phrase_id=pid))
         for aidx, alt in enumerate(rec.get("zhAlternatives", []) or []):
             alt_s = str(alt)
@@ -865,7 +984,7 @@ def lint_phrase_records(
                 alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
-            errors.extend(lint_zh_anomalies(alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
+            errors.extend(lint_zh_anomalies(alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid, category=cat))
             errors.extend(lint_safety(alt_s, category=cat, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
         for idx, rep in enumerate(rec.get("replies", []) or []):
             if not isinstance(rep, dict):
@@ -902,7 +1021,7 @@ def lint_phrase_records(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
-            errors.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+            errors.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid, category=cat))
             errors.extend(lint_safety(rzh, category=cat, field=f"replies[{idx}].zh", phrase_id=pid))
             errors.extend(lint_reply_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
 
