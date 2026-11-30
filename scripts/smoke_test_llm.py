@@ -62,6 +62,7 @@ def main() -> int:
             model_override=config.model,
             temperature=0.3,
             reasoning_effort="low",
+            bypass_cache=True,
         )
         gen_sec = round(time.monotonic() - t0, 2)
         raw_items = gen_resp.get("items", []) if isinstance(gen_resp, dict) else []
@@ -141,6 +142,7 @@ def main() -> int:
             model_override=config.eval_model,
             temperature=0.1,
             reasoning_effort="low",
+            bypass_cache=True,
         )
         eval_sec = round(time.monotonic() - t1, 2)
         scores = eval_resp.get("scores", []) if isinstance(eval_resp, dict) else []

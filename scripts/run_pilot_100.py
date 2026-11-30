@@ -61,6 +61,12 @@ def select_30_report_samples(phrases: list[dict]) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Phase B Pilot (100 phrases: Khẩn cấp + Y tế).")
     parser.add_argument("--seed", type=int, default=int(os.getenv("PIPELINE_SEED", "42")))
+    parser.add_argument(
+        "--category",
+        choices=("all", "khan-cap", "kham-benh"),
+        default="all",
+        help="Run Khẩn cấp first (8 subcats), then Y tế (11 subcats), or both.",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Print call/cost estimate only.")
     parser.add_argument("--approve-over-budget", action="store_true")
     parser.add_argument("--allow-same-eval-model", action="store_true")
@@ -103,8 +109,14 @@ def main() -> int:
         return 3
 
     client = OpenAICompatibleClient(config)
+    cats = ("khan-cap", "kham-benh") if args.category == "all" else (args.category,)
     out_json = Path("data/pilot_100.json")
-    dataset = generate_pilot_100(client, seed=args.seed, out_path=out_json)
+    dataset, remaining_subs = generate_pilot_100(client, seed=args.seed, out_path=out_json, categories=cats)
+    if remaining_subs:
+        print(f"PAUSED (429 daily quota): saved {len(dataset.phrases)} phrases. Remaining subcats: {remaining_subs}")
+        print("Chạy lại đúng lệnh này vào ngày mai — cache theo hash prompt sẽ tự bỏ qua các nhóm đã sinh.")
+        return 4
+
     eval_summary = evaluate_dataset_with_llm(
         dataset,
         client,

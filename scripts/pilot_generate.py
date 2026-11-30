@@ -271,20 +271,35 @@ def generate_pilot_100(
     client: OpenAICompatibleClient,
     seed: int = 42,
     out_path: Path = Path("data/pilot_100.json"),
-) -> PhraseDataset:
-    """Generate the 100-phrase pilot dataset (50 Khẩn cấp + 50 Y tế)."""
+    categories: tuple[str, ...] = ("khan-cap", "kham-benh"),
+) -> tuple[PhraseDataset, list[str]]:
+    """Generate pilot phrases (Khẩn cấp first, then Y tế), saving progress incrementally
+    via prompt-hash cache so any HTTP 429 daily limit pauses cleanly and resumes later.
+
+    Returns (dataset_so_far, remaining_subcategories_if_paused).
+    """
+    from scripts.llm_client import QuotaExhaustedError
+
     slots_catalog = load_slots_data()
     all_phrases: list[Phrase] = []
     seen_zh: set[str] = set()
     seen_vi: set[str] = set()
     existing_zh_list: list[str] = []
 
-    for cat_slug, sub_slug, target_n, allowed_slots in PILOT_100_PLAN:
+    selected_plan = [row for row in PILOT_100_PLAN if row[0] in categories]
+    remaining: list[str] = []
+
+    for idx, (cat_slug, sub_slug, target_n, allowed_slots) in enumerate(selected_plan):
         logger.info("Generating %d phrases for %s/%s...", target_n, cat_slug, sub_slug)
         prompt = build_generation_prompt(cat_slug, sub_slug, target_n, allowed_slots, existing_zh_list)
-        resp = client.chat_json(GEN_SYSTEM_PROMPT, prompt, temperature=0.35)
-        items = resp.get("items", []) if isinstance(resp, dict) else []
+        try:
+            resp = client.chat_json(GEN_SYSTEM_PROMPT, prompt, temperature=0.35)
+        except QuotaExhaustedError as exc:
+            logger.warning("Daily quota reached at %s/%s: %s. Saving partial progress!", cat_slug, sub_slug, exc)
+            remaining = [f"{c}/{s}" for c, s, _, _ in selected_plan[idx:]]
+            break
 
+        items = resp.get("items", []) if isinstance(resp, dict) else []
         seq = 0
         for raw_item in items:
             if seq >= target_n:
@@ -308,14 +323,15 @@ def generate_pilot_100(
             all_phrases.append(phrase)
 
     phrase_dicts = [p.model_dump(by_alias=True) for p in all_phrases]
-    lint_phrase_records(phrase_dicts, fail_on_error=True)
+    if phrase_dicts:
+        lint_phrase_records(phrase_dicts, fail_on_error=True)
 
     dataset = PhraseDataset(
         meta=PhraseDatasetMeta(
             viReadVersion=VIREAD_VERSION,
             seed=seed,
             generatedAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            phase="B-pilot-100",
+            phase="B-pilot-100-partial" if remaining else "B-pilot-100",
         ),
         phrases=all_phrases,
     )
@@ -324,4 +340,4 @@ def generate_pilot_100(
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    return dataset
+    return dataset, remaining

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from scripts.export_review_csv import CSV_COLUMNS, export_review_batches, import_review_csv
-from scripts.llm_client import LLMConfig, OpenAICompatibleClient
+from scripts.llm_client import LLMConfig, OpenAICompatibleClient, QuotaExhaustedError
 from scripts.pilot_eval import audit_safety_and_disclaimers, evaluate_dataset_with_llm
 from scripts.pilot_generate import enrich_raw_llm_item, estimate_pilot_100_budget
 from scripts.schema import PhraseDataset, PhraseDatasetMeta
@@ -61,7 +61,7 @@ def test_budget_estimate_and_cap_guard() -> None:
     assert est_over["within_budget"] is False
 
 
-def test_retry_on_429_and_reasoning_effort_low(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_retry_on_429_and_reasoning_effort_low(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     import httpx
 
     calls: list[dict] = []
@@ -106,13 +106,14 @@ def test_retry_on_429_and_reasoning_effort_low(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr("scripts.llm_client.time.sleep", lambda _s: None)
 
     cfg = LLMConfig(
-        model="gemini-3.8-flash",
-        eval_model="gemini-4-argon",
+        model="gemini-3.7-flash",
+        eval_model="gemini-4-hydrogen",
         api_key="dummy-not-printed",
         base_url="https://generativelanguage.googleapis.com/v1beta/openai",
         reasoning_effort="low",
         request_delay_sec=0.0,
         max_retries=2,
+        cache_dir=tmp_path / "cache",
     )
     client = OpenAICompatibleClient(cfg)
     result = client.chat_json("sys", "usr")
@@ -120,6 +121,17 @@ def test_retry_on_429_and_reasoning_effort_low(monkeypatch: pytest.MonkeyPatch) 
     assert len(calls) == 2
     assert calls[0]["payload"]["reasoning_effort"] == "low"
     assert client.budget.total_calls == 1
+
+    # Second identical call MUST hit prompt-hash cache (0 additional HTTP calls!)
+    result2 = client.chat_json("sys", "usr")
+    assert result2 == {"ok": True}
+    assert len(calls) == 2
+    assert client.budget.cache_hits == 1
+
+    # Persistent 429 raises QuotaExhaustedError so pipeline pauses & saves progress
+    responses.extend([_Resp(429, {"error": "daily_quota"}) for _ in range(3)])
+    with pytest.raises(QuotaExhaustedError):
+        client.chat_json("sys", "different-prompt")
 
 
 def test_enrich_eval_and_review_csv_roundtrip(tmp_path: Path) -> None:

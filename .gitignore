@@ -18,5 +18,6 @@ sources/tatoeba/raw/*.tar.bz2
 sources/cedict/raw/*
 sources/commonvoice/raw/*
 
-# Logs
+# Logs & prompt-hash resume cache
 logs/*.log
+sources/llm_cache/
