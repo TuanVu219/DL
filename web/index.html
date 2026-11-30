@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#14532D">
+  <meta name="theme-color" content="#7B61A8">
   <meta name="description" content="Alo Đài — Cẩm nang giao tiếp Việt - Trung phồn thể Đài Loan chạy offline, không thu thập dữ liệu.">
-  <title>Alo Đài — Sổ tay giao tiếp Việt – Đài</title>
+  <title>Alo Đài — Cẩm nang bỏ túi Việt – Đài</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -16,24 +16,18 @@
     <header class="topbar">
       <div class="topbar-left">
         <button id="btn-back" class="icon-btn hidden" aria-label="Quay lại" title="Quay lại">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         </button>
         <div class="brand" id="btn-home" role="button" tabindex="0">
-          <span class="brand-seal" aria-hidden="true" lang="zh-Hant-TW">台</span>
+          <img src="./icon.svg" alt="Alo Đài" class="brand-logo" width="36" height="36">
           <div>
             <div class="brand-title">Alo Đài</div>
-            <div class="brand-sub" id="topbar-subtitle">Sổ tay Việt – Đài</div>
+            <div class="brand-sub" id="topbar-subtitle">Cẩm nang Việt – Đài</div>
           </div>
         </div>
       </div>
       <div class="topbar-right">
-        <span id="offline-pill" class="tag tag-neutral hidden">Offline</span>
-        <button id="btn-settings" class="icon-btn" aria-label="Cài đặt" title="Cài đặt">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
+        <span id="offline-pill" class="chip-badge chip-badge-matcha hidden">Offline</span>
       </div>
     </header>
 
@@ -44,22 +38,50 @@
         <span id="review-progress">Đã duyệt: 0 câu</span>
       </div>
       <div class="review-toolbar-actions">
-        <button id="btn-export-csv" class="btn btn-sm btn-primary">Xuất CSV</button>
-        <button id="btn-export-json" class="btn btn-sm btn-outline">Xuất JSON</button>
+        <button id="btn-export-csv" class="btn-pill btn-sm btn-primary">Xuất CSV</button>
+        <button id="btn-export-json" class="btn-pill btn-sm btn-soft">Xuất JSON</button>
       </div>
     </section>
 
-    <!-- Main Content Views -->
+    <!-- Main Scrollable Content -->
     <main id="main-view" class="main-content" aria-live="polite"></main>
 
-    <!-- Non-official & privacy footer -->
-    <footer class="app-footer">
-      <p>Sổ tay cộng đồng hỗ trợ giao tiếp — không phải ấn phẩm chính thức của cơ quan nhà nước.</p>
-      <p>Chạy offline trên thiết bị • Không thu thập dữ liệu người dùng.</p>
-    </footer>
+    <!-- Sticky Bottom Action Bar (shown on Phrase Detail view) -->
+    <div id="detail-sticky-bar" class="detail-sticky-bar hidden">
+      <button id="btn-sticky-show" class="btn-pill btn-primary btn-sticky-main">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+        Đưa cho họ xem
+      </button>
+      <button id="btn-sticky-speak" class="icon-btn-pill btn-soft" aria-label="Đọc" title="Đọc (zh-TW)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button id="btn-sticky-slow" class="icon-btn-pill btn-soft" aria-label="Đọc chậm" title="Đọc chậm">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+    </div>
+
+    <!-- Fixed One-Handed Bottom Tab Bar -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="tab-btn" data-tab="home" aria-label="Trang chủ">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="tab-btn tab-emergency" data-tab="emergency" aria-label="Khẩn cấp">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <span>Khẩn cấp</span>
+      </button>
+      <button class="tab-btn" data-tab="search" aria-label="Tìm kiếm">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Tìm</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" aria-label="Cài đặt">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Fullscreen "Đưa cho họ xem" Modal (Pure white, huge black Hanzi, zero decoration, zero icons) -->
+  <!-- Fullscreen "Đưa cho họ xem" Modal (Pure white, huge black Hanzi, zero decoration) -->
   <div id="show-modal" class="show-modal hidden" role="dialog" aria-modal="true" aria-label="Đưa màn hình cho người Đài xem">
     <div class="show-modal-bar">
       <button id="btn-show-speak" class="show-modal-btn">Đọc</button>
@@ -73,13 +95,13 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings Modal (includes compact 1-line legal/privacy note) -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Cài đặt Alo Đài">
     <div class="modal-card">
       <div class="modal-header">
         <h2>Cài đặt</h2>
         <button id="btn-settings-close" class="icon-btn" aria-label="Đóng">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="modal-body">
@@ -90,7 +112,7 @@
             <option value="yi">Đọc là "yī" (i)</option>
           </select>
           <p class="setting-hint">
-            Áp dụng ngay cho cách đọc bồi và pinyin. Lưu ý TTS: giọng đọc <code>zh-TW</code> của trình duyệt tự đọc chữ số theo hệ điều hành, cần thử trên thiết bị thật.
+            Áp dụng cho cách đọc bồi và pinyin. Lưu ý: giọng đọc <code>zh-TW</code> của trình duyệt tự đọc chữ số theo máy — cần thử trên thiết bị thật.
           </p>
         </div>
 
@@ -106,16 +128,20 @@
         <div class="setting-group setting-toggle-row">
           <div>
             <div class="setting-label">Tự động đọc khi mở "Đưa cho họ xem"</div>
-            <div class="setting-hint">Dùng giọng <code>zh-TW</code> sẵn có trên máy, không kết nối mạng.</div>
+            <div class="setting-hint">Dùng giọng <code>zh-TW</code> sẵn có trên máy, chạy offline.</div>
           </div>
           <input type="checkbox" id="setting-auto-speak" class="toggle-checkbox">
         </div>
 
         <div class="setting-group">
           <div class="setting-label">Chế độ duyệt cho người Đài</div>
-          <p class="setting-hint">Mở qua tham số <code>?review=1</code> trên điện thoại để chấm tự nhiên, chọn phương án và xuất CSV/JSON.</p>
-          <button id="btn-toggle-review-mode" class="btn btn-outline btn-full">Mở chế độ duyệt (?review=1)</button>
+          <p class="setting-hint">Mở qua <code>?review=1</code> để chấm tự nhiên, chọn phương án và xuất CSV/JSON.</p>
+          <button id="btn-toggle-review-mode" class="btn-pill btn-soft btn-full">Mở chế độ duyệt (?review=1)</button>
         </div>
+
+        <p class="settings-legal">
+          Sổ tay cộng đồng hỗ trợ giao tiếp (không phải bản chính thức) • Chạy offline, không thu thập dữ liệu.
+        </p>
       </div>
     </div>
   </div>

@@ -1,33 +1,57 @@
-/* Alo Đài — Static Offline-First PWA (Notebook + Taiwan Street-Sign UI, zero emojis, zero tracking) */
+/* Alo Đài — Warm Taro-Matcha Offline PWA (Lucide MIT icons, Boba Mascot, One-Handed UX) */
 (function () {
   "use strict";
 
   const STORAGE_SETTINGS_KEY = "alodai_settings_v1";
   const STORAGE_REVIEWS_KEY = "alodai_reviews_v1";
 
-  // Unified monoline SVG icon set (24x24, 1.75px stroke, zero emojis)
-  const SVG_ICONS = {
-    alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-    medical: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
-    search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
-    chevron: '<polyline points="9 18 15 12 9 6"/>',
-    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
-    slow: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
-    screen: '<rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="8 9 11 9 11 12"/><polyline points="16 15 13 15 13 12"/>',
-    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
-    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  // Official Lucide (MIT License) SVG paths — zero emojis
+  const LUCIDE = {
+    "shield-alert": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    stethoscope: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    "volume-2": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    "maximize-2": '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   };
 
   function icon(name, cls) {
-    const body = SVG_ICONS[name] || SVG_ICONS.book;
-    return `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+    return `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${LUCIDE[name] || ""}</svg>`;
   }
 
+  // Original flat-geometric Boba Milk Tea mascot SVG (3 colors, no copyrighted characters)
+  const MASCOT_SVG = `
+    <svg class="mascot-svg" viewBox="0 0 128 128" aria-hidden="true">
+      <rect x="61" y="14" width="10" height="28" rx="4" transform="rotate(10 66 28)" fill="#7B61A8"/>
+      <path d="M36 44 H92 L84 104 C83 110 78 114 72 114 H56 C50 114 45 110 44 104 Z" fill="#EFE6FA" stroke="#7B61A8" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="30" y="36" width="68" height="12" rx="6" fill="#7B61A8"/>
+      <circle cx="53" cy="68" r="3.6" fill="#3B2B57"/>
+      <circle cx="75" cy="68" r="3.6" fill="#3B2B57"/>
+      <ellipse cx="45" cy="74" rx="5" ry="3.2" fill="#FFD9C9"/>
+      <ellipse cx="83" cy="74" rx="5" ry="3.2" fill="#FFD9C9"/>
+      <path d="M58 74 Q64 80 70 74" fill="none" stroke="#3B2B57" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="53" cy="100" r="5" fill="#7B61A8"/>
+      <circle cx="65" cy="102" r="5" fill="#7B61A8"/>
+      <circle cx="76" cy="99" r="5" fill="#7B61A8"/>
+    </svg>
+  `;
+
+  // 6 one-tap common situations mapped directly to real existing phrase IDs in phrases.json
+  const QUICK_SITUATIONS = [
+    { label: "Đau bụng", id: "med-003-005" },
+    { label: "Đăng ký khám", id: "med-001-001" },
+    { label: "Mất ví & thẻ cư trú", id: "emg-001-006" },
+    { label: "Sốt và ho", id: "med-004-001" },
+    { label: "Bị lạc đường", id: "emg-003-001" },
+    { label: "Gọi 1955", id: "emg-001-008" },
+  ];
+
   const CATEGORY_META = {
-    "kham-benh": { name: "Y tế / Khám bệnh", icon: "medical" },
-    "khan-cap": { name: "Khẩn cấp", icon: "alert" },
+    "kham-benh": { name: "Y tế / Khám bệnh", icon: "stethoscope", circle: "cat-circle-matcha", chipActive: "active-matcha" },
+    "khan-cap": { name: "Khẩn cấp", icon: "shield-alert", circle: "cat-circle-red", chipActive: "active" },
   };
 
   const UPCOMING_CATEGORIES = ["Công việc", "Nhà ở", "Giao thông", "Ăn uống"];
@@ -41,15 +65,15 @@
     "ep-lam-viec-giu-giay-to-1955": "Giữ giấy tờ / 1955",
     "hoa-hoan-dong-dat-bao": "Cháy / Động đất / Bão",
     "tru-an-van-phong-vn": "Trú ẩn / Hỗ trợ",
-    "dang-ky-kham-bhyt": "Đăng ký khám / BHYT",
+    "dang-ky-kham-bhyt": "Đăng ký khám",
     "chuyen-khoa": "Chuyên khoa",
-    "trieu-chung-bo-phan": "Triệu chứng & Bộ phận",
+    "trieu-chung-bo-phan": "Triệu chứng",
     "sot-ho-cam-di-ung": "Sốt / Ho / Dị ứng",
     "thoi-gian-muc-do-benh-nen": "Thời gian / Bệnh nền",
     "phu-nu-thai-san": "Phụ nữ / Thai sản",
-    "di-ung-thuoc-thuc-an": "Dị ứng thuốc / thức ăn",
+    "di-ung-thuoc-thuc-an": "Dị ứng thuốc",
     "hoi-bac-si": "Hỏi bác sĩ",
-    "nhan-thuoc-hieu-thuoc": "Nhận thuốc / Hiệu thuốc",
+    "nhan-thuoc-hieu-thuoc": "Hiệu thuốc",
     "giay-kham-nhap-vien-thanh-toan": "Giấy khám / Nhập viện",
     "suc-khoe-tinh-than": "Sức khỏe tinh thần",
   };
@@ -69,7 +93,7 @@
     emergency: null,
     routing: null,
     slots: {},
-    view: "home",
+    view: "home", // "home" | "category" | "detail" | "emergency" | "search"
     activeCategory: null,
     activeSub: "all",
     activePhraseId: null,
@@ -79,6 +103,7 @@
     settings: loadSettings(),
     reviews: loadReviews(),
     currentShowData: null,
+    currentDetailResolved: null,
   };
 
   function loadSettings() {
@@ -133,12 +158,8 @@
 
   function applyNumberOneReading(text, kind) {
     if (!text || state.settings.numberOneReading !== "yi") return text;
-    if (kind === "pinyin") {
-      return text.replace(/\byāo\b/g, "yī").replace(/\bYāo\b/g, "Yī");
-    }
-    if (kind === "viread") {
-      return text.replace(/\biao\b/g, "i");
-    }
+    if (kind === "pinyin") return text.replace(/\byāo\b/g, "yī").replace(/\bYāo\b/g, "Yī");
+    if (kind === "viread") return text.replace(/\biao\b/g, "i");
     return text;
   }
 
@@ -148,23 +169,19 @@
         vi: phrase.vi,
         zh: phrase.zh,
         pinyin: applyNumberOneReading(phrase.pinyinSpoken || phrase.pinyin, "pinyin"),
-        pinyinStd: applyNumberOneReading(phrase.pinyin, "pinyin"),
         viRead: applyNumberOneReading(phrase.viRead, "viread"),
         viReadWarn: phrase.viReadWarn || [],
       };
     }
-
     const chosen = slotSelection || {};
     let match = phrase.slotVariants.find((v) =>
       phrase.slots.every((s) => v.slotValues && v.slotValues[s] === chosen[s])
     );
     if (!match) match = phrase.slotVariants[0];
-
     return {
       vi: match.vi,
       zh: match.zh,
       pinyin: applyNumberOneReading(match.pinyinSpoken || match.pinyin, "pinyin"),
-      pinyinStd: applyNumberOneReading(match.pinyin, "pinyin"),
       viRead: applyNumberOneReading(match.viRead, "viread"),
       viReadWarn: match.viReadWarn || [],
     };
@@ -199,30 +216,57 @@
 
   function buildReportUrl(phrase, resolved) {
     const base = (window.ALODAI_CONFIG && window.ALODAI_CONFIG.reportFeedbackBaseUrl) || "mailto:?subject=";
-    const subject = encodeURIComponent(`[Alo Đài] Góp ý câu ${phrase.id}`);
+    const subject = encodeURIComponent(phrase ? `[Alo Đài] Góp ý câu ${phrase.id}` : "[Alo Đài] Góp ý câu chưa tự nhiên");
     const body = encodeURIComponent(
-      `ID: ${phrase.id}\nTiếng Việt: ${resolved.vi}\nTiếng Trung: ${resolved.zh}\nGóp ý sửa: `
+      phrase ? `ID: ${phrase.id}\nTiếng Việt: ${resolved.vi}\nTiếng Trung: ${resolved.zh}\nGóp ý sửa: ` : "Góp ý sửa câu: "
     );
-    if (base.startsWith("mailto:")) {
-      return `${base}${subject}&body=${body}`;
-    }
+    if (base.startsWith("mailto:")) return `${base}${subject}&body=${body}`;
     const sep = base.includes("?") ? "&" : "?";
-    return `${base}${sep}id=${encodeURIComponent(phrase.id)}`;
+    return phrase ? `${base}${sep}id=${encodeURIComponent(phrase.id)}` : base;
   }
 
   function getHotlineMap() {
     const map = {};
     if (state.emergency && Array.isArray(state.emergency.hotlines)) {
       state.emergency.hotlines.forEach((h) => {
-        if (h.number && h.number.value) {
-          map[h.number.value] = h;
-        }
+        if (h.number && h.number.value) map[h.number.value] = h;
       });
     }
     return map;
   }
 
-  function renderHotlineRow(route, hotlineMap) {
+  // List Card: Vietnamese BIGGEST, Hanzi medium deep-taro below, pinyin/viRead hidden, 2 quick buttons right on card!
+  function renderPhraseCard(phrase) {
+    const res = resolvePhraseView(phrase, initDefaultSlots(phrase));
+    const dot = phrase.reviewed === false ? `<span class="unreviewed-dot" title="Đang chờ người Đài duyệt"></span>` : "";
+    const metaTag =
+      phrase.sub === "suc-khoe-tinh-than"
+        ? `<span class="chip-badge chip-badge-red">119 / 1925</span>`
+        : phrase.slots && phrase.slots.length
+        ? `<span class="chip-badge chip-badge-matcha">Chọn từ ghép</span>`
+        : `<span></span>`;
+
+    return `
+      <div class="phrase-card">
+        <button class="phrase-card-body" data-open-phrase="${escapeHtml(phrase.id)}">
+          <div class="phrase-card-vi-row">
+            ${dot}
+            <div class="phrase-card-vi">${escapeHtml(res.vi)}</div>
+          </div>
+          <div class="phrase-card-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
+        </button>
+        <div class="phrase-card-actions">
+          ${metaTag}
+          <div class="phrase-card-btns">
+            <button class="btn-pill btn-sm btn-primary" data-quick-show="${escapeHtml(phrase.id)}">Đưa xem</button>
+            <button class="icon-btn-pill btn-sm btn-soft" data-quick-speak="${escapeHtml(phrase.id)}" aria-label="Nghe câu này">${icon("volume-2", "ic-sm")}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCompactRouteCard(route, hotlineMap) {
     const emg = hotlineMap[route.hotline];
     const verifiedHours = emg && emg.hours && emg.hours.value ? emg.hours.value : null;
     const verifiedLangs =
@@ -235,223 +279,239 @@
     if (verifiedLangs) metaParts.push(`Ngôn ngữ đã xác minh: ${escapeHtml(verifiedLangs)}`);
 
     return `
-      <div class="hotline-row">
-        <div class="hotline-top">
-          <div>
-            <div class="hotline-name">${escapeHtml(route.labelVi)}</div>
-            <span class="tag tag-neutral">${escapeHtml(route.scope)}</span>
-          </div>
-          <a class="hotline-call" href="tel:${escapeHtml(route.hotline)}" aria-label="Gọi ${escapeHtml(route.hotline)}">
+      <div class="route-card">
+        <div class="route-card-top">
+          <div class="route-title">${escapeHtml(route.labelVi)}</div>
+          <a class="route-call-pill" href="tel:${escapeHtml(route.hotline)}" aria-label="Gọi ${escapeHtml(route.hotline)}">
             ${icon("phone", "ic-sm")} ${escapeHtml(route.hotline)}
           </a>
         </div>
-        <div class="hotline-desc">${escapeHtml(route.whenToUseVi)}</div>
-        ${metaParts.length ? `<div class="hotline-meta">${metaParts.join(" • ")}</div>` : ""}
+        <details class="route-details">
+          <summary>Chi tiết ${icon("chevron-down", "ic-sm")}</summary>
+          <div class="route-details-body">
+            <div>${escapeHtml(route.whenToUseVi)}</div>
+            ${metaParts.length ? `<div style="margin-top:4px;font-weight:800;color:var(--taro-deep)">${metaParts.join(" • ")}</div>` : ""}
+          </div>
+        </details>
       </div>
-    `;
-  }
-
-  function renderPhraseRow(phrase) {
-    const res = resolvePhraseView(phrase, initDefaultSlots(phrase));
-    const tags = [];
-    if (phrase.sub === "suc-khoe-tinh-than") tags.push(`<span class="tag tag-red">Tâm lý • 119 / 1925</span>`);
-    if (phrase.slots && phrase.slots.length) tags.push(`<span class="tag tag-green">Có từ thay thế</span>`);
-    if (phrase.reviewed === false) tags.push(`<span class="tag tag-note">Chờ người Đài duyệt</span>`);
-    if (state.reviewMode && state.reviews[phrase.id]) {
-      const rv = state.reviews[phrase.id];
-      tags.push(
-        rv.status === "ok"
-          ? `<span class="tag tag-green">Đã chấm: Tự nhiên</span>`
-          : `<span class="tag tag-red">Đã đánh dấu: Cần sửa</span>`
-      );
-    }
-    return `
-      <button class="phrase-row" data-open-phrase="${escapeHtml(phrase.id)}">
-        <div class="phrase-row-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
-        <div class="phrase-row-vi">${escapeHtml(res.vi)}</div>
-        <div class="phrase-row-viread">${escapeHtml(res.viRead)}</div>
-        ${tags.length ? `<div class="tag-row">${tags.join("")}</div>` : ""}
-      </button>
     `;
   }
 
   function renderHome() {
     const main = document.getElementById("main-view");
-    const q = state.searchQuery.trim();
     const counts = {};
     state.phrases.forEach((p) => {
       counts[p.category] = (counts[p.category] || 0) + 1;
     });
 
-    let bodyHtml = "";
-    if (q) {
-      const nq = stripAccents(q);
-      const hits = state.phrases.filter((p) => {
-        const hay = stripAccents([p.vi, p.zh, p.pinyin, p.viRead, ...(p.tags || [])].join(" "));
-        return hay.includes(nq);
-      });
-      bodyHtml = `
-        <div class="section-label">Kết quả tìm kiếm (${hits.length} câu)</div>
-        ${
-          hits.length
-            ? `<div class="notebook-list">${hits.map(renderPhraseRow).join("")}</div>`
-            : `<p class="upcoming-line">Không tìm thấy câu phù hợp với "${escapeHtml(q)}".</p>`
-        }
-      `;
-    } else {
-      // Show ONLY active non-emergency categories in the notebook list (Emergency is the single top strip!)
-      const activeCats = Object.entries(CATEGORY_META).filter(
-        ([slug]) => slug !== "khan-cap" && (counts[slug] || 0) > 0
-      );
-      const rowsHtml = activeCats
-        .map(
-          ([slug, meta]) => `
-            <button class="cat-row" data-open-cat="${slug}">
-              <span class="cat-row-left">
-                <span class="cat-row-icon">${icon(meta.icon, "ic-lg")}</span>
-                <span class="cat-row-name">${escapeHtml(meta.name)}</span>
-              </span>
-              <span class="cat-row-right">
-                <span>${counts[slug]} câu</span>
-                ${icon("chevron", "ic-sm")}
-              </span>
-            </button>
-          `
-        )
-        .join("");
+    // Only keep quick situations whose phrase ID exists in phrases.json
+    const byId = {};
+    state.phrases.forEach((p) => {
+      byId[p.id] = p;
+    });
+    const validQuick = QUICK_SITUATIONS.filter((q) => byId[q.id]);
 
-      bodyHtml = `
-        <div class="section-label">Chủ đề</div>
-        <div class="notebook-list">${rowsHtml}</div>
-        <p class="upcoming-line">Sắp có: ${UPCOMING_CATEGORIES.join(", ")}.</p>
-      `;
-    }
+    // Active categories for the 2-column grid (Y tế & Khẩn cấp — Emergency strip is top, grid holds Y tế + any future active)
+    const activeCats = Object.entries(CATEGORY_META).filter(
+      ([slug]) => slug !== "khan-cap" && (counts[slug] || 0) > 0
+    );
 
     main.innerHTML = `
+      <div class="hero-greeting">
+        ${MASCOT_SVG}
+        <div>
+          <h1 class="greeting-title">Chào bạn! Bạn cần nói gì hôm nay?</h1>
+          <p class="greeting-sub">Chạm để mở nhanh hoặc đưa màn hình cho người Đài</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">${icon("search", "ic-sm")}</span>
+        <input id="home-search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(state.searchQuery)}">
+      </div>
+
       <button class="emergency-strip" id="btn-open-emergency">
         <div class="emergency-strip-left">
-          ${icon("alert", "ic-lg")}
+          <span class="emergency-icon-circle">${icon("shield-alert")}</span>
           <div>
             <div class="emergency-strip-title">Khẩn cấp</div>
             <div class="emergency-strip-nums">119 / 110 / 1955 • ${counts["khan-cap"] || 0} câu</div>
           </div>
         </div>
-        ${icon("chevron", "ic-sm")}
+        ${icon("chevron-right", "ic-sm")}
       </button>
 
-      <div class="search-wrap">
-        <span class="search-icon">${icon("search", "ic-sm")}</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(q)}">
-        ${q ? `<button id="btn-clear-search" class="search-clear" aria-label="Xóa tìm kiếm">${icon("close", "ic-sm")}</button>` : ""}
+      <div class="section-label">Tình huống hay gặp</div>
+      <div class="quick-chips">
+        ${validQuick
+          .map((q) => `<button class="quick-chip" data-open-phrase="${escapeHtml(q.id)}">${escapeHtml(q.label)}</button>`)
+          .join("")}
       </div>
 
-      ${bodyHtml}
+      <div class="section-label">Chủ đề</div>
+      <div class="cat-grid">
+        ${activeCats
+          .map(
+            ([slug, meta]) => `
+            <button class="cat-card" data-open-cat="${slug}">
+              <span class="cat-circle ${meta.circle}">${icon(meta.icon, "ic-lg")}</span>
+              <div>
+                <div class="cat-name">${escapeHtml(meta.name)}</div>
+                <div class="cat-count">${counts[slug]} câu</div>
+              </div>
+            </button>`
+          )
+          .join("")}
+      </div>
+
+      <p class="upcoming-line">Sắp có: ${UPCOMING_CATEGORIES.join(", ")}.</p>
     `;
 
     document.getElementById("btn-open-emergency").addEventListener("click", () => {
       state.view = "emergency";
       render();
     });
-    const searchInput = document.getElementById("search-input");
-    searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      renderHome();
-      const el = document.getElementById("search-input");
-      if (el) {
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
-      }
+    document.getElementById("home-search-input").addEventListener("focus", () => {
+      state.view = "search";
+      render();
     });
-    const clearBtn = document.getElementById("btn-clear-search");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
+    document.getElementById("home-search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      state.view = "search";
+      render();
+    });
+    bindCommonEvents(main);
+  }
+
+  function renderSearch() {
+    const main = document.getElementById("main-view");
+    const q = state.searchQuery.trim();
+    const nq = stripAccents(q);
+    const hits = q
+      ? state.phrases.filter((p) => {
+          const hay = stripAccents([p.vi, p.zh, p.pinyin, p.viRead, ...(p.tags || [])].join(" "));
+          return hay.includes(nq);
+        })
+      : state.phrases.slice(0, 12);
+
+    main.innerHTML = `
+      <div class="search-wrap">
+        <span class="search-icon">${icon("search", "ic-sm")}</span>
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(q)}">
+        ${q ? `<button id="btn-clear-search" class="search-clear" aria-label="Xóa">${icon("x", "ic-sm")}</button>` : ""}
+      </div>
+
+      <div class="section-label">${q ? `Tìm thấy ${hits.length} câu` : "Gợi ý câu phổ biến"}</div>
+
+      ${
+        hits.length
+          ? `<div class="phrase-list">${hits.map(renderPhraseCard).join("")}</div>`
+          : `<div class="empty-state">
+              ${MASCOT_SVG}
+              <div><strong>Chưa có kết quả cho "${escapeHtml(q)}"</strong></div>
+              <div class="greeting-sub">Thử từ ngắn hơn như: đau bụng, sốt, mất ví, 119...</div>
+            </div>`
+      }
+    `;
+
+    const input = document.getElementById("search-input");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    input.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderSearch();
+    });
+    const clr = document.getElementById("btn-clear-search");
+    if (clr) {
+      clr.addEventListener("click", () => {
         state.searchQuery = "";
-        renderHome();
+        renderSearch();
       });
     }
-    bindCommonListEvents(main);
+    bindCommonEvents(main);
   }
 
   function renderEmergencyHub() {
     const main = document.getElementById("main-view");
     const hotlineMap = getHotlineMap();
-    const routes = (state.routing && state.routing.routes) || [];
+    // Exclude 112 from compact routing cards unless explicitly confirmed; focus on clear verified situations
+    const routes = ((state.routing && state.routing.routes) || []).filter((r) => r.hotline !== "112");
     const emgPhrases = state.phrases.filter((p) => p.category === "khan-cap");
 
     main.innerHTML = `
-      <div class="crisis-bar">
-        <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay lập tức: gọi 119 hoặc 110</div>
-        <div class="crisis-actions">
-          <a class="btn btn-sm btn-danger" href="tel:119">${icon("phone", "ic-sm")} Gọi 119</a>
-          <a class="btn btn-sm btn-danger" href="tel:110">${icon("phone", "ic-sm")} Gọi 110</a>
-          <a class="btn btn-sm btn-outline" href="tel:112">112 (Không sóng)</a>
-        </div>
+      <div class="emergency-hero-grid">
+        <a class="btn-call-huge" href="tel:119" aria-label="Gọi 119 cấp cứu và cứu hỏa">
+          <span class="btn-call-huge-num">Gọi 119</span>
+          <span class="btn-call-huge-lbl">Cấp cứu • Cứu hỏa</span>
+        </a>
+        <a class="btn-call-huge" href="tel:110" aria-label="Gọi 110 cảnh sát">
+          <span class="btn-call-huge-num">Gọi 110</span>
+          <span class="btn-call-huge-lbl">Cảnh sát</span>
+        </a>
       </div>
 
-      <button class="btn btn-primary btn-full" data-open-cat="khan-cap">
-        Xem toàn bộ ${emgPhrases.length} câu giao tiếp Khẩn cấp ${icon("chevron", "ic-sm")}
+      <button class="btn-pill btn-primary btn-full" data-open-cat="khan-cap">
+        Xem ${emgPhrases.length} câu giao tiếp Khẩn cấp ${icon("chevron-right", "ic-sm")}
       </button>
 
       <div class="section-label">Chọn số theo tình huống</div>
-      <div class="notebook-list">
-        ${routes.map((r) => renderHotlineRow(r, hotlineMap)).join("")}
+      <div class="phrase-list">
+        ${routes.map((r) => renderCompactRouteCard(r, hotlineMap)).join("")}
       </div>
     `;
-    bindCommonListEvents(main);
+    bindCommonEvents(main);
   }
 
   function renderCategory() {
     const main = document.getElementById("main-view");
     const cat = state.activeCategory;
-    const meta = CATEGORY_META[cat] || { name: cat, icon: "book" };
+    const meta = CATEGORY_META[cat] || { name: cat, chipActive: "active" };
     const catPhrases = state.phrases.filter((p) => p.category === cat);
     const subs = Array.from(new Set(catPhrases.map((p) => p.sub)));
-
     subs.sort((a, b) => (a === "suc-khoe-tinh-than" ? -1 : b === "suc-khoe-tinh-than" ? 1 : 0));
 
-    const filtered =
-      state.activeSub === "all" ? catPhrases : catPhrases.filter((p) => p.sub === state.activeSub);
-
-    const hotlineMap = getHotlineMap();
-    const relevantRoutes = ((state.routing && state.routing.routes) || []).filter((r) =>
-      cat === "khan-cap" ? ["119", "110", "112", "1955", "113"].includes(r.hotline) : ["119", "1925"].includes(r.hotline)
-    );
+    const filtered = state.activeSub === "all" ? catPhrases : catPhrases.filter((p) => p.sub === state.activeSub);
+    const hasUnreviewed = filtered.some((p) => p.reviewed === false);
 
     main.innerHTML = `
-      <div class="section-label">${escapeHtml(meta.name)} (${filtered.length} câu)</div>
+      <div class="section-label">${escapeHtml(meta.name)} • ${filtered.length} câu</div>
+
+      ${
+        hasUnreviewed
+          ? `<div class="unreviewed-strip">
+              <span class="unreviewed-strip-left"><span class="unreviewed-dot"></span> Câu có chấm vàng đang chờ người Đài duyệt</span>
+              <a class="unreviewed-link" href="${escapeHtml(buildReportUrl(null, null))}" target="_blank" rel="noopener">Góp ý</a>
+            </div>`
+          : ""
+      }
 
       <div class="chip-row">
-        <button class="chip ${state.activeSub === "all" ? "active" : ""}" data-sub="all">Tất cả (${catPhrases.length})</button>
+        <button class="filter-chip ${state.activeSub === "all" ? meta.chipActive : ""}" data-sub="all">Tất cả</button>
         ${subs
           .map(
             (s) =>
-              `<button class="chip ${s === "suc-khoe-tinh-than" ? "chip-urgent" : ""} ${state.activeSub === s ? "active" : ""}" data-sub="${escapeHtml(s)}">${escapeHtml(SUB_LABELS[s] || s)}</button>`
+              `<button class="filter-chip ${s === "suc-khoe-tinh-than" ? "chip-urgent" : ""} ${
+                state.activeSub === s ? (s === "suc-khoe-tinh-than" ? "active" : meta.chipActive) : ""
+              }" data-sub="${escapeHtml(s)}">${escapeHtml(SUB_LABELS[s] || s)}</button>`
           )
           .join("")}
       </div>
 
       ${
         state.activeSub === "suc-khoe-tinh-than"
-          ? `<div class="crisis-bar">
-              <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
+          ? `<div class="crisis-banner">
+              <div class="crisis-banner-title">${icon("shield-alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
               <div class="crisis-actions">
-                <a class="btn btn-sm btn-danger" href="tel:119">${icon("phone", "ic-sm")} Gọi 119</a>
-                <a class="btn btn-sm btn-primary" href="tel:1925">${icon("phone", "ic-sm")} Gọi 1925 (Tư vấn tâm lý)</a>
+                <a class="btn-pill btn-sm btn-danger" href="tel:119">${icon("phone", "ic-sm")} Gọi 119</a>
+                <a class="btn-pill btn-sm btn-primary" href="tel:1925">${icon("phone", "ic-sm")} Gọi 1925 (Tâm lý)</a>
               </div>
             </div>`
           : ""
       }
 
-      <div class="notebook-list">
-        ${filtered.map(renderPhraseRow).join("")}
+      <div class="phrase-list">
+        ${filtered.map(renderPhraseCard).join("")}
       </div>
-
-      ${
-        relevantRoutes.length
-          ? `<div class="section-label">Số hỗ trợ theo tình huống</div>
-             <div class="notebook-list">${relevantRoutes.map((r) => renderHotlineRow(r, hotlineMap)).join("")}</div>`
-          : ""
-      }
     `;
 
     main.querySelectorAll("[data-sub]").forEach((btn) => {
@@ -460,7 +520,7 @@
         renderCategory();
       });
     });
-    bindCommonListEvents(main);
+    bindCommonEvents(main);
   }
 
   function renderDetail() {
@@ -473,8 +533,33 @@
     }
 
     const res = resolvePhraseView(phrase, state.selectedSlots);
+    state.currentDetailResolved = res;
     const reportUrl = buildReportUrl(phrase, res);
     const hotlineMap = getHotlineMap();
+
+    const unreviewedHtml =
+      phrase.reviewed === false
+        ? `<div class="unreviewed-strip">
+            <span class="unreviewed-strip-left"><span class="unreviewed-dot"></span> Câu này đang chờ người Đài duyệt</span>
+            <a class="unreviewed-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener">Báo chưa tự nhiên</a>
+          </div>`
+        : "";
+
+    const crisisHtml =
+      phrase.sub === "suc-khoe-tinh-than"
+        ? `<div class="crisis-banner">
+            <div class="crisis-banner-title">${icon("shield-alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
+            <div class="crisis-actions">
+              ${(phrase.routing || ["119", "1925"])
+                .filter((num) => hotlineMap[num])
+                .map(
+                  (num) =>
+                    `<a class="btn-pill btn-sm ${num === "119" ? "btn-danger" : "btn-primary"}" href="tel:${escapeHtml(num)}">${icon("phone", "ic-sm")} Gọi ${escapeHtml(num)}</a>`
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
 
     let slotsHtml = "";
     if (phrase.slots && phrase.slots.length) {
@@ -500,51 +585,22 @@
       slotsHtml = `<div class="slot-box">${groups}</div>`;
     }
 
-    const isMentalHealth = phrase.sub === "suc-khoe-tinh-than";
-    const crisisHtml = isMentalHealth
-      ? `<div class="crisis-bar">
-          <div class="crisis-bar-title">${icon("alert", "ic-sm")} Nguy hiểm ngay: gọi 119</div>
-          <div class="crisis-actions">
-            ${(phrase.routing || ["119", "1925"])
-              .filter((num) => hotlineMap[num])
-              .map(
-                (num) =>
-                  `<a class="btn btn-sm ${num === "119" ? "btn-danger" : "btn-primary"}" href="tel:${escapeHtml(num)}">${icon("phone", "ic-sm")} Gọi ${escapeHtml(num)}</a>`
-              )
-              .join("")}
-          </div>
-        </div>`
-      : "";
-
-    const unreviewedHtml =
-      phrase.reviewed === false
-        ? `<div class="unreviewed-bar">
-            <span>Câu này đang chờ người Đài duyệt</span>
-            <a class="unreviewed-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener">Báo câu chưa tự nhiên</a>
-          </div>`
-        : "";
-
     const repliesHtml =
       phrase.replies && phrase.replies.length
-        ? `<section class="replies-box" aria-label="Người kia có thể trả lời">
-            <div class="replies-header">
-              <span class="replies-header-left">${icon("chat", "ic-sm")} Người kia có thể trả lời</span>
-              <span class="tag tag-neutral">Vai: Người đối diện</span>
-            </div>
-            ${phrase.replies
-              .map(
-                (r, idx) => `
-                <div class="reply-item">
-                  <div>
-                    <div class="reply-zh" lang="zh-Hant-TW">${escapeHtml(r.zh)}</div>
-                    <div class="reply-pinyin">${escapeHtml(applyNumberOneReading(r.pinyin, "pinyin"))}</div>
-                    <div class="reply-vi">${escapeHtml(r.vi)}</div>
-                  </div>
-                  <button class="icon-btn" data-speak-reply="${idx}" aria-label="Nghe câu trả lời">${icon("volume", "ic-sm")}</button>
-                </div>`
-              )
-              .join("")}
-          </section>`
+        ? `<div class="chat-role-label">Người Đài có thể trả lời</div>
+           ${phrase.replies
+             .map(
+               (r, idx) => `
+               <div class="bubble-reply">
+                 <div>
+                   <div class="reply-zh" lang="zh-Hant-TW">${escapeHtml(r.zh)}</div>
+                   <div class="reply-pinyin">${escapeHtml(applyNumberOneReading(r.pinyin, "pinyin"))}</div>
+                   <div class="reply-vi">${escapeHtml(r.vi)}</div>
+                 </div>
+                 <button class="icon-btn-pill btn-sm btn-soft" data-speak-reply="${idx}" aria-label="Nghe câu trả lời">${icon("volume-2", "ic-sm")}</button>
+               </div>`
+             )
+             .join("")}`
         : "";
 
     let reviewPanelHtml = "";
@@ -562,27 +618,18 @@
                     ${alts.map((a) => `<button type="button" class="alt-chip" data-pick-alt="${escapeHtml(a)}" lang="zh-Hant-TW">${escapeHtml(a)}</button>`).join("")}
                   </div>
                 </div>`
-              : `<div class="setting-hint">Chưa có phương án khác (zhAlternatives).</div>`
+              : ""
           }
           <div class="review-btn-row">
             <button type="button" id="rv-btn-ok" class="review-toggle-btn ${rv.status === "ok" ? "active-ok" : ""}">Tự nhiên</button>
             <button type="button" id="rv-btn-fix" class="review-toggle-btn ${rv.status === "fix" ? "active-fix" : ""}">Cần sửa</button>
           </div>
-          <div>
-            <label class="setting-label" for="rv-rating">Độ tự nhiên (1–5)</label>
-            <select id="rv-rating" class="input-select">
-              <option value="">-- Chọn điểm --</option>
-              ${[5, 4, 3, 2, 1].map((n) => `<option value="${n}" ${String(rv.rating) === String(n) ? "selected" : ""}>${n} / 5</option>`).join("")}
-            </select>
-          </div>
-          <div>
-            <label class="setting-label" for="rv-corrected">Câu tiếng Trung sửa lại</label>
-            <input id="rv-corrected" class="input-text" type="text" placeholder="Nhập câu tự nhiên kiểu Đài Loan..." value="${escapeHtml(rv.correctedZh || "")}">
-          </div>
-          <div>
-            <label class="setting-label" for="rv-note">Ghi chú thêm</label>
-            <input id="rv-note" class="input-text" type="text" placeholder="Ghi chú cho biên tập viên..." value="${escapeHtml(rv.note || "")}">
-          </div>
+          <select id="rv-rating" class="input-select" aria-label="Độ tự nhiên">
+            <option value="">Độ tự nhiên (1–5)</option>
+            ${[5, 4, 3, 2, 1].map((n) => `<option value="${n}" ${String(rv.rating) === String(n) ? "selected" : ""}>${n} / 5</option>`).join("")}
+          </select>
+          <input id="rv-corrected" class="input-text" type="text" placeholder="Câu tiếng Trung sửa lại..." value="${escapeHtml(rv.correctedZh || "")}">
+          <input id="rv-note" class="input-text" type="text" placeholder="Ghi chú thêm..." value="${escapeHtml(rv.note || "")}">
         </section>
       `;
     }
@@ -590,54 +637,41 @@
     main.innerHTML = `
       ${unreviewedHtml}
       ${crisisHtml}
+      ${slotsHtml}
 
-      <article class="detail-card">
-        <div class="detail-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
-        <div class="detail-vi">${escapeHtml(res.vi)}</div>
-
-        <div class="detail-pron-block">
-          <div class="detail-pinyin">${escapeHtml(res.pinyin)}</div>
-          <div class="detail-viread-box">
-            <div class="detail-viread-label">Cách đọc (${state.settings.numberOneReading === "yi" ? "1 = yī" : "1 = yāo"})</div>
-            <div class="detail-viread">${escapeHtml(res.viRead)}</div>
-            ${
-              res.viReadWarn && res.viReadWarn.length
-                ? `<ul class="detail-warn-list">${res.viReadWarn.slice(0, 3).map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`
-                : ""
-            }
+      <div class="chat-thread">
+        <div class="chat-role-label chat-role-right">Câu của bạn</div>
+        <article class="bubble-user">
+          <div class="bubble-user-vi">${escapeHtml(res.vi)}</div>
+          <div class="bubble-user-zh" lang="zh-Hant-TW">${escapeHtml(res.zh)}</div>
+          <div class="viread-box">
+            <div class="viread-label">Cách đọc bồi (${state.settings.numberOneReading === "yi" ? "1 = yī" : "1 = yāo"})</div>
+            <div class="viread-text">${escapeHtml(res.viRead)}</div>
           </div>
-        </div>
+          <div class="pinyin-small">${escapeHtml(res.pinyin)}</div>
+          ${
+            res.viReadWarn && res.viReadWarn.length
+              ? `<ul class="warn-list">${res.viReadWarn.slice(0, 2).map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`
+              : ""
+          }
+        </article>
 
-        ${slotsHtml}
+        ${repliesHtml}
+      </div>
 
-        <div class="action-bar">
-          <button id="btn-show-full" class="btn btn-primary btn-show-full">${icon("screen", "ic-sm")} Đưa cho họ xem</button>
-          <button id="btn-speak-normal" class="btn btn-outline">${icon("volume", "ic-sm")} Đọc</button>
-          <button id="btn-speak-slow" class="btn btn-outline">${icon("slow", "ic-sm")} Đọc chậm</button>
-        </div>
-      </article>
-
-      ${repliesHtml}
       ${reviewPanelHtml}
     `;
 
-    document.getElementById("btn-show-full").addEventListener("click", () => openShowModal(res));
-    document.getElementById("btn-speak-normal").addEventListener("click", () => speakZhTW(res.zh, false));
-    document.getElementById("btn-speak-slow").addEventListener("click", () => speakZhTW(res.zh, true));
-
     main.querySelectorAll("[data-slot-name]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const sName = btn.getAttribute("data-slot-name");
-        const sKey = btn.getAttribute("data-slot-key");
-        state.selectedSlots[sName] = sKey;
+        state.selectedSlots[btn.getAttribute("data-slot-name")] = btn.getAttribute("data-slot-key");
         renderDetail();
       });
     });
 
     main.querySelectorAll("[data-speak-reply]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-speak-reply"));
-        const rep = phrase.replies[idx];
+        const rep = phrase.replies[Number(btn.getAttribute("data-speak-reply"))];
         if (rep) speakZhTW(rep.zh, false);
       });
     });
@@ -661,15 +695,14 @@
       document.getElementById("rv-note").addEventListener("input", (e) => updateRev({ note: e.target.value }));
       main.querySelectorAll("[data-pick-alt]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const val = btn.getAttribute("data-pick-alt");
-          updateRev({ status: "fix", correctedZh: val });
+          updateRev({ status: "fix", correctedZh: btn.getAttribute("data-pick-alt") });
           renderDetail();
         });
       });
     }
   }
 
-  function bindCommonListEvents(container) {
+  function bindCommonEvents(container) {
     container.querySelectorAll("[data-open-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeCategory = btn.getAttribute("data-open-cat");
@@ -689,6 +722,22 @@
         render();
       });
     });
+    container.querySelectorAll("[data-quick-show]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const phrase = state.phrases.find((p) => p.id === btn.getAttribute("data-quick-show"));
+        if (!phrase) return;
+        openShowModal(resolvePhraseView(phrase, initDefaultSlots(phrase)));
+      });
+    });
+    container.querySelectorAll("[data-quick-speak]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const phrase = state.phrases.find((p) => p.id === btn.getAttribute("data-quick-speak"));
+        if (!phrase) return;
+        speakZhTW(resolvePhraseView(phrase, initDefaultSlots(phrase)).zh, false);
+      });
+    });
   }
 
   function openShowModal(res) {
@@ -697,9 +746,7 @@
     document.getElementById("show-modal-pinyin").textContent = res.pinyin;
     document.getElementById("show-modal-vi").textContent = res.vi;
     document.getElementById("show-modal").classList.remove("hidden");
-    if (state.settings.autoSpeak) {
-      speakZhTW(res.zh, false);
-    }
+    if (state.settings.autoSpeak) speakZhTW(res.zh, false);
   }
 
   function closeShowModal() {
@@ -743,37 +790,46 @@
       if (!rv || (!rv.status && !rv.correctedZh && !rv.note && !rv.rating)) return;
       lines.push(
         [
-          p.id,
-          p.vi,
-          p.zh,
-          rv.rating || "",
+          p.id, p.vi, p.zh, rv.rating || "",
           rv.status === "fix" ? "có" : rv.status === "ok" ? "không" : "",
-          rv.correctedZh || "",
-          rv.note || "",
-        ]
-          .map(csvEscape)
-          .join(",")
+          rv.correctedZh || "", rv.note || "",
+        ].map(csvEscape).join(",")
       );
     });
     downloadFile("alodai_review_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8;");
   }
 
   function exportReviewJSON() {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      reviewerType: "native_tw",
-      reviews: state.reviews,
-    };
-    downloadFile("alodai_review_export.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8;");
+    downloadFile(
+      "alodai_review_export.json",
+      JSON.stringify({ exportedAt: new Date().toISOString(), reviewerType: "native_tw", reviews: state.reviews }, null, 2),
+      "application/json;charset=utf-8;"
+    );
+  }
+
+  function syncBottomNav() {
+    const activeTab =
+      state.view === "emergency" ? "emergency" : state.view === "search" ? "search" : "home";
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
+    });
   }
 
   function render() {
     const backBtn = document.getElementById("btn-back");
+    const stickyBar = document.getElementById("detail-sticky-bar");
+    const main = document.getElementById("main-view");
+
     backBtn.classList.toggle("hidden", state.view === "home");
+    stickyBar.classList.toggle("hidden", state.view !== "detail");
+    main.classList.toggle("has-detail-bar", state.view === "detail");
+
+    syncBottomNav();
     updateReviewProgress();
     window.scrollTo({ top: 0, behavior: "instant" });
 
     if (state.view === "home") renderHome();
+    else if (state.view === "search") renderSearch();
     else if (state.view === "emergency") renderEmergencyHub();
     else if (state.view === "category") renderCategory();
     else if (state.view === "detail") renderDetail();
@@ -790,6 +846,18 @@
       render();
     });
 
+    // Sticky detail action bar
+    document.getElementById("btn-sticky-show").addEventListener("click", () => {
+      if (state.currentDetailResolved) openShowModal(state.currentDetailResolved);
+    });
+    document.getElementById("btn-sticky-speak").addEventListener("click", () => {
+      if (state.currentDetailResolved) speakZhTW(state.currentDetailResolved.zh, false);
+    });
+    document.getElementById("btn-sticky-slow").addEventListener("click", () => {
+      if (state.currentDetailResolved) speakZhTW(state.currentDetailResolved.zh, true);
+    });
+
+    // Show modal
     document.getElementById("btn-show-close").addEventListener("click", closeShowModal);
     document.getElementById("btn-show-speak").addEventListener("click", () => {
       if (state.currentShowData) speakZhTW(state.currentShowData.zh, false);
@@ -798,26 +866,37 @@
       if (state.currentShowData) speakZhTW(state.currentShowData.zh, true);
     });
 
+    // Settings modal
     const settingsModal = document.getElementById("settings-modal");
     const numOneEl = document.getElementById("setting-number-one");
     const fontEl = document.getElementById("setting-font-scale");
     const autoSpeakEl = document.getElementById("setting-auto-speak");
     const toggleReviewBtn = document.getElementById("btn-toggle-review-mode");
 
-    const syncSettingsUI = () => {
+    const openSettings = () => {
       numOneEl.value = state.settings.numberOneReading;
       fontEl.value = state.settings.fontScale;
       autoSpeakEl.checked = Boolean(state.settings.autoSpeak);
       toggleReviewBtn.textContent = state.reviewMode ? "Tắt chế độ duyệt" : "Mở chế độ duyệt (?review=1)";
+      settingsModal.classList.remove("hidden");
     };
 
-    document.getElementById("btn-settings").addEventListener("click", () => {
-      syncSettingsUI();
-      settingsModal.classList.remove("hidden");
-    });
     document.getElementById("btn-settings-close").addEventListener("click", () => settingsModal.classList.add("hidden"));
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) settingsModal.classList.add("hidden");
+    });
+
+    // Bottom navigation tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+        if (tab === "settings") {
+          openSettings();
+          return;
+        }
+        state.view = tab;
+        render();
+      });
     });
 
     numOneEl.addEventListener("change", (e) => {
@@ -857,11 +936,9 @@
   async function boot() {
     saveSettings();
     setupGlobalControls();
-
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
-
     try {
       const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([
         fetch("./data/phrases.json"),
@@ -878,7 +955,7 @@
       render();
     } catch {
       document.getElementById("main-view").innerHTML = `
-        <div class="crisis-bar">Không tải được dữ liệu cục bộ. Vui lòng mở ứng dụng qua máy chủ tĩnh (HTTP/HTTPS).</div>
+        <div class="crisis-banner">Không tải được dữ liệu cục bộ. Vui lòng mở qua máy chủ tĩnh (HTTP/HTTPS).</div>
       `;
     }
   }

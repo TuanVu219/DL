@@ -4,8 +4,8 @@
   "description": "Cẩm nang bỏ túi giao tiếp tiếng Trung phồn thể Đài Loan cho người Việt. Chạy offline, không thu thập dữ liệu.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#14532D",
+  "background_color": "#FFF8F5",
+  "theme_color": "#7B61A8",
   "lang": "vi",
   "icons": [
     {

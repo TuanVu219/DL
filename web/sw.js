@@ -1,4 +1,4 @@
-const CACHE_NAME = "alodai-pwa-v2";
+const CACHE_NAME = "alodai-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,8 +7,8 @@ const ASSETS = [
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
-  "./fonts/BeVietnamPro-400.woff2",
-  "./fonts/BeVietnamPro-700.woff2",
+  "./fonts/Nunito-600.woff2",
+  "./fonts/Nunito-800.woff2",
   "./fonts/NotoSansTC-400.woff2",
   "./fonts/NotoSansTC-700.woff2",
   "./data/phrases.json",
