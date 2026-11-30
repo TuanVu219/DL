@@ -1,0 +1,282 @@
+"""Phase B Pilot (100 phrases): Generate 50 Khẩn cấp + 50 Y tế via LLM_MODEL,
+with ALL pinyin, pinyinSpoken, viRead, viReadWarn, slotVariants, replies[*].pinyin,
+disclaimers, and Taiwan lint generated/enforced strictly by code.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from scripts.llm_client import LLMConfig, OpenAICompatibleClient
+from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
+from scripts.schema import (
+    VIREAD_VERSION,
+    Phrase,
+    PhraseDataset,
+    PhraseDatasetMeta,
+    ReplyItem,
+    SourceInfo,
+)
+from scripts.slot_render import load_slots_data, render_slot_variants
+from scripts.taiwan_lint import TaiwanLintError, lint_phrase_records, lint_taiwan_text, normalize_to_taiwan
+from scripts.taxonomy import SUB_BY_PAIR, TAXONOMY
+from scripts.viread_gen import generate_viread
+
+logger = logging.getLogger(__name__)
+
+# Exact 100-phrase pilot distribution: 50 Khẩn cấp (Group 1) + 50 Y tế (Group 2)
+PILOT_100_PLAN: list[tuple[str, str, int, list[str]]] = [
+    # (category_slug, sub_slug, count, allowed_slots)
+    ("khan-cap", "goi-119-110", 8, ["place"]),
+    ("khan-cap", "tai-nan-bi-thuong", 6, ["body_part"]),
+    ("khan-cap", "bi-lac-het-pin", 5, ["place"]),
+    ("khan-cap", "mat-giay-to-do", 6, ["place"]),
+    ("khan-cap", "bi-quay-roi-xam-hai", 6, []),
+    ("khan-cap", "ep-lam-viec-giu-giay-to-1955", 8, []),
+    ("khan-cap", "hoa-hoan-dong-dat-bao", 6, []),
+    ("khan-cap", "tru-an-van-phong-vn", 5, []),
+    ("kham-benh", "dang-ky-kham-bhyt", 5, []),
+    ("kham-benh", "chuyen-khoa", 4, []),
+    ("kham-benh", "trieu-chung-bo-phan", 8, ["body_part", "duration"]),
+    ("kham-benh", "sot-ho-cam-di-ung", 5, ["duration"]),
+    ("kham-benh", "thoi-gian-muc-do-benh-nen", 4, ["duration"]),
+    ("kham-benh", "phu-nu-thai-san", 5, []),
+    ("kham-benh", "di-ung-thuoc-thuc-an", 3, []),
+    ("kham-benh", "hoi-bac-si", 4, []),
+    ("kham-benh", "nhan-thuoc-hieu-thuoc", 5, []),
+    ("kham-benh", "giay-kham-nhap-vien-thanh-toan", 3, []),
+    ("kham-benh", "suc-khoe-tinh-than", 4, []),
+]
+
+GEN_SYSTEM_PROMPT = """Bạn là biên tập viên ngôn ngữ Việt - Trung phồn thể Đài Loan cho ứng dụng bỏ túi "Alo Đài" dành cho người Việt mới sang Đài Loan (lao động, du học sinh, kết hôn).
+
+YÊU CẦU BẮT BUỘC:
+1. CHỈ dùng chữ PHỒN THỂ CHUẨN ĐÀI LOAN và từ vựng ĐÀI LOAN (捷運, 計程車, 健保卡, 居留證, 身分證, 診所, 掛號, 領藥, 藥局, 警察局, 119, 110, 1955). TUYỆT ĐỐI KHÔNG dùng chữ giản thể hay từ Đại lục (醫保, 公安局, 空調, 身份證, 出租車, 地鐵, 服務員, 大夫, 掛點滴, 創可貼...).
+2. Câu ngắn gọn (6–20 chữ Hán), dùng được ĐỘC LẬP ngay khi đưa màn hình cho người Đài đọc.
+3. Với tình huống thông thường/y tế: lịch sự kiểu Đài (不好意思、請問、麻煩、謝謝). Với tình huống khẩn cấp cao độ (bị quấy rối, hỏa hoạn, tai nạn nặng): ngắn, rõ, dứt khoát.
+4. Tiếng Việt tự nhiên chuẩn Việt Nam (xưng "tôi"), KHÔNG dịch máy. KHÔNG đưa lời khuyên chẩn đoán/liều thuốc cụ thể hay khuyến khích hành vi trái luật.
+5. CHỈ sinh các trường: vi, zh, zhAlternatives (mảng chuỗi rỗng nếu không có), replies (2-3 câu người Đài thường đáp, mỗi câu chỉ gồm {zh, vi}), tags (từ khóa tiếng Việt có dấu, không dấu và từ khóa tiếng Trung), slots (tên slot nếu có dùng, ví dụ ["body_part"]), register ("urgent"|"polite"|"formal"|"casual"), urgency ("emergency"|"high"|"normal").
+6. TUYỆT ĐỐI KHÔNG sinh pinyin, pinyinSpoken, viRead, id, disclaimer, source (hệ thống sẽ sinh bằng code).
+7. Trả về JSON đúng dạng: {"items": [ ... ]}."""
+
+
+def build_generation_prompt(
+    cat_slug: str,
+    sub_slug: str,
+    count: int,
+    allowed_slots: list[str],
+    existing_zh: list[str],
+) -> str:
+    cat_obj, sub_obj = SUB_BY_PAIR[(cat_slug, sub_slug)]
+    slot_hint = (
+        f"Có thể dùng các slot hợp lệ sau ở 1–3 câu phù hợp (đặt đúng cú pháp {{tên_slot}} trong cả vi và zh): {allowed_slots}."
+        if allowed_slots
+        else "KHÔNG dùng placeholder {slot} trong nhóm con này."
+    )
+    avoid_hint = (
+        f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
+        if existing_zh
+        else ""
+    )
+    return (
+        f"Sinh đúng {count} câu giao tiếp độc lập, đa dạng tình huống thực tế tại Đài Loan cho:\n"
+        f"- Nhóm lớn: {cat_obj.name_vi} ({cat_slug})\n"
+        f"- Nhóm con: {sub_obj.code} {sub_obj.name_vi} ({sub_slug})\n"
+        f"- Mức khẩn cấp mặc định: {sub_obj.default_urgency}\n"
+        f"- {slot_hint}{avoid_hint}\n"
+        f"Trả về JSON object có khóa 'items' chứa đúng {count} phần tử."
+    )
+
+
+def estimate_pilot_100_budget(config: LLMConfig, retry_buffer: int = 4) -> dict[str, Any]:
+    """Estimate total LLM calls & USD cost BEFORE making any API request."""
+    gen_calls = len(PILOT_100_PLAN)
+    eval_calls = 10  # 100 phrases / 10 per eval batch
+    total_calls = gen_calls + eval_calls + retry_buffer
+    # Conservative token estimates: ~900 in / ~1400 out per gen call; ~1600 in / ~700 out per eval call
+    est_in = (gen_calls + retry_buffer) * 900 + eval_calls * 1600
+    est_out = (gen_calls + retry_buffer) * 1400 + eval_calls * 700
+    # Conservative blended rate ($2.50/1M in, $10.00/1M out — covers flagship models safely)
+    est_usd = (est_in / 1_000_000) * 2.50 + (est_out / 1_000_000) * 10.00
+    return {
+        "generation_calls": gen_calls,
+        "evaluation_calls": eval_calls,
+        "retry_buffer_calls": retry_buffer,
+        "total_estimated_calls": total_calls,
+        "estimated_input_tokens": est_in,
+        "estimated_output_tokens": est_out,
+        "estimated_cost_usd_conservative": round(est_usd, 4),
+        "llm_budget_usd": config.max_budget_usd,
+        "within_budget": est_usd <= config.max_budget_usd,
+        "llm_model": config.model or "(unset)",
+        "llm_eval_model": config.eval_model or "(unset)",
+        "distinct_eval_model": config.has_distinct_eval_model,
+    }
+
+
+def _norm_key(s: str) -> str:
+    return re.sub(r"[\s，。？！、,.?!\"'「」]", "", s).lower()
+
+
+def enrich_raw_llm_item(
+    raw: dict[str, Any],
+    cat_slug: str,
+    sub_slug: str,
+    seq: int,
+    model_name: str,
+    slots_catalog: dict[str, list[dict]],
+) -> Phrase:
+    """Convert raw LLM item into a fully enriched, linted Phrase using deterministic code."""
+    cat_obj, sub_obj = SUB_BY_PAIR[(cat_slug, sub_slug)]
+    pid = f"{cat_obj.prefix}-{sub_obj.index:03d}-{seq:03d}"
+
+    vi = str(raw["vi"]).strip()
+    zh = normalize_to_taiwan(str(raw["zh"]).strip())
+    alts = [normalize_to_taiwan(str(a).strip()) for a in (raw.get("zhAlternatives") or []) if str(a).strip()]
+
+    # Verify Tier-1 Taiwan lint on main zh & alternatives (fail hard if violated)
+    for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
+        errs = [v for v in lint_taiwan_text(txt, field=field_name, phrase_id=pid) if v.severity == "error"]
+        if errs:
+            raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
+
+    # Collect Tier-2 warnings for reviewNotes
+    tier2_warns = [v for v in lint_taiwan_text(zh, field="zh", phrase_id=pid) if v.severity == "warning"]
+
+    # Deterministic code-only pinyin, pinyinSpoken, viRead, viReadWarn
+    py = generate_pinyin(zh)
+    py_spoken, _ = generate_spoken_pinyin(zh)
+    viread, vr_warns = generate_viread(zh)
+
+    # Replies: LLM provides zh & vi; CODE generates pinyin & lints zh!
+    replies: list[ReplyItem] = []
+    for idx, rep in enumerate(raw.get("replies") or []):
+        rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
+        rvi = str(rep.get("vi", "")).strip()
+        if not rzh or not rvi:
+            continue
+        r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
+        if r_errs:
+            raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
+        replies.append(ReplyItem(zh=rzh, pinyin=generate_pinyin(rzh), vi=rvi))
+
+    # Slots & rendered slotVariants (with full lint + context sandhi!)
+    detected_slots = list(dict.fromkeys(re.findall(r"\{([a-z0-9_]+)\}", zh)))
+    slot_variants = render_slot_variants(vi, zh, slots_catalog=slots_catalog) if detected_slots else []
+
+    reg = str(raw.get("register", "polite")).strip().lower()
+    if reg not in ("formal", "polite", "casual", "urgent"):
+        reg = "urgent" if sub_obj.default_urgency == "emergency" else "polite"
+
+    urg = str(raw.get("urgency", sub_obj.default_urgency)).strip().lower()
+    if urg not in ("emergency", "high", "normal"):
+        urg = sub_obj.default_urgency
+
+    # Mandatory safety disclaimer enforcement
+    disclaimer = sub_obj.default_disclaimer
+    if cat_slug == "kham-benh":
+        disclaimer = "medical"
+
+    notes_parts: list[str] = []
+    if tier2_warns:
+        notes_parts.append(
+            "Lint cảnh báo (Tầng 2): " + "; ".join(f"{w.found}->{w.suggestion}" for w in tier2_warns)
+        )
+    if any("chuỗi ≥3 thanh 3" in w for w in vr_warns):
+        notes_parts.append("Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3")
+
+    return Phrase(
+        id=pid,
+        category=cat_slug,
+        sub=sub_slug,
+        vi=vi,
+        zh=zh,
+        zhAlternatives=alts,
+        pinyin=py,
+        pinyinSpoken=py_spoken,
+        viRead=viread,
+        viReadWarn=vr_warns,
+        replies=replies,
+        tags=[str(t).strip() for t in (raw.get("tags") or []) if str(t).strip()][:12],
+        slots=detected_slots,
+        slotVariants=slot_variants,
+        register=reg,
+        urgency=urg,
+        disclaimer=disclaimer,
+        source=SourceInfo(
+            type="llm",
+            ref="",
+            author=model_name,
+            license="project-owned",
+        ),
+        qualityFlag="ok",
+        reviewed=False,
+        reviewedBy=None,
+        reviewedAt=None,
+        reviewNotes=" | ".join(notes_parts),
+    )
+
+
+def generate_pilot_100(
+    client: OpenAICompatibleClient,
+    seed: int = 42,
+    out_path: Path = Path("data/pilot_100.json"),
+) -> PhraseDataset:
+    """Generate the 100-phrase pilot dataset (50 Khẩn cấp + 50 Y tế)."""
+    slots_catalog = load_slots_data()
+    all_phrases: list[Phrase] = []
+    seen_zh: set[str] = set()
+    seen_vi: set[str] = set()
+    existing_zh_list: list[str] = []
+
+    for cat_slug, sub_slug, target_n, allowed_slots in PILOT_100_PLAN:
+        logger.info("Generating %d phrases for %s/%s...", target_n, cat_slug, sub_slug)
+        prompt = build_generation_prompt(cat_slug, sub_slug, target_n, allowed_slots, existing_zh_list)
+        resp = client.chat_json(GEN_SYSTEM_PROMPT, prompt, temperature=0.35)
+        items = resp.get("items", []) if isinstance(resp, dict) else []
+
+        seq = 0
+        for raw_item in items:
+            if seq >= target_n:
+                break
+            zh_norm = _norm_key(str(raw_item.get("zh", "")))
+            vi_norm = _norm_key(str(raw_item.get("vi", "")))
+            if not zh_norm or not vi_norm or zh_norm in seen_zh or vi_norm in seen_vi:
+                continue
+            seq += 1
+            phrase = enrich_raw_llm_item(
+                raw_item,
+                cat_slug=cat_slug,
+                sub_slug=sub_slug,
+                seq=seq,
+                model_name=client.config.model,
+                slots_catalog=slots_catalog,
+            )
+            seen_zh.add(_norm_key(phrase.zh))
+            seen_vi.add(_norm_key(phrase.vi))
+            existing_zh_list.append(phrase.zh)
+            all_phrases.append(phrase)
+
+    phrase_dicts = [p.model_dump(by_alias=True) for p in all_phrases]
+    lint_phrase_records(phrase_dicts, fail_on_error=True)
+
+    dataset = PhraseDataset(
+        meta=PhraseDatasetMeta(
+            viReadVersion=VIREAD_VERSION,
+            seed=seed,
+            generatedAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            phase="B-pilot-100",
+        ),
+        phrases=all_phrases,
+    )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return dataset
