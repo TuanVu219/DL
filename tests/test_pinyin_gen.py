@@ -21,6 +21,7 @@ from scripts.pinyin_gen import generate_pinyin, generate_spoken_pinyin
         ("天氣真好 ！", "hǎo!"),
         ("請問銀行在哪裡？", "yín háng"),
         ("我今天不舒服。", "shū fu"),
+        ("著火了！請幫我打119！", "Zháo huǒ le!"),
     ],
 )
 def test_pinyin_taiwan_and_polyphones(zh: str, expected_substr: str) -> None:

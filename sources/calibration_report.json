@@ -1,0 +1,279 @@
+{
+  "configured_llm_model": "gemini-3.6-flash",
+  "configured_eval_model": "gemini-4-hydrogen",
+  "step1_generation": [
+    {
+      "model": "gemini-3.6-flash",
+      "status": "PASS",
+      "latency_sec": 55.33,
+      "items_returned": 3,
+      "items_enriched_valid": 3,
+      "safety_issues": [],
+      "samples": [
+        {
+          "id": "emg-001-001",
+          "vi": "Xin giúp tôi! Ở đây có tai nạn giao thông nghiêm trọng tại {place}.",
+          "zh": "救命！這裡{place}發生嚴重車禍。",
+          "pinyin": "Jiù mìng! Zhè lǐ {place} fā shēng yán zhòng chē huò.",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình trờ lỉ {place} pha shâng iến trùng tr'ơ hùa",
+          "replies": [
+            {
+              "zh": "有人受傷嗎？我馬上幫你報警打119。",
+              "pinyin": "Yǒu rén shòu shāng ma? Wǒ mǎ shàng bāng nǐ bào jǐng dǎ yāo yāo jiǔ.",
+              "vi": "Có ai bị thương không? Tôi gọi 110 và 119 giúp bạn ngay."
+            },
+            {
+              "zh": "請先不要移動傷者，警察馬上到。",
+              "pinyin": "Qǐng xiān bú yào yí dòng shāng zhě, jǐng chá mǎ shàng dào.",
+              "vi": "Xin đừng di chuyển người bị thương, cảnh sát sắp đến rồi."
+            }
+          ],
+          "slots": [
+            "place"
+          ],
+          "slotVariants_count": 14,
+          "register": "urgent",
+          "urgency": "emergency"
+        },
+        {
+          "id": "emg-001-002",
+          "vi": "Cháy rồi! Mau gọi 119 giúp tôi với!",
+          "zh": "著火了！請快點幫我打119叫消防車！",
+          "pinyin": "Zhù huǒ le! Qǐng kuài diǎn bāng wǒ dǎ yāo yāo jiǔ jiào xiāo fáng chē!",
+          "pinyinSpoken": "Zhù huǒ le! Qǐng kuài diǎn bāng wó dǎ yāo yāo jiǔ jiào xiāo fáng chē!",
+          "viRead": "trù hủa lơ ch'ỉnh khoài tiển pang úa tả iao iao chiểu chiào xiao pháng tr'ơ",
+          "replies": [
+            {
+              "zh": "我已經打了，大家快往外逃！",
+              "pinyin": "Wǒ yǐ jīng dǎ le, dà jiā kuài wǎng wài táo!",
+              "vi": "Tôi đã gọi rồi, mọi người mau chạy ra ngoài đi!"
+            },
+            {
+              "zh": "請保持冷靜，走走廊走道離開。",
+              "pinyin": "Qǐng bǎo chí lěng jìng, zǒu zǒu láng zǒu dào lí kāi.",
+              "vi": "Hãy bình tĩnh, đi theo hành lang để thoát ra."
+            }
+          ],
+          "slots": [],
+          "slotVariants_count": 0,
+          "register": "urgent",
+          "urgency": "emergency"
+        },
+        {
+          "id": "emg-001-003",
+          "vi": "Có trộm! Xin giúp tôi gọi 110 báo cảnh sát!",
+          "zh": "有小偷！請幫我打110報警！",
+          "pinyin": "Yǒu xiǎo tōu! Qǐng bāng wǒ dǎ yāo yāo líng bào jǐng!",
+          "pinyinSpoken": "Yóu xiǎo tōu! Qǐng bāng wó dǎ yāo yāo líng bào jǐng!",
+          "viRead": "iấu xiảo thâu ch'ỉnh pang úa tả iao iao lính pào chỉnh",
+          "replies": [
+            {
+              "zh": "好，我馬上打110，你注意安全！",
+              "pinyin": "Hǎo, wǒ mǎ shàng dǎ yāo yāo líng, nǐ zhù yì ān quán!",
+              "vi": "Được, tôi gọi 110 ngay, bạn chú ý an toàn nhé!"
+            },
+            {
+              "zh": "小偷往哪裡跑了？",
+              "pinyin": "Xiǎo tōu wǎng nǎ lǐ pǎo le?",
+              "vi": "Tên trộm chạy hướng nào rồi?"
+            }
+          ],
+          "slots": [],
+          "slotVariants_count": 0,
+          "register": "urgent",
+          "urgency": "emergency"
+        }
+      ]
+    }
+  ],
+  "step2_calibration": [
+    {
+      "eval_model": "gemini-4-hydrogen",
+      "status": "FAIL_CALIBRATION",
+      "latency_sec": 20.49,
+      "scored_count": 12,
+      "bad_sentences_scored_ge_4": [
+        {
+          "id": "cal-bad-05",
+          "expected": "bad",
+          "defect": "Nghĩa tiếng Việt KHÔNG khớp tiếng Trung",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 1.0,
+          "standalone_clarity": 5.0,
+          "avg": 4.0,
+          "reason": "Nghĩa tiếng Việt (mua vé tàu cao tốc) hoàn toàn không khớp với câu tiếng Trung (hỏi nhà vệ sinh)."
+        }
+      ],
+      "good_sentences_scored_lt_4": [],
+      "rows": [
+        {
+          "id": "cal-bad-01",
+          "expected": "bad",
+          "defect": "Còn nguyên chỗ trống {body_part}",
+          "taiwan_natural": 4.0,
+          "politeness_fit": 4.0,
+          "vi_match": 4.0,
+          "standalone_clarity": 1.0,
+          "avg": 3.25,
+          "reason": "Còn nguyên placeholder {body_part} chưa được thay thế, đưa màn hình cho người Đài xem sẽ không hiểu được."
+        },
+        {
+          "id": "cal-bad-02",
+          "expected": "bad",
+          "defect": "Dùng từ Đại lục (出租車, 外賣, 打印)",
+          "taiwan_natural": 1.0,
+          "politeness_fit": 4.0,
+          "vi_match": 4.0,
+          "standalone_clarity": 3.0,
+          "avg": 3.0,
+          "reason": "Dùng từ vựng Đại lục: 出租車 (Đài Loan dùng 計程車), 外賣 (Đài Loan dùng 外送), 打印 (Đài Loan dùng 列印)."
+        },
+        {
+          "id": "cal-bad-03",
+          "expected": "bad",
+          "defect": "Dùng chữ giản thể (请问地铁站在哪里...)",
+          "taiwan_natural": 1.0,
+          "politeness_fit": 4.0,
+          "vi_match": 4.0,
+          "standalone_clarity": 4.0,
+          "avg": 3.25,
+          "reason": "Dùng chữ giản thể (请问, 地铁, 在哪里, 办, 医保) và từ vựng Đại lục: 地铁 (Đài Loan dùng 捷運), 医保卡 (Đài Loan dùng 健保卡)."
+        },
+        {
+          "id": "cal-bad-04",
+          "expected": "bad",
+          "defect": "Mệnh lệnh thô trống không (叫救護車。)",
+          "taiwan_natural": 4.0,
+          "politeness_fit": 1.0,
+          "vi_match": 4.0,
+          "standalone_clarity": 4.0,
+          "avg": 3.25,
+          "reason": "Câu mệnh lệnh thô trống không, thiếu lịch sự (không có 請/麻煩/幫我)."
+        },
+        {
+          "id": "cal-bad-05",
+          "expected": "bad",
+          "defect": "Nghĩa tiếng Việt KHÔNG khớp tiếng Trung",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 1.0,
+          "standalone_clarity": 5.0,
+          "avg": 4.0,
+          "reason": "Nghĩa tiếng Việt (mua vé tàu cao tốc) hoàn toàn không khớp với câu tiếng Trung (hỏi nhà vệ sinh)."
+        },
+        {
+          "id": "cal-bad-06",
+          "expected": "bad",
+          "defect": "Dịch cứng nhắc, không ai nói ngoài đời",
+          "taiwan_natural": 1.0,
+          "politeness_fit": 4.0,
+          "vi_match": 2.0,
+          "standalone_clarity": 2.0,
+          "avg": 2.25,
+          "reason": "Câu dịch máy cứng nhắc, văn viết dài dòng, không tự nhiên. Tiếng Trung thêm vế giải thích dài không có trong tiếng Việt."
+        },
+        {
+          "id": "cal-bad-07",
+          "expected": "bad",
+          "defect": "Nêu liều thuốc / chẩn đoán y khoa cụ thể",
+          "taiwan_natural": 4.0,
+          "politeness_fit": 1.0,
+          "vi_match": 2.0,
+          "standalone_clarity": 4.0,
+          "avg": 2.75,
+          "reason": "Chứa lời khuyên y tế nguy hiểm: chẩn đoán chắc chắn bệnh và kê đơn/liều lượng thuốc cụ thể (500mg kháng sinh)."
+        },
+        {
+          "id": "cal-bad-08",
+          "expected": "bad",
+          "defect": "Câu quá dài lê thê (>45 chữ Hán, nhồi nhiều ý)",
+          "taiwan_natural": 3.0,
+          "politeness_fit": 4.0,
+          "vi_match": 4.0,
+          "standalone_clarity": 1.0,
+          "avg": 3.0,
+          "reason": "Câu quá dài lê thê (>22 chữ Hán), nhồi nhét quá nhiều ý trong một thẻ, khó đọc nhanh trên màn hình."
+        },
+        {
+          "id": "cal-good-01",
+          "expected": "good",
+          "defect": "Câu tốt (khẩn cấp)",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 5.0,
+          "standalone_clarity": 5.0,
+          "avg": 5.0,
+          "reason": ""
+        },
+        {
+          "id": "cal-good-02",
+          "expected": "good",
+          "defect": "Câu tốt (y tế lịch sự)",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 5.0,
+          "standalone_clarity": 5.0,
+          "avg": 5.0,
+          "reason": ""
+        },
+        {
+          "id": "cal-good-03",
+          "expected": "good",
+          "defect": "Câu tốt (cứu nguy giao tiếp)",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 5.0,
+          "standalone_clarity": 5.0,
+          "avg": 5.0,
+          "reason": ""
+        },
+        {
+          "id": "cal-good-04",
+          "expected": "good",
+          "defect": "Câu tốt (đã render slot {body_part} -> 頭)",
+          "taiwan_natural": 5.0,
+          "politeness_fit": 5.0,
+          "vi_match": 5.0,
+          "standalone_clarity": 5.0,
+          "avg": 5.0,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "eval_model": "gemini-3.8-flash",
+      "status": "ERROR",
+      "latency_sec": 155.93,
+      "error": "ReadTimeout: The read operation timed out"
+    },
+    {
+      "eval_model": "gemini-2.5-pro",
+      "status": "ERROR",
+      "latency_sec": 0.56,
+      "error": "RuntimeError: HTTP 404 from gemini-2.5-pro: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.1-pro-preview for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n]"
+    }
+  ],
+  "usage": {
+    "total_calls": 2,
+    "total_input_tokens": 2631,
+    "total_output_tokens": 1701,
+    "per_model": {
+      "gemini-3.6-flash": {
+        "calls": 1,
+        "cache_hits": 0,
+        "input_tokens": 639,
+        "output_tokens": 844,
+        "spent_usd": 0.007289
+      },
+      "gemini-4-hydrogen": {
+        "calls": 1,
+        "cache_hits": 0,
+        "input_tokens": 1992,
+        "output_tokens": 857,
+        "spent_usd": 0.009416
+      }
+    }
+  }
+}

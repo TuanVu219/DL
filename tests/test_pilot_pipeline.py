@@ -10,7 +10,7 @@ import pytest
 
 from scripts.export_review_csv import CSV_COLUMNS, export_review_batches, import_review_csv
 from scripts.llm_client import LLMConfig, OpenAICompatibleClient, QuotaExhaustedError
-from scripts.pilot_eval import audit_safety_and_disclaimers, evaluate_dataset_with_llm
+from scripts.pilot_eval import audit_safety_and_disclaimers, evaluate_dataset_with_llm, prepare_phrase_for_eval
 from scripts.pilot_generate import enrich_raw_llm_item, estimate_pilot_100_budget
 from scripts.schema import PhraseDataset, PhraseDatasetMeta
 from scripts.slot_render import build_slots_data
@@ -175,6 +175,12 @@ def test_enrich_eval_and_review_csv_roundtrip(tmp_path: Path) -> None:
     assert p2.disclaimer == "medical"
     assert len(p2.slotVariants) == len(catalog["body_part"])
     assert any("kāi shí shǒu" in (v.pinyinSpoken or "") for v in p2.slotVariants)
+
+    # Requirement #3: prepare_phrase_for_eval renders a concrete slot value (no raw {body_part}!)
+    eval_item_p2 = prepare_phrase_for_eval(p2, slots_catalog=catalog)
+    assert "{body_part}" not in eval_item_p2["zh"]
+    assert "{body_part}" not in eval_item_p2["vi"]
+    assert eval_item_p2["zh"] == "我從昨天開始頭痛。"
 
     ds = PhraseDataset(
         meta=PhraseDatasetMeta(generatedAt="2026-11-30T00:00:00Z", phase="B-pilot-test"),
