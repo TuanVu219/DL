@@ -1,8 +1,9 @@
-"""One-command runner for Phase B Pilot (100 phrases: 50 Khẩn cấp + 50 Y tế).
+"""One-command runner for Phase B Pilot (Đợt 1: Khẩn cấp; Đợt 2: Y tế; or both).
 
 Usage:
     python -m scripts.run_pilot_100 --dry-run
-    python -m scripts.run_pilot_100 --seed 42
+    python -m scripts.run_pilot_100 --category khan-cap --seed 42
+    python -m scripts.run_pilot_100 --category kham-benh --seed 42
 """
 
 from __future__ import annotations
@@ -11,55 +12,114 @@ import argparse
 import json
 import logging
 import os
+import re
+from collections import Counter
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from scripts.export_review_csv import export_review_batches
-from scripts.llm_client import LLMConfig, OpenAICompatibleClient
+from scripts.llm_client import LLMConfig, OpenAICompatibleClient, QuotaExhaustedError
 from scripts.pilot_eval import evaluate_dataset_with_llm
-from scripts.pilot_generate import estimate_pilot_100_budget, generate_pilot_100
+from scripts.pilot_generate import (
+    ALLOWED_EMERGENCY_NUMBERS,
+    estimate_pilot_100_budget,
+    generate_pilot_100,
+)
+from scripts.pinyin_gen import detect_polyphone_watchlist
 
 load_dotenv()
 
+_NUM_RE = re.compile(r"\b(?:119|110|112|1955)\b")
 
-def select_30_report_samples(phrases: list[dict]) -> list[dict]:
-    """Select 30 samples prioritizing lowest evalScore and emergency phrases."""
-    sorted_low = sorted(
-        phrases,
-        key=lambda p: (
-            p.get("evalScore") if p.get("evalScore") is not None else 9.9,
-            0 if p.get("category") == "khan-cap" else 1,
-            p.get("id", ""),
-        ),
-    )
+
+def select_report_samples(phrases: list[dict], limit: int = 15) -> list[dict]:
+    """Select sample phrases prioritizing: (1) lowest evalScore / flagged, (2) phone numbers,
+    (3) {slot} phrases, (4) diverse subcategories.
+    """
     selected: list[dict] = []
     seen: set[str] = set()
-    # First take up to 15 lowest-scored / flagged items
-    for p in sorted_low:
-        if len(selected) >= 15:
-            break
-        selected.append(p)
-        seen.add(p["id"])
-    # Next prioritize remaining Khẩn cấp up to 22 total
-    for p in phrases:
-        if len(selected) >= 22:
-            break
-        if p["category"] == "khan-cap" and p["id"] not in seen:
+
+    def _add(p: dict) -> None:
+        if len(selected) < limit and p["id"] not in seen:
             selected.append(p)
             seen.add(p["id"])
-    # Fill remaining to 30 from Y tế (preferring slot phrases & diverse subs)
-    for p in phrases:
-        if len(selected) >= 30:
+
+    # 1. Lowest evalScore / flagged first
+    for p in sorted(
+        phrases,
+        key=lambda x: (
+            x.get("evalScore") if x.get("evalScore") is not None else 9.9,
+            0 if "[FLAG" in str(x.get("reviewNotes", "")) else 1,
+            x["id"],
+        ),
+    ):
+        if (p.get("evalScore") is not None and p["evalScore"] < 4.5) or "[FLAG" in str(p.get("reviewNotes", "")):
+            _add(p)
+        if len(selected) >= max(5, limit // 2):
             break
-        if p["id"] not in seen:
-            selected.append(p)
-            seen.add(p["id"])
+
+    # 2. Phrases containing phone numbers (119, 110, 112, 1955)
+    phone_added = 0
+    for p in phrases:
+        if _NUM_RE.search(p["zh"]) or _NUM_RE.search(p["vi"]):
+            before = len(selected)
+            _add(p)
+            if len(selected) > before:
+                phone_added += 1
+        if phone_added >= 4 or len(selected) >= limit:
+            break
+
+    # 3. Phrases containing {slot}
+    slot_added = 0
+    for p in phrases:
+        if p.get("slots"):
+            before = len(selected)
+            _add(p)
+            if len(selected) > before:
+                slot_added += 1
+        if slot_added >= 4 or len(selected) >= limit:
+            break
+
+    # 4. Fill remaining from remaining lowest-scored / diverse subs
+    for p in sorted(
+        phrases,
+        key=lambda x: (x.get("evalScore") if x.get("evalScore") is not None else 9.9, x["id"]),
+    ):
+        _add(p)
+        if len(selected) >= limit:
+            break
+
     return selected
 
 
+def summarize_score_distribution(phrases: list[dict]) -> dict:
+    scores = [float(p["evalScore"]) for p in phrases if p.get("evalScore") is not None]
+    if not scores:
+        return {"count": 0}
+    bands = Counter()
+    for s in scores:
+        if s >= 4.75:
+            bands["4.75-5.00"] += 1
+        elif s >= 4.25:
+            bands["4.25-4.74"] += 1
+        elif s >= 4.00:
+            bands["4.00-4.24"] += 1
+        elif s >= 3.00:
+            bands["3.00-3.99 (flagged)"] += 1
+        else:
+            bands["<3.00 (flagged)"] += 1
+    return {
+        "count": len(scores),
+        "avg": round(sum(scores) / len(scores), 2),
+        "min": min(scores),
+        "max": max(scores),
+        "bands": dict(bands),
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run Phase B Pilot (100 phrases: Khẩn cấp + Y tế).")
+    parser = argparse.ArgumentParser(description="Run Phase B Pilot (Khẩn cấp and/or Y tế).")
     parser.add_argument("--seed", type=int, default=int(os.getenv("PIPELINE_SEED", "42")))
     parser.add_argument(
         "--category",
@@ -77,7 +137,7 @@ def main() -> int:
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
         handlers=[
-            logging.FileHandler("logs/pilot_100.log", encoding="utf-8"),
+            logging.FileHandler(f"logs/pilot_{args.category}.log", encoding="utf-8"),
             logging.StreamHandler(),
         ],
     )
@@ -110,18 +170,31 @@ def main() -> int:
 
     client = OpenAICompatibleClient(config)
     cats = ("khan-cap", "kham-benh") if args.category == "all" else (args.category,)
-    out_json = Path("data/pilot_100.json")
-    dataset, remaining_subs = generate_pilot_100(client, seed=args.seed, out_path=out_json, categories=cats)
-    if remaining_subs:
-        print(f"PAUSED (429 daily quota): saved {len(dataset.phrases)} phrases. Remaining subcats: {remaining_subs}")
-        print("Chạy lại đúng lệnh này vào ngày mai — cache theo hash prompt sẽ tự bỏ qua các nhóm đã sinh.")
-        return 4
+    out_json = Path("data/pilot_100.json") if args.category == "all" else Path(f"data/pilot_{args.category.replace('-', '_')}.json")
 
-    eval_summary = evaluate_dataset_with_llm(
-        dataset,
-        client,
-        allow_same_model=args.allow_same_eval_model,
+    dataset, remaining_subs, rejected_log = generate_pilot_100(
+        client, seed=args.seed, out_path=out_json, categories=cats
     )
+
+    eval_paused = False
+    eval_summary: dict = {}
+    if not remaining_subs and dataset.phrases:
+        try:
+            eval_summary = evaluate_dataset_with_llm(
+                dataset,
+                client,
+                allow_same_model=args.allow_same_eval_model,
+            )
+        except QuotaExhaustedError as exc:
+            eval_paused = True
+            eval_summary = {"paused_on_429": str(exc)}
+
+    # Enforce reviewed=False on all Khẩn cấp & Y tế phrases (human review mandatory!)
+    for p in dataset.phrases:
+        p.reviewed = False
+        p.reviewedBy = None
+        p.reviewedAt = None
+
     out_json.write_text(
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -129,21 +202,46 @@ def main() -> int:
     csv_files = export_review_batches(out_json, review_dir=Path("review"), batch_size=100)
 
     phrase_dicts = [p.model_dump(by_alias=True) for p in dataset.phrases]
+    polyphone_counts: Counter[str] = Counter()
+    for p in phrase_dicts:
+        for ch in detect_polyphone_watchlist(p["zh"]):
+            polyphone_counts[ch] += 1
+
+    rejected_by_reason = Counter(r["reason"] for r in rejected_log)
+    sample_n = 15 if args.category != "all" else 30
+
     report = {
-        "estimate": estimate,
+        "category": args.category,
+        "output_json": out_json.as_posix(),
+        "review_csv_files": [p.as_posix() for p in csv_files],
+        "paused_remaining_subcats": remaining_subs,
+        "eval_paused_on_429": eval_paused,
         "actual_calls": client.budget.total_calls,
+        "cache_hits": client.budget.cache_hits,
         "actual_input_tokens": client.budget.total_input_tokens,
         "actual_output_tokens": client.budget.total_output_tokens,
-        "actual_spent_usd": round(client.budget.spent_usd, 4),
-        "total_phrases": len(phrase_dicts),
+        "per_model_usage": client.budget.per_model_usage,
+        "total_phrases_kept": len(phrase_dicts),
+        "total_rejected": len(rejected_log),
+        "rejected_by_reason": dict(rejected_by_reason),
+        "rejected_log": rejected_log,
+        "score_distribution": summarize_score_distribution(phrase_dicts),
         "eval_summary": eval_summary,
-        "review_csv_files": [p.as_posix() for p in csv_files],
-        "sample_30": select_30_report_samples(phrase_dicts),
+        "polyphones_encountered": dict(polyphone_counts.most_common()),
+        "phrases_with_polyphones": sum(
+            1 for p in phrase_dicts if any("đa âm - cần người xác nhận" in w for w in (p.get("viReadWarn") or []))
+        ),
+        "phrases_with_phone_numbers": sum(
+            1 for p in phrase_dicts if _NUM_RE.search(p["zh"]) or _NUM_RE.search(p["vi"])
+        ),
+        "phrases_with_slots": sum(1 for p in phrase_dicts if p.get("slots")),
+        "samples": select_report_samples(phrase_dicts, limit=sample_n),
     }
-    Path("sources/pilot_100_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(json.dumps({k: v for k, v in report.items() if k != "sample_30"}, ensure_ascii=False, indent=2))
+    report_path = Path(f"sources/pilot_{args.category.replace('-', '_')}_report.json")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k not in ("samples", "rejected_log")}, ensure_ascii=False, indent=2))
+    if remaining_subs or eval_paused:
+        return 4
     return 0
 
 

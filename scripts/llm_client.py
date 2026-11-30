@@ -151,7 +151,7 @@ class LLMConfig:
         default_factory=lambda: int(os.getenv("LLM_MAX_RETRIES", "5"))
     )
     timeout_sec: float = field(
-        default_factory=lambda: float(os.getenv("LLM_TIMEOUT_SEC", "60.0"))
+        default_factory=lambda: float(os.getenv("LLM_TIMEOUT_SEC", "120.0"))
     )
     cache_dir: Path = field(
         default_factory=lambda: Path(os.getenv("LLM_CACHE_DIR", "sources/llm_cache"))

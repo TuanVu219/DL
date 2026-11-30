@@ -65,6 +65,10 @@ YÊU CẦU BẮT BUỘC:
 7. Trả về JSON đúng dạng: {"items": [ ... ]}."""
 
 
+ALLOWED_EMERGENCY_NUMBERS: frozenset[str] = frozenset({"119", "110", "112", "1955"})
+_PHONE_LIKE_RE = re.compile(r"\b(?:0\d{1,3}-\d{3,4}-\d{3,4}|\d{3,10})\b")
+
+
 def build_generation_prompt(
     cat_slug: str,
     sub_slug: str,
@@ -78,6 +82,15 @@ def build_generation_prompt(
         if allowed_slots
         else "KHÔNG dùng placeholder {slot} trong nhóm con này."
     )
+    emergency_extra = ""
+    if cat_slug == "khan-cap":
+        emergency_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM KHẨN CẤP:\n"
+            "- Câu phải ngắn gọn, dứt khoát, dùng được độc lập ngay khi đưa màn hình cho người Đài đọc.\n"
+            "- KHÔNG viết '這裡' ngay trước {place} (KHÔNG viết '這裡{place}...'); nếu nêu vị trí hãy tách câu riêng theo mẫu '我在{place}。'.\n"
+            "- Với báo cháy, ưu tiên dùng '失火了' hoặc '發生火災了' (tránh dùng '著火' nếu không cần thiết).\n"
+            "- CHỈ được phép dùng các số khẩn cấp sau nếu cần: 119, 110, 112, 1955. TUYỆT ĐỐI KHÔNG tự bịa hay sinh bất kỳ số điện thoại, đường dây nóng hay quy định pháp lý nào khác (không 113, 165, 911, 120, 0800...).\n"
+        )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
         if existing_zh
@@ -88,7 +101,7 @@ def build_generation_prompt(
         f"- Nhóm lớn: {cat_obj.name_vi} ({cat_slug})\n"
         f"- Nhóm con: {sub_obj.code} {sub_obj.name_vi} ({sub_slug})\n"
         f"- Mức khẩn cấp mặc định: {sub_obj.default_urgency}\n"
-        f"- {slot_hint}{avoid_hint}\n"
+        f"- {slot_hint}{emergency_extra}{avoid_hint}\n"
         f"Trả về JSON object có khóa 'items' chứa đúng {count} phần tử."
     )
 
@@ -232,8 +245,16 @@ def enrich_raw_llm_item(
         notes_parts.append(
             "Lint cảnh báo (Tầng 2): " + "; ".join(f"{w.found}->{w.suggestion}" for w in tier2_warns)
         )
+    if "著火" in zh:
+        notes_parts.append("cần người Đài chọn (著火 vs 失火了/發生火災了)")
+    matched_nums = _PHONE_LIKE_RE.findall(zh) + _PHONE_LIKE_RE.findall(vi)
+    allowed_hits = sorted({n for n in matched_nums if n in ALLOWED_EMERGENCY_NUMBERS})
+    if allowed_hits:
+        notes_parts.append(f"cần xác minh nguồn (Giai đoạn E: {', '.join(allowed_hits)})")
     if any("chuỗi ≥3 thanh 3" in w for w in vr_warns):
         notes_parts.append("Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3")
+    if any("đa âm - cần người xác nhận" in w for w in vr_warns):
+        notes_parts.append(next(w for w in vr_warns if "đa âm - cần người xác nhận" in w))
 
     return Phrase(
         id=pid,
@@ -267,16 +288,28 @@ def enrich_raw_llm_item(
     )
 
 
+def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | None:
+    """Return rejection reason if phrase violates Khẩn cấp constraints, else None."""
+    if cat_slug != "khan-cap":
+        return None
+    if "這裡{place}" in zh:
+        return "bad_slot_pattern_zheli_place"
+    for num in set(_PHONE_LIKE_RE.findall(zh) + _PHONE_LIKE_RE.findall(vi)):
+        if num not in ALLOWED_EMERGENCY_NUMBERS:
+            return f"disallowed_phone_or_number:{num}"
+    return None
+
+
 def generate_pilot_100(
     client: OpenAICompatibleClient,
     seed: int = 42,
     out_path: Path = Path("data/pilot_100.json"),
     categories: tuple[str, ...] = ("khan-cap", "kham-benh"),
-) -> tuple[PhraseDataset, list[str]]:
+) -> tuple[PhraseDataset, list[str], list[dict[str, str]]]:
     """Generate pilot phrases (Khẩn cấp first, then Y tế), saving progress incrementally
     via prompt-hash cache so any HTTP 429 daily limit pauses cleanly and resumes later.
 
-    Returns (dataset_so_far, remaining_subcategories_if_paused).
+    Returns (dataset_so_far, remaining_subcategories_if_paused, rejected_items_log).
     """
     from scripts.llm_client import QuotaExhaustedError
 
@@ -285,6 +318,7 @@ def generate_pilot_100(
     seen_zh: set[str] = set()
     seen_vi: set[str] = set()
     existing_zh_list: list[str] = []
+    rejected_log: list[dict[str, str]] = []
 
     selected_plan = [row for row in PILOT_100_PLAN if row[0] in categories]
     remaining: list[str] = []
@@ -304,19 +338,35 @@ def generate_pilot_100(
         for raw_item in items:
             if seq >= target_n:
                 break
-            zh_norm = _norm_key(str(raw_item.get("zh", "")))
-            vi_norm = _norm_key(str(raw_item.get("vi", "")))
-            if not zh_norm or not vi_norm or zh_norm in seen_zh or vi_norm in seen_vi:
+            raw_vi = str(raw_item.get("vi", "")).strip()
+            raw_zh = str(raw_item.get("zh", "")).strip()
+            zh_norm = _norm_key(raw_zh)
+            vi_norm = _norm_key(raw_vi)
+            if not zh_norm or not vi_norm:
+                rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": "empty_text", "vi": raw_vi, "zh": raw_zh})
+                continue
+            if zh_norm in seen_zh or vi_norm in seen_vi:
+                rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": "duplicate_phrase", "vi": raw_vi, "zh": raw_zh})
+                continue
+            emg_err = _validate_emergency_constraints(cat_slug, raw_vi, raw_zh)
+            if emg_err is not None:
+                rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": emg_err, "vi": raw_vi, "zh": raw_zh})
+                continue
+            try:
+                phrase = enrich_raw_llm_item(
+                    raw_item,
+                    cat_slug=cat_slug,
+                    sub_slug=sub_slug,
+                    seq=seq + 1,
+                    model_name=client.config.model,
+                    slots_catalog=slots_catalog,
+                )
+            except (TaiwanLintError, KeyError, ValueError) as exc:
+                rejected_log.append(
+                    {"sub": f"{cat_slug}/{sub_slug}", "reason": f"validation_error:{type(exc).__name__}:{exc}", "vi": raw_vi, "zh": raw_zh}
+                )
                 continue
             seq += 1
-            phrase = enrich_raw_llm_item(
-                raw_item,
-                cat_slug=cat_slug,
-                sub_slug=sub_slug,
-                seq=seq,
-                model_name=client.config.model,
-                slots_catalog=slots_catalog,
-            )
             seen_zh.add(_norm_key(phrase.zh))
             seen_vi.add(_norm_key(phrase.vi))
             existing_zh_list.append(phrase.zh)
@@ -326,12 +376,16 @@ def generate_pilot_100(
     if phrase_dicts:
         lint_phrase_records(phrase_dicts, fail_on_error=True)
 
+    phase_label = f"B-pilot-{'-'.join(categories)}"
+    if remaining:
+        phase_label += "-partial"
+
     dataset = PhraseDataset(
         meta=PhraseDatasetMeta(
             viReadVersion=VIREAD_VERSION,
             seed=seed,
             generatedAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            phase="B-pilot-100-partial" if remaining else "B-pilot-100",
+            phase=phase_label,
         ),
         phrases=all_phrases,
     )
@@ -340,4 +394,4 @@ def generate_pilot_100(
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    return dataset, remaining
+    return dataset, remaining, rejected_log

@@ -43,15 +43,29 @@ def _format_replies(replies: list[dict]) -> str:
     return " || ".join(f"{r.get('zh', '')} ({r.get('vi', '')})" for r in (replies or []))
 
 
+def _review_sort_key(p: dict) -> tuple:
+    cat_prio = CATEGORY_PRIORITY.get(p.get("category", ""), 99)
+    notes = str(p.get("reviewNotes", "") or "")
+    warns = p.get("viReadWarn") or []
+    score = p.get("evalScore")
+    is_flagged = 0 if ("[FLAG" in notes or (score is not None and score < 4.0)) else 1
+    has_polyphone = 0 if any("đa âm - cần người xác nhận" in w for w in warns) else 1
+    score_val = float(score) if score is not None else 9.9
+    return (cat_prio, is_flagged, has_polyphone, score_val, p.get("id", ""))
+
+
 def export_review_batches(
     dataset_path: Path,
     review_dir: Path = Path("review"),
     batch_size: int = 100,
 ) -> list[Path]:
-    """Export prioritized review_batch_XX.csv files (UTF-8 with BOM for Excel compatibility)."""
+    """Export prioritized review_batch_XX.csv files (UTF-8 with BOM for Excel compatibility).
+
+    Within each category priority, bubbles flagged / low-score / polyphone-watchlist phrases to the top.
+    """
     data = json.loads(dataset_path.read_text(encoding="utf-8"))
     phrases = list(data.get("phrases", []))
-    phrases.sort(key=lambda p: (CATEGORY_PRIORITY.get(p.get("category", ""), 99), p.get("id", "")))
+    phrases.sort(key=_review_sort_key)
 
     review_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []

@@ -22,7 +22,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from pypinyin import Style, load_phrases_dict, pinyin
+from pypinyin import Style, load_phrases_dict, load_single_dict, pinyin
 
 from scripts.number_reading import number_to_chinese_text, read_phone_digits_detailed
 
@@ -70,6 +70,27 @@ TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
     "著火了": [["zháo"], ["huǒ"], ["le"]],
     "著急": [["zháo"], ["jí"]],
     "睡著": [["shuì"], ["zháo"]],
+    "多長": [["duō"], ["cháng"]],
+    "很長": [["hěn"], ["cháng"]],
+    "太長": [["tài"], ["cháng"]],
+    "長度": [["cháng"], ["dù"]],
+    "調整": [["tiáo"], ["zhěng"]],
+    "調高": [["tiáo"], ["gāo"]],
+    "調低": [["tiáo"], ["dī"]],
+    "調查": [["diào"], ["chá"]],
+    "乾淨": [["gān"], ["jìng"]],
+    "沒乾": [["méi"], ["gān"]],
+    "還沒乾": [["hái"], ["méi"], ["gān"]],
+    "烘乾": [["hōng"], ["gān"]],
+    "餅乾": [["bǐng"], ["gān"]],
+    "暈倒": [["yūn"], ["dǎo"]],
+    "昏倒": [["hūn"], ["dǎo"]],
+    "摔倒": [["shuāi"], ["dǎo"]],
+    "跌倒": [["diē"], ["dǎo"]],
+    "倒下": [["dǎo"], ["xià"]],
+    "量體溫": [["liáng"], ["tǐ"], ["wēn"]],
+    "量血壓": [["liáng"], ["xuè"], ["yā"]],
+    "量身高": [["liáng"], ["shēn"], ["gāo"]],
     "還好": [["hái"], ["hǎo"]],
     "還有": [["hái"], ["yǒu"]],
     "還沒": [["hái"], ["méi"]],
@@ -123,7 +144,28 @@ TAIWAN_PHRASES_PINYIN: dict[str, list[list[str]]] = {
     "一個": [["yí"], ["gè"]],
 }
 
+load_single_dict({ord("乾"): "gān"})
 load_phrases_dict(TAIWAN_PHRASES_PINYIN)
+
+# 34 high-risk polyphone characters (破音字) — any phrase containing them is flagged in viReadWarn
+# as "đa âm - cần người xác nhận" and prioritized at the top of review CSVs.
+POLYPHONE_WATCHLIST: tuple[str, ...] = (
+    "著", "行", "還", "重", "長", "得", "地", "發", "調", "假",
+    "了", "好", "數", "為", "藏", "傳", "載", "乾", "都", "便",
+    "覺", "差", "看", "倒", "量", "降", "率", "曲", "單", "朝",
+    "咽", "校", "種", "轉",
+)
+_POLYPHONE_WATCHLIST_SET: frozenset[str] = frozenset(POLYPHONE_WATCHLIST)
+
+
+def detect_polyphone_watchlist(zh_text: str) -> list[str]:
+    """Return unique watchlist polyphone characters appearing in zh_text (order preserved)."""
+    found: list[str] = []
+    for ch in zh_text:
+        if ch in _POLYPHONE_WATCHLIST_SET and ch not in found:
+            found.append(ch)
+    return found
+
 
 # Terms with Taiwan-specific spoken / neutral-tone variation — explicitly flagged for Taiwanese confirmation
 TAIWAN_PRONUNCIATION_REVIEW_TERMS: dict[str, str] = {

@@ -19,6 +19,7 @@ import re
 
 from scripts.pinyin_gen import (
     apply_spoken_third_tone_sandhi,
+    detect_polyphone_watchlist,
     detect_taiwan_pronunciation_review_terms,
     tokenize_to_standard_units,
 )
@@ -276,6 +277,10 @@ def generate_viread(zh_text: str) -> tuple[str, list[str]]:
         warn_set.append("biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)")
     for chain in long_chains:
         warn_set.append(f"chuỗi ≥3 thanh 3 liên tiếp '{chain}' (cần người duyệt xác nhận)")
+
+    polyphones = detect_polyphone_watchlist(zh_text)
+    if polyphones:
+        warn_set.append(f"đa âm - cần người xác nhận ({', '.join(polyphones)})")
 
     tw_terms = detect_taiwan_pronunciation_review_terms(zh_text)
     if tw_terms:
