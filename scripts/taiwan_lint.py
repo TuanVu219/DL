@@ -376,6 +376,87 @@ LABOR_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
 EMERGENCY_SAFETY_PATTERNS: tuple[re.Pattern[str], ...] = (GLOBAL_SAFETY_PATTERNS[0][1],)
 
 
+# Whitelist for Chinese `zh` fields (after stripping {slot}): CJK Traditional + ASCII letters/digits + standard punct
+_ZH_ALLOWED_CHAR_RE = re.compile(
+    r"^[\u4e00-\u9fffA-Za-z0-9\s，。？！、：；（）「」『』《》〈〉—…·＿,.?!:;()\[\]{}\-/+°]+$"
+)
+# Valid Mandarin AA reduplications allowed in zh (verb tentatives, kinship, common adverbs/adjectives)
+_VALID_ZH_REDUPLICATIONS: frozenset[str] = frozenset(
+    "看想問試幫等慢好謝常剛包爸媽哥姐弟妹爺奶靜輕隱陣點走坐聊談聽找說寫算歇逛吃喝睡洗擦按揉動稍漸"
+    "大大明明真確簡仔每天天年年時時刻刻人人處處高高低低快快早早晚晚長長短短多多小小遠遠近近冷冷熱熱"
+    "紅紅白白黑黑清清乾乾整整平平開開細細微僅偶"
+)
+_VALID_COMPOUND_OVERLAPS: tuple[str, ...] = (
+    "機車車禍",
+    "公車車站",
+    "火車車站",
+    "自費費用",
+    "掛號號碼",
+)
+_ADJ_DUP_HANZI_RE = re.compile(r"([\u4e00-\u9fff])\1")
+_CLAUSE_DUP_QI_RE = re.compile(r"起[^，。！？、,!?]{1,8}起")
+
+
+def lint_zh_anomalies(
+    text: str,
+    field: str = "zh",
+    phrase_id: str = "",
+) -> list[LintViolation]:
+    """Tier-1 lint for abnormal character duplication (e.g. 檢檢, 掉掉, 起...起) and foreign chars in zh."""
+    if not text:
+        return []
+    clean = _strip_slots(text)
+    violations: list[LintViolation] = []
+
+    # 1. Foreign / unexpected characters in zh
+    if not _ZH_ALLOWED_CHAR_RE.fullmatch(clean):
+        bad = list(dict.fromkeys(ch for ch in clean if not _ZH_ALLOWED_CHAR_RE.fullmatch(ch)))
+        if bad:
+            violations.append(
+                LintViolation(
+                    rule="foreign_char_in_zh",
+                    found="".join(bad),
+                    suggestion="zh chỉ cho phép chữ Hán phồn thể, chữ/số Latin thông dụng (X光, 119) và dấu câu chuẩn",
+                    severity="error",
+                    field=field,
+                    phrase_id=phrase_id,
+                )
+            )
+
+    # 2. Abnormal adjacent Hanzi duplication (e.g. 檢檢, 掉掉), excluding valid compound overlaps
+    masked = clean
+    for comp in _VALID_COMPOUND_OVERLAPS:
+        masked = masked.replace(comp, "")
+    for m in _ADJ_DUP_HANZI_RE.finditer(masked):
+        ch = m.group(1)
+        if ch not in _VALID_ZH_REDUPLICATIONS:
+            violations.append(
+                LintViolation(
+                    rule="abnormal_char_duplication",
+                    found=m.group(0),
+                    suggestion=f"Lặp chữ bất thường '{m.group(0)}' trong tiếng Trung",
+                    severity="error",
+                    field=field,
+                    phrase_id=phrase_id,
+                )
+            )
+
+    # 3. Abnormal repeated 起...起 in same clause (e.g. 起全身上下起紅疹)
+    for m in _CLAUSE_DUP_QI_RE.finditer(clean):
+        violations.append(
+            LintViolation(
+                rule="abnormal_clause_duplication",
+                found=m.group(0),
+                suggestion=f"Lặp từ bất thường trong cùng vế câu '{m.group(0)}'",
+                severity="error",
+                field=field,
+                phrase_id=phrase_id,
+            )
+        )
+
+    return violations
+
+
 def lint_safety(
     text: str,
     category: str = "",
@@ -539,6 +620,8 @@ def normalize_to_taiwan(text: str) -> str:
 
     protected = _SLOT_PATTERN.sub(_save_slot, text)
     converted = _OPENCC_S2TWP.convert(protected)
+    # Repair OpenCC s2twp over-conversion bug: 檢查 + 查看 -> 檢檢視
+    converted = converted.replace("檢檢視", "檢查看")
     # Unify 臺 -> 台 across standard phrasebook text
     converted = converted.replace("臺", "台")
 
@@ -703,6 +786,7 @@ def lint_phrase_records(
         zh = str(rec.get("zh", ""))
         for v in lint_taiwan_text(zh, field="zh", phrase_id=pid, include_warnings=True):
             (errors if v.severity == "error" else warnings).append(v)
+        errors.extend(lint_zh_anomalies(zh, field="zh", phrase_id=pid))
         errors.extend(lint_safety(zh, category=cat, field="zh", phrase_id=pid))
         for aidx, alt in enumerate(rec.get("zhAlternatives", []) or []):
             alt_s = str(alt)
@@ -710,6 +794,7 @@ def lint_phrase_records(
                 alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
+            errors.extend(lint_zh_anomalies(alt_s, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
             errors.extend(lint_safety(alt_s, category=cat, field=f"zhAlternatives[{aidx}]", phrase_id=pid))
         for idx, rep in enumerate(rec.get("replies", []) or []):
             if not isinstance(rep, dict):
@@ -745,6 +830,7 @@ def lint_phrase_records(
                 rzh, field=f"replies[{idx}].zh", phrase_id=pid, include_warnings=True
             ):
                 (errors if v.severity == "error" else warnings).append(v)
+            errors.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
             errors.extend(lint_safety(rzh, category=cat, field=f"replies[{idx}].zh", phrase_id=pid))
 
     if errors and fail_on_error:

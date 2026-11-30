@@ -29,8 +29,8 @@
       }
     },
     "seed": 42,
-    "generatedAt": "2026-11-30T13:51:48Z",
-    "phase": "B-pilot-kham-benh-complete"
+    "generatedAt": "2026-11-30T14:02:24Z",
+    "phase": "B-pilot-kham-benh-v1.1-fixed"
   },
   "phrases": [
     {
@@ -78,6 +78,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -141,6 +142,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -207,6 +209,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -270,6 +273,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -310,9 +314,9 @@
       ],
       "replies": [
         {
-          "zh": "還沒，前面還有三位大友。",
-          "pinyin": "Hái méi, qián miàn hái yǒu sān wèi dà yǒu.",
-          "vi": "Chưa tới, phía trước còn có ba người nữa."
+          "zh": "還沒，前面還有三位病患。",
+          "pinyin": "Hái méi, qián miàn hái yǒu sān wèi bìng huàn.",
+          "vi": "Chưa tới, phía trước còn ba bệnh nhân nữa."
         },
         {
           "zh": "快到了，下一位就是您。",
@@ -335,6 +339,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -353,7 +358,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了) | cần người Đài chọn | [FLAG eval=2.00 raw=3.50 min=2] The reply '前面還有三位大友' is incorrect. '大友' is not a standard term for patients/people in this context. It should be '位病患' or just '位'."
+      "reviewNotes": "đa âm - cần người xác nhận (了) | cần người Đài chọn | [FLAG eval=2.00 raw=3.50 min=2] The reply '前面還有三位大友' is incorrect. '大友' is not a standard term for patients/people in this context. It should be '位病患' or just '位'. | [fix_dot2 2026-11-30] Đã sửa reply 三位大友→三位病患"
     },
     {
       "id": "med-002-001",
@@ -402,6 +407,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -468,6 +474,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -532,6 +539,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -596,6 +604,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -635,9 +644,9 @@
       ],
       "replies": [
         {
-          "zh": "請坐，我幫你檢檢視看。",
-          "pinyin": "Qǐng zuò, wǒ bāng nǐ jiǎn jiǎn shì kàn.",
-          "vi": "Mời ngồi, tôi giúp bạn kiểm tra xem sao."
+          "zh": "請坐，我幫你檢查看看。",
+          "pinyin": "Qǐng zuò, wǒ bāng nǐ jiǎn chá kàn kàn.",
+          "vi": "Mời ngồi, để tôi kiểm tra giúp bạn."
         },
         {
           "zh": "是劇烈疼痛還是隱隱作痛？",
@@ -2438,6 +2447,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -2456,7 +2466,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了) | [FLAG eval=4.50 raw=4.50 min=3] The reply '檢檢視看' is grammatically awkward and unnatural. It should be '檢查看看'."
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [FLAG eval=4.50 raw=4.50 min=3] The reply '檢檢視看' is grammatically awkward and unnatural. It should be '檢查看看'. | [fix_dot2 2026-11-30] Đã sửa reply 檢檢視看→檢查看看"
     },
     {
       "id": "med-003-002",
@@ -2739,6 +2749,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3052,6 +3063,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3118,6 +3130,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3183,6 +3196,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3208,13 +3222,13 @@
       "category": "kham-benh",
       "sub": "trieu-chung-bo-phan",
       "vi": "Dạo này tôi hay bị chóng mặt và mệt mỏi.",
-      "zh": "我最近常常覺得頭暈和疲昏。",
+      "zh": "我最近常常覺得頭暈和疲倦。",
       "zhAlternatives": [
         "最近我常感到頭暈，全身無力。"
       ],
-      "pinyin": "Wǒ zuì jìn cháng cháng jué de tóu yūn hé pí hūn.",
+      "pinyin": "Wǒ zuì jìn cháng cháng jué de tóu yūn hé pí juàn.",
       "pinyinSpoken": null,
-      "viRead": "ủa tsuầy chìn tr'áng tr'áng chuyế tơ thấu uyn hớ p'í huân",
+      "viRead": "ủa tsuầy chìn tr'áng tr'áng chuyế tơ thấu uyn hớ p'í chuyền",
       "viReadWarn": [
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
@@ -3250,6 +3264,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3268,7 +3283,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺, 得) | [FLAG eval=4.25 raw=4.25 min=3] Từ '疲昏' không phải từ vựng thông dụng ở Đài Loan, nên dùng '疲倦' hoặc '疲勞'. '疲昏' nghe rất lạ."
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得) | [FLAG eval=4.25 raw=4.25 min=3] Từ '疲昏' không phải từ vựng thông dụng ở Đài Loan, nên dùng '疲倦' hoặc '疲勞'. '疲昏' nghe rất lạ. | [fix_dot2 2026-11-30] Đã sửa 疲昏→疲倦"
     },
     {
       "id": "med-003-007",
@@ -3315,6 +3330,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3380,6 +3396,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3573,6 +3590,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3641,6 +3659,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3818,6 +3837,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3843,13 +3863,13 @@
       "category": "kham-benh",
       "sub": "sot-ho-cam-di-ung",
       "vi": "Sau khi ăn xong tôi bị nổi mẩn đỏ khắp người.",
-      "zh": "我吃完東西起全身上下起紅疹。",
+      "zh": "我吃完東西後全身起紅疹。",
       "zhAlternatives": [
         "吃完飯後我全身起紅疹。"
       ],
-      "pinyin": "Wǒ chī wán dōng xi qǐ quán shēn shàng xià qǐ hóng zhěn.",
+      "pinyin": "Wǒ chī wán dōng xi hòu quán shēn qǐ hóng zhěn.",
       "pinyinSpoken": null,
-      "viRead": "ủa tr'ư oán tung xi ch'ỉ ch'uyến shân shàng xià ch'ỉ húng trẩn",
+      "viRead": "ủa tr'ư oán tung xi hầu ch'uyến shân ch'ỉ húng trẩn",
       "viReadWarn": [
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
@@ -3863,9 +3883,9 @@
           "vi": "Có thấy khó thở không?"
         },
         {
-          "zh": "我開一些止癢的藥給你看。",
-          "pinyin": "Wǒ kāi yì xiē zhǐ yǎng de yào gěi nǐ kàn.",
-          "vi": "Tôi kê một ít thuốc giảm ngứa cho bạn xem."
+          "zh": "我開一些止癢的藥給你用。",
+          "pinyin": "Wǒ kāi yì xiē zhǐ yǎng de yào gěi nǐ yòng.",
+          "vi": "Tôi kê cho bạn ít thuốc giảm ngứa để dùng."
         }
       ],
       "tags": [
@@ -3885,6 +3905,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -3903,7 +3924,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[FLAG eval=3.50 raw=3.50 min=3] Câu gốc '我吃完東西起全身上下起紅疹' bị lặp từ '起' (起...起), ngữ pháp không tự nhiên. Câu trả lời '我開一些止癢的藥給你看' dịch sang tiếng Việt là 'cho bạn xem' (給你看) là sai nghĩa, đúng ra phải là 'cho bạn dùng' (給你用) hoặc 'kê đơn cho bạn' (開藥給你)."
+      "reviewNotes": "[FLAG eval=3.50 raw=3.50 min=3] Câu gốc '我吃完東西起全身上下起紅疹' bị lặp từ '起' (起...起), ngữ pháp không tự nhiên. Câu trả lời '我開一些止癢的藥給你看' dịch sang tiếng Việt là 'cho bạn xem' (給你看) là sai nghĩa, đúng ra phải là 'cho bạn dùng' (給你用) hoặc 'kê đơn cho bạn' (開藥給你). | [fix_dot2 2026-11-30] Đã bỏ lặp 起...起 và sửa reply 給你看→給你用"
     },
     {
       "id": "med-005-001",
@@ -4069,6 +4090,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4137,6 +4159,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4204,6 +4227,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4271,6 +4295,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4298,7 +4323,9 @@
       "vi": "Tôi bị trễ kinh nguyệt hai tuần rồi.",
       "zh": "我的月經已經遲到兩個星期了。",
       "zhAlternatives": [
-        "我的月經慢了兩個星期。"
+        "我的月經慢了兩個星期。",
+        "我的月經遲了兩個禮拜。",
+        "月經兩個禮拜沒來。"
       ],
       "pinyin": "Wǒ de yuè jīng yǐ jīng chí dào liǎng gè xīng qí le.",
       "pinyinSpoken": null,
@@ -4336,6 +4363,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4354,7 +4382,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=4.50] Câu '我的月經已經遲到兩個星期了' hơi văn viết, người Đài thường nói '月經沒來' (kinh nguyệt không đến) hoặc '月經慢了兩個禮拜' sẽ tự nhiên hơn."
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=4.50] Câu '我的月經已經遲到兩個星期了' hơi văn viết, người Đài thường nói '月經沒來' (kinh nguyệt không đến) hoặc '月經慢了兩個禮拜' sẽ tự nhiên hơn. | cần người Đài chọn | [fix_dot2 2026-11-30] Giữ nguyên zh chính, thêm phương án khẩu ngữ vào zhAlternatives"
     },
     {
       "id": "med-006-002",
@@ -4400,6 +4428,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4467,6 +4496,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4532,6 +4562,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4556,21 +4587,21 @@
       "id": "med-006-005",
       "category": "kham-benh",
       "sub": "phu-nu-thai-san",
-      "vi": "Gần đây tôi hay bị đau bụng dưới và ốm nghén nghẹn cổ.",
-      "zh": "我最近常覺得下腹部陣痛而且害喜想吐。",
+      "vi": "Gần đây tôi hay bị đau bụng dưới và buồn nôn.",
+      "zh": "我最近常覺得下腹部陣痛，而且很想吐。",
       "zhAlternatives": [
         "最近我常下腹痛，而且孕吐很嚴重。"
       ],
-      "pinyin": "Wǒ zuì jìn cháng jué de xià fù bù zhèn tòng ér qiě hài xǐ xiǎng tǔ.",
+      "pinyin": "Wǒ zuì jìn cháng jué de xià fù bù zhèn tòng, ér qiě hěn xiǎng tǔ.",
       "pinyinSpoken": null,
-      "viRead": "ủa tsuầy chìn tr'áng chuyế tơ xià phù pù trần thùng ớr ch'iể hài xỉ xiảng thủ",
+      "viRead": "ủa tsuầy chìn tr'áng chuyế tơ xià phù pù trần thùng ớr ch'iể hẩn xiảng thủ",
       "viReadWarn": [
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "ü (tròn môi như 'uy')",
         "er (cuốn lưỡi cuối âm)",
-        "chuỗi ≥3 thanh 3 liên tiếp '喜想吐' (cần người duyệt xác nhận)",
+        "chuỗi ≥3 thanh 3 liên tiếp '且很想吐' (cần người duyệt xác nhận)",
         "đa âm - cần người xác nhận (覺, 得)"
       ],
       "replies": [
@@ -4600,6 +4631,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4618,7 +4650,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (覺, 得) | [FLAG eval=3.50 raw=3.50 min=3] Cụm '害喜想吐' (ốm nghén muốn nôn) hơi lặp ý. '害喜' (hài hỉ) là từ cũ, người Đài hiện đại thường dùng '孕吐' (nghén nôn). Tiếng Việt dịch 'nghẹn cổ' không khớp với nghĩa '想吐' (muốn nôn/buồn nôn)."
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (覺, 得) | [FLAG eval=3.50 raw=3.50 min=3] Cụm '害喜想吐' (ốm nghén muốn nôn) hơi lặp ý. '害喜' (hài hỉ) là từ cũ, người Đài hiện đại thường dùng '孕吐' (nghén nôn). Tiếng Việt dịch 'nghẹn cổ' không khớp với nghĩa '想吐' (muốn nôn/buồn nôn). | [fix_dot2 2026-11-30] Đã sửa vi khớp 想吐 (bỏ 'nghẹn cổ') và bỏ lặp ý 害喜+想吐"
     },
     {
       "id": "med-007-001",
@@ -4665,6 +4697,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4732,6 +4765,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4799,6 +4833,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4869,6 +4904,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4915,7 +4951,7 @@
         {
           "zh": "需要多休息，按時服藥就會好轉。",
           "pinyin": "Xū yào duō xiū xi, àn shí fú yào jiù huì hǎo zhuǎn.",
-          "vi": "Cần nghỉ ngơi nhiều, uống thuốc đúng giờ sẽ ngoan ngoãn khá hơn."
+          "vi": "Cần nghỉ ngơi nhiều, uống thuốc đúng giờ bệnh sẽ dần khá hơn."
         }
       ],
       "tags": [
@@ -4936,6 +4972,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -4954,7 +4991,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (重) | [FLAG eval=4.25 raw=4.25 min=3] Câu trả lời 'ngoan ngoãn khá hơn' trong tiếng Việt là dịch sai ngữ nghĩa, từ 'ngoan ngoãn' không phù hợp trong ngữ cảnh y tế."
+      "reviewNotes": "đa âm - cần người xác nhận (重) | [FLAG eval=4.25 raw=4.25 min=3] Câu trả lời 'ngoan ngoãn khá hơn' trong tiếng Việt là dịch sai ngữ nghĩa, từ 'ngoan ngoãn' không phù hợp trong ngữ cảnh y tế. | [fix_dot2 2026-11-30] Đã sửa lỗi dịch vi reply ('ngoan ngoãn khá hơn')"
     },
     {
       "id": "med-008-003",
@@ -5005,6 +5042,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5073,6 +5111,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5139,6 +5178,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5206,6 +5246,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5275,6 +5316,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5341,6 +5383,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5405,6 +5448,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.6-flash",
+      "regenerateWhenStrongModelAvailable": false,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5467,6 +5511,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5485,7 +5530,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Sử dụng thuật ngữ chuẩn (診斷證明書, 批價櫃檯), rất rõ ràng."
+      "reviewNotes": "[eval=5.00] Sử dụng thuật ngữ chuẩn (診斷證明書, 批價櫃檯), rất rõ ràng. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-010-002",
@@ -5528,6 +5573,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5546,7 +5592,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Từ vựng chính xác (健保卡, 居留證), đúng thực tế tại Đài Loan."
+      "reviewNotes": "[eval=5.00] Từ vựng chính xác (健保卡, 居留證), đúng thực tế tại Đài Loan. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-010-003",
@@ -5589,6 +5635,7 @@
       "disclaimer": "medical",
       "routing": [],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5607,7 +5654,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách diễn đạt tự nhiên, lịch sự."
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách diễn đạt tự nhiên, lịch sự. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-011-001",
@@ -5616,9 +5663,9 @@
       "vi": "Tôi đang rất lo lắng và mất ngủ mấy ngày nay.",
       "zh": "我最近一直很焦慮而且睡不著覺。",
       "zhAlternatives": [],
-      "pinyin": "Wǒ zuì jìn yì zhí hěn jiāo lǜ ér qiě shuì bú zhù jué.",
+      "pinyin": "Wǒ zuì jìn yì zhí hěn jiāo lǜ ér qiě shuì bù zháo jiào.",
       "pinyinSpoken": null,
-      "viRead": "ủa tsuầy chìn ì trứ hẩn chiao luỳ ớr ch'iể shuầy pú trù chuyế",
+      "viRead": "ủa tsuầy chìn ì trứ hẩn chiao luỳ ớr ch'iể shuầy pù tráo chiào",
       "viReadWarn": [
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
@@ -5657,6 +5704,7 @@
         "1925"
       ],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5675,7 +5723,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (著, 覺) | [eval=5.00] Diễn đạt tâm lý tự nhiên, phù hợp."
+      "reviewNotes": "đa âm - cần người xác nhận (著, 覺) | [eval=5.00] Diễn đạt tâm lý tự nhiên, phù hợp. | [fix_dot2 2026-11-30] Đã cập nhật ngoại lệ 睡不著覺→shuì bù zháo jiào | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-011-002",
@@ -5722,6 +5770,7 @@
         "1925"
       ],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5740,7 +5789,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 單) | [eval=5.00] Đề cập đúng số hotline hỗ trợ tâm lý 1925 của Đài Loan."
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 單) | [eval=5.00] Đề cập đúng số hotline hỗ trợ tâm lý 1925 của Đài Loan. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-011-003",
@@ -5788,6 +5837,7 @@
         "1925"
       ],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5806,7 +5856,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Câu từ ngắn gọn, hỗ trợ kịp thời."
+      "reviewNotes": "[eval=5.00] Câu từ ngắn gọn, hỗ trợ kịp thời. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-011-004",
@@ -5853,6 +5903,7 @@
         "1925"
       ],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5871,36 +5922,38 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | [eval=5.00] Xử lý tình huống khẩn cấp rất tốt, dùng số 119 và 1925 chính xác."
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | cần người Đài xác nhận cách đọc số (119) | [eval=5.00] Xử lý tình huống khẩn cấp rất tốt, dùng số 119 và 1925 chính xác. | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
     },
     {
       "id": "med-011-005",
       "category": "kham-benh",
       "sub": "suc-khoe-tinh-than",
-      "vi": "Áp lực công việc khiến tôi không thở nổi.",
-      "zh": "工作壓力讓我覺得快喘不過氣了。",
-      "zhAlternatives": [],
-      "pinyin": "Gōng zuò yā lì ràng wǒ jué de kuài chuǎn bú guò qì le.",
-      "pinyinSpoken": null,
-      "viRead": "cung tsùa ia lì ràng ủa chuyế tơ khoài tr'oản pú cùa ch'ì lơ",
+      "vi": "Áp lực nặng quá, tôi cảm thấy không chịu nổi nữa, xin hãy giúp tôi.",
+      "zh": "我現在壓力大到撐不下去了，請問可以幫幫我嗎？",
+      "zhAlternatives": [
+        "我快撐不下去了，請幫幫我。"
+      ],
+      "pinyin": "Wǒ xiàn zài yā lì dà dào chēng bú xià qù le, qǐng wèn kě yǐ bāng bāng wǒ ma?",
+      "pinyinSpoken": "Wǒ xiàn zài yā lì dà dào chēng bú xià qù le, qǐng wèn ké yǐ bāng bāng wǒ ma?",
+      "viRead": "ủa xiền tsài ia lì tà tào tr'âng pú xià ch'uỳ lơ ch'ỉnh uần khớ ỉ pang pang ủa ma",
       "viReadWarn": [
-        "z/c (đầu lưỡi chạm răng, c bật hơi)",
-        "r (đọc nhẹ, không rung lưỡi)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
-        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
-        "đa âm - cần người xác nhận (覺, 得, 了)"
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (了)"
       ],
       "replies": [
         {
-          "zh": "先放下工作，休息一下吧。",
-          "pinyin": "Xiān fàng xià gōng zuò, xiū xi yí xià ba.",
-          "vi": "Hãy gác công việc lại, nghỉ ngơi một chút đi."
+          "zh": "別硬撐，我陪你一起打1925或找醫師談談。",
+          "pinyin": "Bié yìng chēng, wǒ péi nǐ yì qǐ dǎ yāo jiǔ èr wǔ huò zhǎo yī shī tán tán.",
+          "vi": "Đừng cố chịu một mình, tôi cùng bạn gọi 1925 hoặc gặp bác sĩ nói chuyện nhé."
         },
         {
-          "zh": "喝杯溫水，放鬆心情。",
-          "pinyin": "Hē bēi wēn shuǐ, fàng sōng xīn qíng.",
-          "vi": "Uống cốc nước ấm và thả lỏng tâm trạng nhé."
+          "zh": "先深呼吸，你現在安全嗎？",
+          "pinyin": "Xiān shēn hū xī, nǐ xiàn zài ān quán ma?",
+          "vi": "Hãy hít thở sâu trước nhé, hiện tại bạn có an toàn không?"
         }
       ],
       "tags": [
@@ -5920,6 +5973,7 @@
         "1925"
       ],
       "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
       "source": {
         "type": "llm",
         "ref": "",
@@ -5938,7 +5992,150 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 了) | [eval=5.00] Diễn đạt tự nhiên, không bị cứng nhắc."
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 了) | [eval=5.00] Diễn đạt tự nhiên, không bị cứng nhắc. | [fix_dot2 2026-11-30] Đã thay bằng câu cầu cứu rõ ràng | regenerateWhenStrongModelAvailable (sinh bởi gemini-3.5-flash-lite; điểm thẩm định model lite không dùng làm căn cứ chất lượng)"
+    },
+    {
+      "id": "med-011-006",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Bạn tôi nói muốn làm hại bản thân, tôi nên giúp thế nào?",
+      "zh": "我朋友說他想傷害自己，請問我應該怎麼幫他？",
+      "zhAlternatives": [
+        "我朋友說他想不開，請問我現在該怎麼辦？"
+      ],
+      "pinyin": "Wǒ péng you shuō tā xiǎng shāng hài zì jǐ, qǐng wèn wǒ yīng gāi zěn me bāng tā?",
+      "pinyinSpoken": null,
+      "viRead": "ủa p'ấng iâu shua tha xiảng shang hài tsừ chỉ ch'ỉnh uần ủa inh cai tsẩn mơ pang tha",
+      "viReadWarn": [
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 朋友 (péng you / péng yǒu)"
+      ],
+      "replies": [
+        {
+          "zh": "請先陪在他身邊，立刻撥打1925尋求專業協助。",
+          "pinyin": "Qǐng xiān péi zài tā shēn biān, lì kè bō dǎ yāo jiǔ èr wǔ xún qiú zhuān yè xié zhù.",
+          "vi": "Xin hãy ở bên cạnh bạn ấy trước và gọi ngay 1925 để nhờ chuyên gia hỗ trợ."
+        },
+        {
+          "zh": "如果有立即危險，請馬上打119叫救護車。",
+          "pinyin": "Rú guǒ yǒu lì jí wēi xiǎn, qǐng mǎ shàng dǎ yāo yāo jiǔ jiào jiù hù chē.",
+          "vi": "Nếu có nguy hiểm tức thời, xin gọi ngay 119 gọi xe cấp cứu."
+        }
+      ],
+      "tags": [
+        "bạn bè",
+        "làm hại bản thân",
+        "1925",
+        "119",
+        "hỗ trợ",
+        "傷害自己",
+        "求助"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "editorial-supporter-2.11",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "editorial-supporter-2.11",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": null,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "câu cho người hỗ trợ bên cạnh | regenerateWhenStrongModelAvailable | cần người Đài duyệt"
+    },
+    {
+      "id": "med-011-007",
+      "category": "kham-benh",
+      "sub": "suc-khoe-tinh-than",
+      "vi": "Bạn tôi đang hoảng loạn và rất suy sụp, xin hãy giúp chúng tôi.",
+      "zh": "我朋友現在情緒很崩潰，請問可以幫幫我們嗎？",
+      "zhAlternatives": [
+        "我朋友現在很激動又很難過，可以請人來幫忙嗎？"
+      ],
+      "pinyin": "Wǒ péng you xiàn zài qíng xù hěn bēng kuì, qǐng wèn kě yǐ bāng bāng wǒ men ma?",
+      "pinyinSpoken": "Wǒ péng you xiàn zài qíng xù hěn bēng kuì, qǐng wèn ké yǐ bāng bāng wǒ men ma?",
+      "viRead": "ủa p'ấng iâu xiền tsài ch'ính xuỳ hẩn pâng khuầy ch'ỉnh uần khớ ỉ pang pang ủa mân ma",
+      "viReadWarn": [
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 朋友 (péng you / péng yǒu)"
+      ],
+      "replies": [
+        {
+          "zh": "請先帶他到安靜安全的地方，我們一起聯絡1925。",
+          "pinyin": "Qǐng xiān dài tā dào ān jìng ān quán de dì fang, wǒ men yì qǐ lián luò yāo jiǔ èr wǔ.",
+          "vi": "Xin đưa bạn ấy đến nơi yên tĩnh an toàn trước, chúng ta cùng liên hệ 1925."
+        },
+        {
+          "zh": "需要我幫你們叫119或找護理人員嗎？",
+          "pinyin": "Xū yào wǒ bāng nǐ men jiào yāo yāo jiǔ huò zhǎo hù lǐ rén yuán ma?",
+          "vi": "Bạn có cần tôi gọi 119 hoặc gọi điều dưỡng giúp không?"
+        }
+      ],
+      "tags": [
+        "bạn bè",
+        "hoảng loạn",
+        "suy sụp",
+        "1925",
+        "119",
+        "情緒崩潰",
+        "求助"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "high",
+      "disclaimer": "medical",
+      "routing": [
+        "119",
+        "1925"
+      ],
+      "generatorModel": "editorial-supporter-2.11",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "editorial-supporter-2.11",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": null,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "câu cho người hỗ trợ bên cạnh | regenerateWhenStrongModelAvailable | cần người Đài duyệt"
     }
   ]
 }

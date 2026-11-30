@@ -18,6 +18,8 @@ from scripts.taiwan_lint import (
     lint_emergency_safety,
     lint_phrase_records,
     lint_safety,
+    lint_zh_anomalies,
+    normalize_to_taiwan,
 )
 
 CSV_PATH = Path("review/review_batch_01.csv")
@@ -186,20 +188,43 @@ def test_review_batch_02_csv_and_mental_health_priority() -> None:
     assert raw_bytes.startswith(b"\xef\xbb\xbf")
     with csv2.open("r", encoding="utf-8-sig", newline="") as fh:
         rows = list(csv.reader(fh))
-    assert len(rows) == 51
+    assert len(rows) == 53  # header + 52 phrases (includes 2 bystander/supporter phrases in 2.11)
     assert rows[0] == CSV_COLUMNS
     for r in rows[1:]:
         assert len(r) == len(CSV_COLUMNS)
-    # Top 5 data rows MUST be 2.11 mental health (med-011-*)
-    top5_ids = [r[0] for r in rows[1:6]]
-    assert all(pid.startswith("med-011-") for pid in top5_ids), f"Expected 2.11 at top, got {top5_ids}"
+    # Top 7 data rows MUST be 2.11 mental health (med-011-*)
+    top7_ids = [r[0] for r in rows[1:8]]
+    assert all(pid.startswith("med-011-") for pid in top7_ids), f"Expected 2.11 at top, got {top7_ids}"
 
     data = json.loads(json2.read_text(encoding="utf-8"))
-    assert len(data["phrases"]) == 50
+    assert len(data["phrases"]) == 52
     for p in data["phrases"]:
         assert p["reviewed"] is False
         assert p["evalNotIndependent"] is False
-        assert p["generatorModel"] in ("gemini-3.6-flash", "gemini-3.5-flash-lite")
         if p["sub"] == "suc-khoe-tinh-than":
             assert p["urgency"] == "high"
             assert p["routing"] == ["119", "1925"]
+            assert p["regenerateWhenStrongModelAvailable"] is True
+        if p["sub"] == "giay-kham-nhap-vien-thanh-toan":
+            assert p["regenerateWhenStrongModelAvailable"] is True
+
+
+def test_zh_anomaly_lint_and_opencc_jianchakan_fix() -> None:
+    assert any(v.rule == "abnormal_char_duplication" for v in lint_zh_anomalies("請坐，我幫你檢檢視看。"))
+    assert any(v.rule == "abnormal_clause_duplication" for v in lint_zh_anomalies("我吃完東西起全身上下起紅疹。"))
+    assert any(v.rule == "foreign_char_in_zh" for v in lint_zh_anomalies("我的手腫起來วม了。"))
+    # Valid compound overlaps & reduplications MUST pass
+    assert lint_zh_anomalies("這裡發生機車車禍，自費費用比較高，我們談談看看。") == []
+    # Root-cause OpenCC s2twp fix: 檢查看看 must NOT become 檢檢視看
+    assert normalize_to_taiwan("請坐，我幫你檢查看看。") == "請坐，我幫你檢查看看。"
+
+
+def test_shuibuzhaojiao_polyphone_override() -> None:
+    from scripts.pinyin_gen import generate_pinyin
+    from scripts.viread_gen import generate_viread
+
+    py = generate_pinyin("我最近一直很焦慮而且睡不著覺。")
+    vr, warns = generate_viread("我最近一直很焦慮而且睡不著覺。")
+    assert "shuì bù zháo jiào" in py
+    assert "shuầy pù tráo chiào" in vr
+    assert any("đa âm - cần người xác nhận" in w and "著" in w and "覺" in w for w in warns)

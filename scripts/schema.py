@@ -82,6 +82,7 @@ class Phrase(BaseModel):
     disclaimer: Literal["medical", "legal", "labor"] | None = None
     routing: list[str] = Field(default_factory=list)
     generatorModel: str | None = None
+    regenerateWhenStrongModelAvailable: bool = False
     source: SourceInfo
     qualityFlag: Literal["ok", "low_value"] = "ok"
     evalScore: float | None = None
