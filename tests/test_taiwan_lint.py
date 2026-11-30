@@ -178,6 +178,8 @@ def test_lint_food_menu_term_and_opencc_protects_caidan() -> None:
     assert normalize_to_taiwan("请给我菜单。") == "請給我菜單。"
     assert normalize_to_taiwan("請問社區對於搬家貨車停靠有什麼規定嗎？") == "請問社區對於搬家貨車停靠有什麼規定嗎？"
     assert normalize_to_taiwan("请问社区有统一收垃圾的地方吗？") == "請問社區有統一收垃圾的地方嗎？"
+    assert normalize_to_taiwan("我有列印代碼，請問怎麼操作？") == "我有列印代碼，請問怎麼操作？"
+    assert normalize_to_taiwan("我有列印代码，请问怎么操作？") == "我有列印代碼，請問怎麼操作？"
 
 
 def test_lint_safety_cong_viec_and_nha_o() -> None:

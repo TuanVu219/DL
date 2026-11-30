@@ -30,7 +30,8 @@
     },
     "seed": 42,
     "generatedAt": "2026-11-30T17:32:48Z",
-    "phase": "B-pilot-sinh-vien-cua-hang-tien-loi"
+    "phase": "B-pilot-sinh-vien-cua-hang-tien-loi",
+    "updatedAt": "2026-11-30T17:39:29Z"
   },
   "phrases": [
     {
@@ -412,7 +413,7 @@
       "id": "stu-002-001",
       "category": "sinh-vien",
       "sub": "lop-hoc-giang-vien",
-      "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày {date} được không?",
+      "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày {date} được không?",
       "zh": "老師，請問我可以在{date}補交作業嗎？",
       "zhAlternatives": [
         "老師，請問作業可以延到{date}交嗎？"
@@ -454,7 +455,7 @@
           "slotValues": {
             "date": "today"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm nay được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày hôm nay được không?",
           "zh": "老師，請問我可以在今天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài jīn tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -470,7 +471,7 @@
           "slotValues": {
             "date": "yesterday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm qua được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày hôm qua được không?",
           "zh": "老師，請問我可以在昨天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zuó tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -486,7 +487,7 @@
           "slotValues": {
             "date": "tomorrow"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày ngày mai được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày ngày mai được không?",
           "zh": "老師，請問我可以在明天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài míng tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -502,7 +503,7 @@
           "slotValues": {
             "date": "monday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Hai được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Hai được không?",
           "zh": "老師，請問我可以在星期一補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí yī bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -519,7 +520,7 @@
           "slotValues": {
             "date": "friday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Sáu được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Sáu được không?",
           "zh": "老師，請問我可以在星期五補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wǔ bǔ jiāo zuò yè ma?",
           "pinyinSpoken": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wú bǔ jiāo zuò yè ma?",
@@ -537,7 +538,7 @@
           "slotValues": {
             "date": "this_week"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần này được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tuần này được không?",
           "zh": "老師，請問我可以在這週補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè zhōu bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -553,7 +554,7 @@
           "slotValues": {
             "date": "next_week"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần sau được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tuần sau được không?",
           "zh": "老師，請問我可以在下週補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xià zhōu bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -569,7 +570,7 @@
           "slotValues": {
             "date": "this_month"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tháng này được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tháng này được không?",
           "zh": "老師，請問我可以在這個月補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè gè yuè bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -608,7 +609,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách hỏi và trả lời rất tự nhiên trong môi trường đại học Đài Loan."
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách hỏi và trả lời rất tự nhiên trong môi trường đại học Đài Loan. | Pass1 sửa: 'Thầy ơi' -> 'Thầy/Cô ơi'"
     },
     {
       "id": "stu-002-002",
@@ -739,7 +740,7 @@
       "id": "stu-002-004",
       "category": "sinh-vien",
       "sub": "lop-hoc-giang-vien",
-      "vi": "Thầy ơi, tôi có thể hỏi về nội dung bài giảng hôm nay được không?",
+      "vi": "Thầy/Cô ơi, tôi có thể hỏi về nội dung bài giảng hôm nay được không?",
       "zh": "老師，請問我可以問一下今天的上課內容嗎？",
       "zhAlternatives": [
         "老師，我有幾個問題想請教。"
@@ -797,7 +798,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Thể hiện sự lễ phép khi hỏi giảng viên, hoàn toàn tự nhiên."
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Thể hiện sự lễ phép khi hỏi giảng viên, hoàn toàn tự nhiên. | Pass1 sửa: 'Thầy ơi' -> 'Thầy/Cô ơi'"
     },
     {
       "id": "stu-002-005",
@@ -1322,8 +1323,8 @@
       ],
       "replies": [
         {
-          "zh": "你可以打機身上標19的電話報修。",
-          "pinyin": "Nǐ kě yǐ dǎ jī shēn shàng biāo shí jiǔ de diàn huà bào xiū.",
+          "zh": "你可以打機身上標示的電話報修。",
+          "pinyin": "Nǐ kě yǐ dǎ jī shēn shàng biāo shì de diàn huà bào xiū.",
           "vi": "Bạn có thể gọi số điện thoại báo hỏng ghi trên máy."
         },
         {
@@ -1366,7 +1367,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [eval=5.00] Diễn đạt tự nhiên, sát thực tế sinh viên."
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [eval=5.00] Diễn đạt tự nhiên, sát thực tế sinh viên. | Pass1 sửa lỗi gõ reply '標19的電話' -> '標示的電話'"
     },
     {
       "id": "stu-004-003",
@@ -1860,7 +1861,7 @@
       ],
       "replies": [
         {
-          "zh": "你可以填寫這張社團報名錶。",
+          "zh": "你可以填寫這張社團報名表。",
           "pinyin": "Nǐ kě yǐ tián xiě zhè zhāng shè tuán bào míng biǎo.",
           "vi": "Bạn có thể điền vào đơn đăng ký câu lạc bộ này."
         },
@@ -1903,7 +1904,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Câu ngắn gọn, rõ ràng, dùng từ 社團 chuẩn xác ở Đài Loan."
+      "reviewNotes": "[eval=5.00] Câu ngắn gọn, rõ ràng, dùng từ 社團 chuẩn xác ở Đài Loan. | Pass1 sửa lỗi chữ đồng âm reply '報名錶' -> '報名表'"
     },
     {
       "id": "stu-005-004",
@@ -2163,9 +2164,12 @@
       "id": "cvs-001-003",
       "category": "cua-hang-tien-loi",
       "sub": "thu-ngan-thanh-toan",
-      "vi": "Tôi lưu hóa đơn điện tử vào mã phương tiện.",
+      "vi": "Cho tôi lưu hóa đơn điện tử (quét mã vạch).",
       "zh": "載具存裡面，謝謝。",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "發票存載具，謝謝。",
+        "我要刷載具，謝謝。"
+      ],
       "pinyin": "Zài jù cún lǐ miàn, xiè xie.",
       "pinyinSpoken": null,
       "viRead": "tsài chuỳ ts'uấn lỉ miền xiề xiê",
@@ -2180,12 +2184,12 @@
         {
           "zh": "請刷載具條碼。",
           "pinyin": "Qǐng shuā zài jù tiáo mǎ.",
-          "vi": "Xin vui lòng quét mã vạch phương tiện."
+          "vi": "Xin vui lòng quét mã vạch lưu hóa đơn."
         },
         {
           "zh": "好的，載具已經存入了。",
           "pinyin": "Hǎo de, zài jù yǐ jīng cún rù le.",
-          "vi": "Được rồi, đã lưu vào phương tiện."
+          "vi": "Được rồi, đã lưu hóa đơn điện tử."
         }
       ],
       "tags": [
@@ -2222,7 +2226,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "đa âm - cần người xác nhận (載) | [eval=5.00] Phồn thể chính xác, văn phong tự nhiên, đúng ngữ cảnh cửa hàng tiện lợi Đài Loan."
+      "reviewNotes": "đa âm - cần người xác nhận (載) | [eval=5.00] Phồn thể chính xác, văn phong tự nhiên, đúng ngữ cảnh cửa hàng tiện lợi Đài Loan. | Pass1 sửa vi 載具 | cần người Đài chọn (載具存裡面 vs 發票存載具 / 我要刷載具)"
     },
     {
       "id": "cvs-001-004",
@@ -2494,7 +2498,7 @@
         {
           "zh": "好的，請稍等一下。",
           "pinyin": "Hǎo de, qǐng shāo děng yí xià.",
-          "vi": "Vợ vâng, xin vui lòng đợi một lát."
+          "vi": "Vâng, xin vui lòng đợi một lát."
         },
         {
           "zh": "包裹在這裡。",
@@ -2534,7 +2538,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=5.00] Câu nói rõ ràng, ngắn gọn, dễ hiểu cho nhân viên."
+      "reviewNotes": "[eval=5.00] Câu nói rõ ràng, ngắn gọn, dễ hiểu cho nhân viên. | Pass1 sửa lỗi gõ reply 'Vợ vâng' -> 'Vâng, xin vui lòng đợi một lát.'"
     },
     {
       "id": "cvs-002-003",
@@ -2664,7 +2668,9 @@
       "sub": "lay-gui-hang-online",
       "vi": "Xin hỏi gửi bưu kiện thì làm thế nào?",
       "zh": "請問寄包裹要怎麼辦理？",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "請問要怎麼寄包裹？"
+      ],
       "pinyin": "Qǐng wèn jì bāo guǒ yào zěn me bàn lǐ?",
       "pinyinSpoken": null,
       "viRead": "ch'ỉnh uần chì pao của iào tsẩn mơ pàn lỉ",
@@ -2716,7 +2722,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=4.75] Câu hỏi tự nhiên, máy FamiPort/ibon được gọi là 事務機 hoặc 機台, dùng từ ổn."
+      "reviewNotes": "[eval=4.75] Câu hỏi tự nhiên, máy FamiPort/ibon được gọi là 事務機 hoặc 機台, dùng từ ổn. | cần người Đài chọn (請問寄包裹要怎麼辦理 vs 請問要怎麼寄包裹)"
     },
     {
       "id": "cvs-002-006",
@@ -3094,23 +3100,23 @@
       "category": "cua-hang-tien-loi",
       "sub": "in-an-photo",
       "vi": "Tôi có mã in, xin hỏi thao tác thế nào?",
-      "zh": "我有列印程式碼，請問怎麼操作？",
+      "zh": "我有列印代碼，請問怎麼操作？",
       "zhAlternatives": [
-        "請問輸入程式碼在哪裡列印？"
+        "請問輸入代碼在哪裡列印？",
+        "我有取件編號，請問怎麼操作？"
       ],
-      "pinyin": "Wǒ yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
-      "pinyinSpoken": "Wó yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
-      "viRead": "úa iẩu liề ìn tr'ấng shừ mả ch'ỉnh uần tsẩn mơ ts'ao tsùa",
+      "pinyin": "Wǒ yǒu liè yìn dài mǎ, qǐng wèn zěn me cāo zuò?",
+      "pinyinSpoken": "Wó yǒu liè yìn dài mǎ, qǐng wèn zěn me cāo zuò?",
+      "viRead": "úa iẩu liề ìn tài mả ch'ỉnh uần tsẩn mơ ts'ao tsùa",
       "viReadWarn": [
-        "zh/ch/sh (uốn lưỡi nhẹ)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
       ],
       "replies": [
         {
-          "zh": "請在螢幕輸入您的列印程式碼。",
-          "pinyin": "Qǐng zài yíng mù shū rù nín de liè yìn chéng shì mǎ.",
+          "zh": "請在螢幕輸入您的列印代碼。",
+          "pinyin": "Qǐng zài yíng mù shū rù nín de liè yìn dài mǎ.",
           "vi": "Xin nhập mã in của bạn lên màn hình."
         },
         {
@@ -3150,7 +3156,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=4.50] Mã in ở CVS thường gọi là '列印代碼' hoặc '取件碼' thay vì '列印程式碼', nhưng vẫn hiểu được."
+      "reviewNotes": "[eval=4.50] Mã in ở CVS thường gọi là '列印代碼' hoặc '取件碼' thay vì '列印程式碼', nhưng vẫn hiểu được. | Pass1 sửa: OpenCC 列印程式碼->列印代碼, thêm 取件編號 vào zhAlternatives"
     },
     {
       "id": "cvs-004-001",
@@ -3560,7 +3566,7 @@
         {
           "zh": "好的，請自行拿取。",
           "pinyin": "Hǎo de, qǐng zì xíng ná qǔ.",
-          "vi": "Vợ vâng, xin vui lòng tự lấy."
+          "vi": "Vâng, bạn tự lấy ở đây nhé."
         },
         {
           "zh": "給你。",
@@ -3602,7 +3608,7 @@
       "pronunciationIssue": "",
       "dataIssue": "",
       "businessIssue": "",
-      "reviewNotes": "[eval=4.75] Phản hồi tiếng Việt có lỗi gõ nháy \"Vợ vâng\", nhưng nhìn chung các tiêu chí khác đạt yêu cầu."
+      "reviewNotes": "[eval=4.75] Phản hồi tiếng Việt có lỗi gõ nháy \"Vợ vâng\", nhưng nhìn chung các tiêu chí khác đạt yêu cầu. | Pass1 sửa lỗi gõ reply 'Vợ vâng' -> 'Vâng, bạn tự lấy ở đây nhé.'"
     },
     {
       "id": "cvs-005-003",

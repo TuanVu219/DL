@@ -1,0 +1,3802 @@
+{
+  "meta": {
+    "project": "Alo Đài",
+    "viReadVersion": "1.0.0",
+    "numberOneReading": "yao",
+    "ttsNote": "Giọng zh-TW của trình duyệt tự đọc chữ số theo bộ máy TTS thiết bị (có thể đọc 1 là yī hoặc yāo); cần thử trên thiết bị thật.",
+    "pronunciationNotice": "Phiên âm chỉ gần đúng, nghe giọng đọc để chính xác hơn.",
+    "disclaimerText": "Đây là câu giao tiếp hỗ trợ, không thay thế tư vấn chuyên môn.",
+    "legend": {
+      "aspiration": {
+        "'": "Dấu nháy đơn sau phụ âm (p', ch', tr', ts') = BẬT HƠI MẠNH (đặt tay trước miệng thấy luồng hơi).",
+        "p'": "p bật hơi mạnh (khác p không bật hơi của b, và khác ph của f).",
+        "ch'": "ch mặt lưỡi phẳng + bật hơi mạnh (âm q trong pinyin).",
+        "tr'": "tr uốn lưỡi nhẹ + bật hơi mạnh (âm ch trong pinyin).",
+        "ts'": "ts đầu lưỡi chạm răng + bật hơi mạnh (âm c trong pinyin)."
+      },
+      "tones": {
+        "thanh_1": "Thanh ngang (không dấu): đọc cao, đều (ví dụ: ma).",
+        "thanh_2": "Dấu sắc: đọc đi lên (ví dụ: má).",
+        "thanh_3": "Dấu hỏi: đọc trầm xuống (ví dụ: mả). Hai thanh 3 liền nhau: chữ đầu đã đổi sang dấu sắc theo cách đọc thật.",
+        "thanh_4": "Dấu huyền: đọc giáng dứt khoát từ cao xuống thấp (ví dụ: mà).",
+        "thanh_nhe": "Thanh ngang (không dấu, đọc nhẹ và ngắn)."
+      },
+      "specialSounds": {
+        "sh": "Uốn lưỡi nhẹ (khác s phẳng lưỡi).",
+        "r": "Đọc nhẹ, không rung lưỡi mạnh như r tiếng Việt.",
+        "uy": "Tròn môi (âm ü trong pinyin, ví dụ qù → ch'uỳ).",
+        "ơr": "Cuốn lưỡi nhẹ ở cuối âm (âm er trong pinyin)."
+      }
+    },
+    "seed": 42,
+    "generatedAt": "2026-11-30T17:32:48Z",
+    "phase": "B-pilot-sinh-vien-cua-hang-tien-loi"
+  },
+  "phrases": [
+    {
+      "id": "stu-001-001",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Xin chào, tôi muốn xin giấy xác nhận đang học.",
+      "zh": "你好，我想申請在學證明。",
+      "zhAlternatives": [],
+      "pinyin": "Nǐ hǎo, wǒ xiǎng shēn qǐng zài xué zhèng míng.",
+      "pinyinSpoken": "Ní hǎo, wó xiǎng shēn qǐng zài xué zhèng míng.",
+      "viRead": "ní hảo úa xiảng shân ch'ỉnh tsài xuyế trầng mính",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請填寫這張申請表。",
+          "pinyin": "Qǐng tián xiě zhè zhāng shēn qǐng biǎo.",
+          "vi": "Xin hãy điền vào tờ đơn đăng ký này."
+        },
+        {
+          "zh": "請等一下，馬上好。",
+          "pinyin": "Qǐng děng yí xià, mǎ shàng hǎo.",
+          "vi": "Xin đợi một lát, sẽ xong ngay."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "giấy xác nhận",
+        "sinh viên",
+        "在學證明"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Dùng phồn thể đúng chuẩn, tự nhiên, văn phong giao tiếp học đường Đài Loan hoàn toàn chính xác."
+    },
+    {
+      "id": "stu-001-002",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Xin hỏi văn phòng sinh viên quốc tế ở đâu?",
+      "zh": "請問國際處在哪裡？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn guó jì chù zài nǎ lǐ?",
+      "pinyinSpoken": "Qǐng wèn guó jì chù zài ná lǐ?",
+      "viRead": "ch'ỉnh uần cúa chì tr'ù tsài ná lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "在行政大樓三樓。",
+          "pinyin": "Zài háng zhèng dà lóu sān lóu.",
+          "vi": "Ở tầng ba tòa nhà hành chính."
+        },
+        {
+          "zh": "直走到底就是了。",
+          "pinyin": "Zhí zǒu dào dǐ jiù shì le.",
+          "vi": "Đi thẳng đến cuối đường là tới."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "văn phòng sinh viên quốc tế",
+        "sinh viên",
+        "國際處"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu hỏi tự nhiên, từ vựng đúng chuẩn Đài Loan (國際處)."
+    },
+    {
+      "id": "stu-001-003",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Thẻ sinh viên của tôi bị mất, làm sao để làm lại?",
+      "zh": "我的學生證不見了，怎麼補辦？",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ de xué shēng zhèng bú jiàn le, zěn me bǔ bàn?",
+      "pinyinSpoken": null,
+      "viRead": "ủa tơ xuyế shâng trầng pú chiền lơ tsẩn mơ pủ pàn",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "請先去繳費再回來辦理。",
+          "pinyin": "Qǐng xiān qù jiǎo fèi zài huí lái bàn lǐ.",
+          "vi": "Xin hãy đi đóng phí trước rồi quay lại làm thủ tục."
+        },
+        {
+          "zh": "帶一張大頭照來這裡補辦。",
+          "pinyin": "Dài yì zhāng dà tóu zhào lái zhè lǐ bǔ bàn.",
+          "vi": "Mang theo một tấm ảnh thẻ đến đây để làm lại."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "thẻ sinh viên",
+        "sinh viên",
+        "學生證"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Từ 學生證, 補辦 dùng đúng ngữ cảnh và tự nhiên."
+    },
+    {
+      "id": "stu-001-004",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Xin hỏi bây giờ còn có thể đăng ký và hủy môn học được không?",
+      "zh": "請問現在還可以加退選嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn xiàn zài hái kě yǐ jiā tuì xuǎn ma?",
+      "pinyinSpoken": "Qǐng wèn xiàn zài hái ké yǐ jiā tuì xuǎn ma?",
+      "viRead": "ch'ỉnh uần xiền tsài hái khớ ỉ chia thuầy xuyển ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (還)"
+      ],
+      "replies": [
+        {
+          "zh": "已經過了加退選時間了。",
+          "pinyin": "Yǐ jīng guò le jiā tuì xuǎn shí jiān le.",
+          "vi": "Đã qua thời gian đăng ký và hủy môn học rồi."
+        },
+        {
+          "zh": "下週開放加退選。",
+          "pinyin": "Xià zhōu kāi fàng jiā tuì xuǎn.",
+          "vi": "Tuần sau sẽ mở đăng ký và hủy môn học."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "đăng ký môn học",
+        "sinh viên",
+        "加退選"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (還) | [eval=5.00] Thuật ngữ 加退選 (thêm bớt môn học/đăng ký hủy môn) rất chuẩn trong các trường đại học ở Đài Loan."
+    },
+    {
+      "id": "stu-001-005",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Tôi muốn xin nghỉ học một buổi.",
+      "zh": "我想請假一次。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ xiǎng qǐng jiǎ yí cì.",
+      "pinyinSpoken": null,
+      "viRead": "ủa xiảng ch'ỉnh chiả í ts'ừ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我想請假' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (假)"
+      ],
+      "replies": [
+        {
+          "zh": "請上網填寫請假單。",
+          "pinyin": "Qǐng shàng wǎng tián xiě qǐng jiǎ dān.",
+          "vi": "Xin hãy lên mạng điền đơn xin nghỉ."
+        },
+        {
+          "zh": "記得請老師審核。",
+          "pinyin": "Jì de qǐng lǎo shī shěn hé.",
+          "vi": "Nhớ nhờ giáo viên duyệt."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "xin nghỉ",
+        "sinh viên",
+        "請假"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (假) | [eval=5.00] Đúng từ vựng請假 (xin nghỉ), hoàn toàn tự nhiên."
+    },
+    {
+      "id": "stu-001-006",
+      "category": "sinh-vien",
+      "sub": "thu-tuc-truong-hoc",
+      "vi": "Xin hỏi ở đâu có thể in tài liệu?",
+      "zh": "請問哪裡可以列印資料？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn nǎ lǐ kě yǐ liè yìn zī liào?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần nả lỉ khở ỉ liề ìn tsư liào",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '哪裡可以' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "圖書館一樓有印表機。",
+          "pinyin": "Tú shū guǎn yī lóu yǒu yìn biǎo jī.",
+          "vi": "Tầng một thư viện có máy in."
+        },
+        {
+          "zh": "便利商店也可以列印。",
+          "pinyin": "Biàn lì shāng diàn yě kě yǐ liè yìn.",
+          "vi": "Cửa hàng tiện lợi cũng có thể in."
+        }
+      ],
+      "tags": [
+        "thủ tục trường học",
+        "in ấn",
+        "sinh viên",
+        "列印"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Từ 列印, 印表機 dùng hoàn toàn chính xác theo cách nói ở Đài Loan."
+    },
+    {
+      "id": "stu-002-001",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày {date} được không?",
+      "zh": "老師，請問我可以在{date}補交作業嗎？",
+      "zhAlternatives": [
+        "老師，請問作業可以延到{date}交嗎？"
+      ],
+      "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài {date} bǔ jiāo zuò yè ma?",
+      "pinyinSpoken": null,
+      "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài {date} pủ chiao tsùa iề ma",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "可以，但分數會打折。",
+          "pinyin": "Kě yǐ, dàn fēn shù huì dǎ zhé.",
+          "vi": "Được, nhưng sẽ bị trừ điểm."
+        },
+        {
+          "zh": "不行，必須今天交。",
+          "pinyin": "Bù xíng, bì xū jīn tiān jiāo.",
+          "vi": "Không được, bắt buộc phải nộp hôm nay."
+        }
+      ],
+      "tags": [
+        "xin nghỉ",
+        "hỏi bài",
+        "gia hạn nộp bài",
+        "lớp học",
+        "老師",
+        "作業"
+      ],
+      "slots": [
+        "date"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "date": "today"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm nay được không?",
+          "zh": "老師，請問我可以在今天補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài jīn tiān bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài chin thiên pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "yesterday"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm qua được không?",
+          "zh": "老師，請問我可以在昨天補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zuó tiān bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài tsúa thiên pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "tomorrow"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày ngày mai được không?",
+          "zh": "老師，請問我可以在明天補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài míng tiān bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài mính thiên pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "monday"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Hai được không?",
+          "zh": "老師，請問我可以在星期一補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí yī bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài xinh ch'í i pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "friday"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Sáu được không?",
+          "zh": "老師，請問我可以在星期五補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wǔ bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wú bǔ jiāo zuò yè ma?",
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài xinh ch'í ú pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_week"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần này được không?",
+          "zh": "老師，請問我可以在這週補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè zhōu bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài trờ trâu pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "next_week"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần sau được không?",
+          "zh": "老師，請問我可以在下週補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xià zhōu bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài xià trâu pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_month"
+          },
+          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tháng này được không?",
+          "zh": "老師，請問我可以在這個月補交作業嗎？",
+          "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè gè yuè bǔ jiāo zuò yè ma?",
+          "pinyinSpoken": null,
+          "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ tsài trờ cờ uyề pủ chiao tsùa iề ma",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Cách hỏi và trả lời rất tự nhiên trong môi trường đại học Đài Loan."
+    },
+    {
+      "id": "stu-002-002",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Lịch thi giữa kỳ của môn này là khi nào vậy?",
+      "zh": "請問這門課的期中考是什麼時候？",
+      "zhAlternatives": [
+        "請問期中考試在哪一天？"
+      ],
+      "pinyin": "Qǐng wèn zhè mén kè de qī zhōng kǎo shì shén me shí hou?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ mấn khờ tơ ch'i trung khảo shừ shấn mơ shứ hâu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+      ],
+      "replies": [
+        {
+          "zh": "期中考在下週三舉行。",
+          "pinyin": "Qī zhōng kǎo zài xià zhōu sān jǔ xíng.",
+          "vi": "Thi giữa kỳ diễn ra vào thứ tư tuần sau."
+        },
+        {
+          "zh": "請看教學大綱上的說明。",
+          "pinyin": "Qǐng kàn jiào xué dà gāng shàng de shuō míng.",
+          "vi": "Vui lòng xem hướng dẫn trên đề cương môn học."
+        }
+      ],
+      "tags": [
+        "lịch thi",
+        "lớp học",
+        "giảng viên",
+        "考試"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Dùng từ 期中考 và 教學大綱 rất chuẩn xác."
+    },
+    {
+      "id": "stu-002-003",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Bài tập nhóm này chúng ta chia nhau làm thế nào?",
+      "zh": "這個分組報告我們要怎麼分工？",
+      "zhAlternatives": [
+        "大家怎麼分配這個作業？"
+      ],
+      "pinyin": "Zhè gè fēn zǔ bào gào wǒ men yào zěn me fēn gōng?",
+      "pinyinSpoken": null,
+      "viRead": "trờ cờ phân tsủ pào cào ủa mân iào tsẩn mơ phân cung",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "我負責收集資料和寫報告。",
+          "pinyin": "Wǒ fù zé shōu jí zī liào hé xiě bào gào.",
+          "vi": "Tôi phụ trách thu thập tài liệu và viết báo cáo."
+        },
+        {
+          "zh": "我們週末在討論室開會吧。",
+          "pinyin": "Wǒ men zhōu mò zài tǎo lùn shì kāi huì ba.",
+          "vi": "Cuối tuần chúng ta họp ở phòng thảo luận nhé."
+        }
+      ],
+      "tags": [
+        "báo cáo nhóm",
+        "phân nhóm",
+        "分組報告"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "casual",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Cấu trúc phân công nhóm tự nhiên, đúng ngữ cảnh."
+    },
+    {
+      "id": "stu-002-004",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Thầy ơi, tôi có thể hỏi về nội dung bài giảng hôm nay được không?",
+      "zh": "老師，請問我可以問一下今天的上課內容嗎？",
+      "zhAlternatives": [
+        "老師，我有幾個問題想請教。"
+      ],
+      "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ wèn yí xià jīn tiān de shàng kè nèi róng ma?",
+      "pinyinSpoken": null,
+      "viRead": "lảo shư ch'ỉnh uần ủa khở ỉ uần í xià chin thiên tơ shàng khờ nầy rúng ma",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "可以，下課後你來找我。",
+          "pinyin": "Kě yǐ, xià kè hòu nǐ lái zhǎo wǒ.",
+          "vi": "Được, sau giờ học em đến tìm tôi."
+        },
+        {
+          "zh": "沒問題，你想問哪一部分？",
+          "pinyin": "Méi wèn tí, nǐ xiǎng wèn nǎ yí bù fèn?",
+          "vi": "Không vấn đề gì, em muốn hỏi phần nào?"
+        }
+      ],
+      "tags": [
+        "hỏi bài",
+        "giảng viên",
+        "老師",
+        "問題"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Thể hiện sự lễ phép khi hỏi giảng viên, hoàn toàn tự nhiên."
+    },
+    {
+      "id": "stu-002-005",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Xin hỏi phòng thảo luận nhóm này đã được đặt chưa?",
+      "zh": "請問這間討論室有人預約了嗎？",
+      "zhAlternatives": [
+        "這裡有人坐嗎？"
+      ],
+      "pinyin": "Qǐng wèn zhè jiān tǎo lùn shì yǒu rén yù yuē le ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ chiên thảo luần shừ iẩu rấn uỳ uyê lơ ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "ü (tròn môi như 'uy')",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "還沒有，你可以使用。",
+          "pinyin": "Hái méi yǒu, nǐ kě yǐ shǐ yòng.",
+          "vi": "Vẫn chưa, bạn có thể sử dụng."
+        },
+        {
+          "zh": "不好意思，我們已經預約了。",
+          "pinyin": "Bù hǎo yì si, wǒ men yǐ jīng yù yuē le.",
+          "vi": "Xin lỗi, chúng tôi đã đặt trước rồi."
+        }
+      ],
+      "tags": [
+        "báo cáo nhóm",
+        "thư viện",
+        "討論室"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Đúng phồn thể, tự nhiên, văn phong Đài Loan chuẩn xác và rõ nghĩa."
+    },
+    {
+      "id": "stu-002-006",
+      "category": "sinh-vien",
+      "sub": "lop-hoc-giang-vien",
+      "vi": "Bao giờ thì có kết quả điểm cuối kỳ vậy?",
+      "zh": "請問什麼時候會知道期末成績？",
+      "zhAlternatives": [
+        "期末成績大約何時公佈？"
+      ],
+      "pinyin": "Qǐng wèn shén me shí hou huì zhī dào qī mò chéng jī?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần shấn mơ shứ hâu huầy trư tào ch'i mùa tr'ấng chi",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 知道 (zhī dào (Đài thường đọc rõ thanh 4) / zhī dao), 時候 (shí hou / shí hòu)"
+      ],
+      "replies": [
+        {
+          "zh": "學校規定期末考後兩週內公佈。",
+          "pinyin": "Xué xiào guī dìng qī mò kǎo hòu liǎng zhōu nèi gōng bù.",
+          "vi": "Nhà trường quy định công bố trong vòng hai tuần sau kỳ thi cuối kỳ."
+        },
+        {
+          "zh": "成績已經上傳到系統了。",
+          "pinyin": "Chéng jī yǐ jīng shàng chuán dào xì tǒng le.",
+          "vi": "Điểm đã được tải lên hệ thống rồi."
+        }
+      ],
+      "tags": [
+        "lịch thi",
+        "điểm số",
+        "成績"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Hoàn toàn tự nhiên, dùng đúng từ ngữ trong môi trường đại học Đài Loan."
+    },
+    {
+      "id": "stu-003-001",
+      "category": "sinh-vien",
+      "sub": "thu-vien-tu-hoc",
+      "vi": "Xin chào, tôi muốn mượn cuốn sách này.",
+      "zh": "你好，我想借這本書。",
+      "zhAlternatives": [],
+      "pinyin": "Nǐ hǎo, wǒ xiǎng jiè zhè běn shū.",
+      "pinyinSpoken": "Ní hǎo, wó xiǎng jiè zhè běn shū.",
+      "viRead": "ní hảo úa xiảng chiề trờ pẩn shu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請出示你的學生證。",
+          "pinyin": "Qǐng chū shì nǐ de xué shēng zhèng.",
+          "vi": "Xin vui lòng xuất trình thẻ sinh viên của bạn."
+        },
+        {
+          "zh": "借期是一個月。",
+          "pinyin": "Jiè qī shì yí gè yuè.",
+          "vi": "Thời hạn mượn là một tháng."
+        }
+      ],
+      "tags": [
+        "thư viện",
+        "mượn sách",
+        "thẻ sinh viên",
+        "圖書館",
+        "借書"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Câu ngắn gọn, rõ ràng, phản hồi chuẩn xác ngữ cảnh thư viện."
+    },
+    {
+      "id": "stu-003-002",
+      "category": "sinh-vien",
+      "sub": "thu-vien-tu-hoc",
+      "vi": "Xin hỏi làm thế nào để gia hạn thời gian mượn sách?",
+      "zh": "請問要怎麼續借圖書？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn yào zěn me xù jiè tú shū?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần iào tsẩn mơ xuỳ chiề thú shu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "你可以上圖書館網站辦理續借。",
+          "pinyin": "Nǐ kě yǐ shàng tú shū guǎn wǎng zhàn bàn lǐ xù jiè.",
+          "vi": "Bạn có thể lên trang web thư viện để làm thủ tục gia hạn."
+        },
+        {
+          "zh": "如果沒有人預約就可以續借。",
+          "pinyin": "Rú guǒ méi yǒu rén yù yuē jiù kě yǐ xù jiè.",
+          "vi": "Nếu không có ai đặt trước thì có thể gia hạn."
+        }
+      ],
+      "tags": [
+        "thư viện",
+        "gia hạn sách",
+        "trang web",
+        "圖書館",
+        "續借"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Sử dụng từ '續借' hoàn toàn tự nhiên và chính xác theo văn hóa thư viện tại Đài Loan."
+    },
+    {
+      "id": "stu-003-003",
+      "category": "sinh-vien",
+      "sub": "thu-vien-tu-hoc",
+      "vi": "Xin hỏi làm sao để đặt phòng thảo luận nhóm?",
+      "zh": "請問要怎麼預約討論室？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn yào zěn me yù yuē tǎo lùn shì?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần iào tsẩn mơ uỳ uyê thảo luần shừ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "請在櫃檯登記預約。",
+          "pinyin": "Qǐng zài guì tái dēng jì yù yuē.",
+          "vi": "Xin vui lòng đăng ký đặt chỗ tại quầy."
+        },
+        {
+          "zh": "你可以線上預約討論室。",
+          "pinyin": "Nǐ kě yǐ xiàn shàng yù yuē tǎo lùn shì.",
+          "vi": "Bạn có thể đặt phòng thảo luận trực tuyến."
+        }
+      ],
+      "tags": [
+        "thư viện",
+        "phòng thảo luận",
+        "đặt phòng",
+        "圖書館",
+        "討論室"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Cấu trúc câu hỏi và trả lời tự nhiên, lịch sự."
+    },
+    {
+      "id": "stu-003-004",
+      "category": "sinh-vien",
+      "sub": "thu-vien-tu-hoc",
+      "vi": "Xin hỏi mật khẩu Wi-Fi của thư viện là gì?",
+      "zh": "請問圖書館的Wi-Fi密碼是什麼？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn tú shū guǎn de Wi-Fi mì mǎ shì shén me?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần thú shu coản tơ wi-fi mì mả shừ shấn mơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "請用你的學號登入網路。",
+          "pinyin": "Qǐng yòng nǐ de xué hào dēng rù wǎng lù.",
+          "vi": "Xin vui lòng dùng mã số sinh viên của bạn để đăng nhập mạng."
+        },
+        {
+          "zh": "密碼在櫃檯的告示牌上。",
+          "pinyin": "Mì mǎ zài guì tái de gào shì pái shàng.",
+          "vi": "Mật khẩu ở trên bảng thông báo tại quầy."
+        }
+      ],
+      "tags": [
+        "thư viện",
+        "wi-fi",
+        "mật khẩu",
+        "圖書館",
+        "密碼"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Phù hợp ngữ cảnh thực tế, từ vựng chuẩn xác."
+    },
+    {
+      "id": "stu-003-005",
+      "category": "sinh-vien",
+      "sub": "thu-vien-tu-hoc",
+      "vi": "Xin hỏi chỗ nào có ổ cắm điện để sạc máy tính?",
+      "zh": "請問哪裡有插座可以充電？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn nǎ lǐ yǒu chā zuò kě yǐ chōng diàn?",
+      "pinyinSpoken": "Qǐng wèn nǎ lǐ yǒu chā zuò ké yǐ chōng diàn?",
+      "viRead": "ch'ỉnh uần nả lỉ iẩu tr'a tsùa khớ ỉ tr'ung tiền",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "chuỗi ≥3 thanh 3 liên tiếp '哪裡有' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "靠窗的座位都有插座。",
+          "pinyin": "Kào chuāng de zuò wèi dōu yǒu chā zuò.",
+          "vi": "Các chỗ ngồi cạnh cửa sổ đều có ổ cắm."
+        },
+        {
+          "zh": "柱子旁邊也有插座可以使用。",
+          "pinyin": "Zhù zi páng biān yě yǒu chā zuò kě yǐ shǐ yòng.",
+          "vi": "Bên cạnh cột nhà cũng có ổ cắm để sử dụng."
+        }
+      ],
+      "tags": [
+        "thư viện",
+        "ổ cắm",
+        "sạc điện",
+        "圖書館",
+        "插座"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Câu hỏi và các câu trả lời rất tự nhiên, dễ hiểu."
+    },
+    {
+      "id": "stu-004-001",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Thẻ từ ký túc xá của tôi bị hỏng rồi, tôi phải đổi ở đâu?",
+      "zh": "我的宿舍門禁卡壞了，要去哪裡換？",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ de sù shè mén jìn kǎ huài le, yào qù nǎ lǐ huàn?",
+      "pinyinSpoken": "Wǒ de sù shè mén jìn kǎ huài le, yào qù ná lǐ huàn?",
+      "viRead": "ủa tơ sù shờ mấn chìn khả hoài lơ iào ch'uỳ ná lỉ hoàn",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "請去宿舍管理員室辦理。",
+          "pinyin": "Qǐng qù sù shè guǎn lǐ yuán shì bàn lǐ.",
+          "vi": "Xin mời đến phòng quản lý ký túc xá để làm thủ tục."
+        },
+        {
+          "zh": "需要繳交五十元工本費。",
+          "pinyin": "Xū yào jiǎo jiāo wǔ shí yuán gōng běn fèi.",
+          "vi": "Cần nộp năm mươi đài tệ phí làm thẻ."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "thẻ từ",
+        "ky tuc xa",
+        "the tu",
+        "宿舍",
+        "門禁卡"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Dùng '門禁卡' và '宿舍管理員室' rất đúng chất sinh hoạt ký túc xá ở Đài Loan."
+    },
+    {
+      "id": "stu-004-002",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Xin lỗi, máy giặt ở lầu này bị kẹt đồ rồi.",
+      "zh": "不好意思，這樓的洗衣機卡住衣服了。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, zhè lóu de xǐ yī jī kǎ zhù yī fu le.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư trờ lấu tơ xỉ i chi khả trù i phu lơ",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (好, 了)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī), 衣服 (yī fu / yī fú)"
+      ],
+      "replies": [
+        {
+          "zh": "你可以打機身上標19的電話報修。",
+          "pinyin": "Nǐ kě yǐ dǎ jī shēn shàng biāo shí jiǔ de diàn huà bào xiū.",
+          "vi": "Bạn có thể gọi số điện thoại báo hỏng ghi trên máy."
+        },
+        {
+          "zh": "我幫你看看是怎麼回事。",
+          "pinyin": "Wǒ bāng nǐ kàn kàn shì zěn me huí shì.",
+          "vi": "Tôi giúp bạn xem có chuyện gì vậy."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "giặt sấy",
+        "ky tuc xa",
+        "giat say",
+        "洗衣機",
+        "宿舍"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [eval=5.00] Diễn đạt tự nhiên, sát thực tế sinh viên."
+    },
+    {
+      "id": "stu-004-003",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Thiết bị {appliance} trong phòng không dùng được nữa.",
+      "zh": "房間裡的{appliance}不能用了。",
+      "zhAlternatives": [],
+      "pinyin": "Fáng jiān lǐ de {appliance} bù néng yòng le.",
+      "pinyinSpoken": null,
+      "viRead": "pháng chiên lỉ tơ {appliance} pù nấng iùng lơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "請上網填寫宿舍報修單。",
+          "pinyin": "Qǐng shàng wǎng tián xiě sù shè bào xiū dān.",
+          "vi": "Xin lên mạng điền đơn báo hỏng ký túc xá."
+        },
+        {
+          "zh": "師傅明天會來宿舍檢查。",
+          "pinyin": "Shī fù míng tiān huì lái sù shè jiǎn chá.",
+          "vi": "Thợ ngày mai sẽ đến ký túc xá kiểm tra."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "báo hỏng",
+        "ky tuc xa",
+        "bao hong",
+        "宿舍",
+        "報修"
+      ],
+      "slots": [
+        "appliance"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "appliance": "ac"
+          },
+          "vi": "Thiết bị máy lạnh trong phòng không dùng được nữa.",
+          "zh": "房間裡的冷氣不能用了。",
+          "pinyin": "Fáng jiān lǐ de lěng qì bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ lẩng ch'ì pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "appliance": "water_heater"
+          },
+          "vi": "Thiết bị máy nước nóng trong phòng không dùng được nữa.",
+          "zh": "房間裡的熱水器不能用了。",
+          "pinyin": "Fáng jiān lǐ de rè shuǐ qì bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ rờ shuẩy ch'ì pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "appliance": "washing_machine"
+          },
+          "vi": "Thiết bị máy giặt trong phòng không dùng được nữa.",
+          "zh": "房間裡的洗衣機不能用了。",
+          "pinyin": "Fáng jiān lǐ de xǐ yī jī bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ xỉ i chi pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "appliance": "wifi"
+          },
+          "vi": "Thiết bị mạng Wi-Fi trong phòng không dùng được nữa.",
+          "zh": "房間裡的網路不能用了。",
+          "pinyin": "Fáng jiān lǐ de wǎng lù bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ oảng lù pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "appliance": "door_lock"
+          },
+          "vi": "Thiết bị khóa cửa trong phòng không dùng được nữa.",
+          "zh": "房間裡的門鎖不能用了。",
+          "pinyin": "Fáng jiān lǐ de mén suǒ bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ mấn sủa pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "appliance": "light"
+          },
+          "vi": "Thiết bị đèn trong phòng không dùng được nữa.",
+          "zh": "房間裡的電燈不能用了。",
+          "pinyin": "Fáng jiān lǐ de diàn dēng bù néng yòng le.",
+          "pinyinSpoken": null,
+          "viRead": "pháng chiên lỉ tơ tiền tâng pù nấng iùng lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Dùng '冷氣' (máy lạnh) đúng chuẩn Đài Loan, không dùng từ '空调' của Đại lục. Các tiêu chí đều đạt tối đa."
+    },
+    {
+      "id": "stu-004-004",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Tối nay tôi về muộn, xin lỗi vì làm phiền bạn.",
+      "zh": "我今晚會比較晚回宿舍，不好意思打擾你了。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ jīn wǎn huì bǐ jiào wǎn huí sù shè, bù hǎo yì si dǎ rǎo nǐ le.",
+      "pinyinSpoken": null,
+      "viRead": "ủa chin oản huầy pỉ chiào oản huấy sù shờ pù hảo ì sư tả rảo nỉ lơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '打擾你' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (好, 了)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "沒關係，記得帶門禁卡就好。",
+          "pinyin": "Méi guān xi, jì de dài mén jìn kǎ jiù hǎo.",
+          "vi": "Không sao, nhớ mang theo thẻ từ là được."
+        },
+        {
+          "zh": "好我知道了，早點休息。",
+          "pinyin": "Hǎo wǒ zhī dào le, zǎo diǎn xiū xi.",
+          "vi": "Được tôi biết rồi, nghỉ ngơi sớm nhé."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "bạn cùng phòng",
+        "ky tuc xa",
+        "ban cung phong",
+        "宿舍",
+        "室友"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好, 了) | [eval=5.00] Câu tiếng Trung sử dụng từ vựng phồn thể tự nhiên, đúng ngữ cảnh ký túc xá Đài Loan."
+    },
+    {
+      "id": "stu-004-005",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Máy sấy ở phòng giặt sấy đã đầy chưa bạn?",
+      "zh": "洗衣間的烘衣機滿了嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Xǐ yī jiān de hōng yī jī mǎn le ma?",
+      "pinyinSpoken": null,
+      "viRead": "xỉ i chiên tơ hung i chi mản lơ ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "還有兩台烘衣機可以用。",
+          "pinyin": "Hái yǒu liǎng tái hōng yī jī kě yǐ yòng.",
+          "vi": "Vẫn còn hai máy sấy có thể dùng."
+        },
+        {
+          "zh": "全部都在運轉中。",
+          "pinyin": "Quán bù dōu zài yùn zhuǎn zhōng.",
+          "vi": "Tất cả đều đang hoạt động."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "giặt sấy",
+        "ky tuc xa",
+        "giat say",
+        "洗衣間",
+        "烘衣機"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "casual",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] Hoàn toàn tự nhiên, đúng cách gọi 烘衣機 ở Đài Loan."
+    },
+    {
+      "id": "stu-004-006",
+      "category": "sinh-vien",
+      "sub": "ky-tuc-xa-ban-cung-phong",
+      "vi": "Xin lỗi, tối nay tôi có việc cần dùng phòng nên có thể giữ yên lặng giúp tôi không?",
+      "zh": "不好意思，我今晚需要在房間念書，可以請大家保持安靜嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wǒ jīn wǎn xū yào zài fáng jiān niàn shū, kě yǐ qǐng dà jiā bǎo chí ān jìng ma?",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa chin oản xuy iào tsài pháng chiên niền shu khở ỉ ch'ỉnh tà chia pảo tr'ứ an chình ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "chuỗi ≥3 thanh 3 liên tiếp '可以請' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我們會小聲一點。",
+          "pinyin": "Hǎo de, wǒ men huì xiǎo shēng yì diǎn.",
+          "vi": "Được chứ, chúng tôi sẽ nhỏ tiếng lại một chút."
+        },
+        {
+          "zh": "抱歉吵到你了。",
+          "pinyin": "Bào qiàn chǎo dào nǐ le.",
+          "vi": "Xin lỗi vì làm ồn bạn."
+        }
+      ],
+      "tags": [
+        "ký túc xá",
+        "bạn cùng phòng",
+        "ky tuc xa",
+        "ban cung phong",
+        "宿舍",
+        "室友"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好) | [eval=5.00] Câu tiếng Việt dịch 'cần dùng phòng' nhưng tiếng Trung dùng '念書' (học bài/đọc sách), tuy nhiên ngữ cảnh vẫn rất phù hợp và tự nhiên."
+    },
+    {
+      "id": "stu-005-001",
+      "category": "sinh-vien",
+      "sub": "doi-song-uu-dai-sv",
+      "vi": "Xin hỏi thẻ sinh viên này có được giảm giá không?",
+      "zh": "請問憑學生證有優惠嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn píng xué shēng zhèng yǒu yōu huì ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần p'ính xuyế shâng trầng iẩu iâu huầy ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "有的，出示學生證可以打折。",
+          "pinyin": "Yǒu de, chū shì xué shēng zhèng kě yǐ dǎ zhé.",
+          "vi": "Có, xuất trình thẻ sinh viên sẽ được giảm giá."
+        },
+        {
+          "zh": "不好意思，這個商品沒有學生優惠。",
+          "pinyin": "Bù hǎo yì si, zhè gè shāng pǐn méi yǒu xué shēng yōu huì.",
+          "vi": "Xin lỗi, mặt hàng này không có ưu đãi sinh viên."
+        }
+      ],
+      "tags": [
+        "thẻ sinh viên",
+        "the sinh vien",
+        "giảm giá",
+        "giam gia",
+        "學生證",
+        "優惠"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Rất chuẩn xác và tự nhiên trong văn hóa học đường Đài Loan."
+    },
+    {
+      "id": "stu-005-002",
+      "category": "sinh-vien",
+      "sub": "doi-song-uu-dai-sv",
+      "vi": "Xin hỏi căng tin sinh viên ở tầng mấy?",
+      "zh": "請問學生餐廳在幾樓？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn xué shēng cān tīng zài jǐ lóu?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần xuyế shâng ts'an thinh tsài chỉ lấu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)"
+      ],
+      "replies": [
+        {
+          "zh": "學生餐廳在地下一樓。",
+          "pinyin": "Xué shēng cān tīng zài dì xià yī lóu.",
+          "vi": "Căng tin sinh viên ở tầng hầm một."
+        },
+        {
+          "zh": "從這裡直走就是學生餐廳了。",
+          "pinyin": "Cóng zhè lǐ zhí zǒu jiù shì xué shēng cān tīng le.",
+          "vi": "Đi thẳng từ đây là đến căng tin sinh viên."
+        }
+      ],
+      "tags": [
+        "căng tin",
+        "cang tin",
+        "nhà ăn",
+        "nha an",
+        "學生餐廳"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Dùng từ 學生餐廳 và 地下一樓 hoàn toàn tự nhiên."
+    },
+    {
+      "id": "stu-005-003",
+      "category": "sinh-vien",
+      "sub": "doi-song-uu-dai-sv",
+      "vi": "Xin hỏi làm thế nào để tham gia câu lạc bộ này?",
+      "zh": "請問要怎麼加入這個社團？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn yào zěn me jiā rù zhè gè shè tuán?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần iào tsẩn mơ chia rù trờ cờ shờ thoán",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "你可以填寫這張社團報名錶。",
+          "pinyin": "Nǐ kě yǐ tián xiě zhè zhāng shè tuán bào míng biǎo.",
+          "vi": "Bạn có thể điền vào đơn đăng ký câu lạc bộ này."
+        },
+        {
+          "zh": "歡迎你來參加我們本週的社團聚會。",
+          "pinyin": "Huān yíng nǐ lái cān jiā wǒ men běn zhōu de shè tuán jù huì.",
+          "vi": "Chào mừng bạn đến tham gia buổi họp mặt câu lạc bộ tuần này của chúng tôi."
+        }
+      ],
+      "tags": [
+        "câu lạc bộ",
+        "cau lac bo",
+        "tham gia",
+        "社團",
+        "加入"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu ngắn gọn, rõ ràng, dùng từ 社團 chuẩn xác ở Đài Loan."
+    },
+    {
+      "id": "stu-005-004",
+      "category": "sinh-vien",
+      "sub": "doi-song-uu-dai-sv",
+      "vi": "Xin hỏi ở đây có bán giấy in A4 không?",
+      "zh": "請問這裡有賣A4影印紙嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn zhè lǐ yǒu mài A sì yǐng yìn zhǐ ma?",
+      "pinyinSpoken": "Qǐng wèn zhè lí yǒu mài A sì yǐng yìn zhǐ ma?",
+      "viRead": "ch'ỉnh uần trờ lí iẩu mài a sừ ỉnh ìn trử ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "有的，A4影印紙在架子上有賣。",
+          "pinyin": "Yǒu de,A sì yǐng yìn zhǐ zài jià zi shàng yǒu mài.",
+          "vi": "Có, giấy in A4 được bán trên kệ."
+        },
+        {
+          "zh": "不好意思，我們這裡沒有賣影印紙。",
+          "pinyin": "Bù hǎo yì si, wǒ men zhè lǐ méi yǒu mài yǐng yìn zhǐ.",
+          "vi": "Xin lỗi, chỗ chúng tôi không bán giấy in."
+        }
+      ],
+      "tags": [
+        "văn phòng phẩm",
+        "van phong pham",
+        "giấy in",
+        "giay in",
+        "A4",
+        "影印紙"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Dùng từ 影印紙 rất chuẩn xác ở Đài Loan."
+    },
+    {
+      "id": "stu-005-005",
+      "category": "sinh-vien",
+      "sub": "doi-song-uu-dai-sv",
+      "vi": "Xin hỏi cửa hàng văn phòng phẩm gần nhất ở đâu?",
+      "zh": "請問最近的文具店在哪裡？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn zuì jìn de wén jù diàn zài nǎ lǐ?",
+      "pinyinSpoken": "Qǐng wèn zuì jìn de wén jù diàn zài ná lǐ?",
+      "viRead": "ch'ỉnh uần tsuầy chìn tơ uấn chuỳ tiền tsài ná lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "學校外面就有一家文具店。",
+          "pinyin": "Xué xiào wài miàn jiù yǒu yì jiā wén jù diàn.",
+          "vi": "Bên ngoài trường có một cửa hàng văn phòng phẩm."
+        },
+        {
+          "zh": "往前走右轉可以看到文具行。",
+          "pinyin": "Wǎng qián zǒu yòu zhuǎn kě yǐ kàn dào wén jù xíng.",
+          "vi": "Đi thẳng rồi rẽ phải là thấy cửa hàng văn phòng phẩm."
+        }
+      ],
+      "tags": [
+        "văn phòng phẩm",
+        "van phong pham",
+        "cửa hàng",
+        "cua hang",
+        "文具店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Rất tự nhiên, dễ hiểu khi giao tiếp tìm cửa hàng văn phòng phẩm."
+    },
+    {
+      "id": "cvs-001-001",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Xin lỗi, cái này giúp tôi hâm nóng nhé.",
+      "zh": "不好意思，這個幫我微波一下。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, zhè gè bāng wǒ wēi bō yí xià.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư trờ cờ pang ủa uây pua í xià",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge), 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請問要微波多久？",
+          "pinyin": "Qǐng wèn yào wēi bō duō jiǔ?",
+          "vi": "Xin hỏi muốn quay lò vi sóng bao lâu?"
+        },
+        {
+          "zh": "好，請稍等。",
+          "pinyin": "Hǎo, qǐng shāo děng.",
+          "vi": "Được, xin vui lòng đợi một lát."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "hâm nóng",
+        "thanh toán",
+        "thu ngân",
+        "便利商店",
+        "微波"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Câu kinh điển khi mua đồ ăn ở cửa hàng tiện lợi Đài Loan (7-Eleven, FamilyMart), rất tự nhiên."
+    },
+    {
+      "id": "cvs-001-002",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Xin lỗi, tôi mua thêm một túi ni-lông.",
+      "zh": "不好意思，我買一個塑膠袋。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wǒ mǎi yí gè sù jiāo dài.",
+      "pinyinSpoken": "Bù hǎo yì si, wó mǎi yí gè sù jiāo dài.",
+      "viRead": "pù hảo ì sư úa mải í cờ sù chiao tài",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請問要裝在一起嗎？",
+          "pinyin": "Qǐng wèn yào zhuāng zài yì qǐ ma?",
+          "vi": "Xin hỏi có muốn đựng chung với nhau không?"
+        },
+        {
+          "zh": "塑膠袋一個兩塊錢。",
+          "pinyin": "Sù jiāo dài yí gè liǎng kuài qián.",
+          "vi": "Túi ni-lông hai tệ một cái."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "túi ni-lông",
+        "thanh toán",
+        "thu ngân",
+        "便利商店",
+        "塑膠袋"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Dùng từ 塑膠袋 hoàn toàn chuẩn xác và tự nhiên tại các cửa hàng tiện lợi Đài Loan."
+    },
+    {
+      "id": "cvs-001-003",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Tôi lưu hóa đơn điện tử vào mã phương tiện.",
+      "zh": "載具存裡面，謝謝。",
+      "zhAlternatives": [],
+      "pinyin": "Zài jù cún lǐ miàn, xiè xie.",
+      "pinyinSpoken": null,
+      "viRead": "tsài chuỳ ts'uấn lỉ miền xiề xiê",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "đa âm - cần người xác nhận (載)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 謝謝 (xiè xie (thanh nhẹ) / xiè xiè)"
+      ],
+      "replies": [
+        {
+          "zh": "請刷載具條碼。",
+          "pinyin": "Qǐng shuā zài jù tiáo mǎ.",
+          "vi": "Xin vui lòng quét mã vạch phương tiện."
+        },
+        {
+          "zh": "好的，載具已經存入了。",
+          "pinyin": "Hǎo de, zài jù yǐ jīng cún rù le.",
+          "vi": "Được rồi, đã lưu vào phương tiện."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "hóa đơn",
+        "mã phương tiện",
+        "thanh toán",
+        "thu ngân",
+        "載具"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (載) | [eval=5.00] Phồn thể chính xác, văn phong tự nhiên, đúng ngữ cảnh cửa hàng tiện lợi Đài Loan."
+    },
+    {
+      "id": "cvs-001-004",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Tôi dùng thẻ EasyCard để thanh toán.",
+      "zh": "我用悠遊卡結帳。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ yòng yōu yóu kǎ jié zhàng.",
+      "pinyinSpoken": null,
+      "viRead": "ủa iùng iâu iấu khả chiế tràng",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "請感應悠遊卡。",
+          "pinyin": "Qǐng gǎn yīng yōu yóu kǎ.",
+          "vi": "Xin vui lòng chạm thẻ EasyCard."
+        },
+        {
+          "zh": "餘額不足，請問要付現嗎？",
+          "pinyin": "Yú é bù zú, qǐng wèn yào fù xiàn ma?",
+          "vi": "Số dư không đủ, xin hỏi có muốn trả tiền mặt không?"
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "thanh toán",
+        "thẻ EasyCard",
+        "thu ngân",
+        "悠遊卡",
+        "結帳"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Sử dụng từ 悠遊卡 chuẩn xác, câu rõ ràng, lịch sự."
+    },
+    {
+      "id": "cvs-001-005",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Xin lỗi, tôi muốn nạp tiền vào thẻ EasyCard.",
+      "zh": "不好意思，我要悠遊卡加值。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wǒ yào yōu yóu kǎ jiā zhí.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa iào iâu iấu khả chia trứ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請問要加值多少錢？",
+          "pinyin": "Qǐng wèn yào jiā zhí duō shǎo qián?",
+          "vi": "Xin hỏi muốn nạp bao nhiêu tiền?"
+        },
+        {
+          "zh": "請放悠遊卡在感應區。",
+          "pinyin": "Qǐng fàng yōu yóu kǎ zài gǎn yīng qū.",
+          "vi": "Xin đặt thẻ EasyCard lên khu vực cảm ứng."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "nạp tiền",
+        "thẻ EasyCard",
+        "thu ngân",
+        "悠遊卡",
+        "加值"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Từ '加值' dùng đúng chuẩn nạp tiền thẻ giao thông/tiện lợi tại Đài Loan."
+    },
+    {
+      "id": "cvs-001-006",
+      "category": "cua-hang-tien-loi",
+      "sub": "thu-ngan-thanh-toan",
+      "vi": "Hóa đơn này có trúng thưởng không?",
+      "zh": "這張發票有中獎嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Zhè zhāng fā piào yǒu zhōng jiǎng ma?",
+      "pinyinSpoken": null,
+      "viRead": "trờ trang pha p'iào iẩu trung chiảng ma",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (發)"
+      ],
+      "replies": [
+        {
+          "zh": "我幫你對一下發票。",
+          "pinyin": "Wǒ bāng nǐ duì yí xià fā piào.",
+          "vi": "Tôi giúp bạn dò hóa đơn."
+        },
+        {
+          "zh": "您可以下載 App 自己對獎。",
+          "pinyin": "Nín kě yǐ xià zài App zì jǐ duì jiǎng.",
+          "vi": "Bạn có thể tải ứng dụng để tự dò thưởng."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "hóa đơn",
+        "trúng thưởng",
+        "thu ngân",
+        "發票",
+        "中獎"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (發) | [eval=5.00] Hỏi trúng thưởng hóa đơn (發票對獎) rất đặc trưng và chính xác văn hóa Đài Loan."
+    },
+    {
+      "id": "cvs-002-001",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Xin chào, tôi đến nhận bưu kiện mua online.",
+      "zh": "你好，我要領網購包裹。",
+      "zhAlternatives": [],
+      "pinyin": "Nǐ hǎo, wǒ yào lǐng wǎng gòu bāo guǒ.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào líng wǎng gòu bāo guǒ.",
+      "viRead": "ní hảo ủa iào lính oảng cầu pao của",
+      "viReadWarn": [
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請給我手機號碼末三碼。",
+          "pinyin": "Qǐng gěi wǒ shǒu jī hào mǎ mò sān mǎ.",
+          "vi": "Xin cho tôi 3 số cuối số điện thoại."
+        },
+        {
+          "zh": "請出示身分證件。",
+          "pinyin": "Qǐng chū shì shēn fèn zhèng jiàn.",
+          "vi": "Xin vui lòng xuất trình giấy tờ tùy thân."
+        }
+      ],
+      "tags": [
+        "lấy hàng online",
+        "cửa hàng tiện lợi",
+        "lay hang online",
+        "cua hang tien loi",
+        "取貨"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Nhận bưu kiện mạng (網購包裹) dùng từ tự nhiên, đúng thực tế."
+    },
+    {
+      "id": "cvs-002-002",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Đây là tin nhắn nhận hàng của tôi, 3 số cuối là bốn năm sáu.",
+      "zh": "這是我的取貨簡訊，末三碼是四五六。",
+      "zhAlternatives": [],
+      "pinyin": "Zhè shì wǒ de qǔ huò jiǎn xùn, mò sān mǎ shì sì wǔ liù.",
+      "pinyinSpoken": null,
+      "viRead": "trờ shừ ủa tơ ch'uỷ hùa chiển xuỳn mùa san mả shừ sừ ủ liều",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')"
+      ],
+      "replies": [
+        {
+          "zh": "好的，請稍等一下。",
+          "pinyin": "Hǎo de, qǐng shāo děng yí xià.",
+          "vi": "Vợ vâng, xin vui lòng đợi một lát."
+        },
+        {
+          "zh": "包裹在這裡。",
+          "pinyin": "Bāo guǒ zài zhè lǐ.",
+          "vi": "Bưu kiện ở đây."
+        }
+      ],
+      "tags": [
+        "3 số cuối",
+        "lấy hàng online",
+        "末三碼",
+        "取貨"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu nói rõ ràng, ngắn gọn, dễ hiểu cho nhân viên."
+    },
+    {
+      "id": "cvs-002-003",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Đây là thẻ cư trú của tôi để kiểm tra giấy tờ.",
+      "zh": "這是我的居留證，請核對。",
+      "zhAlternatives": [],
+      "pinyin": "Zhè shì wǒ de jū liú zhèng, qǐng hé duì.",
+      "pinyinSpoken": null,
+      "viRead": "trờ shừ ủa tơ chuy liếu trầng ch'ỉnh hớ tuầy",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')"
+      ],
+      "replies": [
+        {
+          "zh": "沒問題，請簽名。",
+          "pinyin": "Méi wèn tí, qǐng qiān míng.",
+          "vi": "Không vấn đề gì, xin vui lòng ký tên."
+        },
+        {
+          "zh": "核對好了，這是您的包裹。",
+          "pinyin": "Hé duì hǎo le, zhè shì nín de bāo guǒ.",
+          "vi": "Đã đối chiếu xong, đây là bưu kiện của bạn."
+        }
+      ],
+      "tags": [
+        "kiểm giấy tờ",
+        "lấy hàng online",
+        "kiem giay to",
+        "居留證"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Đề cập thẻ cư trú (居留證) hoàn toàn phù hợp ngữ cảnh người nước ngoài tại Đài Loan."
+    },
+    {
+      "id": "cvs-002-004",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Bưu kiện này là nhận hàng thanh toán tiền mặt.",
+      "zh": "這個包裹是取貨付款。",
+      "zhAlternatives": [],
+      "pinyin": "Zhè gè bāo guǒ shì qǔ huò fù kuǎn.",
+      "pinyinSpoken": null,
+      "viRead": "trờ cờ pao của shừ ch'uỷ hùa phù khoản",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "總共是一百五十元。",
+          "pinyin": "Zǒng gòng shì yì bǎi wǔ shí yuán.",
+          "vi": "Tổng cộng là 150 Đài tệ."
+        },
+        {
+          "zh": "請問要付現還是刷卡？",
+          "pinyin": "Qǐng wèn yào fù xiàn hái shì shuā kǎ?",
+          "vi": "Xin hỏi trả tiền mặt hay quẹt thẻ?"
+        }
+      ],
+      "tags": [
+        "nhận hàng thanh toán",
+        "lấy hàng online",
+        "取貨付款"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Dùng từ '取貨付款' chính xác cho hình thức nhận hàng trả tiền tại cửa hàng tiện lợi."
+    },
+    {
+      "id": "cvs-002-005",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Xin hỏi gửi bưu kiện thì làm thế nào?",
+      "zh": "請問寄包裹要怎麼辦理？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn jì bāo guǒ yào zěn me bàn lǐ?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần chì pao của iào tsẩn mơ pàn lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)"
+      ],
+      "replies": [
+        {
+          "zh": "請先到事務機操作列印單子。",
+          "pinyin": "Qǐng xiān dào shì wù jī cāo zuò liè yìn dān zi.",
+          "vi": "Xin vui lòng ra máy in ấn tờ khai trước."
+        },
+        {
+          "zh": "是要寄到哪裡呢？",
+          "pinyin": "Shì yào jì dào nǎ lǐ ne?",
+          "vi": "Muốn gửi đi đâu vậy?"
+        }
+      ],
+      "tags": [
+        "gửi bưu kiện",
+        "lấy gửi hàng online",
+        "gui buu kien",
+        "寄貨"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=4.75] Câu hỏi tự nhiên, máy FamiPort/ibon được gọi là 事務機 hoặc 機台, dùng từ ổn."
+    },
+    {
+      "id": "cvs-002-006",
+      "category": "cua-hang-tien-loi",
+      "sub": "lay-gui-hang-online",
+      "vi": "Tôi muốn gửi bưu kiện đi.",
+      "zh": "我要寄包裹。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ yào jì bāo guǒ.",
+      "pinyinSpoken": null,
+      "viRead": "ủa iào chì pao của",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，請放在這裡過磅。",
+          "pinyin": "Hǎo de, qǐng fàng zài zhè lǐ guò bàng.",
+          "vi": "Được, xin vui lòng đặt lên đây để cân."
+        },
+        {
+          "zh": "填好單子就可以拿過來了。",
+          "pinyin": "Tián hǎo dān zi jiù kě yǐ ná guò lái le.",
+          "vi": "Điền xong tờ khai là có thể mang qua đây."
+        }
+      ],
+      "tags": [
+        "gửi bưu kiện",
+        "cửa hàng tiện lợi",
+        "gui buu kien",
+        "寄貨"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Ngắn gọn, rõ ràng, phản hồi chính xác quy trình gửi hàng."
+    },
+    {
+      "id": "cvs-003-001",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Xin lỗi, tôi muốn in tài liệu từ USB.",
+      "zh": "不好意思，我要用USB列印檔案。",
+      "zhAlternatives": [
+        "請問USB列印要怎麼操作？"
+      ],
+      "pinyin": "Bù hǎo yì si, wǒ yào yòng USB liè yìn dàng àn.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa iào iùng usb liề ìn tàng àn",
+      "viReadWarn": [
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請把USB插在機器旁邊。",
+          "pinyin": "Qǐng bǎ USB chā zài jī qì páng biān.",
+          "vi": "Xin hãy cắm USB vào cạnh máy."
+        },
+        {
+          "zh": "螢幕上有列印選項，請自行操作。",
+          "pinyin": "Yíng mù shàng yǒu liè yìn xuǎn xiàng, qǐng zì xíng cāo zuò.",
+          "vi": "Trên màn hình có tùy chọn in, xin tự thao tác."
+        }
+      ],
+      "tags": [
+        "In ấn",
+        "photo",
+        "USB",
+        "cửa hàng tiện lợi",
+        "列印",
+        "USB"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Dùng từ chính xác, phồn thể chuẩn Đài Loan, tự nhiên."
+    },
+    {
+      "id": "cvs-003-002",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Xin lỗi, tôi muốn in file PDF này.",
+      "zh": "不好意思，我要列印這個PDF檔案。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wǒ yào liè yìn zhè gè PDF dàng àn.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa iào liề ìn trờ cờ pdf tàng àn",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge), 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請選擇黑白還是彩色列印。",
+          "pinyin": "Qǐng xuǎn zé hēi bái hái shì cǎi sè liè yìn.",
+          "vi": "Xin chọn in đen trắng hay in màu."
+        },
+        {
+          "zh": "列印好之後請到櫃檯結帳。",
+          "pinyin": "Liè yìn hǎo zhī hòu qǐng dào guì tái jié zhàng.",
+          "vi": "In xong xin ra quầy thanh toán."
+        }
+      ],
+      "tags": [
+        "In ấn",
+        "PDF",
+        "cửa hàng tiện lợi",
+        "列印",
+        "PDF"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Hoàn toàn tự nhiên, đúng ngữ cảnh cửa hàng tiện lợi Đài Loan."
+    },
+    {
+      "id": "cvs-003-003",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Xin lỗi, tôi muốn photo giấy tờ này khổ A4.",
+      "zh": "不好意思，我要影印這張A4檔案。",
+      "zhAlternatives": [
+        "請問A4影印怎麼用？"
+      ],
+      "pinyin": "Bù hǎo yì si, wǒ yào yǐng yìn zhè zhāng A sì dàng àn.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa iào ỉnh ìn trờ trang a sừ tàng àn",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請把檔案放在掃描玻璃面上。",
+          "pinyin": "Qǐng bǎ dàng àn fàng zài sǎo miáo bō lí miàn shàng.",
+          "vi": "Xin đặt tài liệu lên mặt kính máy scan."
+        },
+        {
+          "zh": "影印完請直接拿單子去結帳。",
+          "pinyin": "Yǐng yìn wán qǐng zhí jiē ná dān zi qù jié zhàng.",
+          "vi": "Photo xong xin cầm phiếu ra thanh toán."
+        }
+      ],
+      "tags": [
+        "Photo",
+        "A4",
+        "cửa hàng tiện lợi",
+        "影印",
+        "A4"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Cách dùng từ '影印' và '掃描' chuẩn xác, tự nhiên."
+    },
+    {
+      "id": "cvs-003-004",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Tôi muốn in màu bản này.",
+      "zh": "我要彩色列印這一張。",
+      "zhAlternatives": [
+        "請問可以彩色列印嗎？"
+      ],
+      "pinyin": "Wǒ yào cǎi sè liè yìn zhè yì zhāng.",
+      "pinyinSpoken": null,
+      "viRead": "ủa iào ts'ải sờ liề ìn trờ ì trang",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "可以的，請在機器上選擇彩色。",
+          "pinyin": "Kě yǐ de, qǐng zài jī qì shàng xuǎn zé cǎi sè.",
+          "vi": "Được chứ, xin chọn màu trên máy."
+        },
+        {
+          "zh": "彩色列印一張十元。",
+          "pinyin": "Cǎi sè liè yìn yì zhāng shí yuán.",
+          "vi": "In màu mười tệ một tờ."
+        }
+      ],
+      "tags": [
+        "In màu",
+        "cửa hàng tiện lợi",
+        "彩色列印"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Mẫu câu ngắn gọn, chuẩn xác."
+    },
+    {
+      "id": "cvs-003-005",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Tôi muốn in đen trắng văn bản này.",
+      "zh": "我要黑白列印這個檔案。",
+      "zhAlternatives": [
+        "請問黑白列印怎麼操作？"
+      ],
+      "pinyin": "Wǒ yào hēi bái liè yìn zhè gè dàng àn.",
+      "pinyinSpoken": null,
+      "viRead": "ủa iào hây pái liề ìn trờ cờ tàng àn",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "請按黑白列印按鈕。",
+          "pinyin": "Qǐng àn hēi bái liè yìn àn niǔ.",
+          "vi": "Xin nhấn nút in đen trắng."
+        },
+        {
+          "zh": "黑白列印一張兩元。",
+          "pinyin": "Hēi bái liè yìn yì zhāng liǎng yuán.",
+          "vi": "In đen trắng hai tệ một tờ."
+        }
+      ],
+      "tags": [
+        "In đen trắng",
+        "cửa hàng tiện lợi",
+        "黑白列印"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Đạt yêu cầu về tự nhiên, văn phạm và mức độ rõ ràng."
+    },
+    {
+      "id": "cvs-003-006",
+      "category": "cua-hang-tien-loi",
+      "sub": "in-an-photo",
+      "vi": "Tôi có mã in, xin hỏi thao tác thế nào?",
+      "zh": "我有列印程式碼，請問怎麼操作？",
+      "zhAlternatives": [
+        "請問輸入程式碼在哪裡列印？"
+      ],
+      "pinyin": "Wǒ yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
+      "pinyinSpoken": "Wó yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
+      "viRead": "úa iẩu liề ìn tr'ấng shừ mả ch'ỉnh uần tsẩn mơ ts'ao tsùa",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "請在螢幕輸入您的列印程式碼。",
+          "pinyin": "Qǐng zài yíng mù shū rù nín de liè yìn chéng shì mǎ.",
+          "vi": "Xin nhập mã in của bạn lên màn hình."
+        },
+        {
+          "zh": "確認檔案後就可以列印了。",
+          "pinyin": "Què rèn dàng àn hòu jiù kě yǐ liè yìn le.",
+          "vi": "Xác nhận file xong là có thể in."
+        }
+      ],
+      "tags": [
+        "Mã in",
+        "cửa hàng tiện lợi",
+        "列印代碼"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=4.50] Mã in ở CVS thường gọi là '列印代碼' hoặc '取件碼' thay vì '列印程式碼', nhưng vẫn hiểu được."
+    },
+    {
+      "id": "cvs-004-001",
+      "category": "cua-hang-tien-loi",
+      "sub": "nap-the-hoa-don-dich-vu",
+      "vi": "Xin chào, tôi muốn nạp tiền vào thẻ EasyCard.",
+      "zh": "你好，我要悠遊卡儲值。",
+      "zhAlternatives": [
+        "不好意思，請幫我悠遊卡加值。"
+      ],
+      "pinyin": "Nǐ hǎo, wǒ yào yōu yóu kǎ chǔ zhí.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào yōu yóu ká chǔ zhí.",
+      "viRead": "ní hảo ủa iào iâu iấu khá tr'ủ trứ",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請問要儲值多少錢？",
+          "pinyin": "Qǐng wèn yào chǔ zhí duō shǎo qián?",
+          "vi": "Xin hỏi bạn muốn nạp bao nhiêu tiền?"
+        },
+        {
+          "zh": "請放悠遊卡在機台上。",
+          "pinyin": "Qǐng fàng yōu yóu kǎ zài jī tái shàng.",
+          "vi": "Xin hãy đặt thẻ EasyCard lên máy."
+        }
+      ],
+      "tags": [
+        "nạp thẻ",
+        "悠遊卡",
+        "儲值",
+        "cửa hàng tiện lợi"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Chuẩn xác 悠遊卡儲值, rất tự nhiên."
+    },
+    {
+      "id": "cvs-004-002",
+      "category": "cua-hang-tien-loi",
+      "sub": "nap-the-hoa-don-dich-vu",
+      "vi": "Xin hỏi mua túi rác chuyên dụng ở đâu?",
+      "zh": "請問專用垃圾袋在哪裡？",
+      "zhAlternatives": [
+        "不好意思，我要買專用垃圾袋。"
+      ],
+      "pinyin": "Qǐng wèn zhuān yòng lè sè dài zài nǎ lǐ?",
+      "pinyinSpoken": "Qǐng wèn zhuān yòng lè sè dài zài ná lǐ?",
+      "viRead": "ch'ỉnh uần troan iùng lờ sờ tài tsài ná lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 垃圾 (lè sè (âm Đài, khác Đại lục lājī))"
+      ],
+      "replies": [
+        {
+          "zh": "請問需要幾公升的垃圾袋？",
+          "pinyin": "Qǐng wèn xū yào jǐ gōng shēng de lè sè dài?",
+          "vi": "Xin hỏi bạn cần túi rác dung tích bao nhiêu lít?"
+        },
+        {
+          "zh": "專用垃圾袋在櫃檯旁邊。",
+          "pinyin": "Zhuān yòng lè sè dài zài guì tái páng biān.",
+          "vi": "Túi rác chuyên dụng ở cạnh quầy thu ngân."
+        }
+      ],
+      "tags": [
+        "túi rác",
+        "專用垃圾袋",
+        "rác thải",
+        "cửa hàng tiện lợi"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Đúng văn hóa rác chuyên dụng (專用垃圾袋) tại Đài Loan."
+    },
+    {
+      "id": "cvs-004-003",
+      "category": "cua-hang-tien-loi",
+      "sub": "nap-the-hoa-don-dich-vu",
+      "vi": "Xin chào, tôi muốn đóng tiền hóa đơn này.",
+      "zh": "你好，我要繳這個費。",
+      "zhAlternatives": [
+        "不好意思，請幫我繳費。"
+      ],
+      "pinyin": "Nǐ hǎo, wǒ yào jiǎo zhè gè fèi.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào jiǎo zhè gè fèi.",
+      "viRead": "ní hảo ủa iào chiảo trờ cờ phầy",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "請出示您的繳費單。",
+          "pinyin": "Qǐng chū shì nín de jiǎo fèi dān.",
+          "vi": "Xin vui lòng xuất trình tờ hóa đơn cần đóng."
+        },
+        {
+          "zh": "總共是五百元。",
+          "pinyin": "Zǒng gòng shì wǔ bǎi yuán.",
+          "vi": "Tổng cộng là năm trăm tệ."
+        }
+      ],
+      "tags": [
+        "đóng hóa đơn",
+        "繳費",
+        "hóa đơn",
+        "cửa hàng tiện lợi"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Giao tiếp繳費 chuẩn xác, lịch sự."
+    },
+    {
+      "id": "cvs-004-004",
+      "category": "cua-hang-tien-loi",
+      "sub": "nap-the-hoa-don-dich-vu",
+      "vi": "Xin hỏi máy này có thể đóng tiền hóa đơn được không?",
+      "zh": "請問這個機台可以繳費嗎？",
+      "zhAlternatives": [
+        "不好意思，我要用事務機繳費。"
+      ],
+      "pinyin": "Qǐng wèn zhè gè jī tái kě yǐ jiǎo fèi ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ cờ chi thái khở ỉ chiảo phầy ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "chuỗi ≥3 thanh 3 liên tiếp '可以繳' (cần người duyệt xác nhận)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "可以的，請按照螢幕操作。",
+          "pinyin": "Kě yǐ de, qǐng àn zhào yíng mù cāo zuò.",
+          "vi": "Được chứ, xin hãy thao tác theo màn hình."
+        },
+        {
+          "zh": "繳費單據請拿到櫃檯結帳。",
+          "pinyin": "Jiǎo fèi dān jù qǐng ná dào guì tái jié zhàng.",
+          "vi": "Hóa đơn thanh toán xin mang ra quầy để thanh toán."
+        }
+      ],
+      "tags": [
+        "máy dịch vụ",
+        "事務機",
+        "繳費",
+        "cửa hàng tiện lợi"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Rất tự nhiên và hữu ích trong thực tế."
+    },
+    {
+      "id": "cvs-004-005",
+      "category": "cua-hang-tien-loi",
+      "sub": "nap-the-hoa-don-dich-vu",
+      "vi": "Xin hỏi mua túi rác chuyên dụng loại nhỏ.",
+      "zh": "請問我要買小號的專用垃圾袋。",
+      "zhAlternatives": [
+        "不好意思，給我一個專用垃圾袋。"
+      ],
+      "pinyin": "Qǐng wèn wǒ yào mǎi xiǎo hào de zhuān yòng lè sè dài.",
+      "pinyinSpoken": "Qǐng wèn wǒ yào mái xiǎo hào de zhuān yòng lè sè dài.",
+      "viRead": "ch'ỉnh uần ủa iào mái xiảo hào tơ troan iùng lờ sờ tài",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 垃圾 (lè sè (âm Đài, khác Đại lục lājī))"
+      ],
+      "replies": [
+        {
+          "zh": "給你，這樣是十五元。",
+          "pinyin": "Gěi nǐ, zhè yàng shì shí wǔ yuán.",
+          "vi": "Gửi bạn, như vậy là mười lăm tệ."
+        },
+        {
+          "zh": "請收好發票。",
+          "pinyin": "Qǐng shōu hǎo fā piào.",
+          "vi": "Xin giữ kỹ hóa đơn."
+        }
+      ],
+      "tags": [
+        "túi rác",
+        "專用垃圾袋",
+        "mua sắm",
+        "cửa hàng tiện lợi"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu tiếng Trung dùng phồn thể chuẩn Đài Loan, tự nhiên, lịch sự và rõ ràng."
+    },
+    {
+      "id": "cvs-005-001",
+      "category": "cua-hang-tien-loi",
+      "sub": "do-an-nhanh-ca-phe",
+      "vi": "Xin chào, tôi muốn gọi một cốc trà sữa ít đường đá ít.",
+      "zh": "你好，我要一杯少糖少冰的奶茶。",
+      "zhAlternatives": [
+        "請給我一杯微糖去冰的奶茶。"
+      ],
+      "pinyin": "Nǐ hǎo, wǒ yào yì bēi shǎo táng shǎo bīng de nǎi chá.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào yì bēi shǎo táng shǎo bīng de nǎi chá.",
+      "viRead": "ní hảo ủa iào ì pây shảo tháng shảo pinh tơ nải tr'á",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請稍等，馬上好。",
+          "pinyin": "Qǐng shāo děng, mǎ shàng hǎo.",
+          "vi": "Xin đợi một lát, có ngay đây."
+        },
+        {
+          "zh": "這樣一共六十元。",
+          "pinyin": "Zhè yàng yí gòng liù shí yuán.",
+          "vi": "Tổng cộng là sáu mươi tệ."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "đồ ăn nhanh",
+        "trà sữa",
+        "ít đường",
+        "convenience store",
+        "便利商店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] Cách gọi 少糖少冰 rất chuẩn xác và tự nhiên tại các cửa hàng tiện lợi và tiệm trà ở Đài Loan."
+    },
+    {
+      "id": "cvs-005-002",
+      "category": "cua-hang-tien-loi",
+      "sub": "do-an-nhanh-ca-phe",
+      "vi": "Làm ơn cho tôi xin thêm một chiếc ống hút và thìa.",
+      "zh": "麻煩給我一根吸管和湯匙。",
+      "zhAlternatives": [
+        "請給我餐具。"
+      ],
+      "pinyin": "Má fan gěi wǒ yì gēn xī guǎn hé tāng shi.",
+      "pinyinSpoken": "Má fan géi wǒ yì gēn xī guǎn hé tāng shi.",
+      "viRead": "má phan cấy ủa ì cân xi coản hớ thang shư",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 麻煩 (má fan / má fán)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，請自行拿取。",
+          "pinyin": "Hǎo de, qǐng zì xíng ná qǔ.",
+          "vi": "Vợ vâng, xin vui lòng tự lấy."
+        },
+        {
+          "zh": "給你。",
+          "pinyin": "Gěi nǐ.",
+          "vi": "Cho bạn đây."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "đồ ăn nhanh",
+        "ống hút",
+        "thìa",
+        "convenience store",
+        "便利商店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=4.75] Phản hồi tiếng Việt có lỗi gõ nháy \"Vợ vâng\", nhưng nhìn chung các tiêu chí khác đạt yêu cầu."
+    },
+    {
+      "id": "cvs-005-003",
+      "category": "cua-hang-tien-loi",
+      "sub": "do-an-nhanh-ca-phe",
+      "vi": "Xin hỏi ở đây có chỗ ngồi để ăn không?",
+      "zh": "請問這裡有座位可以坐嗎？",
+      "zhAlternatives": [
+        "請問可以內用嗎？"
+      ],
+      "pinyin": "Qǐng wèn zhè lǐ yǒu zuò wèi kě yǐ zuò ma?",
+      "pinyinSpoken": "Qǐng wèn zhè lí yǒu zuò wèi ké yǐ zuò ma?",
+      "viRead": "ch'ỉnh uần trờ lí iẩu tsùa uầy khớ ỉ tsùa ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "有的，請那邊坐。",
+          "pinyin": "Yǒu de, qǐng nà biān zuò.",
+          "vi": "Có chứ, mời ngồi bên kia."
+        },
+        {
+          "zh": "不好意思，我們這裡只有外帶。",
+          "pinyin": "Bù hǎo yì si, wǒ men zhè lǐ zhǐ yǒu wài dài.",
+          "vi": "Xin lỗi, chỗ chúng tôi chỉ có mang đi."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "đồ ăn nhanh",
+        "chỗ ngồi",
+        "convenience store",
+        "便利商店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Ngữ liệu hoàn toàn tự nhiên, đúng văn phong giao tiếp thực tế tại Đài Loan."
+    },
+    {
+      "id": "cvs-005-004",
+      "category": "cua-hang-tien-loi",
+      "sub": "do-an-nhanh-ca-phe",
+      "vi": "Xin chào, tôi muốn hâm nóng hộp cơm này.",
+      "zh": "你好，我要微波這個便當。",
+      "zhAlternatives": [
+        "麻煩幫我加熱一下這個。"
+      ],
+      "pinyin": "Nǐ hǎo, wǒ yào wēi bō zhè gè biàn dāng.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào wēi bō zhè gè biàn dāng.",
+      "viRead": "ní hảo ủa iào uây pua trờ cờ piền tang",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好, 便)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，請稍等一下。",
+          "pinyin": "Hǎo de, qǐng shāo děng yí xià.",
+          "vi": "Vâng, xin vui lòng đợi một chút."
+        },
+        {
+          "zh": "微波好了，小心燙。",
+          "pinyin": "Wēi bō hǎo le, xiǎo xīn tàng.",
+          "vi": "Hâm nóng xong rồi, cẩn thận bỏng."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "đồ ăn nhanh",
+        "hâm nóng",
+        "convenience store",
+        "便利商店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 便) | [eval=5.00] Dùng từ 微波 (vi sóng/hâm nóng) rất chuẩn xác trong cửa hàng tiện lợi Đài Loan."
+    },
+    {
+      "id": "cvs-005-005",
+      "category": "cua-hang-tien-loi",
+      "sub": "do-an-nhanh-ca-phe",
+      "vi": "Xin chào, tôi muốn mua một cốc cà phê đen đá.",
+      "zh": "你好，我要一杯冰美式咖啡。",
+      "zhAlternatives": [
+        "請給我一杯冰黑咖啡。"
+      ],
+      "pinyin": "Nǐ hǎo, wǒ yào yì bēi bīng měi shì kā fēi.",
+      "pinyinSpoken": "Ní hǎo, wǒ yào yì bēi bīng měi shì kā fēi.",
+      "viRead": "ní hảo ủa iào ì pây pinh mẩy shừ kha phây",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好)"
+      ],
+      "replies": [
+        {
+          "zh": "請問需要加糖或奶精嗎？",
+          "pinyin": "Qǐng wèn xū yào jiā táng huò nǎi jīng ma?",
+          "vi": "Xin hỏi có cần thêm đường hay sữa không?"
+        },
+        {
+          "zh": "好的，請稍候。",
+          "pinyin": "Hǎo de, qǐng shāo hòu.",
+          "vi": "Vâng, xin vui lòng đợi."
+        }
+      ],
+      "tags": [
+        "cửa hàng tiện lợi",
+        "cà phê",
+        "đồ ăn nhanh",
+        "convenience store",
+        "便利商店"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": true,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=5.00] 冰美式 (cà phê americano đá) là cách gọi cực kỳ phổ biến và tự nhiên tại Đài Loan."
+    }
+  ]
+}

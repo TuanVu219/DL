@@ -418,6 +418,7 @@ OPENCC_PROTECT_TERMS: tuple[str, ...] = (
     "不准",
     "菜單",
     "社區",
+    "代碼",
 )
 
 # 4. Reply-only Tier-1 safety lint (applies to replies[*].zh and replies[*].vi across ALL categories):
@@ -834,8 +835,8 @@ def normalize_to_taiwan(text: str) -> str:
         return f"__SLOT{len(slots) - 1}__"
 
     protected = _SLOT_PATTERN.sub(_save_slot, text)
-    # Normalize simplified 菜单 -> 菜單 and 社区 -> 社區 BEFORE OpenCC s2twp so they are protected from IT '選單'/'社群'
-    protected = protected.replace("菜单", "菜單").replace("社区", "社區")
+    # Normalize simplified 菜单 -> 菜單, 社区 -> 社區, 代码 -> 代碼 BEFORE OpenCC s2twp so IT dict doesn't over-convert
+    protected = protected.replace("菜单", "菜單").replace("社区", "社區").replace("代码", "代碼")
     # Protect everyday Taiwan terms from OpenCC s2twp IT-dictionary over-conversion
     prot_terms: list[str] = []
     for term in OPENCC_PROTECT_TERMS:

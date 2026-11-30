@@ -3,7 +3,7 @@
     "project": "Alo Đài",
     "viReadVersion": "1.0.0",
     "numberOneReading": "yao",
-    "generatedAt": "2026-11-30T17:34:50Z",
+    "generatedAt": "2026-11-30T17:39:30Z",
     "totalPhrases": 343,
     "blockedCount": 2,
     "reviewedCount": 0,
@@ -30510,7 +30510,7 @@
       "id": "stu-002-001",
       "category": "sinh-vien",
       "sub": "lop-hoc-giang-vien",
-      "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày {date} được không?",
+      "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày {date} được không?",
       "zh": "老師，請問我可以在{date}補交作業嗎？",
       "zhAlternatives": [
         "老師，請問作業可以延到{date}交嗎？"
@@ -30552,7 +30552,7 @@
           "slotValues": {
             "date": "today"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm nay được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày hôm nay được không?",
           "zh": "老師，請問我可以在今天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài jīn tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30568,7 +30568,7 @@
           "slotValues": {
             "date": "yesterday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày hôm qua được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày hôm qua được không?",
           "zh": "老師，請問我可以在昨天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zuó tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30584,7 +30584,7 @@
           "slotValues": {
             "date": "tomorrow"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày ngày mai được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày ngày mai được không?",
           "zh": "老師，請問我可以在明天補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài míng tiān bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30600,7 +30600,7 @@
           "slotValues": {
             "date": "monday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Hai được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Hai được không?",
           "zh": "老師，請問我可以在星期一補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí yī bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30617,7 +30617,7 @@
           "slotValues": {
             "date": "friday"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Sáu được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày thứ Sáu được không?",
           "zh": "老師，請問我可以在星期五補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wǔ bǔ jiāo zuò yè ma?",
           "pinyinSpoken": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xīng qí wú bǔ jiāo zuò yè ma?",
@@ -30635,7 +30635,7 @@
           "slotValues": {
             "date": "this_week"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần này được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tuần này được không?",
           "zh": "老師，請問我可以在這週補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè zhōu bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30651,7 +30651,7 @@
           "slotValues": {
             "date": "next_week"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tuần sau được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tuần sau được không?",
           "zh": "老師，請問我可以在下週補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài xià zhōu bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30667,7 +30667,7 @@
           "slotValues": {
             "date": "this_month"
           },
-          "vi": "Thầy ơi, tôi xin phép nộp bài tập muộn vào ngày tháng này được không?",
+          "vi": "Thầy/Cô ơi, tôi xin phép nộp bài tập muộn vào ngày tháng này được không?",
           "zh": "老師，請問我可以在這個月補交作業嗎？",
           "pinyin": "Lǎo shī, qǐng wèn wǒ kě yǐ zài zhè gè yuè bǔ jiāo zuò yè ma?",
           "pinyinSpoken": null,
@@ -30804,7 +30804,7 @@
       "id": "stu-002-004",
       "category": "sinh-vien",
       "sub": "lop-hoc-giang-vien",
-      "vi": "Thầy ơi, tôi có thể hỏi về nội dung bài giảng hôm nay được không?",
+      "vi": "Thầy/Cô ơi, tôi có thể hỏi về nội dung bài giảng hôm nay được không?",
       "zh": "老師，請問我可以問一下今天的上課內容嗎？",
       "zhAlternatives": [
         "老師，我有幾個問題想請教。"
@@ -31288,8 +31288,8 @@
       ],
       "replies": [
         {
-          "zh": "你可以打機身上標19的電話報修。",
-          "pinyin": "Nǐ kě yǐ dǎ jī shēn shàng biāo shí jiǔ de diàn huà bào xiū.",
+          "zh": "你可以打機身上標示的電話報修。",
+          "pinyin": "Nǐ kě yǐ dǎ jī shēn shàng biāo shì de diàn huà bào xiū.",
           "vi": "Bạn có thể gọi số điện thoại báo hỏng ghi trên máy."
         },
         {
@@ -31749,7 +31749,7 @@
       ],
       "replies": [
         {
-          "zh": "你可以填寫這張社團報名錶。",
+          "zh": "你可以填寫這張社團報名表。",
           "pinyin": "Nǐ kě yǐ tián xiě zhè zhāng shè tuán bào míng biǎo.",
           "vi": "Bạn có thể điền vào đơn đăng ký câu lạc bộ này."
         },
@@ -31997,9 +31997,12 @@
       "id": "cvs-001-003",
       "category": "cua-hang-tien-loi",
       "sub": "thu-ngan-thanh-toan",
-      "vi": "Tôi lưu hóa đơn điện tử vào mã phương tiện.",
+      "vi": "Cho tôi lưu hóa đơn điện tử (quét mã vạch).",
       "zh": "載具存裡面，謝謝。",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "發票存載具，謝謝。",
+        "我要刷載具，謝謝。"
+      ],
       "pinyin": "Zài jù cún lǐ miàn, xiè xie.",
       "pinyinSpoken": null,
       "viRead": "tsài chuỳ ts'uấn lỉ miền xiề xiê",
@@ -32014,12 +32017,12 @@
         {
           "zh": "請刷載具條碼。",
           "pinyin": "Qǐng shuā zài jù tiáo mǎ.",
-          "vi": "Xin vui lòng quét mã vạch phương tiện."
+          "vi": "Xin vui lòng quét mã vạch lưu hóa đơn."
         },
         {
           "zh": "好的，載具已經存入了。",
           "pinyin": "Hǎo de, zài jù yǐ jīng cún rù le.",
-          "vi": "Được rồi, đã lưu vào phương tiện."
+          "vi": "Được rồi, đã lưu hóa đơn điện tử."
         }
       ],
       "tags": [
@@ -32273,7 +32276,7 @@
         {
           "zh": "好的，請稍等一下。",
           "pinyin": "Hǎo de, qǐng shāo děng yí xià.",
-          "vi": "Vợ vâng, xin vui lòng đợi một lát."
+          "vi": "Vâng, xin vui lòng đợi một lát."
         },
         {
           "zh": "包裹在這裡。",
@@ -32410,7 +32413,9 @@
       "sub": "lay-gui-hang-online",
       "vi": "Xin hỏi gửi bưu kiện thì làm thế nào?",
       "zh": "請問寄包裹要怎麼辦理？",
-      "zhAlternatives": [],
+      "zhAlternatives": [
+        "請問要怎麼寄包裹？"
+      ],
       "pinyin": "Qǐng wèn jì bāo guǒ yào zěn me bàn lǐ?",
       "pinyinSpoken": null,
       "viRead": "ch'ỉnh uần chì pao của iào tsẩn mơ pàn lỉ",
@@ -32763,23 +32768,23 @@
       "category": "cua-hang-tien-loi",
       "sub": "in-an-photo",
       "vi": "Tôi có mã in, xin hỏi thao tác thế nào?",
-      "zh": "我有列印程式碼，請問怎麼操作？",
+      "zh": "我有列印代碼，請問怎麼操作？",
       "zhAlternatives": [
-        "請問輸入程式碼在哪裡列印？"
+        "請問輸入代碼在哪裡列印？",
+        "我有取件編號，請問怎麼操作？"
       ],
-      "pinyin": "Wǒ yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
-      "pinyinSpoken": "Wó yǒu liè yìn chéng shì mǎ, qǐng wèn zěn me cāo zuò?",
-      "viRead": "úa iẩu liề ìn tr'ấng shừ mả ch'ỉnh uần tsẩn mơ ts'ao tsùa",
+      "pinyin": "Wǒ yǒu liè yìn dài mǎ, qǐng wèn zěn me cāo zuò?",
+      "pinyinSpoken": "Wó yǒu liè yìn dài mǎ, qǐng wèn zěn me cāo zuò?",
+      "viRead": "úa iẩu liề ìn tài mả ch'ỉnh uần tsẩn mơ ts'ao tsùa",
       "viReadWarn": [
-        "zh/ch/sh (uốn lưỡi nhẹ)",
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
         "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
       ],
       "replies": [
         {
-          "zh": "請在螢幕輸入您的列印程式碼。",
-          "pinyin": "Qǐng zài yíng mù shū rù nín de liè yìn chéng shì mǎ.",
+          "zh": "請在螢幕輸入您的列印代碼。",
+          "pinyin": "Qǐng zài yíng mù shū rù nín de liè yìn dài mǎ.",
           "vi": "Xin nhập mã in của bạn lên màn hình."
         },
         {
@@ -33152,7 +33157,7 @@
         {
           "zh": "好的，請自行拿取。",
           "pinyin": "Hǎo de, qǐng zì xíng ná qǔ.",
-          "vi": "Vợ vâng, xin vui lòng tự lấy."
+          "vi": "Vâng, bạn tự lấy ở đây nhé."
         },
         {
           "zh": "給你。",
