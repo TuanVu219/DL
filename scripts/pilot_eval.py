@@ -151,7 +151,10 @@ def evaluate_dataset_with_llm(
             model_override=eval_model,
             temperature=0.1,
         )
-        for item in resp.get("scores", []):
+        raw_scores = resp.get("scores") if isinstance(resp, dict) else []
+        for item in (raw_scores if isinstance(raw_scores, list) else []):
+            if not isinstance(item, dict):
+                continue
             pid = str(item.get("id", ""))
             if pid not in phrase_by_id:
                 continue

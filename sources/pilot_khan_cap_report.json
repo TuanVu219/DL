@@ -1,0 +1,2607 @@
+{
+  "category": "khan-cap",
+  "output_json": "data/pilot_khan_cap.json",
+  "review_csv_files": [
+    "review/review_batch_01.csv"
+  ],
+  "paused_remaining_subcats": [],
+  "eval_paused_on_429": false,
+  "actual_calls": 6,
+  "cache_hits": 7,
+  "actual_input_tokens": 12344,
+  "actual_output_tokens": 4378,
+  "per_model_usage": {
+    "gemini-3.6-flash": {
+      "calls": 1,
+      "cache_hits": 7,
+      "input_tokens": 1112,
+      "output_tokens": 1284,
+      "spent_usd": 0.011298
+    },
+    "gemini-4-hydrogen": {
+      "calls": 5,
+      "cache_hits": 0,
+      "input_tokens": 11232,
+      "output_tokens": 3094,
+      "spent_usd": 0.040052
+    }
+  },
+  "total_phrases_kept": 50,
+  "total_rejected": 0,
+  "rejected_by_reason": {},
+  "rejected_log": [],
+  "score_distribution": {
+    "count": 50,
+    "avg": 4.68,
+    "min": 1.0,
+    "max": 5.0,
+    "bands": {
+      "4.75-5.00": 42,
+      "4.00-4.24": 2,
+      "4.25-4.74": 3,
+      "<3.00 (flagged)": 3
+    }
+  },
+  "eval_summary": {
+    "eval_model": "gemini-4-hydrogen",
+    "evaluated_count": 50,
+    "average_score": 4.68,
+    "meets_bar_4_3": true,
+    "flagged_count": 7,
+    "flagged_ids": [
+      "emg-001-004",
+      "emg-001-005",
+      "emg-003-004",
+      "emg-004-004",
+      "emg-006-001",
+      "emg-008-001",
+      "emg-008-004"
+    ],
+    "tier2_lint_warnings": 0,
+    "safety_issues": []
+  },
+  "polyphones_encountered": {
+    "了": 18,
+    "發": 5,
+    "重": 4,
+    "地": 3,
+    "倒": 2,
+    "好": 2,
+    "量": 1,
+    "行": 1,
+    "得": 1
+  },
+  "phrases_with_polyphones": 28,
+  "phrases_with_phone_numbers": 18,
+  "phrases_with_slots": 10,
+  "samples": [
+    {
+      "id": "emg-006-001",
+      "category": "khan-cap",
+      "sub": "ep-lam-viec-giu-giay-to-1955",
+      "vi": "雇主扣留我的護照和居留證，請幫我打1955申訴！",
+      "zh": "僱主扣留我的護照和居留證，請幫我打1955申訴！",
+      "zhAlternatives": [
+        "老闆扣留我的證件，請幫我打1955申訴！"
+      ],
+      "pinyin": "Gù zhǔ kòu liú wǒ de hù zhào hé jū liú zhèng, qǐng bāng wǒ dǎ yāo jiǔ wǔ wǔ shēn sù!",
+      "pinyinSpoken": "Gù zhǔ kòu liú wǒ de hù zhào hé jū liú zhèng, qǐng bāng wó dǎ yāo jiǔ wǔ wǔ shēn sù!",
+      "viRead": "cù trủ khầu liếu ủa tơ hù trào hớ chuy liếu trầng ch'ỉnh pang úa tả iao chiểu ủ ủ shân sù",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "我幫你打1955專線申訴。",
+          "pinyin": "Wǒ bāng nǐ dǎ yāo jiǔ wǔ wǔ zhuān xiàn shēn sù.",
+          "vi": "Tôi giúp bạn gọi đường dây nóng 1955 để phản ánh."
+        },
+        {
+          "zh": "請跟我去警察局報案。",
+          "pinyin": "Qǐng gēn wǒ qù jǐng chá jú bào àn.",
+          "vi": "Mời bạn đi cùng tôi đến đồn cảnh sát báo án."
+        }
+      ],
+      "tags": [
+        "giữ giấy tờ",
+        "giu giay to",
+        "hộ chiếu",
+        "ho chieu",
+        "1955",
+        "扣留護照",
+        "居留證"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": "labor",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 1.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [FLAG eval=1.00 raw=4.00 min=1] vi bị để nguyên tiếng Trung (雇主扣留我的護照和居留證，請幫我打1955申訴！), không phải tiếng Việt."
+    },
+    {
+      "id": "emg-004-004",
+      "category": "khan-cap",
+      "sub": "mat-giay-to-do",
+      "vi": "Tôi bị rơi mất túi xách tại {place}, bên trong có tất cả giấy tờ tùy thân!",
+      "zh": "我的隨身包包在{place}掉掉了，裡面有所有重要證件！",
+      "zhAlternatives": [
+        "我的包包在{place}不見了，裡面有護照跟身分證件！"
+      ],
+      "pinyin": "Wǒ de suí shēn bāo bāo zài {place} diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+      "pinyinSpoken": null,
+      "viRead": "ủa tơ suấy shân pao pao tsài {place} tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (了, 重)"
+      ],
+      "replies": [
+        {
+          "zh": "我們去失物招領處問問看。",
+          "pinyin": "Wǒ men qù shī wù zhāo lǐng chù wèn wèn kàn.",
+          "vi": "Chúng ta đến trung tâm tìm đồ thất lạc hỏi thử xem."
+        },
+        {
+          "zh": "請先回想一下最後一次看到包包在哪裡。",
+          "pinyin": "Qǐng xiān huí xiǎng yí xià zuì hòu yí cì kàn dào bāo bāo zài nǎ lǐ.",
+          "vi": "Xin nhớ lại xem lần cuối cùng thấy túi xách là ở đâu."
+        }
+      ],
+      "tags": [
+        "mất túi xách",
+        "giấy tờ",
+        "mat tui xach",
+        "giay to",
+        "包包遺失",
+        "重要證件"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại bệnh viện, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在醫院掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yī yuàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài i uyền tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại phòng khám, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在診所掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài zhěn suǒ diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": "Wǒ de suí shēn bāo bāo zài zhén suǒ diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "viRead": "ủa tơ suấy shân pao pao tsài trấn sủa tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại hiệu thuốc, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在藥局掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yào jú diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài iào chuý tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại đồn cảnh sát, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在警察局掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jǐng chá jú diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài chỉnh tr'á chuý tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại ga MRT, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在捷運站掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn zhàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn tràn tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại cửa ra MRT, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在捷運口掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài jié yùn kǒu diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài chiế uỳn khẩu tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại ga tàu hỏa, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在火車站掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài huǒ chē zhàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài hủa tr'ơ tràn tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại ga tàu cao tốc, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在高鐵站掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài gāo tiě zhàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài cao thiể tràn tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại trạm xe buýt, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在公車站掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài gōng chē zhàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài cung tr'ơ tràn tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại cửa hàng tiện lợi, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在便利商店掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài biàn lì shāng diàn diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài piền lì shang tiền tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (便, 了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại ngân hàng, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在銀行掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yín háng diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài ín háng tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (行, 了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại bưu điện, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在郵局掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yóu jú diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài iấu chuý tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại Sở Di trú, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在移民署掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài yí mín shǔ diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài í mín shủ tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Tôi bị rơi mất túi xách tại nhà vệ sinh, bên trong có tất cả giấy tờ tùy thân!",
+          "zh": "我的隨身包包在廁所掉掉了，裡面有所有重要證件！",
+          "pinyin": "Wǒ de suí shēn bāo bāo zài cè suǒ diào diào le, lǐ miàn yǒu suǒ yǒu zhòng yào zhèng jiàn!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tơ suấy shân pao pao tsài ts'ờ sủa tiào tiào lơ lỉ miền iẩu sủa iẩu trùng iào trầng chiền",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '有所有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (了, 重)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "high",
+      "disclaimer": "legal",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 2.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (了, 重) | [FLAG eval=2.00 raw=4.25 min=2] 「掉掉了」不自然，台灣口語會說「弄丟了」或「掉了」。"
+    },
+    {
+      "id": "emg-008-004",
+      "category": "khan-cap",
+      "sub": "tru-an-van-phong-vn",
+      "vi": "Tôi không có chỗ đi và không an toàn, xin cho tôi trú tạm ở đây một chút!",
+      "zh": "我無處可去而且很不安全，請問可以讓我暫時在這裡躲一下嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ wú chù kě qù ér qiě hěn bù ān quán, qǐng wèn kě yǐ ràng wǒ zàn shí zài zhè lǐ duǒ yí xià ma?",
+      "pinyinSpoken": "Wǒ wú chù kě qù ér qié hěn bù ān quán, qǐng wèn ké yǐ ràng wǒ zàn shí zài zhè lí duǒ yí xià ma?",
+      "viRead": "ủa ú tr'ù khở ch'uỳ ớr ch'iế hẩn pù an ch'uyến ch'ỉnh uần khớ ỉ ràng ủa tsàn shứ tsài trờ lí tủa í xià ma",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "er (cuốn lưỡi cuối âm)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "沒問題，你先留在這裡不要出去。",
+          "pinyin": "Méi wèn tí, nǐ xiān liú zài zhè lǐ bú yào chū qù.",
+          "vi": "Không vấn đề gì, bạn cứ ở lại đây đừng ra ngoài."
+        },
+        {
+          "zh": "我幫你叫警察來處理比較安全。",
+          "pinyin": "Wǒ bāng nǐ jiào jǐng chá lái chù lǐ bǐ jiào ān quán.",
+          "vi": "Tôi giúp bạn gọi cảnh sát đến xử lý sẽ an toàn hơn."
+        }
+      ],
+      "tags": [
+        "trú tạm",
+        "tru tam",
+        "trốn tạm",
+        "tron tam",
+        "cần giúp đỡ",
+        "can giup do",
+        "暫時躲避",
+        "無處可去"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "legal",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 2.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "[FLAG eval=2.00 raw=4.00 min=2] Câu quá dài (26 chữ Hán), khó đọc nhanh khi đưa màn hình trong tình huống khẩn cấp."
+    },
+    {
+      "id": "emg-001-004",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Có người bị hất văng ngất xỉu, mau gọi xe cấp cứu 119!",
+      "zh": "有人昏倒了，快叫119救護車！",
+      "zhAlternatives": [
+        "有人倒下了，請幫忙叫救護車！"
+      ],
+      "pinyin": "Yǒu rén hūn dǎo le, kuài jiào yāo yāo jiǔ jiù hù chē!",
+      "pinyinSpoken": null,
+      "viRead": "iẩu rấn huân tảo lơ khoài chiào iao iao chiểu chiều hù tr'ơ",
+      "viReadWarn": [
+        "r (đọc nhẹ, không rung lưỡi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (倒, 了)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我立刻打119！",
+          "pinyin": "Hǎo de, wǒ lì kè dǎ yāo yāo jiǔ!",
+          "vi": "Được, tôi gọi 119 ngay!"
+        },
+        {
+          "zh": "請大家讓開一點，保持通風。",
+          "pinyin": "Qǐng dà jiā ràng kāi yì diǎn, bǎo chí tōng fēng.",
+          "vi": "Xin mọi người tránh ra một chút cho thoáng khí."
+        }
+      ],
+      "tags": [
+        "ngất xỉu",
+        "ngat xiu",
+        "cấp cứu",
+        "cap cuu",
+        "119",
+        "xe cấp cứu",
+        "xe cap cuu",
+        "昏倒",
+        "救護車"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | đa âm - cần người xác nhận (倒, 了) | [FLAG eval=4.00 raw=4.00 min=3] vi_match: tiếng Việt có 'bị hất văng' nhưng tiếng Trung chỉ nói 昏倒了 (ngất xỉu), thiếu ý bị hất văng."
+    },
+    {
+      "id": "emg-003-004",
+      "category": "khan-cap",
+      "sub": "bi-lac-het-pin",
+      "vi": "Tôi không nhớ đường về nhà, điện thoại lại hết pin, xin giúp tôi chỉ đường đến trạm xe buýt!",
+      "zh": "我不記得回家的路，手機又沒電，請幫我指引去公車站的路！",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ bú jì de huí jiā de lù, shǒu jī yòu méi diàn, qǐng bāng wǒ zhǐ yǐn qù gōng chē zhàn de lù!",
+      "pinyinSpoken": null,
+      "viRead": "ủa pú chì tơ huấy chia tơ lù shẩu chi iầu mấy tiền ch'ỉnh pang ủa trử ỉn ch'uỳ cung tr'ơ tràn tơ lù",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "chuỗi ≥3 thanh 3 liên tiếp '我指引' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (得)"
+      ],
+      "replies": [
+        {
+          "zh": "過馬路對面就是公車站了。",
+          "pinyin": "Guò mǎ lù duì miàn jiù shì gōng chē zhàn le.",
+          "vi": "Sang bên kia đường là trạm xe buýt."
+        },
+        {
+          "zh": "你要搭幾號公車？我幫你看。",
+          "pinyin": "Nǐ yào dā jǐ hào gōng chē? Wǒ bāng nǐ kàn.",
+          "vi": "Bạn muốn đi xe buýt số mấy? Tôi xem giúp cho."
+        }
+      ],
+      "tags": [
+        "lạc đường",
+        "lac duong",
+        "trạm xe buýt",
+        "tram xe buyt",
+        "không nhớ đường",
+        "khong nho duong",
+        "迷路",
+        "公車站"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (得) | [FLAG eval=4.00 raw=4.00 min=3] Câu tiếng Trung dài (25 chữ Hán) và cụm '指引去公車站的路' hơi văn viết, không tự nhiên bằng '告訴我公車站怎麼走'."
+    },
+    {
+      "id": "emg-001-005",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Có kẻ quấy rối bám theo tôi, xin giúp tôi báo cảnh sát!",
+      "zh": "有人跟蹤騷擾我，請幫我報警！",
+      "zhAlternatives": [
+        "有壞人一直跟著我，請幫我叫警察！"
+      ],
+      "pinyin": "Yǒu rén gēn zōng sāo rǎo wǒ, qǐng bāng wǒ bào jǐng!",
+      "pinyinSpoken": "Yǒu rén gēn zōng sāo ráo wǒ, qǐng bāng wǒ bào jǐng!",
+      "viRead": "iẩu rấn cân tsung sao ráo ủa ch'ỉnh pang ủa pào chỉnh",
+      "viReadWarn": [
+        "r (đọc nhẹ, không rung lưỡi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "別怕，你先站在我旁邊，我幫你打110。",
+          "pinyin": "Bié pà, nǐ xiān zhàn zài wǒ páng biān, wǒ bāng nǐ dǎ yāo yāo líng.",
+          "vi": "Đừng sợ, bạn đứng bên cạnh tôi trước đi, tôi gọi 110 giúp bạn."
+        },
+        {
+          "zh": "我們進去路易莎超商裡面躲一下。",
+          "pinyin": "Wǒ men jìn qù lù yì shā chāo shāng lǐ miàn duǒ yí xià.",
+          "vi": "Chúng ta vào siêu thị tiện lợi trốn một chút."
+        }
+      ],
+      "tags": [
+        "quấy rối",
+        "quay roi",
+        "bám theo",
+        "bam theo",
+        "cảnh sát",
+        "canh sat",
+        "跟蹤",
+        "騷擾",
+        "報警"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.25,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "[FLAG eval=4.25 raw=4.25 min=3] taiwan_natural: reply thứ 2 viết '路易莎超商' không tự nhiên (路易莎 là quán cà phê Louisa Coffee, không phải siêu thị tiện lợi/超商)."
+    },
+    {
+      "id": "emg-008-001",
+      "category": "khan-cap",
+      "sub": "tru-an-van-phong-vn",
+      "vi": "Tôi đang gặp nguy hiểm, xin giúp tôi liên lạc với Văn phòng Kinh tế Văn hóa Việt Nam tại Đài Bắc!",
+      "zh": "我現在有危險，請幫我聯絡駐臺北越南經濟文化辦事處！",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ xiàn zài yǒu wēi xiǎn, qǐng bāng wǒ lián luò zhù tái běi yuè nán jīng jì wén huà bàn shì chù!",
+      "pinyinSpoken": null,
+      "viRead": "ủa xiền tsài iẩu uây xiển ch'ỉnh pang ủa liến lùa trù thái pẩy uyề nán chinh chì uấn hoà pàn shừ tr'ù",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我幫你查電話號碼。",
+          "pinyin": "Hǎo de, wǒ bāng nǐ chá diàn huà hào mǎ.",
+          "vi": "Được, tôi giúp bạn tìm số điện thoại."
+        },
+        {
+          "zh": "請坐下休息，我馬上幫你聯絡。",
+          "pinyin": "Qǐng zuò xià xiū xi, wǒ mǎ shàng bāng nǐ lián luò.",
+          "vi": "Mời ngồi nghỉ, tôi sẽ giúp bạn liên lạc ngay."
+        }
+      ],
+      "tags": [
+        "liên lạc văn phòng việt nam",
+        "lien lac van phong viet nam",
+        "trú ẩn",
+        "tru an",
+        "văn phòng đài bắc",
+        "van phong dai bac",
+        "聯絡辦事處",
+        "駐台北越南經濟文化辦事處"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "high",
+      "disclaimer": "legal",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "[FLAG eval=4.50 raw=4.50 min=3] Câu hơi dài (24 chữ Hán) do tên cơ quan dài, tuy nhiên vẫn rõ nghĩa."
+    },
+    {
+      "id": "emg-001-003",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Vừa xảy ra trộm cắp tại {place}, xin giúp tôi gọi 110!",
+      "zh": "{place}剛才發生竊案，請幫我撥打110！",
+      "zhAlternatives": [
+        "我在{place}遭小偷了，請幫忙報警！"
+      ],
+      "pinyin": "{place} gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+      "pinyinSpoken": null,
+      "viRead": "{place} cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (發)"
+      ],
+      "replies": [
+        {
+          "zh": "好，我現在幫你報警。",
+          "pinyin": "Hǎo, wǒ xiàn zài bāng nǐ bào jǐng.",
+          "vi": "Được, tôi gọi cảnh sát cho bạn bây giờ."
+        },
+        {
+          "zh": "你有看到小偷往哪裡跑嗎？",
+          "pinyin": "Nǐ yǒu kàn dào xiǎo tōu wǎng nǎ lǐ pǎo ma?",
+          "vi": "Bạn có thấy tên trộm chạy hướng nào không?"
+        }
+      ],
+      "tags": [
+        "trộm cắp",
+        "trom cap",
+        "bị trộm",
+        "bi trom",
+        "báo cảnh sát",
+        "bao canh sat",
+        "110",
+        "竊案",
+        "小偷",
+        "報警"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại bệnh viện, xin giúp tôi gọi 110!",
+          "zh": "醫院剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Yī yuàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "i uyền cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại phòng khám, xin giúp tôi gọi 110!",
+          "zh": "診所剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Zhěn suǒ gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": "Zhén suǒ gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "viRead": "trấn sủa cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại hiệu thuốc, xin giúp tôi gọi 110!",
+          "zh": "藥局剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Yào jú gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "iào chuý cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại đồn cảnh sát, xin giúp tôi gọi 110!",
+          "zh": "警察局剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Jǐng chá jú gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "chỉnh tr'á chuý cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại ga MRT, xin giúp tôi gọi 110!",
+          "zh": "捷運站剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Jié yùn zhàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "chiế uỳn tràn cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại cửa ra MRT, xin giúp tôi gọi 110!",
+          "zh": "捷運口剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Jié yùn kǒu gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "chiế uỳn khẩu cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại ga tàu hỏa, xin giúp tôi gọi 110!",
+          "zh": "火車站剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Huǒ chē zhàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "hủa tr'ơ tràn cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại ga tàu cao tốc, xin giúp tôi gọi 110!",
+          "zh": "高鐵站剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Gāo tiě zhàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "cao thiể tràn cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại trạm xe buýt, xin giúp tôi gọi 110!",
+          "zh": "公車站剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Gōng chē zhàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "cung tr'ơ tràn cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại cửa hàng tiện lợi, xin giúp tôi gọi 110!",
+          "zh": "便利商店剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Biàn lì shāng diàn gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "piền lì shang tiền cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (便, 發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại ngân hàng, xin giúp tôi gọi 110!",
+          "zh": "銀行剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Yín háng gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "ín háng cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (行, 發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại bưu điện, xin giúp tôi gọi 110!",
+          "zh": "郵局剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Yóu jú gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "iấu chuý cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại Sở Di trú, xin giúp tôi gọi 110!",
+          "zh": "移民署剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Yí mín shǔ gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "í mín shủ cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Vừa xảy ra trộm cắp tại nhà vệ sinh, xin giúp tôi gọi 110!",
+          "zh": "廁所剛才發生竊案，請幫我撥打110！",
+          "pinyin": "Cè suǒ gāng cái fā shēng qiè àn, qǐng bāng wǒ bō dǎ yāo yāo líng!",
+          "pinyinSpoken": null,
+          "viRead": "ts'ờ sủa cang ts'ái pha shâng ch'iề àn ch'ỉnh pang ủa pua tả iao iao lính",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110) | đa âm - cần người xác nhận (發)"
+    },
+    {
+      "id": "emg-001-007",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Có tranh chấp bạo lực, xin gọi 110 can thiệp ngay!",
+      "zh": "這裡有人打架，請快打110報案！",
+      "zhAlternatives": [
+        "發生暴力衝突，請幫忙叫警察！"
+      ],
+      "pinyin": "Zhè lǐ yǒu rén dǎ jià, qǐng kuài dǎ yāo yāo líng bào àn!",
+      "pinyinSpoken": "Zhè lí yǒu rén dǎ jià, qǐng kuài dǎ yāo yāo líng bào àn!",
+      "viRead": "trờ lí iẩu rấn tả chià ch'ỉnh khoài tả iao iao lính pào àn",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "我已經撥打110通報了。",
+          "pinyin": "Wǒ yǐ jīng bō dǎ yāo yāo líng tōng bào le.",
+          "vi": "Tôi đã gọi 110 thông báo rồi."
+        },
+        {
+          "zh": "大家先退後，注意安全！",
+          "pinyin": "Dà jiā xiān tuì hòu, zhù yì ān quán!",
+          "vi": "Mọi người lùi lại trước, chú ý an toàn!"
+        }
+      ],
+      "tags": [
+        "đánh nhau",
+        "danh nhau",
+        "bạo lực",
+        "bao luc",
+        "báo án",
+        "bao an",
+        "110",
+        "打架",
+        "暴力",
+        "報案"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 110)"
+    },
+    {
+      "id": "emg-001-008",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Tôi không nói được tiếng Trung, xin gọi đường dây 1955 giúp tôi!",
+      "zh": "我不會說中文，請幫我撥打1955專線！",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ bú huì shuō zhōng wén, qǐng bāng wǒ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn!",
+      "pinyinSpoken": null,
+      "viRead": "ủa pú huầy shua trung uấn ch'ỉnh pang ủa pua tả iao chiểu ủ ủ troan xiền",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我幫你撥打1955通譯服務。",
+          "pinyin": "Hǎo de, wǒ bāng nǐ bō dǎ yāo jiǔ wǔ wǔ tōng yì fú wù.",
+          "vi": "Được, tôi gọi dịch vụ phiên dịch 1955 giúp bạn."
+        },
+        {
+          "zh": "請稍等，電話接通了。",
+          "pinyin": "Qǐng shāo děng, diàn huà jiē tōng le.",
+          "vi": "Xin đợi một chút, điện thoại đã nối máy rồi."
+        }
+      ],
+      "tags": [
+        "không nói được tiếng trung",
+        "khong noi duoc tieng trung",
+        "1955",
+        "phiên dịch",
+        "phien dich",
+        "hỗ trợ lao động",
+        "ho tro lao dong",
+        "中文",
+        "1955專線",
+        "通譯"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3"
+    },
+    {
+      "id": "emg-002-001",
+      "category": "khan-cap",
+      "sub": "tai-nan-bi-thuong",
+      "vi": "Tôi bị tai nạn giao thông, {body_part} của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+      "zh": "我發生車禍，我的{body_part}受重傷，請幫我叫119！",
+      "zhAlternatives": [
+        "我出車禍了，{body_part}傷得很嚴重，請幫忙叫救護車！"
+      ],
+      "pinyin": "Wǒ fā shēng chē huò, wǒ de {body_part} shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+      "pinyinSpoken": null,
+      "viRead": "ủa pha shâng tr'ơ hùa ủa tơ {body_part} shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (發, 重)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我立刻幫你叫救護車！",
+          "pinyin": "Hǎo de, wǒ lì kè bāng nǐ jiào jiù hù chē!",
+          "vi": "Được, tôi sẽ gọi xe cứu thương cho bạn ngay!"
+        },
+        {
+          "zh": "請先別動，救護車馬上到！",
+          "pinyin": "Qǐng xiān bié dòng, jiù hù chē mǎ shàng dào!",
+          "vi": "Xin đừng cử động, xe cứu thương sẽ đến ngay!"
+        }
+      ],
+      "tags": [
+        "tai nạn",
+        "tai nan",
+        "bị thương",
+        "bi thuong",
+        "cứu thương",
+        "cuu thuong",
+        "車禍",
+        "受傷",
+        "119"
+      ],
+      "slots": [
+        "body_part"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "body_part": "head"
+          },
+          "vi": "Tôi bị tai nạn giao thông, đầu của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的頭受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de tóu shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ thấu shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat"
+          },
+          "vi": "Tôi bị tai nạn giao thông, họng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的喉嚨受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de hóu lóng shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ hấu lúng shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest"
+          },
+          "vi": "Tôi bị tai nạn giao thông, ngực của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的胸口受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de xiōng kǒu shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ xiung khẩu shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach"
+          },
+          "vi": "Tôi bị tai nạn giao thông, bụng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的肚子受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de dù zi shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ tù tsư shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back"
+          },
+          "vi": "Tôi bị tai nạn giao thông, lưng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的背受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de bèi shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ pầy shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist"
+          },
+          "vi": "Tôi bị tai nạn giao thông, thắt lưng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的腰受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de yāo shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ iao shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand"
+          },
+          "vi": "Tôi bị tai nạn giao thông, tay của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的手受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de shǒu shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ shẩu shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot"
+          },
+          "vi": "Tôi bị tai nạn giao thông, chân của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的腳受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de jiǎo shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ chiảo shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth"
+          },
+          "vi": "Tôi bị tai nạn giao thông, miệng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的嘴受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de zuǐ shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ tsuẩy shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye"
+          },
+          "vi": "Tôi bị tai nạn giao thông, mắt của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的眼睛受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de yǎn jīng shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ iển chinh shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear"
+          },
+          "vi": "Tôi bị tai nạn giao thông, tai của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的耳朵受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de ěr duo shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ ởr tua shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth"
+          },
+          "vi": "Tôi bị tai nạn giao thông, răng của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的牙齒受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de yá chǐ shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ iá tr'ử shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin"
+          },
+          "vi": "Tôi bị tai nạn giao thông, da của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的皮膚受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de pí fū shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ p'í phu shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist"
+          },
+          "vi": "Tôi bị tai nạn giao thông, cổ tay của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的手腕受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de shǒu wàn shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": null,
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ shẩu oàn shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger"
+          },
+          "vi": "Tôi bị tai nạn giao thông, ngón tay của tôi bị thương nặng, xin hãy giúp tôi gọi 119!",
+          "zh": "我發生車禍，我的手指受重傷，請幫我叫119！",
+          "pinyin": "Wǒ fā shēng chē huò, wǒ de shǒu zhǐ shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "pinyinSpoken": "Wǒ fā shēng chē huò, wǒ de shóu zhǐ shòu zhòng shāng, qǐng bāng wǒ jiào yāo yāo jiǔ!",
+          "viRead": "ủa pha shâng tr'ơ hùa ủa tơ shấu trử shầu trùng shang ch'ỉnh pang ủa chiào iao iao chiểu",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": "medical",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 119) | đa âm - cần người xác nhận (發, 重)"
+    },
+    {
+      "id": "emg-001-001",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Cứu tôi với! Có cháy ở {place}!",
+      "zh": "救命！{place}失火了！",
+      "zhAlternatives": [
+        "救命！{place}發生火災了！"
+      ],
+      "pinyin": "Jiù mìng! {place} shī huǒ le!",
+      "pinyinSpoken": null,
+      "viRead": "chiều mình {place} shư hủa lơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "我已經幫你撥打119了！",
+          "pinyin": "Wǒ yǐ jīng bāng nǐ bō dǎ yāo yāo jiǔ le!",
+          "vi": "Tôi đã gọi 119 giúp bạn rồi!"
+        },
+        {
+          "zh": "快點往外跑！",
+          "pinyin": "Kuài diǎn wǎng wài pǎo!",
+          "vi": "Mau chạy ra ngoài đi!"
+        }
+      ],
+      "tags": [
+        "cứu tôi với",
+        "cuu toi voi",
+        "cháy",
+        "chay",
+        "báo cháy",
+        "bao chay",
+        "救命",
+        "失火",
+        "火災"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Cứu tôi với! Có cháy ở bệnh viện!",
+          "zh": "救命！醫院失火了！",
+          "pinyin": "Jiù mìng! Yī yuàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình i uyền shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Cứu tôi với! Có cháy ở phòng khám!",
+          "zh": "救命！診所失火了！",
+          "pinyin": "Jiù mìng! Zhěn suǒ shī huǒ le!",
+          "pinyinSpoken": "Jiù mìng! Zhén suǒ shī huǒ le!",
+          "viRead": "chiều mình trấn sủa shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Cứu tôi với! Có cháy ở hiệu thuốc!",
+          "zh": "救命！藥局失火了！",
+          "pinyin": "Jiù mìng! Yào jú shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình iào chuý shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Cứu tôi với! Có cháy ở đồn cảnh sát!",
+          "zh": "救命！警察局失火了！",
+          "pinyin": "Jiù mìng! Jǐng chá jú shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình chỉnh tr'á chuý shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Cứu tôi với! Có cháy ở ga MRT!",
+          "zh": "救命！捷運站失火了！",
+          "pinyin": "Jiù mìng! Jié yùn zhàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình chiế uỳn tràn shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Cứu tôi với! Có cháy ở cửa ra MRT!",
+          "zh": "救命！捷運口失火了！",
+          "pinyin": "Jiù mìng! Jié yùn kǒu shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình chiế uỳn khẩu shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Cứu tôi với! Có cháy ở ga tàu hỏa!",
+          "zh": "救命！火車站失火了！",
+          "pinyin": "Jiù mìng! Huǒ chē zhàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình hủa tr'ơ tràn shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Cứu tôi với! Có cháy ở ga tàu cao tốc!",
+          "zh": "救命！高鐵站失火了！",
+          "pinyin": "Jiù mìng! Gāo tiě zhàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình cao thiể tràn shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Cứu tôi với! Có cháy ở trạm xe buýt!",
+          "zh": "救命！公車站失火了！",
+          "pinyin": "Jiù mìng! Gōng chē zhàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình cung tr'ơ tràn shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Cứu tôi với! Có cháy ở cửa hàng tiện lợi!",
+          "zh": "救命！便利商店失火了！",
+          "pinyin": "Jiù mìng! Biàn lì shāng diàn shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình piền lì shang tiền shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (便, 了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Cứu tôi với! Có cháy ở ngân hàng!",
+          "zh": "救命！銀行失火了！",
+          "pinyin": "Jiù mìng! Yín háng shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình ín háng shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (行, 了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Cứu tôi với! Có cháy ở bưu điện!",
+          "zh": "救命！郵局失火了！",
+          "pinyin": "Jiù mìng! Yóu jú shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình iấu chuý shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Cứu tôi với! Có cháy ở Sở Di trú!",
+          "zh": "救命！移民署失火了！",
+          "pinyin": "Jiù mìng! Yí mín shǔ shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình í mín shủ shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Cứu tôi với! Có cháy ở nhà vệ sinh!",
+          "zh": "救命！廁所失火了！",
+          "pinyin": "Jiù mìng! Cè suǒ shī huǒ le!",
+          "pinyinSpoken": null,
+          "viRead": "chiều mình ts'ờ sủa shư hủa lơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
+    },
+    {
+      "id": "emg-001-002",
+      "category": "khan-cap",
+      "sub": "goi-119-110",
+      "vi": "Tôi đang ở {place}, có tai nạn giao thông nghiêm trọng!",
+      "zh": "我在{place}，這裡發生嚴重車禍！",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ zài {place}, zhè lǐ fā shēng yán zhòng chē huò!",
+      "pinyinSpoken": null,
+      "viRead": "ủa tsài {place} trờ lỉ pha shâng iến trùng tr'ơ hùa",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (發, 重)"
+      ],
+      "replies": [
+        {
+          "zh": "有人受傷嗎？我馬上幫你叫救護車。",
+          "pinyin": "Yǒu rén shòu shāng ma? Wǒ mǎ shàng bāng nǐ jiào jiù hù chē.",
+          "vi": "Có ai bị thương không? Tôi gọi xe cấp cứu ngay."
+        },
+        {
+          "zh": "警察馬上就到。",
+          "pinyin": "Jǐng chá mǎ shàng jiù dào.",
+          "vi": "Cảnh sát sẽ đến ngay."
+        }
+      ],
+      "tags": [
+        "tai nạn",
+        "tai nan",
+        "xe đâm",
+        "xe dam",
+        "giao thông",
+        "giao thong",
+        "車禍",
+        "受傷"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Tôi đang ở bệnh viện, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在醫院，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài yī yuàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài i uyền trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Tôi đang ở phòng khám, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在診所，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài zhěn suǒ, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": "Wǒ zài zhén suǒ, zhè lǐ fā shēng yán zhòng chē huò!",
+          "viRead": "ủa tsài trấn sủa trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Tôi đang ở hiệu thuốc, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在藥局，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài yào jú, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài iào chuý trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Tôi đang ở đồn cảnh sát, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在警察局，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài jǐng chá jú, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài chỉnh tr'á chuý trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Tôi đang ở ga MRT, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在捷運站，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài jié yùn zhàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài chiế uỳn tràn trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Tôi đang ở cửa ra MRT, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在捷運口，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài jié yùn kǒu, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài chiế uỳn khẩu trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Tôi đang ở ga tàu hỏa, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在火車站，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài huǒ chē zhàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài hủa tr'ơ tràn trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Tôi đang ở ga tàu cao tốc, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在高鐵站，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài gāo tiě zhàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cao thiể tràn trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Tôi đang ở trạm xe buýt, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在公車站，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài gōng chē zhàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tr'ơ tràn trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Tôi đang ở cửa hàng tiện lợi, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在便利商店，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài biàn lì shāng diàn, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài piền lì shang tiền trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (便, 發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Tôi đang ở ngân hàng, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在銀行，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài yín háng, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài ín háng trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (行, 發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Tôi đang ở bưu điện, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在郵局，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài yóu jú, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài iấu chuý trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Tôi đang ở Sở Di trú, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在移民署，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài yí mín shǔ, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài í mín shủ trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Tôi đang ở nhà vệ sinh, có tai nạn giao thông nghiêm trọng!",
+          "zh": "我在廁所，這裡發生嚴重車禍！",
+          "pinyin": "Wǒ zài cè suǒ, zhè lǐ fā shēng yán zhòng chē huò!",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài ts'ờ sủa trờ lỉ pha shâng iến trùng tr'ơ hùa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (發, 重)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": null,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "đa âm - cần người xác nhận (發, 重)"
+    },
+    {
+      "id": "emg-002-002",
+      "category": "khan-cap",
+      "sub": "tai-nan-bi-thuong",
+      "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách {body_part} chảy nhiều máu!",
+      "zh": "這裡剛發生機車車禍，有人{body_part}割傷大量流血！",
+      "zhAlternatives": [
+        "這裡有撞車，有人{body_part}流很多血！"
+      ],
+      "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén {body_part} gē shāng dà liàng liú xiě!",
+      "pinyinSpoken": null,
+      "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn {body_part} cơ shang tà liàng liếu xiể",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "đa âm - cần người xác nhận (發, 量)"
+      ],
+      "replies": [
+        {
+          "zh": "我拿乾淨布幫他止血，你快打119！",
+          "pinyin": "Wǒ ná gān jìng bù bāng tā zhǐ xuè, nǐ kuài dǎ yāo yāo jiǔ!",
+          "vi": "Tôi lấy vải sạch cầm máu cho họ, bạn mau gọi 119 đi!"
+        },
+        {
+          "zh": "我已經撥打119了，大家幫忙看著！",
+          "pinyin": "Wǒ yǐ jīng bō dǎ yāo yāo jiǔ le, dà jiā bāng máng kàn zhù!",
+          "vi": "Tôi đã gọi 119 rồi, mọi người giúp chú ý nhé!"
+        }
+      ],
+      "tags": [
+        "tai nạn xe máy",
+        "tai nan xe may",
+        "chảy máu",
+        "chay mau",
+        "bị thương",
+        "bi thuong",
+        "機車車禍",
+        "流血"
+      ],
+      "slots": [
+        "body_part"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "body_part": "head"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách đầu chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人頭割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén tóu gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn thấu cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách họng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人喉嚨割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén hóu lóng gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn hấu lúng cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách ngực chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人胸口割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén xiōng kǒu gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn xiung khẩu cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách bụng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人肚子割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén dù zi gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn tù tsư cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách lưng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人背割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén bèi gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn pầy cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách thắt lưng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人腰割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén yāo gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn iao cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách tay chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人手割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén shǒu gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn shẩu cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách chân chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人腳割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén jiǎo gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn chiảo cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách miệng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人嘴割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén zuǐ gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn tsuẩy cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách mắt chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人眼睛割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén yǎn jīng gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn iển chinh cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách tai chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人耳朵割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén ěr duo gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn ởr tua cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "er (cuốn lưỡi cuối âm)",
+            "đa âm - cần người xác nhận (發, 量)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách răng chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人牙齒割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén yá chǐ gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn iá tr'ử cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách da chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人皮膚割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén pí fū gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn p'í phu cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách cổ tay chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人手腕割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén shǒu wàn gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": null,
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn shẩu oàn cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger"
+          },
+          "vi": "Ở đây vừa xảy ra tai nạn xe máy, có người bị rách ngón tay chảy nhiều máu!",
+          "zh": "這裡剛發生機車車禍，有人手指割傷大量流血！",
+          "pinyin": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén shǒu zhǐ gē shāng dà liàng liú xiě!",
+          "pinyinSpoken": "Zhè lǐ gāng fā shēng jī chē chē huò, yǒu rén shóu zhǐ gē shāng dà liàng liú xiě!",
+          "viRead": "trờ lỉ cang pha shâng chi tr'ơ tr'ơ hùa iẩu rấn shấu trử cơ shang tà liàng liếu xiể",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (發, 量)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": "medical",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "đa âm - cần người xác nhận (發, 量)"
+    },
+    {
+      "id": "emg-002-003",
+      "category": "khan-cap",
+      "sub": "tai-nan-bi-thuong",
+      "vi": "Tôi bị ngã xe, ngực và {body_part} rất đau, không đứng dậy được!",
+      "zh": "我摔車了，胸口和{body_part}非常痛，站不起來！",
+      "zhAlternatives": [
+        "我騎車摔倒，{body_part}很痛無法站立！"
+      ],
+      "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé {body_part} fēi cháng tòng, zhàn bù qǐ lái!",
+      "pinyinSpoken": null,
+      "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ {body_part} phây tr'áng thùng tràn pù ch'ỉ lái",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "你先躺著不要動，我幫你打119！",
+          "pinyin": "Nǐ xiān tǎng zhù bú yào dòng, wǒ bāng nǐ dǎ yāo yāo jiǔ!",
+          "vi": "Bạn cứ nằm yên đừng động đậy, tôi gọi 119 giúp bạn!"
+        },
+        {
+          "zh": "別怕，救護人員很快就到！",
+          "pinyin": "Bié pà, jiù hù rén yuán hěn kuài jiù dào!",
+          "vi": "Đừng sợ, nhân viên cứu hộ sẽ đến ngay!"
+        }
+      ],
+      "tags": [
+        "ngã xe",
+        "nga xe",
+        "đau",
+        "dau",
+        "không đứng dậy được",
+        "khong dung day duoc",
+        "摔車",
+        "疼痛"
+      ],
+      "slots": [
+        "body_part"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "body_part": "head"
+          },
+          "vi": "Tôi bị ngã xe, ngực và đầu rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和頭非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé tóu fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ thấu phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat"
+          },
+          "vi": "Tôi bị ngã xe, ngực và họng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和喉嚨非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé hóu lóng fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ hấu lúng phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest"
+          },
+          "vi": "Tôi bị ngã xe, ngực và ngực rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和胸口非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé xiōng kǒu fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ xiung khẩu phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach"
+          },
+          "vi": "Tôi bị ngã xe, ngực và bụng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和肚子非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé dù zi fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ tù tsư phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back"
+          },
+          "vi": "Tôi bị ngã xe, ngực và lưng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和背非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé bèi fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ pầy phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist"
+          },
+          "vi": "Tôi bị ngã xe, ngực và thắt lưng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和腰非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé yāo fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ iao phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand"
+          },
+          "vi": "Tôi bị ngã xe, ngực và tay rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和手非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé shǒu fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ shẩu phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot"
+          },
+          "vi": "Tôi bị ngã xe, ngực và chân rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和腳非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé jiǎo fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ chiảo phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth"
+          },
+          "vi": "Tôi bị ngã xe, ngực và miệng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和嘴非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé zuǐ fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ tsuẩy phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye"
+          },
+          "vi": "Tôi bị ngã xe, ngực và mắt rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和眼睛非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé yǎn jīng fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ iển chinh phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear"
+          },
+          "vi": "Tôi bị ngã xe, ngực và tai rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和耳朵非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé ěr duo fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ ởr tua phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "er (cuốn lưỡi cuối âm)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth"
+          },
+          "vi": "Tôi bị ngã xe, ngực và răng rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和牙齒非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé yá chǐ fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ iá tr'ử phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin"
+          },
+          "vi": "Tôi bị ngã xe, ngực và da rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和皮膚非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé pí fū fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ p'í phu phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist"
+          },
+          "vi": "Tôi bị ngã xe, ngực và cổ tay rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和手腕非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé shǒu wàn fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": null,
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ shẩu oàn phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger"
+          },
+          "vi": "Tôi bị ngã xe, ngực và ngón tay rất đau, không đứng dậy được!",
+          "zh": "我摔車了，胸口和手指非常痛，站不起來！",
+          "pinyin": "Wǒ shuāi chē le, xiōng kǒu hé shǒu zhǐ fēi cháng tòng, zhàn bù qǐ lái!",
+          "pinyinSpoken": "Wǒ shuāi chē le, xiōng kǒu hé shóu zhǐ fēi cháng tòng, zhàn bù qǐ lái!",
+          "viRead": "ủa shoai tr'ơ lơ xiung khẩu hớ shấu trử phây tr'áng thùng tràn pù ch'ỉ lái",
+          "viReadWarn": [
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        }
+      ],
+      "register": "urgent",
+      "urgency": "emergency",
+      "disclaimer": "medical",
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.6-flash",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewNotes": "đa âm - cần người xác nhận (了)"
+    }
+  ]
+}

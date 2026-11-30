@@ -195,7 +195,12 @@ def enrich_raw_llm_item(
 
     vi = str(raw["vi"]).strip()
     zh = normalize_to_taiwan(str(raw["zh"]).strip())
-    alts = [normalize_to_taiwan(str(a).strip()) for a in (raw.get("zhAlternatives") or []) if str(a).strip()]
+    raw_alts = raw.get("zhAlternatives")
+    alts = [
+        normalize_to_taiwan(str(a).strip())
+        for a in (raw_alts if isinstance(raw_alts, list) else [])
+        if isinstance(a, str) and a.strip()
+    ]
 
     # Verify Tier-1 Taiwan lint on main zh & alternatives (fail hard if violated)
     for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
@@ -213,15 +218,20 @@ def enrich_raw_llm_item(
 
     # Replies: LLM provides zh & vi; CODE generates pinyin & lints zh!
     replies: list[ReplyItem] = []
-    for idx, rep in enumerate(raw.get("replies") or []):
-        rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
-        rvi = str(rep.get("vi", "")).strip()
-        if not rzh or not rvi:
-            continue
-        r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
-        if r_errs:
-            raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
-        replies.append(ReplyItem(zh=rzh, pinyin=generate_pinyin(rzh), vi=rvi))
+    raw_replies = raw.get("replies")
+    if isinstance(raw_replies, list):
+        for idx, rep in enumerate(raw_replies):
+            if not isinstance(rep, dict):
+                logger.warning("Skipping non-dict reply[%d] on %s: %r", idx, pid, rep)
+                continue
+            rzh = normalize_to_taiwan(str(rep.get("zh", "")).strip())
+            rvi = str(rep.get("vi", "")).strip()
+            if not rzh or not rvi:
+                continue
+            r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
+            if r_errs:
+                raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
+            replies.append(ReplyItem(zh=rzh, pinyin=generate_pinyin(rzh), vi=rvi))
 
     # Slots & rendered slotVariants (with full lint + context sandhi!)
     detected_slots = list(dict.fromkeys(re.findall(r"\{([a-z0-9_]+)\}", zh)))
@@ -268,7 +278,11 @@ def enrich_raw_llm_item(
         viRead=viread,
         viReadWarn=vr_warns,
         replies=replies,
-        tags=[str(t).strip() for t in (raw.get("tags") or []) if str(t).strip()][:12],
+        tags=[
+            str(t).strip()
+            for t in (raw.get("tags") if isinstance(raw.get("tags"), list) else [])
+            if str(t).strip()
+        ][:12],
         slots=detected_slots,
         slotVariants=slot_variants,
         register=reg,
@@ -338,6 +352,9 @@ def generate_pilot_100(
         for raw_item in items:
             if seq >= target_n:
                 break
+            if not isinstance(raw_item, dict):
+                rejected_log.append({"sub": f"{cat_slug}/{sub_slug}", "reason": "non_dict_item", "vi": "", "zh": str(raw_item)[:80]})
+                continue
             raw_vi = str(raw_item.get("vi", "")).strip()
             raw_zh = str(raw_item.get("zh", "")).strip()
             zh_norm = _norm_key(raw_zh)
