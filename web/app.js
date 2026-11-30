@@ -20,6 +20,8 @@
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
     home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
   };
 
   function icon(name, cls) {
@@ -60,6 +62,8 @@
     "nha-o": { name: "Nhà ở", icon: "home", circle: "cat-circle-butter", cardCls: "", chipActive: "active" },
     "giao-thong": { name: "Giao thông", icon: "bus", circle: "cat-circle-sky", cardCls: "", chipActive: "active" },
     "an-uong": { name: "Ăn uống", icon: "utensils", circle: "cat-circle-pink", cardCls: "", chipActive: "active" },
+    "sinh-vien": { name: "Sinh viên", icon: "graduation-cap", circle: "cat-circle-indigo", cardCls: "", chipActive: "active" },
+    "cua-hang-tien-loi": { name: "Cửa hàng tiện lợi", icon: "store", circle: "cat-circle-teal", cardCls: "", chipActive: "active" },
   };
 
   const UPCOMING_CANDIDATES = [
@@ -123,6 +127,16 @@
     "hang-xom-rac-phan-loai": "Hàng xóm / Đổ rác",
     "goi-hang-quan-ly-thang-may": "Gói hàng / Quản lý",
     "chuyen-nha": "Chuyển nhà",
+    "thu-tuc-truong-hoc": "Thủ tục trường",
+    "lop-hoc-giang-vien": "Lớp học / Giảng viên",
+    "thu-vien-tu-hoc": "Thư viện / Tự học",
+    "ky-tuc-xa-ban-cung-phong": "Ký túc xá / Bạn phòng",
+    "doi-song-uu-dai-sv": "Đời sống / Ưu đãi SV",
+    "thu-ngan-thanh-toan": "Thu ngân / Thanh toán",
+    "lay-gui-hang-online": "Lấy & gửi hàng",
+    "in-an-photo": "In ấn / Photo",
+    "nap-the-hoa-don-dich-vu": "Nạp thẻ / Hóa đơn",
+    "do-an-nhanh-ca-phe": "Đồ ăn / Cà phê",
   };
 
   const SLOT_LABELS = {

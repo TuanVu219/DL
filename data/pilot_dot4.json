@@ -3958,7 +3958,7 @@
       "vi": "Chào bác bảo vệ, tôi có gói hàng nào gửi ở chỗ bác không?",
       "zh": "管理員您好，請問我有包裹寄放在這裡嗎？",
       "zhAlternatives": [
-        "請問今天有我的快遞或包裹嗎？"
+        "請問今天有我的宅配或包裹嗎？"
       ],
       "pinyin": "Guǎn lǐ yuán nín hǎo, qǐng wèn wǒ yǒu bāo guǒ jì fàng zài zhè lǐ ma?",
       "pinyinSpoken": "Guán lǐ yuán nín hǎo, qǐng wèn wó yǒu bāo guǒ jì fàng zài zhè lǐ ma?",
@@ -5544,7 +5544,7 @@
       "vi": "Chào bảo vệ, tôi có bưu phẩm hoặc thư từ gì cần ký nhận không?",
       "zh": "管理員您好，請問我有包裹或掛號信需要簽收嗎？",
       "zhAlternatives": [
-        "請問今天有我的快遞嗎？"
+        "請問今天有我的宅配嗎？"
       ],
       "pinyin": "Guǎn lǐ yuán nín hǎo, qǐng wèn wǒ yǒu bāo guǒ huò guà hào xìn xū yào qiān shōu ma?",
       "pinyinSpoken": "Guán lǐ yuán nín hǎo, qǐng wèn wó yǒu bāo guǒ huò guà hào xìn xū yào qiān shōu ma?",
@@ -6687,7 +6687,7 @@
       "vi": "Chào quản lý, cho hỏi có gói hàng nào của tôi gửi đến không?",
       "zh": "管理員您好，請問有我的包裹嗎？",
       "zhAlternatives": [
-        "不好意思，請問今天有我的快遞嗎？"
+        "不好意思，請問今天有我的宅配嗎？"
       ],
       "pinyin": "Guǎn lǐ yuán nín hǎo, qǐng wèn yǒu wǒ de bāo guǒ ma?",
       "pinyinSpoken": "Guán lǐ yuán nín hǎo, qǐng wèn yóu wǒ de bāo guǒ ma?",
@@ -6752,17 +6752,18 @@
       "category": "nha-o",
       "sub": "goi-hang-quan-ly-thang-may",
       "vi": "Tôi muốn gửi gói hàng này ở quầy quản lý để công ty chuyển phát đến lấy.",
-      "zh": "我想把這個包裹寄放在管理室，等快遞來收。",
+      "zh": "我想把這個包裹寄放在管理室，等宅配來收。",
       "zhAlternatives": [
-        "麻煩幫我代寄這個包裹，快遞之後會來拿。"
+        "麻煩幫我代寄這個包裹，宅配之後會來拿。"
       ],
-      "pinyin": "Wǒ xiǎng bǎ zhè gè bāo guǒ jì fàng zài guǎn lǐ shì, děng kuài dì lái shōu.",
-      "pinyinSpoken": "Wǒ xiǎng bǎ zhè gè bāo guǒ jì fàng zài guán lǐ shì, děng kuài dì lái shōu.",
-      "viRead": "ủa xiảng pả trờ cờ pao của chì phàng tsài coán lỉ shừ tẩng khoài tì lái shâu",
+      "pinyin": "Wǒ xiǎng bǎ zhè gè bāo guǒ jì fàng zài guǎn lǐ shì, děng zhái pèi lái shōu.",
+      "pinyinSpoken": "Wǒ xiǎng bǎ zhè gè bāo guǒ jì fàng zài guán lǐ shì, děng zhái pèi lái shōu.",
+      "viRead": "ủa xiảng pả trờ cờ pao của chì phàng tsài coán lỉ shừ tẩng trái p'ầy lái shâu",
       "viReadWarn": [
         "j/q/x (mặt lưỡi phẳng, q bật hơi)",
         "zh/ch/sh (uốn lưỡi nhẹ)",
         "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
         "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
         "chuỗi ≥3 thanh 3 liên tiếp '我想把' (cần người duyệt xác nhận)",
         "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"

@@ -33,6 +33,7 @@ jobs:
           python -m scripts.taiwan_lint data/pilot_kham_benh.json
           python -m scripts.taiwan_lint data/pilot_dot3.json
           python -m scripts.taiwan_lint data/pilot_dot4.json
+          python -m scripts.taiwan_lint data/pilot_dot5.json
 
   deploy:
     needs: test

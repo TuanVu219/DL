@@ -591,6 +591,8 @@ h1, h2, h3, strong { font-weight: 800; }
 .cat-circle-butter { background: var(--butter); color: var(--butter-ink); }
 .cat-circle-sky { background: var(--sky, #D8ECFA); color: #1F4E78; }
 .cat-circle-pink { background: var(--pink, #FCE0E8); color: #7A2945; }
+.cat-circle-indigo { background: #E8EAF6; color: #3949AB; }
+.cat-circle-teal { background: #E0F2F1; color: #00695C; }
 .cat-name { font-weight: 800; font-size: 1.06em; color: var(--ink); line-height: 1.25; }
 .cat-count { font-size: 0.84em; color: var(--ink-muted); margin-top: 2px; }
 

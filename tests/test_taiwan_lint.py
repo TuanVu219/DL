@@ -138,6 +138,9 @@ def test_lint_zh_blocks_stray_latin_allows_whitelist() -> None:
     assert lint_zh_anomalies("請問附近有ATM或7-11嗎？") == []
     assert lint_zh_anomalies("請問去{place}要搭MRT嗎？") == []
     assert lint_zh_anomalies("請問可以照X光嗎？") == []
+    assert lint_zh_anomalies("請問可以用USB列印A4的PDF檔案嗎？") == []
+    assert any(v.rule == "mainland_vocab" for v in lint_taiwan_text("請問可以幫我複印這張紙嗎？"))
+    assert any(v.rule == "mainland_vocab" for v in lint_taiwan_text("請問可以寄快遞嗎？"))
 
 
 def test_lint_zh_blocks_stray_spaces_and_slot_spaces() -> None:

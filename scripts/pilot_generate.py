@@ -108,7 +108,21 @@ DOT4_PLAN: list[tuple[str, str, int, list[str]]] = [
     ("nha-o", "chuyen-nha", 5, ["date"]),
 ]
 
-ALL_CATEGORY_PLANS: list[tuple[str, str, int, list[str]]] = PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN
+# Đợt 5: 28 Sinh viên (5 subcats) + 28 Cửa hàng tiện lợi (5 subcats) = 56 phrases
+DOT5_PLAN: list[tuple[str, str, int, list[str]]] = [
+    ("sinh-vien", "thu-tuc-truong-hoc", 6, []),
+    ("sinh-vien", "lop-hoc-giang-vien", 6, ["date"]),
+    ("sinh-vien", "thu-vien-tu-hoc", 5, []),
+    ("sinh-vien", "ky-tuc-xa-ban-cung-phong", 6, ["appliance"]),
+    ("sinh-vien", "doi-song-uu-dai-sv", 5, []),
+    ("cua-hang-tien-loi", "thu-ngan-thanh-toan", 6, []),
+    ("cua-hang-tien-loi", "lay-gui-hang-online", 6, []),
+    ("cua-hang-tien-loi", "in-an-photo", 6, []),
+    ("cua-hang-tien-loi", "nap-the-hoa-don-dich-vu", 5, []),
+    ("cua-hang-tien-loi", "do-an-nhanh-ca-phe", 5, []),
+]
+
+ALL_CATEGORY_PLANS: list[tuple[str, str, int, list[str]]] = PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN + DOT5_PLAN
 
 GEN_SYSTEM_PROMPT = """Bạn là biên tập viên ngôn ngữ Việt - Trung phồn thể Đài Loan cho ứng dụng bỏ túi "Alo Đài" dành cho người Việt mới sang Đài Loan (lao động, du học sinh, kết hôn).
 
@@ -201,6 +215,20 @@ def build_generation_prompt(
             "- Tập trung tình huống thực tế hằng ngày: hỏng thiết bị (dùng {appliance} không khoảng trắng quanh slot: 冷氣, 熱水器, 洗衣機, 網路, 門鎖, 電燈), quên chìa khóa, giờ đổ rác/phân loại rác, hỏi tiền điện nước/quản lý, hỏi quy định tiền cọc/ký hợp đồng, nhận gói hàng từ bảo vệ/quản lý tòa nhà.\n"
             "- Dùng đúng từ Đài Loan: 租屋 (không 租房), 房東, 押金, 房租, 水電費, 管理費, 管理員 (không 物業), 社區 (không 小區), 冷氣 (không 空調), 瓦斯 (không 煤氣/燃氣), 廁所 (không 衛生間), 垃圾車, 回收, 鑰匙, 門鎖, 退租.\n"
             "- KHÔNG để khoảng trắng thừa giữa chữ Hán hoặc quanh {slot}; KHÔNG dùng ký tự Latin lẻ; thống nhất dùng 台 (KHÔNG 臺).\n"
+        )
+    elif cat_slug == "sinh-vien":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM SINH VIÊN TẠI ĐÀI LOAN:\n"
+            "- KHÔNG bịa tên trường đại học cụ thể (KHÔNG viết 師大, 台大, NTNU...), tên giảng viên, tên tòa nhà hay số điện thoại/giá tiền. Dùng cách nói chung: 學校, 國際處, 教務處, 圖書館, 宿舍, 學生餐廳.\n"
+            "- Dùng đúng từ Đài Loan: 學生證, 在學證明, 加退選, 請假, 分組報告, 討論室, 宿舍, 門禁卡, 學生優惠, 學生餐廳, 社團, 冷氣 (không 空調), 列印 (không 打印), 影印 (không 複印), 行動電源 (không 充電寶).\n"
+            "- Token ASCII kỹ thuật chỉ được dùng trong whitelist (WiFi, Wi-Fi, USB, PDF, A4, QR); KHÔNG dùng ký tự Latin lẻ, KHÔNG khoảng trắng giữa chữ Hán hoặc quanh {slot}; thống nhất dùng 台 (KHÔNG 臺).\n"
+        )
+    elif cat_slug == "cua-hang-tien-loi":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM CỬA HÀNG TIỆN LỢI ĐÀI LOAN:\n"
+            "- KHÔNG bịa tên chuỗi cửa hàng/thương hiệu riêng (KHÔNG viết 7-11, 全家, 萊爾富, OK超商, ibon, FamiPort, 蝦皮...), KHÔNG bịa giá tiền hay số điện thoại cụ thể. Dùng cách nói chung: 便利商店, 超商, 事務機, 網購包裹, 店員.\n"
+            "- Dùng đúng từ Đài Loan: 便利商店/超商, 微波, 塑膠袋 (không 塑料袋), 載具, 發票, 取貨, 末三碼, 取貨付款, 寄貨, 包裹 (không 快遞), 悠遊卡, 儲值 (không 充值), 專用垃圾袋, 繳費, 列印 (không 打印), 影印 (không 複印), 餐具, 吸管.\n"
+            "- Token ASCII kỹ thuật chỉ được dùng trong whitelist (USB, PDF, A4, QR, WiFi); KHÔNG dùng ký tự Latin lẻ, KHÔNG khoảng trắng giữa chữ Hán hoặc quanh {slot}; thống nhất dùng 台 (KHÔNG 臺).\n"
         )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
@@ -391,7 +419,12 @@ def enrich_raw_llm_item(
         routing = ["1955"]
     else:
         routing = []
-    regen_when_strong = ("lite" in (model_name or "").lower()) and cat_slug in ("cong-viec", "nha-o")
+    regen_when_strong = ("lite" in (model_name or "").lower()) and cat_slug in (
+        "cong-viec",
+        "nha-o",
+        "sinh-vien",
+        "cua-hang-tien-loi",
+    )
 
     # Unverified proper nouns across zh, zhAlternatives, and replies[*].zh
     unverified_entities: list[str] = []
@@ -478,7 +511,7 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
             if num not in ("119", "1925"):
                 return f"disallowed_medical_number:{num}"
-    elif cat_slug in ("giao-thong", "an-uong", "nha-o"):
+    elif cat_slug in ("giao-thong", "an-uong", "nha-o", "sinh-vien", "cua-hang-tien-loi"):
         if "這裡{place}" in zh:
             return "bad_slot_pattern_zheli_place"
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
@@ -531,7 +564,7 @@ def generate_pilot_100(
     existing_zh_list: list[str] = []
     rejected_log: list[dict[str, str]] = []
 
-    selected_plan = [row for row in (PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN) if row[0] in categories]
+    selected_plan = [row for row in (PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN + DOT5_PLAN) if row[0] in categories]
     remaining: list[str] = []
 
     for idx, (cat_slug, sub_slug, target_n, allowed_slots) in enumerate(selected_plan):

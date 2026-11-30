@@ -68,7 +68,7 @@ def test_web_pwa_zero_external_urls_or_tracking() -> None:
 def test_web_data_in_sync_with_app_json() -> None:
     src = json.loads(Path("data/app/phrases.json").read_text(encoding="utf-8"))
     dst = json.loads((WEB_DIR / "data/phrases.json").read_text(encoding="utf-8"))
-    assert len(dst["phrases"]) == len(src["phrases"]) >= 287
+    assert len(dst["phrases"]) == len(src["phrases"]) >= 343
 
 
 def test_web_noto_tc_font_covers_all_cjk_in_web_data() -> None:

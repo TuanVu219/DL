@@ -127,6 +127,9 @@ CORE_FORBIDDEN_VOCAB: dict[str, str] = {
     "充值": "儲值",
     "退税": "退稅",
     "快递": "宅配",
+    "快遞": "宅配",
+    "复印": "影印",
+    "複印": "影印",
     "垃圾分类": "垃圾分類",
     "垃圾车": "垃圾車",
 }
@@ -530,6 +533,7 @@ ZH_ALLOWED_ASCII_TOKENS: frozenset[str] = frozenset(
         "PIN",
         "VIP",
         "PDF",
+        "A4",
         "SMS",
         "NFC",
     }

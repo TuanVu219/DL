@@ -226,6 +226,34 @@ TAXONOMY: tuple[Category, ...] = (
             SubCategory("12.7", 7, "cong-dong-viet-tai-dai", "Hoạt động Việt kiều: chùa, chợ, nhà hàng Việt, nhà thờ", 10),
         ),
     ),
+    Category(
+        index=13,
+        prefix="stu",
+        slug="sinh-vien",
+        name_vi="Sinh viên",
+        target_count=28,
+        subs=(
+            SubCategory("7.1", 1, "thu-tuc-truong-hoc", "Thủ tục trường học: văn phòng SV quốc tế, thẻ SV, đăng ký/hủy môn, giấy xác nhận", 6),
+            SubCategory("7.2", 2, "lop-hoc-giang-vien", "Lớp học & giảng viên: xin nghỉ, hỏi bài, gia hạn nộp bài, lịch thi, báo cáo nhóm", 6),
+            SubCategory("7.3", 3, "thu-vien-tu-hoc", "Thư viện & tự học: mượn/trả/gia hạn sách, đặt phòng thảo luận, Wi-Fi, ổ cắm", 5),
+            SubCategory("7.4", 4, "ky-tuc-xa-ban-cung-phong", "Ký túc xá & bạn cùng phòng: thẻ từ, giặt sấy, báo hỏng, trao đổi lịch sự", 6),
+            SubCategory("7.5", 5, "doi-song-uu-dai-sv", "Đời sống & ưu đãi sinh viên: giảm giá thẻ SV, căng tin, câu lạc bộ, văn phòng phẩm", 5),
+        ),
+    ),
+    Category(
+        index=14,
+        prefix="cvs",
+        slug="cua-hang-tien-loi",
+        name_vi="Cửa hàng tiện lợi",
+        target_count=28,
+        subs=(
+            SubCategory("8.1", 1, "thu-ngan-thanh-toan", "Thu ngân & thanh toán: hâm nóng, mua túi, lưu 載具, hóa đơn 發票, tích điểm, thẻ/tiền mặt", 6),
+            SubCategory("8.2", 2, "lay-gui-hang-online", "Lấy & gửi hàng online: 取貨, 3 số cuối SĐT (末三碼), kiểm giấy tờ, 取貨付款, gửi bưu kiện", 6),
+            SubCategory("8.3", 3, "in-an-photo", "In ấn & photo: 列印, 影印, USB/PDF/mã in, khổ A4, in màu/đen trắng", 6),
+            SubCategory("8.4", 4, "nap-the-hoa-don-dich-vu", "Nạp thẻ & dịch vụ: nạp 悠遊卡 (儲值), mua túi rác chuyên dụng Đài Bắc, đóng hóa đơn (繳費)", 5),
+            SubCategory("8.5", 5, "do-an-nhanh-ca-phe", "Đồ ăn nhanh & cà phê: gọi cà phê/trà nóng/đá/ít đường, xin đũa/thìa/ống hút, chỗ ngồi", 5),
+        ),
+    ),
 )
 
 CATEGORY_BY_SLUG: dict[str, Category] = {c.slug: c for c in TAXONOMY}

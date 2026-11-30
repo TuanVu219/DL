@@ -170,8 +170,8 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
             page.reload(wait_until="networkidle")
             page.wait_for_timeout(300)
             assert "Cần mạng để xem thời tiết" in page.locator("#btn-open-weather").inner_text()
-            # Phrase categories still render cleanly
-            assert page.locator(".cat-card").count() == 6
+            # Phrase categories still render cleanly (8 categories: 4x2 grid)
+            assert page.locator(".cat-card").count() == 8
             assert not page_errors, f"Page errors: {page_errors}"
             assert not console_errors, f"Unexpected console errors: {console_errors}"
             browser.close()
