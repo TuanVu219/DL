@@ -78,6 +78,10 @@ html[data-font-scale="xlarge"] { --scale: 1.24; }
 
 * { box-sizing: border-box; }
 
+html, body {
+  overscroll-behavior-x: none;
+}
+
 body {
   margin: 0;
   background: var(--outer-bg);
@@ -367,6 +371,41 @@ h1, h2, h3, strong { font-weight: 800; }
   font-size: 0.76em;
   color: var(--ink-muted);
   text-align: center;
+}
+
+/* iOS Standalone Edge-Swipe Back Indicator */
+.edge-back-indicator {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--taro-deep);
+  border: 1.5px solid var(--taro-border);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-52px, -50%);
+  transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.edge-back-indicator.dragging {
+  opacity: 0.96;
+}
+.edge-back-indicator.ready {
+  background: var(--taro);
+  color: #FFFFFF;
+  border-color: var(--taro);
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-back-indicator {
+    transition: none;
+  }
 }
 
 /* Review Mode Toolbar */

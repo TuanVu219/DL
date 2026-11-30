@@ -167,7 +167,279 @@
     currentDetailResolved: null,
     weather: null,
     weatherLoading: false,
+    activeModal: null, // null | "show" | "weather" | "settings" | "feedback"
+    historyDepth: 0,
+    previousView: "home",
   };
+
+  function buildHistoryState(depth) {
+    return {
+      alodai: true,
+      depth: typeof depth === "number" ? depth : state.historyDepth,
+      view: state.view,
+      activeCategory: state.activeCategory,
+      activeSub: state.activeSub,
+      activePhraseId: state.activePhraseId,
+      searchQuery: state.searchQuery,
+      previousView: state.previousView,
+      modal: state.activeModal,
+    };
+  }
+
+  function currentKeepUrl() {
+    return window.location.pathname + window.location.search;
+  }
+
+  function replaceHistoryState() {
+    try {
+      window.history.replaceState(buildHistoryState(state.historyDepth), "", currentKeepUrl());
+    } catch {}
+  }
+
+  function pushHistoryState() {
+    state.historyDepth += 1;
+    try {
+      window.history.pushState(buildHistoryState(state.historyDepth), "", currentKeepUrl());
+    } catch {}
+  }
+
+  function closeAllModalsDOM() {
+    ["show-modal", "weather-modal", "settings-modal", "feedback-modal"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function syncModalsDOM() {
+    const map = {
+      show: "show-modal",
+      weather: "weather-modal",
+      settings: "settings-modal",
+      feedback: "feedback-modal",
+    };
+    Object.entries(map).forEach(([name, id]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const shouldShow = state.activeModal === name;
+      const wasVisible = !el.classList.contains("hidden");
+      el.classList.toggle("hidden", !shouldShow);
+      if (name === "show" && wasVisible && !shouldShow && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    });
+  }
+
+  function openModalState(name) {
+    if (state.activeModal !== name) {
+      state.activeModal = name;
+      pushHistoryState();
+    }
+    syncModalsDOM();
+  }
+
+  function navigateTo(patch, opts) {
+    const fromPopState = Boolean(opts && opts.fromPopState);
+    if (patch && patch.view === "detail" && state.view !== "detail") {
+      state.previousView = state.view;
+    }
+    if (patch) Object.assign(state, patch);
+    state.activeModal = null;
+    closeAllModalsDOM();
+    if (!fromPopState) {
+      pushHistoryState();
+    }
+    render();
+  }
+
+  function canGoBack() {
+    return Boolean(state.activeModal) || state.view !== "home";
+  }
+
+  function goBack() {
+    if (state.historyDepth > 0) {
+      window.history.back();
+      return;
+    }
+    if (state.activeModal) {
+      state.activeModal = null;
+      syncModalsDOM();
+      return;
+    }
+    if (state.view === "detail") {
+      const target = state.previousView === "search" ? "search" : state.activeCategory ? "category" : "home";
+      state.view = target;
+      render();
+      return;
+    }
+    if (state.view !== "home") {
+      state.view = "home";
+      render();
+    }
+  }
+
+  function handlePopState(event) {
+    const s = event.state;
+    const prevView = state.view;
+    const prevCat = state.activeCategory;
+    const prevSub = state.activeSub;
+    const prevPhrase = state.activePhraseId;
+
+    if (s && s.alodai) {
+      state.historyDepth = typeof s.depth === "number" ? s.depth : Math.max(0, state.historyDepth - 1);
+      state.view = s.view || "home";
+      state.activeCategory = s.activeCategory || null;
+      state.activeSub = s.activeSub || "all";
+      state.activePhraseId = s.activePhraseId || null;
+      state.searchQuery = s.searchQuery || "";
+      state.previousView = s.previousView || "home";
+      state.activeModal = s.modal || null;
+    } else {
+      state.historyDepth = Math.max(0, state.historyDepth - 1);
+      if (state.activeModal) {
+        state.activeModal = null;
+      } else if (state.view === "detail") {
+        state.view = state.previousView === "search" ? "search" : state.activeCategory ? "category" : "home";
+      } else {
+        state.view = "home";
+      }
+    }
+
+    syncModalsDOM();
+
+    const viewChanged =
+      prevView !== state.view ||
+      prevCat !== state.activeCategory ||
+      prevSub !== state.activeSub ||
+      prevPhrase !== state.activePhraseId;
+    if (viewChanged) {
+      if (state.view === "detail" && state.activePhraseId) {
+        const phrase = state.phrases.find((p) => p.id === state.activePhraseId);
+        if (phrase && (!state.selectedSlots || !Object.keys(state.selectedSlots).length)) {
+          state.selectedSlots = initDefaultSlots(phrase);
+        }
+      }
+      render();
+    }
+  }
+
+  function isIOSStandalone() {
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone =
+      window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    return Boolean(isIOS && isStandalone);
+  }
+
+  function isInsideHorizontalScrollerOrInput(target) {
+    if (!target || typeof target.closest !== "function") return false;
+    if (target.closest("input, textarea, select, [contenteditable], .chip-row")) return true;
+    let el = target;
+    while (el && el !== document.body && el !== document.documentElement) {
+      try {
+        const style = window.getComputedStyle(el);
+        const ox = style && style.overflowX;
+        if ((ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 2) {
+          return true;
+        }
+      } catch {}
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function setupIOSStandaloneEdgeSwipe() {
+    if (!isIOSStandalone()) return;
+    const indicator = document.getElementById("edge-back-indicator");
+    let tracking = false;
+    let locked = false;
+    let startX = 0;
+    let startY = 0;
+    let lastDx = 0;
+    let lastDy = 0;
+
+    const resetIndicator = () => {
+      if (!indicator) return;
+      indicator.classList.remove("dragging", "ready");
+      indicator.style.transform = "translate(-52px, -50%)";
+    };
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!canGoBack()) return;
+        if (!e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        if (t.clientX > 28) return;
+        if (isInsideHorizontalScrollerOrInput(e.target)) return;
+        tracking = true;
+        locked = false;
+        startX = t.clientX;
+        startY = t.clientY;
+        lastDx = 0;
+        lastDy = 0;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        lastDx = dx;
+        lastDy = dy;
+
+        if (!locked) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (dx > 0 && dx > Math.abs(dy) * 1.5) {
+            locked = true;
+          } else {
+            tracking = false;
+            resetIndicator();
+            return;
+          }
+        }
+
+        if (indicator) {
+          const offset = Math.min(Math.max(dx * 0.65 - 40, -40), 16);
+          indicator.classList.add("dragging");
+          indicator.classList.toggle("ready", dx >= 65);
+          indicator.style.transform = `translate(${offset}px, -50%)`;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchend",
+      () => {
+        const shouldBack = tracking && locked && lastDx >= 65 && lastDx > Math.abs(lastDy) * 1.5;
+        tracking = false;
+        locked = false;
+        resetIndicator();
+        if (shouldBack && canGoBack()) {
+          goBack();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchcancel",
+      () => {
+        tracking = false;
+        locked = false;
+        resetIndicator();
+      },
+      { passive: true }
+    );
+  }
 
   function loadSettings() {
     const defaults = { numberOneReading: "yao", fontScale: "normal", autoSpeak: false };
@@ -309,7 +581,7 @@
       extLink.removeAttribute("href");
       extLink.classList.add("hidden");
     }
-    modal.classList.remove("hidden");
+    openModalState("feedback");
   }
 
   function getHotlineMap() {
@@ -508,7 +780,7 @@
     const modal = document.getElementById("weather-modal");
     if (!modal) return;
     renderWeatherModalBody();
-    modal.classList.remove("hidden");
+    openModalState("weather");
   }
 
   async function refreshWeather(forceRefresh) {
@@ -597,13 +869,11 @@
     `;
 
     document.getElementById("home-search-input").addEventListener("focus", () => {
-      state.view = "search";
-      render();
+      if (state.view !== "search") navigateTo({ view: "search" });
     });
     document.getElementById("home-search-input").addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
-      state.view = "search";
-      render();
+      if (state.view !== "search") navigateTo({ view: "search" });
     });
     updateWeatherCardInPlace();
     bindCommonEvents(main);
@@ -955,10 +1225,11 @@
   function bindCommonEvents(container) {
     container.querySelectorAll("[data-open-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeCategory = btn.getAttribute("data-open-cat");
-        state.activeSub = "all";
-        state.view = "category";
-        render();
+        navigateTo({
+          activeCategory: btn.getAttribute("data-open-cat"),
+          activeSub: "all",
+          view: "category",
+        });
       });
     });
     container.querySelectorAll("[data-open-phrase]").forEach((btn) => {
@@ -966,10 +1237,11 @@
         const pid = btn.getAttribute("data-open-phrase");
         const phrase = state.phrases.find((p) => p.id === pid);
         if (!phrase) return;
-        state.activePhraseId = pid;
-        state.selectedSlots = initDefaultSlots(phrase);
-        state.view = "detail";
-        render();
+        navigateTo({
+          activePhraseId: pid,
+          selectedSlots: initDefaultSlots(phrase),
+          view: "detail",
+        });
       });
     });
     container.querySelectorAll("[data-quick-show]").forEach((btn) => {
@@ -995,13 +1267,12 @@
     document.getElementById("show-modal-zh").textContent = res.zh;
     document.getElementById("show-modal-pinyin").textContent = res.pinyin;
     document.getElementById("show-modal-vi").textContent = res.vi;
-    document.getElementById("show-modal").classList.remove("hidden");
+    openModalState("show");
     if (state.settings.autoSpeak) speakZhTW(res.zh, false);
   }
 
   function closeShowModal() {
-    document.getElementById("show-modal").classList.add("hidden");
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    goBack();
   }
 
   function updateReviewProgress() {
@@ -1087,14 +1358,9 @@
 
   function setupGlobalControls() {
     document.getElementById("btn-home").addEventListener("click", () => {
-      state.view = "home";
-      render();
+      if (state.view !== "home" || state.activeModal) navigateTo({ view: "home" });
     });
-    document.getElementById("btn-back").addEventListener("click", () => {
-      if (state.view === "detail" && state.activeCategory) state.view = "category";
-      else state.view = "home";
-      render();
-    });
+    document.getElementById("btn-back").addEventListener("click", goBack);
 
     // Sticky detail action bar
     document.getElementById("btn-sticky-show").addEventListener("click", () => {
@@ -1128,20 +1394,20 @@
       fontEl.value = state.settings.fontScale;
       autoSpeakEl.checked = Boolean(state.settings.autoSpeak);
       toggleReviewBtn.textContent = state.reviewMode ? "Tắt chế độ duyệt" : "Mở chế độ duyệt (?review=1)";
-      settingsModal.classList.remove("hidden");
+      openModalState("settings");
     };
 
-    document.getElementById("btn-settings-close").addEventListener("click", () => settingsModal.classList.add("hidden"));
+    document.getElementById("btn-settings-close").addEventListener("click", goBack);
     settingsModal.addEventListener("click", (e) => {
-      if (e.target === settingsModal) settingsModal.classList.add("hidden");
+      if (e.target === settingsModal) goBack();
     });
 
     // Feedback modal (offline copy + ?review=1)
     const feedbackModal = document.getElementById("feedback-modal");
     if (feedbackModal) {
-      document.getElementById("btn-feedback-close").addEventListener("click", () => feedbackModal.classList.add("hidden"));
+      document.getElementById("btn-feedback-close").addEventListener("click", goBack);
       feedbackModal.addEventListener("click", (e) => {
-        if (e.target === feedbackModal) feedbackModal.classList.add("hidden");
+        if (e.target === feedbackModal) goBack();
       });
       document.getElementById("btn-feedback-copy").addEventListener("click", () => {
         const ta = document.getElementById("feedback-copy-text");
@@ -1161,8 +1427,8 @@
         state.reviewMode = true;
         const url = new URL(window.location.href);
         url.searchParams.set("review", "1");
-        window.history.replaceState({}, "", url.toString());
-        feedbackModal.classList.add("hidden");
+        window.history.replaceState(buildHistoryState(state.historyDepth), "", url.pathname + url.search);
+        goBack();
         render();
       });
     }
@@ -1175,8 +1441,9 @@
           openSettings();
           return;
         }
-        state.view = tab;
-        render();
+        if (state.view !== tab || state.activeModal) {
+          navigateTo({ view: tab });
+        }
       });
     });
 
@@ -1198,8 +1465,8 @@
       const url = new URL(window.location.href);
       if (state.reviewMode) url.searchParams.set("review", "1");
       else url.searchParams.delete("review");
-      window.history.replaceState({}, "", url.toString());
-      settingsModal.classList.add("hidden");
+      window.history.replaceState(buildHistoryState(state.historyDepth), "", url.pathname + url.search);
+      goBack();
       render();
     });
 
@@ -1209,9 +1476,9 @@
     // Weather 7-day modal controls
     const weatherModal = document.getElementById("weather-modal");
     if (weatherModal) {
-      document.getElementById("btn-weather-close").addEventListener("click", () => weatherModal.classList.add("hidden"));
+      document.getElementById("btn-weather-close").addEventListener("click", goBack);
       weatherModal.addEventListener("click", (e) => {
-        if (e.target === weatherModal) weatherModal.classList.add("hidden");
+        if (e.target === weatherModal) goBack();
       });
       document.getElementById("btn-weather-refresh").addEventListener("click", () => {
         refreshWeather(true);
@@ -1267,7 +1534,11 @@
 
   async function boot() {
     saveSettings();
+    state.historyDepth = 0;
+    replaceHistoryState();
+    window.addEventListener("popstate", handlePopState);
     setupGlobalControls();
+    setupIOSStandaloneEdgeSwipe();
     registerServiceWorker();
     try {
       const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([
