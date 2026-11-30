@@ -151,6 +151,8 @@
     reviews: loadReviews(),
     currentShowData: null,
     currentDetailResolved: null,
+    weather: null,
+    weatherLoading: false,
   };
 
   function loadSettings() {
@@ -368,6 +370,148 @@
     `;
   }
 
+  function renderWeatherCardHtml() {
+    const w = state.weather;
+    const api = window.ALODAI_WEATHER;
+    if (!api) return "";
+
+    if (!w) {
+      return `
+        <button type="button" class="weather-card" id="btn-open-weather" aria-label="Xem dự báo thời tiết 7 ngày NTNU Đài Bắc">
+          <div class="weather-card-top">
+            <span class="weather-card-loc">Đài Bắc · NTNU</span>
+            <span class="weather-card-7d">7 ngày</span>
+          </div>
+          <div class="weather-offline-row">
+            <span>Đang cập nhật thời tiết...</span>
+          </div>
+        </button>
+      `;
+    }
+
+    if (!w.ok) {
+      return `
+        <button type="button" class="weather-card" id="btn-open-weather" aria-label="Thử tải lại thời tiết NTNU Đài Bắc">
+          <div class="weather-card-top">
+            <span class="weather-card-loc">Đài Bắc · NTNU</span>
+            <span class="weather-card-7d">Thử lại</span>
+          </div>
+          <div class="weather-offline-row">
+            <span>Cần mạng để xem thời tiết</span>
+          </div>
+        </button>
+      `;
+    }
+
+    const cur = w.current;
+    const staleHtml = w.stale
+      ? `<div class="weather-stale-note">Ngoại tuyến · Cập nhật lúc ${escapeHtml(w.updatedTime)}</div>`
+      : "";
+    return `
+      <button type="button" class="weather-card" id="btn-open-weather" aria-label="Xem dự báo thời tiết 7 ngày tại NTNU Đài Bắc">
+        <div class="weather-card-top">
+          <span class="weather-card-loc">Đài Bắc · NTNU</span>
+          <span class="weather-card-7d">7 ngày</span>
+        </div>
+        <div class="weather-card-main">
+          <div class="weather-card-left">
+            ${cur.svg}
+            <div>
+              <div class="weather-temp-now">${cur.temp}°C</div>
+              <div class="weather-temp-range">${cur.minTemp}° – ${cur.maxTemp}° · ${escapeHtml(cur.label)}</div>
+            </div>
+          </div>
+          <div class="weather-card-right">
+            <span class="weather-rain-pill">${api.DROPLET_ICON} ${cur.precipProb}% mưa</span>
+            <span class="weather-advice">${escapeHtml(cur.advice)}</span>
+          </div>
+        </div>
+        ${staleHtml}
+      </button>
+    `;
+  }
+
+  function updateWeatherCardInPlace() {
+    const slot = document.getElementById("home-weather-slot");
+    if (!slot) return;
+    slot.innerHTML = renderWeatherCardHtml();
+    const btn = document.getElementById("btn-open-weather");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        if (state.weather && !state.weather.ok) {
+          refreshWeather(true);
+        }
+        openWeatherModal();
+      });
+    }
+  }
+
+  function renderWeatherModalBody() {
+    const metaEl = document.getElementById("weather-modal-meta");
+    const bodyEl = document.getElementById("weather-modal-body");
+    const api = window.ALODAI_WEATHER;
+    if (!metaEl || !bodyEl || !api) return;
+
+    const w = state.weather;
+    if (state.weatherLoading && (!w || !w.ok)) {
+      metaEl.textContent = "Đài Bắc · Đang tải...";
+      bodyEl.innerHTML = `<div class="weather-offline-row">Đang tải dự báo 7 ngày...</div>`;
+      return;
+    }
+    if (!w || !w.ok) {
+      metaEl.textContent = "Đài Bắc · Không có kết nối mạng";
+      bodyEl.innerHTML = `
+        <div class="weather-offline-row">
+          <span>Cần mạng để xem thời tiết. Khi có mạng, chạm nút làm mới ở góc trên.</span>
+        </div>
+      `;
+      return;
+    }
+
+    metaEl.textContent = w.stale
+      ? `Ngoại tuyến · Cập nhật lúc ${w.updatedTime}`
+      : `Cập nhật lúc ${w.updatedTime}`;
+
+    bodyEl.innerHTML = w.days
+      .map(
+        (day, idx) => `
+        <div class="weather-day-row ${idx === 0 ? "is-today" : ""}">
+          <div>
+            <div class="weather-day-name">${escapeHtml(day.dayTitle)}</div>
+            <div class="weather-day-date">${escapeHtml(day.dateLabel)}</div>
+          </div>
+          <div>${day.svg}</div>
+          <div class="weather-day-desc">${escapeHtml(day.label)}</div>
+          <div class="weather-day-rain">${api.DROPLET_ICON} ${day.precipProb}%</div>
+          <div class="weather-day-temps"><span class="weather-day-min">${day.minTemp}°</span> / ${day.maxTemp}°</div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  function openWeatherModal() {
+    const modal = document.getElementById("weather-modal");
+    if (!modal) return;
+    renderWeatherModalBody();
+    modal.classList.remove("hidden");
+  }
+
+  async function refreshWeather(forceRefresh) {
+    if (!window.ALODAI_WEATHER) return;
+    state.weatherLoading = true;
+    renderWeatherModalBody();
+    try {
+      state.weather = await window.ALODAI_WEATHER.loadWeather(Boolean(forceRefresh));
+    } catch {
+      if (!state.weather) state.weather = { ok: false, offline: true };
+    } finally {
+      state.weatherLoading = false;
+      updateWeatherCardInPlace();
+      renderWeatherModalBody();
+    }
+  }
+
   function renderHome() {
     const main = document.getElementById("main-view");
     const counts = {};
@@ -410,6 +554,8 @@
         </div>
       </div>
 
+      <div id="home-weather-slot"></div>
+
       <div class="section-label">Tình huống hay gặp</div>
       <div class="quick-chips">
         ${validQuick
@@ -445,6 +591,7 @@
       state.view = "search";
       render();
     });
+    updateWeatherCardInPlace();
     bindCommonEvents(main);
   }
 
@@ -1045,6 +1192,24 @@
     document.getElementById("btn-export-csv").addEventListener("click", exportReviewCSV);
     document.getElementById("btn-export-json").addEventListener("click", exportReviewJSON);
 
+    // Weather 7-day modal controls
+    const weatherModal = document.getElementById("weather-modal");
+    if (weatherModal) {
+      document.getElementById("btn-weather-close").addEventListener("click", () => weatherModal.classList.add("hidden"));
+      weatherModal.addEventListener("click", (e) => {
+        if (e.target === weatherModal) weatherModal.classList.add("hidden");
+      });
+      document.getElementById("btn-weather-refresh").addEventListener("click", () => {
+        refreshWeather(true);
+      });
+    }
+
+    // Reload button for Service Worker update banner
+    const reloadBtn = document.getElementById("btn-reload-app");
+    if (reloadBtn) {
+      reloadBtn.addEventListener("click", () => window.location.reload());
+    }
+
     const updateOnline = () => {
       document.getElementById("offline-pill").classList.toggle("hidden", navigator.onLine);
     };
@@ -1053,12 +1218,43 @@
     updateOnline();
   }
 
+  function showUpdateBanner() {
+    const banner = document.getElementById("update-banner");
+    if (banner) banner.classList.remove("hidden");
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker
+      .register("./sw.js", { scope: "./" })
+      .then((reg) => {
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              showUpdateBanner();
+            }
+          });
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            reg.update().catch(() => {});
+          }
+        });
+      })
+      .catch(() => {});
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController) showUpdateBanner();
+    });
+  }
+
   async function boot() {
     saveSettings();
     setupGlobalControls();
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
-    }
+    registerServiceWorker();
     try {
       const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([
         fetch("./data/phrases.json"),
@@ -1073,6 +1269,7 @@
       const slotsData = await slotsResp.json();
       state.slots = slotsData.slots || {};
       render();
+      refreshWeather(false);
     } catch {
       document.getElementById("main-view").innerHTML = `
         <div class="crisis-banner">Không tải được dữ liệu cục bộ. Vui lòng mở qua máy chủ tĩnh (HTTP/HTTPS).</div>

@@ -35,6 +35,12 @@
       </div>
     </header>
 
+    <!-- Update Available Banner (shown when new Service Worker is ready) -->
+    <div id="update-banner" class="update-banner hidden" role="status" aria-live="polite">
+      <span>Đã có bản mới</span>
+      <button id="btn-reload-app" type="button" class="btn-pill btn-sm btn-primary">Bấm tải lại</button>
+    </div>
+
     <!-- Review Mode Toolbar (visible ONLY when ?review=1) -->
     <section id="review-toolbar" class="review-toolbar hidden" aria-label="Chế độ duyệt của người Đài">
       <div class="review-toolbar-info">
@@ -173,7 +179,30 @@
     </div>
   </div>
 
+  <!-- 7-Day Weather Modal (NTNU Taipei, Open-Meteo CC BY 4.0) -->
+  <div id="weather-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dự báo thời tiết 7 ngày tại NTNU Đài Bắc">
+    <div class="modal-card weather-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Thời tiết NTNU · 7 ngày</h2>
+          <div id="weather-modal-meta" class="weather-modal-meta">Đài Bắc · Đang tải...</div>
+        </div>
+        <div class="weather-modal-header-btns">
+          <button id="btn-weather-refresh" type="button" class="icon-btn" aria-label="Làm mới thời tiết" title="Làm mới">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </button>
+          <button id="btn-weather-close" type="button" class="icon-btn" aria-label="Đóng">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="weather-modal-body" class="modal-body weather-modal-body"></div>
+      <div class="weather-modal-footer">Nguồn: Open-Meteo (CC BY 4.0)</div>
+    </div>
+  </div>
+
   <script src="./config.js"></script>
+  <script src="./weather.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

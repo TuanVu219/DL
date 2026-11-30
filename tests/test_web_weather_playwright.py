@@ -1,0 +1,173 @@
+"""Unit & Playwright E2E tests for NTNU Taipei 7-day weather feature (WMO icons, advice, offline fallback)."""
+
+from __future__ import annotations
+
+import http.server
+import json
+import threading
+from pathlib import Path
+
+import pytest
+
+WEB_ROOT = Path("web").resolve()
+SUBPATH = "/alo-dai"
+
+MOCK_OPEN_METEO_PAYLOAD = {
+    "latitude": 25.0261,
+    "longitude": 121.5275,
+    "timezone": "Asia/Taipei",
+    "current": {"temperature_2m": 23.4, "weather_code": 61},
+    "daily": {
+        "time": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+        ],
+        "weather_code": [61, 2, 0, 3, 51, 95, 45],
+        "temperature_2m_max": [25.2, 27.1, 29.0, 24.4, 21.8, 22.0, 20.5],
+        "temperature_2m_min": [19.4, 20.1, 21.0, 18.2, 16.5, 17.8, 16.0],
+        "precipitation_probability_max": [70, 20, 10, 30, 60, 85, 15],
+    },
+}
+
+
+class _SubpathHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path: str) -> str:
+        clean = path.split("?", 1)[0].split("#", 1)[0]
+        if clean == SUBPATH:
+            clean = SUBPATH + "/"
+        if not clean.startswith(SUBPATH + "/"):
+            return str(WEB_ROOT / "__FORBIDDEN_ROOT_PATH__")
+        rel = clean[len(SUBPATH) + 1 :]
+        if not rel or rel.endswith("/"):
+            rel = rel + "index.html"
+        return str(WEB_ROOT / rel)
+
+    def log_message(self, format: str, *args) -> None:
+        pass
+
+
+def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            page = context.new_page()
+            page_errors: list[str] = []
+            console_errors: list[str] = []
+            page.on("pageerror", lambda e: page_errors.append(str(e)))
+            page.on(
+                "console",
+                lambda m: console_errors.append(m.text)
+                if m.type == "error" and "net::ERR_FAILED" not in m.text
+                else None,
+            )
+
+            # Mock Open-Meteo API cleanly
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(MOCK_OPEN_METEO_PAYLOAD),
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.wait_for_selector("#btn-open-weather .weather-temp-now")
+
+            # 1. Unit assertions on window.ALODAI_WEATHER WMO -> SVG + Vietnamese label + advice
+            unit_check = page.evaluate("""() => {
+                const w = window.ALODAI_WEATHER;
+                const cases = [
+                    [0, 'sun', 'Nắng đẹp'],
+                    [1, 'partly-cloudy', 'Nắng nhẹ'],
+                    [2, 'partly-cloudy', 'Ít mây'],
+                    [3, 'cloudy', 'Nhiều mây'],
+                    [45, 'fog', 'Sương mù'],
+                    [51, 'drizzle', 'Mưa phùn'],
+                    [61, 'rain', 'Mưa rào'],
+                    [65, 'heavy-rain', 'Mưa to'],
+                    [95, 'thunder', 'Dông / Sấm sét'],
+                    [71, 'snow', 'Mưa lạnh / Tuyết'],
+                    [999, 'cloudy', 'Nhiều mây'],
+                ];
+                const mapResults = cases.map(([code, expKey, expLabel]) => {
+                    const got = w.mapWmoCode(code);
+                    return { code, ok: got.key === expKey && got.label === expLabel && got.svg.includes('<svg'), got };
+                });
+                const advice = {
+                    rain: w.getWeatherAdvice(61, 20, 26, 20),
+                    rainProb: w.getWeatherAdvice(2, 20, 26, 55),
+                    cold: w.getWeatherAdvice(1, 16, 22, 10),
+                    hot: w.getWeatherAdvice(0, 25, 33, 10),
+                    mild: w.getWeatherAdvice(2, 20, 27, 20),
+                };
+                return { mapResults, advice };
+            }""")
+            for row in unit_check["mapResults"]:
+                assert row["ok"], f"WMO mapping failed for code {row['code']}: {row['got']}"
+            assert unit_check["advice"]["rain"] == "Nhớ mang ô nhé"
+            assert unit_check["advice"]["rainProb"] == "Nhớ mang ô nhé"
+            assert unit_check["advice"]["cold"] == "Trời lạnh, nhớ mặc áo ấm"
+            assert unit_check["advice"]["hot"] == "Trời nắng, nhớ che nắng & uống nước"
+            assert unit_check["advice"]["mild"] == "Thời tiết dễ chịu"
+
+            # 2. Verify Home weather card content
+            card_text = page.locator("#btn-open-weather").inner_text()
+            assert "Đài Bắc · NTNU" in card_text
+            assert "23°C" in card_text
+            assert "70% mưa" in card_text
+            assert "Nhớ mang ô nhé" in card_text
+            assert page.locator("#btn-open-weather svg.w-ic").count() == 1
+
+            # 3. Click card -> verify 7-day forecast modal has 7 rows, 7 SVG icons, and CC BY attribution
+            page.locator("#btn-open-weather").click()
+            page.wait_for_selector("#weather-modal:not(.hidden)")
+            assert page.locator("#weather-modal .weather-day-row").count() == 7
+            assert page.locator("#weather-modal .weather-day-row svg.w-ic").count() == 7
+            assert "Nguồn: Open-Meteo" in page.locator("#weather-modal").inner_text()
+            page.locator("#btn-weather-close").click()
+
+            # 4. Offline fallback WITH cache: abort Open-Meteo + force refresh -> shows stale cache + "Cập nhật lúc HH:mm"
+            page.unroute("https://api.open-meteo.com/v1/forecast*")
+            page.route("https://api.open-meteo.com/v1/forecast*", lambda route: route.abort("failed"))
+            page.locator("#btn-open-weather").click()
+            page.locator("#btn-weather-refresh").click()
+            page.wait_for_timeout(200)
+            assert "Cập nhật lúc" in page.locator("#weather-modal-meta").inner_text()
+            assert page.locator("#weather-modal .weather-day-row").count() == 7
+            page.locator("#btn-weather-close").click()
+
+            # 5. Offline fallback WITHOUT cache: clear localStorage & reload -> compact offline message, app still works
+            page.evaluate("() => localStorage.removeItem(window.ALODAI_WEATHER.CACHE_KEY)")
+            page.reload(wait_until="networkidle")
+            page.wait_for_timeout(300)
+            assert "Cần mạng để xem thời tiết" in page.locator("#btn-open-weather").inner_text()
+            # Phrase categories still render cleanly
+            assert page.locator(".cat-card").count() == 6
+            assert not page_errors, f"Page errors: {page_errors}"
+            assert not console_errors, f"Unexpected console errors: {console_errors}"
+            browser.close()
+    finally:
+        server.shutdown()

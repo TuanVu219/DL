@@ -1,9 +1,10 @@
-const CACHE_NAME = "alodai-pwa-v8";
+const CACHE_NAME = "alodai-pwa-v9";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./config.js",
+  "./weather.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
@@ -19,6 +20,13 @@ const ASSETS = [
   "./data/emergency_routing.json",
   "./data/slots.json",
 ];
+
+function isCoreNetworkFirst(pathname) {
+  return (
+    pathname.endsWith("/") ||
+    /(?:index\.html|app\.js|weather\.js|styles\.css|config\.js|\.json)$/.test(pathname)
+  );
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -37,10 +45,14 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
+  const reqUrl = new URL(event.request.url);
+  // Ignore cross-origin requests (e.g. Open-Meteo API goes straight to network)
+  if (reqUrl.origin !== self.location.origin) return;
+
+  if (isCoreNetworkFirst(reqUrl.pathname)) {
+    // Network-First for core HTML/JS/CSS/JSON so phone picks up updates immediately, fallback to cache offline
+    event.respondWith(
+      fetch(event.request)
         .then((resp) => {
           if (resp && resp.status === 200 && resp.type === "basic") {
             const clone = resp.clone();
@@ -48,7 +60,24 @@ self.addEventListener("fetch", (event) => {
           }
           return resp;
         })
-        .catch(() => caches.match("./index.html"));
+        .catch(() =>
+          caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+        )
+    );
+    return;
+  }
+
+  // Cache-First for immutable fonts & icons
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200 && resp.type === "basic") {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return resp;
+      });
     })
   );
 });

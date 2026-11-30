@@ -164,6 +164,211 @@ h1, h2, h3, strong { font-weight: 800; }
 }
 .icon-btn:active { transform: scale(0.95); }
 
+/* Update Available Banner */
+.update-banner {
+  margin: 0 16px 6px;
+  padding: 8px 10px 8px 14px;
+  border-radius: var(--pill);
+  background: var(--taro-soft);
+  border: 1.5px solid var(--taro-border);
+  color: var(--taro-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88em;
+  font-weight: 800;
+}
+
+/* Home Weather Card (NTNU Taipei) */
+.weather-card {
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid #D5E6F5;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F1F7FD 100%);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-vi);
+  color: var(--ink);
+  transition: transform 0.12s ease;
+}
+.weather-card:active { transform: scale(0.985); }
+.weather-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.weather-card-loc {
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--taro-dark);
+  letter-spacing: 0.01em;
+}
+.weather-card-7d {
+  font-size: 0.78em;
+  font-weight: 800;
+  color: #1F4E78;
+  background: #DCECF9;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  white-space: nowrap;
+}
+.weather-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.weather-card-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.w-ic {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: block;
+}
+.w-drop-ic {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+.weather-temp-now {
+  font-size: 1.45em;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.weather-temp-range {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.weather-card-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.weather-rain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84em;
+  font-weight: 800;
+  color: #1F4E78;
+}
+.weather-advice {
+  font-size: 0.82em;
+  font-weight: 800;
+  color: var(--taro-deep);
+}
+.weather-stale-note {
+  font-size: 0.74em;
+  color: var(--ink-muted);
+}
+.weather-offline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88em;
+  color: var(--ink-muted);
+}
+
+/* 7-Day Weather Modal */
+.weather-modal-card {
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+}
+.weather-modal-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-modal-meta {
+  font-size: 0.8em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.weather-modal-body {
+  overflow-y: auto;
+  gap: 8px;
+}
+.weather-day-row {
+  display: grid;
+  grid-template-columns: 74px 36px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.weather-day-row.is-today {
+  background: #F1F7FD;
+  border-color: #D5E6F5;
+}
+.weather-day-row .w-ic {
+  width: 34px;
+  height: 34px;
+}
+.weather-day-name {
+  font-weight: 800;
+  font-size: 0.88em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.weather-day-date {
+  font-size: 0.74em;
+  color: var(--ink-muted);
+}
+.weather-day-desc {
+  font-size: 0.82em;
+  color: var(--ink);
+  font-weight: 600;
+}
+.weather-day-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8em;
+  font-weight: 800;
+  color: #1F4E78;
+  min-width: 44px;
+  justify-content: flex-end;
+}
+.weather-day-temps {
+  font-size: 0.86em;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  min-width: 62px;
+  text-align: right;
+}
+.weather-day-min { color: var(--ink-muted); font-weight: 600; }
+.weather-modal-footer {
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 /* Review Mode Toolbar */
 .review-toolbar {
   background: var(--taro-soft);

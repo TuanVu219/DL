@@ -14,6 +14,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "index.html",
         "styles.css",
         "config.js",
+        "weather.js",
         "app.js",
         "sw.js",
         "manifest.webmanifest",
@@ -52,10 +53,16 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
 
 
 def test_web_pwa_zero_external_urls_or_tracking() -> None:
-    # Ensure HTML/CSS/JS contain zero external http(s) script/font/API calls
+    # Ensure HTML/CSS/JS/SW contain zero external http(s) script/font/tracking URLs;
+    # ONLY https://api.open-meteo.com is allowed inside web/weather.js
     for rel in ("index.html", "styles.css", "app.js", "sw.js"):
         txt = (WEB_DIR / rel).read_text(encoding="utf-8")
         assert not re.search(r"https?://", txt), f"External URL found in web/{rel} (must be 100% offline/static)"
+    weather_txt = (WEB_DIR / "weather.js").read_text(encoding="utf-8")
+    urls = re.findall(r"https?://[^\s\"'`]+", weather_txt)
+    assert urls and all(u.startswith("https://api.open-meteo.com/") for u in urls), (
+        f"Unexpected external URL in web/weather.js: {urls}"
+    )
 
 
 def test_web_data_in_sync_with_app_json() -> None:
