@@ -1532,6 +1532,19 @@
     });
   }
 
+  function loadAnalyticsIfProduction() {
+    if (window.location.hostname !== "tuanvu219.github.io") return;
+    try {
+      const s = document.createElement("script");
+      s.defer = true;
+      s.src = "https://cloud.umami.is/script.js";
+      s.setAttribute("data-website-id", "f5c42ff9-8d41-4378-bd9b-06925141d0fe");
+      s.setAttribute("data-domains", "tuanvu219.github.io");
+      s.onerror = () => {};
+      document.head.appendChild(s);
+    } catch {}
+  }
+
   async function boot() {
     saveSettings();
     state.historyDepth = 0;
@@ -1540,6 +1553,7 @@
     setupGlobalControls();
     setupIOSStandaloneEdgeSwipe();
     registerServiceWorker();
+    loadAnalyticsIfProduction();
     try {
       const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([
         fetch("./data/phrases.json"),

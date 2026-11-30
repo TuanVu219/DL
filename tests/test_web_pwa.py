@@ -53,11 +53,16 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
 
 
 def test_web_pwa_zero_external_urls_or_tracking() -> None:
-    # Ensure HTML/CSS/JS/SW contain zero external http(s) script/font/tracking URLs;
-    # ONLY https://api.open-meteo.com is allowed inside web/weather.js
-    for rel in ("index.html", "styles.css", "app.js", "sw.js"):
+    # Ensure HTML/CSS/SW contain zero external http(s) font/CSS/JS CDNs;
+    # ONLY https://api.open-meteo.com (in weather.js) and production-guarded https://cloud.umami.is (in app.js) are allowed
+    for rel in ("index.html", "styles.css", "sw.js"):
         txt = (WEB_DIR / rel).read_text(encoding="utf-8")
         assert not re.search(r"https?://", txt), f"External URL found in web/{rel} (must be 100% offline/static)"
+    app_txt = (WEB_DIR / "app.js").read_text(encoding="utf-8")
+    app_urls = re.findall(r"https?://[^\s\"'`]+", app_txt)
+    assert all(u.startswith("https://cloud.umami.is/") for u in app_urls), (
+        f"Unexpected external URL in web/app.js: {app_urls}"
+    )
     weather_txt = (WEB_DIR / "weather.js").read_text(encoding="utf-8")
     urls = re.findall(r"https?://[^\s\"'`]+", weather_txt)
     assert urls and all(u.startswith("https://api.open-meteo.com/") for u in urls), (
