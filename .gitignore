@@ -21,3 +21,4 @@ sources/commonvoice/raw/*
 # Logs & prompt-hash resume cache
 logs/*.log
 sources/llm_cache/
+sources/fonts_raw/

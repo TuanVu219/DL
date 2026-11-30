@@ -18,6 +18,9 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "sw.js",
         "manifest.webmanifest",
         "icon.svg",
+        "icons/apple-touch-icon.png",
+        "icons/icon-192.png",
+        "icons/icon-512.png",
         "data/phrases.json",
         "data/emergency.json",
         "data/emergency_routing.json",
@@ -38,8 +41,11 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
     # Ensure no absolute root-leading asset paths in HTML/CSS/SW so GitHub Pages subpath (/repo/) never 404s
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     assert not re.search(r'(?:href|src)="/', html), "Absolute root path found in web/index.html"
+    assert 'rel="apple-touch-icon"' in html and "./icons/apple-touch-icon.png" in html
+    assert 'apple-mobile-web-app-capable' in html and 'viewport-fit=cover' in html
     css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     assert not re.search(r'url\(["\']?/', css), "Absolute root path found in web/styles.css"
+    assert "env(safe-area-inset-bottom)" in css
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
     assert not re.search(r'["\']/(?:index|styles|app|data|fonts|icon)', sw), "Absolute root path found in web/sw.js"
 

@@ -253,9 +253,11 @@
       utter.lang = "zh-TW";
       utter.rate = slow ? 0.62 : 0.95;
       const voices = window.speechSynthesis.getVoices() || [];
+      const normLang = (v) => String((v && v.lang) || "").toLowerCase().replace(/_/g, "-");
       const twVoice =
-        voices.find((v) => v.lang && v.lang.toLowerCase() === "zh-tw") ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("zh-hant"));
+        voices.find((v) => normLang(v) === "zh-tw") ||
+        voices.find((v) => normLang(v).startsWith("zh-hant")) ||
+        voices.find((v) => normLang(v).startsWith("zh"));
       if (twVoice) utter.voice = twVoice;
       window.speechSynthesis.speak(utter);
     } catch {}

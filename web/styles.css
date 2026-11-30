@@ -179,17 +179,17 @@ h1, h2, h3, strong { font-weight: 800; }
 .review-toolbar-title { font-weight: 800; color: var(--taro-deep); }
 .review-toolbar-actions { display: flex; gap: 8px; }
 
-/* Main content with room for fixed bottom nav */
+/* Main content with room for fixed bottom nav + iPhone safe-area */
 .main-content {
   flex: 1;
-  padding: 8px 16px 96px;
+  padding: 8px 16px calc(96px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 14px;
   animation: slideIn 0.18s ease-out;
 }
 .main-content.has-detail-bar {
-  padding-bottom: 162px;
+  padding-bottom: calc(168px + env(safe-area-inset-bottom));
 }
 @keyframes slideIn {
   from { opacity: 0.75; transform: translateY(6px); }
@@ -727,13 +727,13 @@ h1, h2, h3, strong { font-weight: 800; }
 /* Sticky Bottom Action Bar on Phrase Detail */
 .detail-sticky-bar {
   position: fixed;
-  bottom: 70px;
+  bottom: calc(70px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
   z-index: 25;
-  padding: 10px 16px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom) * 0.25);
   background: rgba(255, 248, 245, 0.96);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--border);
@@ -845,7 +845,7 @@ h1, h2, h3, strong { font-weight: 800; }
   gap: 10px;
 }
 
-/* Fixed Bottom Tab Bar */
+/* Fixed Bottom Tab Bar (safe-area aware for iPhone Home Indicator) */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -853,7 +853,8 @@ h1, h2, h3, strong { font-weight: 800; }
   transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
-  height: 70px;
+  min-height: 70px;
+  padding-bottom: env(safe-area-inset-bottom);
   z-index: 30;
   background: var(--surface);
   border-top: 1px solid var(--border);
