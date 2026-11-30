@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "project": "Alo Đài",
+    "phase": "E-emergency-hotlines-v1",
+    "checkedAt": "2026-11-30",
+    "policy": "Mọi dữ liệu chỉ lấy từ trang chính thức *.gov.tw đã truy cập trực tiếp. Trường nào không đọc trực tiếp được từ trang chính thức để null, tuyệt đối không suy đoán."
+  },
+  "hotlines": [
+    {
+      "id": "hotline-110",
+      "nameVi": "Cảnh sát Đài Loan (110)",
+      "nameZh": "110報案專線（內政部警政署）",
+      "scope": "khẩn cấp",
+      "scopeDetailVi": "Báo án khẩn cấp, tai nạn giao thông, trộm cắp, quấy rối, nguy hiểm an ninh trật tự.",
+      "number": {
+        "value": "110",
+        "sourceUrl": "https://www.npa.gov.tw/ch/index",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại trang chủ Sở Cảnh sát (內政部警政署): mục '110報案'; đồng xác minh tại NFA https://www.nfa.gov.tw/cht/index.php?code=list&ids=66."
+      },
+      "hours": {
+        "value": "24/7",
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "Xác minh đồng thời trong hướng dẫn 112/110/119 của Sở Phòng cháy Chữa cháy Đài Loan (NFA)."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa xác minh trực tiếp danh sách ngôn ngữ hỗ trợ trên trang chi tiết npa.gov.tw — để null."
+      }
+    },
+    {
+      "id": "hotline-119",
+      "nameVi": "Cứu hỏa & Xe cấp cứu (119)",
+      "nameZh": "119緊急報案專線（內政部消防署）",
+      "scope": "khẩn cấp",
+      "scopeDetailVi": "Báo cháy, cứu nạn khẩn cấp, gọi xe cấp cứu y tế.",
+      "number": {
+        "value": "119",
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại trang Sở Phòng cháy Chữa cháy (內政部消防署): '119是我國消防機關提供民眾於火災、急難救助發生時的報案專線。'"
+      },
+      "hours": {
+        "value": "24/7",
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "Nguyên văn trang NFA: '119專線提供24小時服務。'"
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang NFA ids=66 không liệt kê danh sách ngôn ngữ hỗ trợ của 119 — để null."
+      }
+    },
+    {
+      "id": "hotline-112",
+      "nameVi": "Khẩn cấp di động khi mất sóng/không SIM (112)",
+      "nameZh": "112行動電話緊急救難專線（內政部消防署）",
+      "scope": "khẩn cấp",
+      "scopeDetailVi": "Gọi từ điện thoại di động khi sóng yếu hoặc không có SIM (ưu tiên gọi thẳng 110/119 nếu có sóng tốt). Nghe hướng dẫn bấm 0 chuyển 110, bấm 9 chuyển 119.",
+      "number": {
+        "value": "112",
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại trang NFA: '『112』為全球行動電話手機均可撥打的緊急救難號碼，即使無SIM卡... 按0轉接110，按9轉接119。' (Trang NCC trả HTTP 403 Cloudflare nên dùng nguồn NFA đã xác minh)."
+      },
+      "hours": {
+        "value": "24/7",
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "Chuyển tiếp trực tiếp sang 110 (bấm 0) và 119 (bấm 9)."
+      },
+      "supportedLanguages": {
+        "value": ["zh-TW", "en"],
+        "sourceUrl": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+        "checkedAt": "2026-11-30",
+        "note": "Nguyên văn trang NFA: '『112』有中、英文語音說明' (hướng dẫn giọng nói tiếng Trung và tiếng Anh)."
+      }
+    },
+    {
+      "id": "hotline-1955",
+      "nameVi": "Đường dây tư vấn & khiếu nại lao động (1955 - Bộ Lao động)",
+      "nameZh": "1955勞工諮詢申訴專線（勞動部）",
+      "scope": "lao động",
+      "scopeDetailVi": "Tư vấn quyền lợi lao động, tiếp nhận khiếu nại lao động và hỗ trợ chuyển tiếp cơ quan chức năng (KHÔNG tự khẳng định 1955 trực tiếp cấp chỗ ở).",
+      "number": {
+        "value": "1955",
+        "sourceUrl": "https://www.mol.gov.tw/",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại trang chủ Bộ Lao động Đài Loan (勞動部): '勞工諮詢申訴專線：1955'. Lưu ý: cổng riêng https://1955.gov.tw/ trả HTTP 403 Cloudflare khi truy cập tự động."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa đọc trực tiếp được trang chi tiết 1955.gov.tw (HTTP 403 Cloudflare) — để null chờ người xác minh trên trình duyệt."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa đọc trực tiếp được danh sách ngôn ngữ trên trang 1955.gov.tw (HTTP 403 Cloudflare) — để null chờ người xác minh."
+      }
+    },
+    {
+      "id": "hotline-113",
+      "nameVi": "Đường dây bảo vệ 113 (Bộ Y tế và Phúc lợi)",
+      "nameZh": "113保護專線（衛生福利部保護服務司）",
+      "scope": "bạo lực xâm hại",
+      "scopeDetailVi": "Tư vấn, trình báo bạo lực gia đình, xâm hại/quấy rối tình dục, bảo vệ trẻ em và thanh thiếu niên.",
+      "number": {
+        "value": "113",
+        "sourceUrl": "https://dep.mohw.gov.tw/DOPS/lp-1303-105.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại Cục Dịch vụ Bảo vệ - Bộ Y tế và Phúc lợi (衛生福利部保護服務司): mục '113保護專線' (性騷擾防治, 兒童及少年保護, 家庭暴力). Cổng ecare.mohw.gov.tw bị timeout khi truy cập tự động."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Cổng ecare.mohw.gov.tw bị timeout — để null chờ người xác minh trực tiếp giờ hoạt động."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa đọc trực tiếp được danh sách ngôn ngữ hỗ trợ trên ecare.mohw.gov.tw — để null."
+      }
+    },
+    {
+      "id": "hotline-1990",
+      "nameVi": "Đường dây tư vấn đời sống cho người nước ngoài tại Đài Loan (1990 - Sở Di trú)",
+      "nameZh": "1990外來人士在臺生活諮詢服務熱線（內政部移民署）",
+      "scope": "sinh hoạt",
+      "scopeDetailVi": "Tư vấn nhu cầu sinh hoạt, cư trú, thông tin đời sống hằng ngày cho người nước ngoài và tân di dân tại Đài Loan.",
+      "number": {
+        "value": "1990",
+        "sourceUrl": "https://www.immigration.gov.tw/5475/",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại trang chính thức Sở Di trú (內政部移民署): '外來人士在臺生活諮詢服務熱線：國內 1990 國外 886-800-001990' (xác minh ở cả bản Hoa /5385/ và bản Anh /5475/)."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa truy cập trực tiếp được trang chi tiết giờ phục vụ theo từng ngôn ngữ (iff.immigration.gov.tw lỗi DNS) — để null chờ xác minh trực tiếp."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "CHƯA XÁC MINH TRỰC TIẾP trên trang immigration.gov.tw (iff.immigration.gov.tw không phân giải được DNS); KHÔNG khẳng định có tiếng Việt cho đến khi đọc trực tiếp trang chính thức."
+      }
+    },
+    {
+      "id": "hotline-165",
+      "nameVi": "Đường dây chống lừa đảo (165 - Sở Cảnh sát)",
+      "nameZh": "165反詐騙諮詢專線（內政部警政署）",
+      "scope": "lừa đảo",
+      "scopeDetailVi": "Tư vấn phòng chống lừa đảo, xác minh cuộc gọi/tin nhắn nghi lừa đảo và trình báo lừa đảo.",
+      "number": {
+        "value": "165",
+        "sourceUrl": "https://165.npa.gov.tw/",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại '內政部警政署 165 全民防騙網' (https://165.npa.gov.tw/) và đồng xác minh tại trang chủ NPA https://www.npa.gov.tw/ch/index ('165 全民防騙')."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang 165.npa.gov.tw là ứng dụng JS (SPA) không trả chi tiết giờ hoạt động trong HTML tĩnh — để null chờ xác minh trên trình duyệt."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa xác minh trực tiếp danh sách ngôn ngữ trên trang chi tiết 165.npa.gov.tw — để null."
+      }
+    },
+    {
+      "id": "hotline-1925",
+      "nameVi": "Đường dây tư vấn tâm lý & phòng chống tự hại 1925 (Bộ Y tế và Phúc lợi)",
+      "nameZh": "1925安心專線（衛生福利部）",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Tư vấn tâm lý miễn phí 24/7, hỗ trợ khủng hoảng tâm lý và phòng chống tự hại (nếu nguy hiểm tức thời gọi 119).",
+      "number": {
+        "value": "1925",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại Bộ Y tế và Phúc lợi Đài Loan (衛生福利部): cp-2626-19209-1.html (cập nhật 111-04-21 / 2022-04-21) và https://mohw.gov.tw/cp-4250-50587-1.html (108-12-19 / 2019-12-19 — trang thông báo cũ thời điểm chuyển từ số 0800-788-995 sang 1925)."
+      },
+      "hours": {
+        "value": "24/7 (miễn phí)",
+        "sourceUrl": "https://mohw.gov.tw/cp-4250-50587-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "Nguyên văn trang mohw.gov.tw: '全年無休、24小時免付費之心理諮詢服務'."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Hai trang mohw.gov.tw không nêu danh sách ngoại ngữ hỗ trợ — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1995",
+      "nameVi": "Đường dây hỗ trợ tâm lý Lifeline (1995 - 生命線)",
+      "nameZh": "生命線1995",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Hỗ trợ tâm lý, lắng nghe và đồng hành khi gặp khủng hoảng tinh thần.",
+      "number": {
+        "value": "1995",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại mohw.gov.tw (cập nhật 2022-04-21): '或撥打生命線1995及張老師1980，亦可提供適當的心理支持。'"
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu giờ hoạt động của 1995 — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu ngoại ngữ hỗ trợ của 1995 — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1980",
+      "nameVi": "Đường dây tư vấn tâm lý Teacher Chang (1980 - 張老師)",
+      "nameZh": "張老師1980",
+      "scope": "tâm lý",
+      "scopeDetailVi": "Hỗ trợ và tư vấn tâm lý.",
+      "number": {
+        "value": "1980",
+        "sourceUrl": "https://www.mohw.gov.tw/cp-2626-19209-1.html",
+        "checkedAt": "2026-11-30",
+        "note": "HTTP 200 trực tiếp tại mohw.gov.tw (cập nhật 2022-04-21): '或撥打生命線1995及張老師1980，亦可提供適當的心理支持。'"
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu giờ hoạt động của 1980 — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang mohw.gov.tw không nêu ngoại ngữ hỗ trợ của 1980 — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    },
+    {
+      "id": "hotline-1957",
+      "nameVi": "Đường dây tư vấn phúc lợi xã hội (1957 - Bộ Y tế và Phúc lợi)",
+      "nameZh": "1957福利諮詢專線（衛生福利部）",
+      "scope": "phúc lợi",
+      "scopeDetailVi": "Tư vấn chính sách phúc lợi xã hội và hỗ trợ khẩn cấp khó khăn đời sống (chờ xác minh trực tiếp trang 1957.mohw.gov.tw).",
+      "number": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Trang https://1957.mohw.gov.tw/ bị timeout khi truy cập tự động ngày 2026-11-30 — để null chờ người xác minh trực tiếp trên trình duyệt."
+      },
+      "hours": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa truy cập trực tiếp được 1957.mohw.gov.tw — để null."
+      },
+      "supportedLanguages": {
+        "value": null,
+        "sourceUrl": null,
+        "checkedAt": "2026-11-30",
+        "note": "Chưa truy cập trực tiếp được 1957.mohw.gov.tw — để null, KHÔNG khẳng định có tiếng Việt."
+      }
+    }
+  ],
+  "vietnamOfficeInTaipei": {
+    "officialNameZh": {
+      "value": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-11-30",
+      "note": "Để trống chờ xác minh từ trang chính thức trong Giai đoạn E."
+    },
+    "phone": {
+      "value": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-11-30",
+      "note": "Để trống chờ xác minh từ trang chính thức trong Giai đoạn E."
+    }
+  }
+}

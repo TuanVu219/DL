@@ -1,0 +1,725 @@
+{
+  "meta": {
+    "project": "Alo Đài",
+    "viReadVersion": "1.0.0",
+    "generatedAt": "2026-11-30T12:52:17Z",
+    "note": "Khi ghép slot vào câu, dùng scripts/slot_render.py (hoặc slotVariants đã sinh sẵn) để bảo đảm biến điệu thanh 3 và 一/不 chính xác theo ngữ cảnh xung quanh slot."
+  },
+  "slots": {
+    "body_part": [
+      {
+        "key": "head",
+        "vi": "đầu",
+        "zh": "頭",
+        "pinyin": "Tóu",
+        "pinyinSpoken": null,
+        "viRead": "thấu",
+        "viReadWarn": []
+      },
+      {
+        "key": "throat",
+        "vi": "họng",
+        "zh": "喉嚨",
+        "pinyin": "Hóu lóng",
+        "pinyinSpoken": null,
+        "viRead": "hấu lúng",
+        "viReadWarn": []
+      },
+      {
+        "key": "chest",
+        "vi": "ngực",
+        "zh": "胸口",
+        "pinyin": "Xiōng kǒu",
+        "pinyinSpoken": null,
+        "viRead": "xiung khẩu",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "stomach",
+        "vi": "bụng",
+        "zh": "肚子",
+        "pinyin": "Dù zi",
+        "pinyinSpoken": null,
+        "viRead": "tù tsư",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)"
+        ]
+      },
+      {
+        "key": "back",
+        "vi": "lưng",
+        "zh": "背",
+        "pinyin": "Bèi",
+        "pinyinSpoken": null,
+        "viRead": "pầy",
+        "viReadWarn": []
+      },
+      {
+        "key": "waist",
+        "vi": "thắt lưng",
+        "zh": "腰",
+        "pinyin": "Yāo",
+        "pinyinSpoken": null,
+        "viRead": "iao",
+        "viReadWarn": []
+      },
+      {
+        "key": "hand",
+        "vi": "tay",
+        "zh": "手",
+        "pinyin": "Shǒu",
+        "pinyinSpoken": null,
+        "viRead": "shẩu",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "foot",
+        "vi": "chân",
+        "zh": "腳",
+        "pinyin": "Jiǎo",
+        "pinyinSpoken": null,
+        "viRead": "chiảo",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "mouth",
+        "vi": "miệng",
+        "zh": "嘴",
+        "pinyin": "Zuǐ",
+        "pinyinSpoken": null,
+        "viRead": "tsuẩy",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)"
+        ]
+      },
+      {
+        "key": "eye",
+        "vi": "mắt",
+        "zh": "眼睛",
+        "pinyin": "Yǎn jīng",
+        "pinyinSpoken": null,
+        "viRead": "iển chinh",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "ear",
+        "vi": "tai",
+        "zh": "耳朵",
+        "pinyin": "Ěr duo",
+        "pinyinSpoken": null,
+        "viRead": "ởr tua",
+        "viReadWarn": [
+          "er (cuốn lưỡi cuối âm)",
+          "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+        ]
+      },
+      {
+        "key": "tooth",
+        "vi": "răng",
+        "zh": "牙齒",
+        "pinyin": "Yá chǐ",
+        "pinyinSpoken": null,
+        "viRead": "iá tr'ử",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "skin",
+        "vi": "da",
+        "zh": "皮膚",
+        "pinyin": "Pí fū",
+        "pinyinSpoken": null,
+        "viRead": "p'í phu",
+        "viReadWarn": [
+          "p' (bật hơi mạnh, phân biệt p của b và ph của f)"
+        ]
+      },
+      {
+        "key": "wrist",
+        "vi": "cổ tay",
+        "zh": "手腕",
+        "pinyin": "Shǒu wàn",
+        "pinyinSpoken": null,
+        "viRead": "shẩu oàn",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "finger",
+        "vi": "ngón tay",
+        "zh": "手指",
+        "pinyin": "Shǒu zhǐ",
+        "pinyinSpoken": "Shóu zhǐ",
+        "viRead": "shấu trử",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      }
+    ],
+    "place": [
+      {
+        "key": "hospital",
+        "vi": "bệnh viện",
+        "zh": "醫院",
+        "pinyin": "Yī yuàn",
+        "pinyinSpoken": null,
+        "viRead": "i uyền",
+        "viReadWarn": [
+          "ü (tròn môi như 'uy')"
+        ]
+      },
+      {
+        "key": "clinic",
+        "vi": "phòng khám",
+        "zh": "診所",
+        "pinyin": "Zhěn suǒ",
+        "pinyinSpoken": "Zhén suǒ",
+        "viRead": "trấn sủa",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "key": "pharmacy",
+        "vi": "hiệu thuốc",
+        "zh": "藥局",
+        "pinyin": "Yào jú",
+        "pinyinSpoken": null,
+        "viRead": "iào chuý",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "ü (tròn môi như 'uy')"
+        ]
+      },
+      {
+        "key": "police_station",
+        "vi": "đồn cảnh sát",
+        "zh": "警察局",
+        "pinyin": "Jǐng chá jú",
+        "pinyinSpoken": null,
+        "viRead": "chỉnh tr'á chuý",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "ü (tròn môi như 'uy')"
+        ]
+      },
+      {
+        "key": "mrt_station",
+        "vi": "ga MRT",
+        "zh": "捷運站",
+        "pinyin": "Jié yùn zhàn",
+        "pinyinSpoken": null,
+        "viRead": "chiế uỳn tràn",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "ü (tròn môi như 'uy')",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "mrt_exit",
+        "vi": "cửa ra MRT",
+        "zh": "捷運口",
+        "pinyin": "Jié yùn kǒu",
+        "pinyinSpoken": null,
+        "viRead": "chiế uỳn khẩu",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "ü (tròn môi như 'uy')"
+        ]
+      },
+      {
+        "key": "train_station",
+        "vi": "ga tàu hỏa",
+        "zh": "火車站",
+        "pinyin": "Huǒ chē zhàn",
+        "pinyinSpoken": null,
+        "viRead": "hủa tr'ơ tràn",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "hsr_station",
+        "vi": "ga tàu cao tốc",
+        "zh": "高鐵站",
+        "pinyin": "Gāo tiě zhàn",
+        "pinyinSpoken": null,
+        "viRead": "cao thiể tràn",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "bus_stop",
+        "vi": "trạm xe buýt",
+        "zh": "公車站",
+        "pinyin": "Gōng chē zhàn",
+        "pinyinSpoken": null,
+        "viRead": "cung tr'ơ tràn",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "convenience_store",
+        "vi": "cửa hàng tiện lợi",
+        "zh": "便利商店",
+        "pinyin": "Biàn lì shāng diàn",
+        "pinyinSpoken": null,
+        "viRead": "piền lì shang tiền",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "đa âm - cần người xác nhận (便)"
+        ]
+      },
+      {
+        "key": "bank",
+        "vi": "ngân hàng",
+        "zh": "銀行",
+        "pinyin": "Yín háng",
+        "pinyinSpoken": null,
+        "viRead": "ín háng",
+        "viReadWarn": [
+          "đa âm - cần người xác nhận (行)"
+        ]
+      },
+      {
+        "key": "post_office",
+        "vi": "bưu điện",
+        "zh": "郵局",
+        "pinyin": "Yóu jú",
+        "pinyinSpoken": null,
+        "viRead": "iấu chuý",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "ü (tròn môi như 'uy')"
+        ]
+      },
+      {
+        "key": "immigration",
+        "vi": "Sở Di trú",
+        "zh": "移民署",
+        "pinyin": "Yí mín shǔ",
+        "pinyinSpoken": null,
+        "viRead": "í mín shủ",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "restroom",
+        "vi": "nhà vệ sinh",
+        "zh": "廁所",
+        "pinyin": "Cè suǒ",
+        "pinyinSpoken": null,
+        "viRead": "ts'ờ sủa",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)"
+        ]
+      }
+    ],
+    "food": [
+      {
+        "key": "beef_noodle",
+        "vi": "mì bò",
+        "zh": "牛肉麵",
+        "pinyin": "Niú ròu miàn",
+        "pinyinSpoken": null,
+        "viRead": "niếu rầu miền",
+        "viReadWarn": [
+          "r (đọc nhẹ, không rung lưỡi)"
+        ]
+      },
+      {
+        "key": "braised_pork_rice",
+        "vi": "cơm thịt kho",
+        "zh": "滷肉飯",
+        "pinyin": "Lǔ ròu fàn",
+        "pinyinSpoken": null,
+        "viRead": "lủ rầu phàn",
+        "viReadWarn": [
+          "r (đọc nhẹ, không rung lưỡi)"
+        ]
+      },
+      {
+        "key": "fried_rice",
+        "vi": "cơm chiên",
+        "zh": "炒飯",
+        "pinyin": "Chǎo fàn",
+        "pinyinSpoken": null,
+        "viRead": "tr'ảo phàn",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "dumplings",
+        "vi": "sủi cảo",
+        "zh": "水餃",
+        "pinyin": "Shuǐ jiǎo",
+        "pinyinSpoken": "Shuí jiǎo",
+        "viRead": "shuấy chiảo",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+        ]
+      },
+      {
+        "key": "bento",
+        "vi": "cơm hộp",
+        "zh": "便當",
+        "pinyin": "Biàn dāng",
+        "pinyinSpoken": null,
+        "viRead": "piền tang",
+        "viReadWarn": [
+          "đa âm - cần người xác nhận (便)"
+        ]
+      },
+      {
+        "key": "bubble_tea",
+        "vi": "trà sữa trân châu",
+        "zh": "珍珠奶茶",
+        "pinyin": "Zhēn zhū nǎi chá",
+        "pinyinSpoken": null,
+        "viRead": "trân tru nải tr'á",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "black_tea",
+        "vi": "trà đen",
+        "zh": "紅茶",
+        "pinyin": "Hóng chá",
+        "pinyinSpoken": null,
+        "viRead": "húng tr'á",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "green_tea",
+        "vi": "trà xanh",
+        "zh": "綠茶",
+        "pinyin": "Lǜ chá",
+        "pinyinSpoken": null,
+        "viRead": "luỳ tr'á",
+        "viReadWarn": [
+          "ü (tròn môi như 'uy')",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "water",
+        "vi": "nước lọc",
+        "zh": "水",
+        "pinyin": "Shuǐ",
+        "pinyinSpoken": null,
+        "viRead": "shuẩy",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "soup",
+        "vi": "canh",
+        "zh": "湯",
+        "pinyin": "Tāng",
+        "pinyinSpoken": null,
+        "viRead": "thang",
+        "viReadWarn": []
+      }
+    ],
+    "date": [
+      {
+        "key": "today",
+        "vi": "hôm nay",
+        "zh": "今天",
+        "pinyin": "Jīn tiān",
+        "pinyinSpoken": null,
+        "viRead": "chin thiên",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "yesterday",
+        "vi": "hôm qua",
+        "zh": "昨天",
+        "pinyin": "Zuó tiān",
+        "pinyinSpoken": null,
+        "viRead": "tsúa thiên",
+        "viReadWarn": [
+          "z/c (đầu lưỡi chạm răng, c bật hơi)"
+        ]
+      },
+      {
+        "key": "tomorrow",
+        "vi": "ngày mai",
+        "zh": "明天",
+        "pinyin": "Míng tiān",
+        "pinyinSpoken": null,
+        "viRead": "mính thiên",
+        "viReadWarn": []
+      },
+      {
+        "key": "monday",
+        "vi": "thứ Hai",
+        "zh": "星期一",
+        "pinyin": "Xīng qí yī",
+        "pinyinSpoken": null,
+        "viRead": "xinh ch'í i",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+        ]
+      },
+      {
+        "key": "friday",
+        "vi": "thứ Sáu",
+        "zh": "星期五",
+        "pinyin": "Xīng qí wǔ",
+        "pinyinSpoken": null,
+        "viRead": "xinh ch'í ủ",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+        ]
+      },
+      {
+        "key": "this_week",
+        "vi": "tuần này",
+        "zh": "這週",
+        "pinyin": "Zhè zhōu",
+        "pinyinSpoken": null,
+        "viRead": "trờ trâu",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "next_week",
+        "vi": "tuần sau",
+        "zh": "下週",
+        "pinyin": "Xià zhōu",
+        "pinyinSpoken": null,
+        "viRead": "xià trâu",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "this_month",
+        "vi": "tháng này",
+        "zh": "這個月",
+        "pinyin": "Zhè gè yuè",
+        "pinyinSpoken": null,
+        "viRead": "trờ cờ uyề",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "ü (tròn môi như 'uy')",
+          "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "one",
+        "vi": "một",
+        "zh": "一",
+        "pinyin": "Yī",
+        "pinyinSpoken": null,
+        "viRead": "i",
+        "viReadWarn": []
+      },
+      {
+        "key": "two",
+        "vi": "hai",
+        "zh": "兩",
+        "pinyin": "Liǎng",
+        "pinyinSpoken": null,
+        "viRead": "liảng",
+        "viReadWarn": []
+      },
+      {
+        "key": "three",
+        "vi": "ba",
+        "zh": "三",
+        "pinyin": "Sān",
+        "pinyinSpoken": null,
+        "viRead": "san",
+        "viReadWarn": []
+      },
+      {
+        "key": "five",
+        "vi": "năm",
+        "zh": "五",
+        "pinyin": "Wǔ",
+        "pinyinSpoken": null,
+        "viRead": "ủ",
+        "viReadWarn": []
+      },
+      {
+        "key": "ten",
+        "vi": "mười",
+        "zh": "十",
+        "pinyin": "Shí",
+        "pinyinSpoken": null,
+        "viRead": "shứ",
+        "viReadWarn": [
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      }
+    ],
+    "duration": [
+      {
+        "key": "one_day",
+        "vi": "một ngày",
+        "zh": "一天",
+        "pinyin": "Yì tiān",
+        "pinyinSpoken": null,
+        "viRead": "ì thiên",
+        "viReadWarn": []
+      },
+      {
+        "key": "two_days",
+        "vi": "hai ngày",
+        "zh": "兩天",
+        "pinyin": "Liǎng tiān",
+        "pinyinSpoken": null,
+        "viRead": "liảng thiên",
+        "viReadWarn": []
+      },
+      {
+        "key": "three_days",
+        "vi": "ba ngày",
+        "zh": "三天",
+        "pinyin": "Sān tiān",
+        "pinyinSpoken": null,
+        "viRead": "san thiên",
+        "viReadWarn": []
+      },
+      {
+        "key": "one_week",
+        "vi": "một tuần",
+        "zh": "一個禮拜",
+        "pinyin": "Yí gè lǐ bài",
+        "pinyinSpoken": null,
+        "viRead": "í cờ lỉ pài",
+        "viReadWarn": []
+      },
+      {
+        "key": "two_weeks",
+        "vi": "hai tuần",
+        "zh": "兩個禮拜",
+        "pinyin": "Liǎng gè lǐ bài",
+        "pinyinSpoken": null,
+        "viRead": "liảng cờ lỉ pài",
+        "viReadWarn": []
+      },
+      {
+        "key": "half_hour",
+        "vi": "nửa tiếng",
+        "zh": "半小時",
+        "pinyin": "Bàn xiǎo shí",
+        "pinyinSpoken": null,
+        "viRead": "pàn xiảo shứ",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)"
+        ]
+      },
+      {
+        "key": "one_month",
+        "vi": "một tháng",
+        "zh": "一個月",
+        "pinyin": "Yí gè yuè",
+        "pinyinSpoken": null,
+        "viRead": "í cờ uyề",
+        "viReadWarn": [
+          "ü (tròn môi như 'uy')"
+        ]
+      }
+    ],
+    "appliance": [
+      {
+        "key": "ac",
+        "vi": "máy lạnh",
+        "zh": "冷氣",
+        "pinyin": "Lěng qì",
+        "pinyinSpoken": null,
+        "viRead": "lẩng ch'ì",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "water_heater",
+        "vi": "máy nước nóng",
+        "zh": "熱水器",
+        "pinyin": "Rè shuǐ qì",
+        "pinyinSpoken": null,
+        "viRead": "rờ shuẩy ch'ì",
+        "viReadWarn": [
+          "r (đọc nhẹ, không rung lưỡi)",
+          "zh/ch/sh (uốn lưỡi nhẹ)",
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "washing_machine",
+        "vi": "máy giặt",
+        "zh": "洗衣機",
+        "pinyin": "Xǐ yī jī",
+        "pinyinSpoken": null,
+        "viRead": "xỉ i chi",
+        "viReadWarn": [
+          "j/q/x (mặt lưỡi phẳng, q bật hơi)"
+        ]
+      },
+      {
+        "key": "wifi",
+        "vi": "mạng Wi-Fi",
+        "zh": "網路",
+        "pinyin": "Wǎng lù",
+        "pinyinSpoken": null,
+        "viRead": "oảng lù",
+        "viReadWarn": []
+      },
+      {
+        "key": "door_lock",
+        "vi": "khóa cửa",
+        "zh": "門鎖",
+        "pinyin": "Mén suǒ",
+        "pinyinSpoken": null,
+        "viRead": "mấn sủa",
+        "viReadWarn": []
+      },
+      {
+        "key": "light",
+        "vi": "đèn",
+        "zh": "電燈",
+        "pinyin": "Diàn dēng",
+        "pinyinSpoken": null,
+        "viRead": "tiền tâng",
+        "viReadWarn": []
+      }
+    ]
+  }
+}

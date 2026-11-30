@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "project": "Alo Đài",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-30",
+    "routingPolicy": "App chọn số đường dây dựa trên tình huống thực tế của người dùng từ bảng ánh xạ này. Trong dữ liệu câu (phrases.json), KHÔNG gán cứng số đường dây vào câu trừ khi tình huống thực sự ứng với đúng số đó."
+  },
+  "routes": [
+    {
+      "situation": "fire_or_ambulance",
+      "labelVi": "Cứu hỏa / Cấp cứu y tế",
+      "hotline": "119",
+      "scope": "khẩn cấp",
+      "whenToUseVi": "Cháy nổ, tai nạn cần xe cứu thương, ngất xỉu, chấn thương nặng, cấp cứu y tế khẩn cấp."
+    },
+    {
+      "situation": "crime_or_police_accident",
+      "labelVi": "Tội phạm / Tai nạn cần cảnh sát",
+      "hotline": "110",
+      "scope": "khẩn cấp",
+      "whenToUseVi": "Trộm cắp, cướp giật, bị đe dọa/quấy rối cần cảnh sát can thiệp ngay, tai nạn giao thông cần lập biên bản."
+    },
+    {
+      "situation": "mobile_no_signal_or_no_sim",
+      "labelVi": "Điện thoại di động mất sóng / không có SIM",
+      "hotline": "112",
+      "scope": "khẩn cấp",
+      "whenToUseVi": "Chỉ dùng khi ở vùng sóng yếu hoặc không có SIM không gọi thẳng được 110/119; bấm 0 chuyển 110, bấm 9 chuyển 119."
+    },
+    {
+      "situation": "labor_dispute_or_worker_rights",
+      "labelVi": "Vấn đề lao động / Giữ giấy tờ / Nợ lương",
+      "hotline": "1955",
+      "scope": "lao động",
+      "whenToUseVi": "Tư vấn quyền lợi lao động, khiếu nại bị giữ hộ chiếu/ARC, nợ lương, bạo hành tại nơi làm việc (tư vấn & chuyển tiếp, không tự khẳng định cấp chỗ ở trực tiếp)."
+    },
+    {
+      "situation": "domestic_violence_or_sexual_assault",
+      "labelVi": "Bạo lực gia đình / Xâm hại / Bảo vệ",
+      "hotline": "113",
+      "scope": "bạo lực xâm hại",
+      "whenToUseVi": "Bạo lực gia đình, xâm hại/quấy rối tình dục, bảo vệ trẻ em và thanh thiếu niên."
+    },
+    {
+      "situation": "scam_or_fraud",
+      "labelVi": "Chống lừa đảo",
+      "hotline": "165",
+      "scope": "lừa đảo",
+      "whenToUseVi": "Xác minh cuộc gọi/tin nhắn/chuyển khoản nghi lừa đảo, trình báo lừa đảo."
+    },
+    {
+      "situation": "daily_life_foreigner_info",
+      "labelVi": "Hỏi đáp đời sống cho người nước ngoài",
+      "hotline": "1990",
+      "scope": "sinh hoạt",
+      "whenToUseVi": "Tư vấn sinh hoạt, cư trú, thủ tục đời sống hằng ngày tại Đài Loan (danh sách ngôn ngữ & giờ phục vụ đang chờ xác minh trực tiếp từ Sở Di trú)."
+    },
+    {
+      "situation": "mental_health_or_self_harm",
+      "labelVi": "Khủng hoảng tâm lý / Có ý nghĩ làm hại bản thân",
+      "hotline": "1925",
+      "fallbackUrgentHotline": "119",
+      "scope": "tâm lý",
+      "whenToUseVi": "Tư vấn tâm lý miễn phí 24/7 (1925 - Bộ Y tế và Phúc lợi); nếu có nguy hiểm tức thời đến tính mạng gọi ngay 119."
+    }
+  ]
+}

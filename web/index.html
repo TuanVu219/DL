@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="Alo Đài — Cẩm nang giao tiếp Việt - Trung phồn thể Đài Loan chạy offline, không thu thập dữ liệu.">
+  <title>Alo Đài — Cẩm nang bỏ túi Việt - Đài</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-back" class="icon-btn hidden" aria-label="Quay lại" title="Quay lại">←</button>
+        <div class="brand" id="btn-home" role="button" tabindex="0">
+          <img src="./icon.svg" alt="Alo Đài" class="brand-icon" width="32" height="32">
+          <div>
+            <div class="brand-title">Alo Đài</div>
+            <div class="brand-sub" id="topbar-subtitle">Cẩm nang Việt – Đài</div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="offline-pill" class="pill pill-offline hidden">Offline</span>
+        <button id="btn-settings" class="icon-btn" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Review Mode Toolbar (visible ONLY when ?review=1) -->
+    <section id="review-toolbar" class="review-toolbar hidden" aria-label="Chế độ duyệt của người Đài">
+      <div class="review-toolbar-info">
+        <strong>📝 Chế độ duyệt (?review=1)</strong>
+        <span id="review-progress">Đã duyệt: 0 câu</span>
+      </div>
+      <div class="review-toolbar-actions">
+        <button id="btn-export-csv" class="btn btn-sm btn-primary">Xuất CSV</button>
+        <button id="btn-export-json" class="btn btn-sm btn-outline">Xuất JSON</button>
+      </div>
+    </section>
+
+    <!-- Main Content Views -->
+    <main id="main-view" class="main-content" aria-live="polite"></main>
+
+    <!-- Non-official & privacy footer -->
+    <footer class="app-footer">
+      <p>Ứng dụng cộng đồng hỗ trợ giao tiếp — <strong>không phải bản chính thức</strong> của cơ quan nhà nước.</p>
+      <p>Chạy offline trên máy của bạn • <strong>Không thu thập dữ liệu người dùng</strong>.</p>
+    </footer>
+  </div>
+
+  <!-- Fullscreen "Đưa cho họ xem" Modal -->
+  <div id="show-modal" class="show-modal hidden" role="dialog" aria-modal="true" aria-label="Đưa màn hình cho người Đài xem">
+    <div class="show-modal-bar">
+      <button id="btn-show-speak" class="btn btn-speak">🔊 Đọc</button>
+      <button id="btn-show-slow" class="btn btn-outline">🐢 Chậm</button>
+      <button id="btn-show-close" class="btn btn-close" aria-label="Đóng">✕ Đóng</button>
+    </div>
+    <div class="show-modal-body">
+      <div id="show-modal-zh" class="show-modal-zh" lang="zh-Hant-TW"></div>
+      <div id="show-modal-pinyin" class="show-modal-pinyin"></div>
+      <div id="show-modal-vi" class="show-modal-vi"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Cài đặt Alo Đài">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚙️ Cài đặt</h2>
+        <button id="btn-settings-close" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label" for="setting-number-one">Cách đọc số 1 trong số điện thoại (119, 110, 1955...)</label>
+          <select id="setting-number-one" class="input-select">
+            <option value="yao">Đọc là "yāo" (iao) — mặc định</option>
+            <option value="yi">Đọc là "yī" (i)</option>
+          </select>
+          <p class="setting-hint">
+            Áp dụng ngay cho phiên âm bồi (<code>viRead</code>) và <code>pinyin</code>.
+            <strong>Lưu ý TTS:</strong> giọng đọc <code>zh-TW</code> của trình duyệt tự đọc chữ số theo hệ điều hành — cần thử trực tiếp trên điện thoại thật.
+          </p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="setting-font-scale">Cỡ chữ hiển thị</label>
+          <select id="setting-font-scale" class="input-select">
+            <option value="normal">Vừa (mặc định)</option>
+            <option value="large">Chữ to</option>
+            <option value="xlarge">Chữ siêu to</option>
+          </select>
+        </div>
+
+        <div class="setting-group setting-toggle-row">
+          <div>
+            <div class="setting-label">Tự động đọc khi mở "Đưa cho họ xem"</div>
+            <div class="setting-hint">Dùng giọng <code>zh-TW</code> tích hợp sẵn trên máy, không gọi mạng.</div>
+          </div>
+          <input type="checkbox" id="setting-auto-speak" class="toggle-checkbox">
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Chế độ duyệt cho người Đài</div>
+          <p class="setting-hint">Mở trực tiếp trên điện thoại qua tham số <code>?review=1</code> để chấm tự nhiên, chọn phương án và xuất CSV/JSON.</p>
+          <button id="btn-toggle-review-mode" class="btn btn-outline btn-full">Mở chế độ duyệt (?review=1)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
