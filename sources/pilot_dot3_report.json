@@ -1,0 +1,2382 @@
+{
+  "category": "dot3",
+  "output_json": "data/pilot_dot3.json",
+  "review_csv_files": [
+    "review/review_batch_03.csv"
+  ],
+  "paused_remaining_subcats": [],
+  "eval_paused_on_429": false,
+  "actual_calls": 26,
+  "cache_hits": 0,
+  "actual_input_tokens": 40609,
+  "actual_output_tokens": 28907,
+  "per_model_usage": {
+    "gemini-3.5-flash-lite": {
+      "calls": 16,
+      "cache_hits": 0,
+      "input_tokens": 21253,
+      "output_tokens": 20808,
+      "spent_usd": 0.036525
+    },
+    "gemini-3.1-flash-lite": {
+      "calls": 10,
+      "cache_hits": 0,
+      "input_tokens": 19356,
+      "output_tokens": 8099,
+      "spent_usd": 0.089776
+    }
+  },
+  "total_phrases_kept": 93,
+  "total_rejected": 7,
+  "rejected_by_reason": {
+    "validation_error:TaiwanLintError:Generated phrase trn-006-004 failed Tier-1 lint: [LintViolation(rule='foreign_char_in_zh', found='_', suggestion='zh chỉ cho phép chữ Hán phồn thể, chữ/số Latin thông dụng (X光, 119) và dấu câu chuẩn', severity='error', field='zh', phrase_id='trn-006-004')]": 1,
+    "cjk_in_vi": 1,
+    "duplicate_phrase": 4,
+    "validation_error:TaiwanLintError:Generated phrase fod-007-005 failed Tier-1 lint: [LintViolation(rule='abnormal_char_duplication', found='怪怪', suggestion=\"Lặp chữ bất thường '怪怪' trong tiếng Trung\", severity='error', field='zh', phrase_id='fod-007-005')]": 1
+  },
+  "rejected_log": [
+    {
+      "sub": "giao-thong/hoi-duong",
+      "reason": "validation_error:TaiwanLintError:Generated phrase trn-006-004 failed Tier-1 lint: [LintViolation(rule='foreign_char_in_zh', found='_', suggestion='zh chỉ cho phép chữ Hán phồn thể, chữ/số Latin thông dụng (X光, 119) và dấu câu chuẩn', severity='error', field='zh', phrase_id='trn-006-004')]",
+      "vi": "Xin hỏi lối ra tàu điện ngầm ở đâu?",
+      "zh": "請問捷運E_c口在哪裡？"
+    },
+    {
+      "sub": "giao-thong/hoi-duong",
+      "reason": "cjk_in_vi",
+      "vi": "Xin hỏi chỗ nạp tiền悠遊卡 ở đâu?",
+      "zh": "請問悠遊卡要在哪裡儲值？"
+    },
+    {
+      "sub": "an-uong/an-chay-di-ung-ton-giao",
+      "reason": "duplicate_phrase",
+      "vi": "Xin lỗi, tôi ăn chay trường.",
+      "zh": "不好意思，我是吃全素的。"
+    },
+    {
+      "sub": "an-uong/tinh-tien-mang-ve",
+      "reason": "duplicate_phrase",
+      "vi": "Xin lỗi, chúng tôi muốn tính tiền.",
+      "zh": "不好意思，我們要結帳。"
+    },
+    {
+      "sub": "an-uong/giao-do-an",
+      "reason": "duplicate_phrase",
+      "vi": "Xin lỗi, tôi ăn chay trường.",
+      "zh": "不好意思，我是吃全素的。"
+    },
+    {
+      "sub": "an-uong/giao-do-an",
+      "reason": "duplicate_phrase",
+      "vi": "Xin lỗi, món này có thể không bỏ hành được không?",
+      "zh": "不好意思，這個可以不要加蔥嗎？"
+    },
+    {
+      "sub": "an-uong/phan-nan-mon-an",
+      "reason": "validation_error:TaiwanLintError:Generated phrase fod-007-005 failed Tier-1 lint: [LintViolation(rule='abnormal_char_duplication', found='怪怪', suggestion=\"Lặp chữ bất thường '怪怪' trong tiếng Trung\", severity='error', field='zh', phrase_id='fod-007-005')]",
+      "vi": "Xin lỗi, món {food} này có vị lạ, hình như hỏng rồi.",
+      "zh": "不好意思，這個 {food} 味道怪怪的，好像壞掉了。"
+    }
+  ],
+  "score_distribution": {
+    "count": 93,
+    "excluded_not_independent_count": 0,
+    "avg": 4.74,
+    "min": 1.0,
+    "max": 5.0,
+    "bands": {
+      "4.75-5.00": 83,
+      "4.25-4.74": 4,
+      "<3.00 (flagged)": 6
+    }
+  },
+  "eval_summary": {
+    "eval_model": "gemini-3.1-flash-lite",
+    "evaluated_count": 93,
+    "eval_not_independent_count": 0,
+    "eval_not_independent_ids": [],
+    "average_score": 4.74,
+    "meets_bar_4_3": true,
+    "flagged_count": 8,
+    "flagged_ids": [
+      "trn-007-002",
+      "trn-007-006",
+      "trn-008-002",
+      "trn-008-003",
+      "trn-008-005",
+      "fod-001-002",
+      "fod-004-002",
+      "fod-006-001"
+    ],
+    "tier2_lint_warnings": 0,
+    "safety_issues": []
+  },
+  "polyphones_encountered": {
+    "好": 47,
+    "了": 10,
+    "轉": 3,
+    "還": 3,
+    "地": 2,
+    "單": 2,
+    "載": 1,
+    "行": 1,
+    "重": 1
+  },
+  "phrases_with_polyphones": 56,
+  "phrases_with_phone_numbers": 0,
+  "phrases_with_slots": 30,
+  "samples": [
+    {
+      "id": "fod-001-002",
+      "category": "an-uong",
+      "sub": "goi-mon-menu",
+      "vi": "Xin lỗi, cho tôi xem menu được không?",
+      "zh": "不好意思，可以給我選單嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, kě yǐ gěi wǒ xuǎn dān ma?",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư khở ỉ cẩy ủa xuyển tan ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "chuỗi ≥3 thanh 3 liên tiếp '可以給我選' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (好, 單)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，請看選單。",
+          "pinyin": "Hǎo de, qǐng kàn xuǎn dān.",
+          "vi": "Vợ ơi, xin mời xem menu."
+        },
+        {
+          "zh": "我們有紙 選單。",
+          "pinyin": "Wǒ men yǒu zhǐ xuǎn dān.",
+          "vi": "Chúng tôi có menu giấy."
+        }
+      ],
+      "tags": [
+        "gọi món",
+        "menu",
+        "菜單"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 1.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (好, 單) | [FLAG eval=1.00 raw=2.50 min=1] Câu trả lời 'Vợ ơi, xin mời xem menu' dịch sai hoàn toàn (Vợ ơi là '老婆', không liên quan gì đến ngữ cảnh). Câu zh '我們有紙 選單' bị lỗi khoảng trắng vô lý giữa '紙' và '選單'."
+    },
+    {
+      "id": "trn-007-002",
+      "category": "giao-thong",
+      "sub": "di-nham-quen-do",
+      "vi": "Xin lỗi, tôi bỏ quên đồ trên xe này rồi.",
+      "zh": "不好意思，我把東西g落車上了。",
+      "zhAlternatives": [
+        "不好意思，我的東西掉在車上了。"
+      ],
+      "pinyin": "Bù hǎo yì si, wǒ bǎ dōng xi g luò chē shàng le.",
+      "pinyinSpoken": "Bù hǎo yì si, wó bǎ dōng xi g luò chē shàng le.",
+      "viRead": "pù hảo ì sư úa pả tung xi g lùa tr'ơ shàng lơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好, 了)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī), 東西 (dōng xi (thanh nhẹ))"
+      ],
+      "replies": [
+        {
+          "zh": "您記得車牌號碼嗎？",
+          "pinyin": "Nín jì de chē pái hào mǎ ma?",
+          "vi": "Bạn có nhớ biển số xe không?"
+        },
+        {
+          "zh": "您可以聯絡客運公司尋找。",
+          "pinyin": "Nín kě yǐ lián luò kè yùn gōng sī xún zhǎo.",
+          "vi": "Bạn có thể liên hệ công ty xe khách để tìm."
+        }
+      ],
+      "tags": [
+        "giao thông",
+        "bỏ quên đồ",
+        "giao-thong",
+        "di-nham-quen-do",
+        "東西",
+        "遺失",
+        "車"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 1.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=2.00 min=1] Câu tiếng Trung bị lỗi ký tự 'g' (lỗi font hoặc gõ sai) ở từ '遺' (遺落). Cần sửa thành '不好意思，我把東西遺落在車上了。'"
+    },
+    {
+      "id": "trn-007-006",
+      "category": "giao-thong",
+      "sub": "di-nham-quen-do",
+      "vi": "Xin lỗi, tôi vừa bỏ quên ví tiền trên xe.",
+      "zh": "不好意思，我剛剛把皮夾g在車上了。",
+      "zhAlternatives": [
+        "不好意思，我剛剛把皮夾g在車上。"
+      ],
+      "pinyin": "Bù hǎo yì si, wǒ gāng gāng bǎ pí jiā g zài chē shàng le.",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ủa cang cang pả p'í chia g tsài tr'ơ shàng lơ",
+      "viReadWarn": [
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (好, 了)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "請留下您的聯絡電話。",
+          "pinyin": "Qǐng liú xià nín de lián luò diàn huà.",
+          "vi": "Xin hãy để lại số điện thoại liên lạc của bạn."
+        },
+        {
+          "zh": "我們幫您留意一下。",
+          "pinyin": "Wǒ men bāng nín liú yì yí xià.",
+          "vi": "Chúng tôi giúp bạn chú ý xem sao."
+        }
+      ],
+      "tags": [
+        "giao thông",
+        "bỏ quên đồ",
+        "giao-thong",
+        "di-nham-quen-do",
+        "錢包",
+        "遺失"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 1.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=1.00 raw=4.00 min=1] Câu zh có lỗi đánh máy nghiêm trọng 'g' thừa ở giữa câu (皮夾g在車上), cần sửa thành '皮夾遺落在車上了' hoặc '皮夾掉在車上了'."
+    },
+    {
+      "id": "trn-008-002",
+      "category": "giao-thong",
+      "sub": "san-bay-nhap-canh",
+      "vi": "Xin hỏi tôi có thể nhận hành lý ở băng chuyền nào?",
+      "zh": "請問行李在哪個轉盤領取？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn xíng lǐ zài nǎ gè zhuǎn pán lǐng qǔ?",
+      "pinyinSpoken": "Qǐng wèn xíng lǐ zài nǎ gè zhuǎn pán líng qǔ?",
+      "viRead": "ch'ỉnh uần xính lỉ tsài nả cờ troản p'án lính ch'uỷ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (行, 轉)"
+      ],
+      "replies": [
+        {
+          "zh": "請看頭 頂的螢幕顯示。",
+          "pinyin": "Qǐng kàn tóu dǐng de yíng mù xiǎn shì.",
+          "vi": "Xin hãy xem màn hình hiển thị phía trên."
+        },
+        {
+          "zh": "請往這個方向走。",
+          "pinyin": "Qǐng wǎng zhè gè fāng xiàng zǒu.",
+          "vi": "Xin hãy đi theo hướng này."
+        }
+      ],
+      "tags": [
+        "hành lý",
+        "sân bay",
+        "nhập cảnh",
+        "san-bay-nhap-canh",
+        "行李",
+        "轉盤"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 2.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (行, 轉) | [FLAG eval=2.00 raw=4.25 min=2] Câu trả lời '請看頭 頂的螢幕顯示' bị lỗi khoảng trắng vô lý giữa '頭' và '頂', cần viết liền '頭頂'."
+    },
+    {
+      "id": "trn-008-003",
+      "category": "giao-thong",
+      "sub": "san-bay-nhap-canh",
+      "vi": "Xin hỏi tờ khai nhập cảnh điền ở đâu?",
+      "zh": "請問入境 登記表在哪裡填寫？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn rù jìng dēng jì biǎo zài nǎ lǐ tián xiě?",
+      "pinyinSpoken": "Qǐng wèn rù jìng dēng jì biǎo zài ná lǐ tián xiě?",
+      "viRead": "ch'ỉnh uần rù chình tâng chì piảo tsài ná lỉ thiến xiể",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "在櫃檯旁邊的桌子上。",
+          "pinyin": "Zài guì tái páng biān de zhuō zi shàng.",
+          "vi": "Ở trên bàn bên cạnh quầy."
+        },
+        {
+          "zh": "我拿一張給您。",
+          "pinyin": "Wǒ ná yì zhāng gěi nín.",
+          "vi": "Tôi đưa cho bạn một tờ."
+        }
+      ],
+      "tags": [
+        "nhập cảnh",
+        "sân bay",
+        "san-bay-nhap-canh",
+        "入境",
+        "登記表"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 2.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[FLAG eval=2.00 raw=4.25 min=2] Câu zh bị lỗi khoảng trắng vô lý giữa '入境' và '登記表', cần viết liền '入境登記表'."
+    },
+    {
+      "id": "trn-008-005",
+      "category": "giao-thong",
+      "sub": "san-bay-nhap-canh",
+      "vi": "Xin hỏi khu vực kiểm tra hải quan ở đâu?",
+      "zh": "請問海關檢查區在哪裡？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn hǎi guān jiǎn chá qū zài nǎ lǐ?",
+      "pinyinSpoken": "Qǐng wèn hǎi guān jiǎn chá qū zài ná lǐ?",
+      "viRead": "ch'ỉnh uần hải coan chiển tr'á ch'uy tsài ná lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "請直 走到底就是了。",
+          "pinyin": "Qǐng zhí zǒu dào dǐ jiù shì le.",
+          "vi": "Xin đi thẳng đến cuối đường là tới."
+        },
+        {
+          "zh": "就在出口的旁邊。",
+          "pinyin": "Jiù zài chū kǒu de páng biān.",
+          "vi": "Ở ngay bên cạnh lối ra."
+        }
+      ],
+      "tags": [
+        "hải quan",
+        "sân bay",
+        "san-bay-nhap-canh",
+        "海關",
+        "檢查區"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 2.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[FLAG eval=2.00 raw=4.25 min=2] Câu trả lời '請直 走到底就是了' bị lỗi khoảng trắng vô lý giữa '直' và '走', cần viết liền '直走'."
+    },
+    {
+      "id": "fod-004-002",
+      "category": "an-uong",
+      "sub": "nguyen-lieu-dac-san",
+      "vi": "Xin lỗi, món {food} này là món đặc sản gì vậy?",
+      "zh": "不好意思，請問這道 {food} 是什麼特色菜？",
+      "zhAlternatives": [
+        "不好意思，請問這個 {food} 是招牌菜嗎？"
+      ],
+      "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} shì shén me tè sè cài?",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào {food} shừ shấn mơ thờ sờ ts'ài",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "這是我們店裡的招牌特is色菜。",
+          "pinyin": "Zhè shì wǒ men diàn lǐ de zhāo pái tè is sè cài.",
+          "vi": "Đây là món đặc trưng của quán chúng tôi."
+        },
+        {
+          "zh": "這是台灣的傳統小吃。",
+          "pinyin": "Zhè shì tái wān de chuán tǒng xiǎo chī.",
+          "vi": "Đây là món ăn vặt truyền thống của Đài Loan."
+        },
+        {
+          "zh": "我幫您介紹一下這道菜。",
+          "pinyin": "Wǒ bāng nín jiè shào yí xià zhè dào cài.",
+          "vi": "Tôi giới thiệu cho bạn về món này nhé."
+        }
+      ],
+      "tags": [
+        "ăn uống",
+        "đặc sản",
+        "món ăn",
+        "nguyên liệu",
+        "dac san",
+        "food"
+      ],
+      "slots": [
+        "food"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "food": "beef_noodle"
+          },
+          "vi": "Xin lỗi, món mì bò này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 牛肉麵 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "braised_pork_rice"
+          },
+          "vi": "Xin lỗi, món cơm thịt kho này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 滷肉飯 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "fried_rice"
+          },
+          "vi": "Xin lỗi, món cơm chiên này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 炒飯 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "dumplings"
+          },
+          "vi": "Xin lỗi, món sủi cảo này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 水餃 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo shì shén me tè sè cài?",
+          "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào shuí jiǎo shì shén me tè sè cài?",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuấy chiảo shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "bento"
+          },
+          "vi": "Xin lỗi, món cơm hộp này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 便當 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好, 便)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "bubble_tea"
+          },
+          "vi": "Xin lỗi, món trà sữa trân châu này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 珍珠奶茶 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "black_tea"
+          },
+          "vi": "Xin lỗi, món trà đen này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 紅茶 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "green_tea"
+          },
+          "vi": "Xin lỗi, món trà xanh này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 綠茶 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "water"
+          },
+          "vi": "Xin lỗi, món nước lọc này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 水 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "soup"
+          },
+          "vi": "Xin lỗi, món canh này là món đặc sản gì vậy?",
+          "zh": "不好意思，請問這道 湯 是什麼特色菜？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng shì shén me tè sè cài?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang shừ shấn mơ thờ sờ ts'ài",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.25,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [FLAG eval=4.25 raw=4.25 min=3] Câu hỏi 'đây là món đặc sản gì' đối với một món đã biết tên (mì bò) nghe rất lạ và không tự nhiên. Người Đài sẽ hỏi 'món này có gì đặc biệt' (這道菜有什麼特色) thay vì hỏi nó là đặc sản gì."
+    },
+    {
+      "id": "trn-001-003",
+      "category": "giao-thong",
+      "sub": "mrt-easycard",
+      "vi": "Xin hỏi, đi đến {place} thì phải đổi tuyến ở đâu?",
+      "zh": "請問去{place}要在哪裡轉車？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn qù {place} yào zài nǎ lǐ zhuǎn chē?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần ch'uỳ {place} iào tsài nả lỉ troản tr'ơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+        "đa âm - cần người xác nhận (轉)"
+      ],
+      "replies": [
+        {
+          "zh": "請在下一站轉車。",
+          "pinyin": "Qǐng zài xià yí zhàn zhuǎn chē.",
+          "vi": "Xin vui lòng đổi tuyến ở trạm tiếp theo."
+        },
+        {
+          "zh": "請看前面的路線圖。",
+          "pinyin": "Qǐng kàn qián miàn de lù xiàn tú.",
+          "vi": "Xin hãy xem sơ đồ tuyến đường phía trước."
+        }
+      ],
+      "tags": [
+        "giao thông",
+        "mrt",
+        "doi tuyen",
+        "捷運",
+        "轉車"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Xin hỏi, đi đến bệnh viện thì phải đổi tuyến ở đâu?",
+          "zh": "請問去醫院要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù yī yuàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ i uyền iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Xin hỏi, đi đến phòng khám thì phải đổi tuyến ở đâu?",
+          "zh": "請問去診所要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù zhěn suǒ yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": "Qǐng wèn qù zhén suǒ yào zài nǎ lǐ zhuǎn chē?",
+          "viRead": "ch'ỉnh uần ch'uỳ trấn sủa iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Xin hỏi, đi đến hiệu thuốc thì phải đổi tuyến ở đâu?",
+          "zh": "請問去藥局要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù yào jú yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ iào chuý iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Xin hỏi, đi đến đồn cảnh sát thì phải đổi tuyến ở đâu?",
+          "zh": "請問去警察局要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù jǐng chá jú yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ chỉnh tr'á chuý iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Xin hỏi, đi đến ga MRT thì phải đổi tuyến ở đâu?",
+          "zh": "請問去捷運站要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù jié yùn zhàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ chiế uỳn tràn iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Xin hỏi, đi đến cửa ra MRT thì phải đổi tuyến ở đâu?",
+          "zh": "請問去捷運口要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù jié yùn kǒu yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ chiế uỳn khẩu iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Xin hỏi, đi đến ga tàu hỏa thì phải đổi tuyến ở đâu?",
+          "zh": "請問去火車站要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù huǒ chē zhàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ hủa tr'ơ tràn iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Xin hỏi, đi đến ga tàu cao tốc thì phải đổi tuyến ở đâu?",
+          "zh": "請問去高鐵站要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù gāo tiě zhàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ cao thiể tràn iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Xin hỏi, đi đến trạm xe buýt thì phải đổi tuyến ở đâu?",
+          "zh": "請問去公車站要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù gōng chē zhàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ cung tr'ơ tràn iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Xin hỏi, đi đến cửa hàng tiện lợi thì phải đổi tuyến ở đâu?",
+          "zh": "請問去便利商店要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù biàn lì shāng diàn yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ piền lì shang tiền iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (便, 轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Xin hỏi, đi đến ngân hàng thì phải đổi tuyến ở đâu?",
+          "zh": "請問去銀行要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù yín háng yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ ín háng iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (行, 轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Xin hỏi, đi đến bưu điện thì phải đổi tuyến ở đâu?",
+          "zh": "請問去郵局要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù yóu jú yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ iấu chuý iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Xin hỏi, đi đến Sở Di trú thì phải đổi tuyến ở đâu?",
+          "zh": "請問去移民署要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù yí mín shǔ yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ í mín shủ iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Xin hỏi, đi đến nhà vệ sinh thì phải đổi tuyến ở đâu?",
+          "zh": "請問去廁所要在哪裡轉車？",
+          "pinyin": "Qǐng wèn qù cè suǒ yào zài nǎ lǐ zhuǎn chē?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần ch'uỳ ts'ờ sủa iào tsài nả lỉ troản tr'ơ",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '哪裡轉' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (轉)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (轉) | [eval=5.00] Câu chuẩn xác, tự nhiên."
+    },
+    {
+      "id": "trn-001-004",
+      "category": "giao-thong",
+      "sub": "mrt-easycard",
+      "vi": "Xin hỏi, lối ra số mấy để đi đến {place}?",
+      "zh": "請問去{place}要走哪一個出口？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn qù {place} yào zǒu nǎ yí gè chū kǒu?",
+      "pinyinSpoken": "Qǐng wèn qù {place} yào zóu nǎ yí gè chū kǒu?",
+      "viRead": "ch'ỉnh uần ch'uỳ {place} iào tsấu nả í cờ tr'u khẩu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "請走三號出口。",
+          "pinyin": "Qǐng zǒu sān hào chū kǒu.",
+          "vi": "Xin vui lòng đi lối ra số ba."
+        },
+        {
+          "zh": "出口在您的右邊。",
+          "pinyin": "Chū kǒu zài nín de yòu biān.",
+          "vi": "Lối ra ở bên phải của bạn."
+        }
+      ],
+      "tags": [
+        "giao thông",
+        "mrt",
+        "loi ra",
+        "捷運",
+        "出口"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến bệnh viện?",
+          "zh": "請問去醫院要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù yī yuàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù yī yuàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ i uyền iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến phòng khám?",
+          "zh": "請問去診所要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù zhěn suǒ yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù zhén suǒ yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ trấn sủa iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến hiệu thuốc?",
+          "zh": "請問去藥局要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù yào jú yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù yào jú yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ iào chuý iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến đồn cảnh sát?",
+          "zh": "請問去警察局要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù jǐng chá jú yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù jǐng chá jú yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ chỉnh tr'á chuý iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến ga MRT?",
+          "zh": "請問去捷運站要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù jié yùn zhàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù jié yùn zhàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ chiế uỳn tràn iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến cửa ra MRT?",
+          "zh": "請問去捷運口要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù jié yùn kǒu yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù jié yùn kǒu yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ chiế uỳn khẩu iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến ga tàu hỏa?",
+          "zh": "請問去火車站要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù huǒ chē zhàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù huǒ chē zhàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ hủa tr'ơ tràn iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến ga tàu cao tốc?",
+          "zh": "請問去高鐵站要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù gāo tiě zhàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù gāo tiě zhàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ cao thiể tràn iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến trạm xe buýt?",
+          "zh": "請問去公車站要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù gōng chē zhàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù gōng chē zhàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ cung tr'ơ tràn iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến cửa hàng tiện lợi?",
+          "zh": "請問去便利商店要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù biàn lì shāng diàn yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù biàn lì shāng diàn yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ piền lì shang tiền iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (便)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến ngân hàng?",
+          "zh": "請問去銀行要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù yín háng yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù yín háng yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ ín háng iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (行)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến bưu điện?",
+          "zh": "請問去郵局要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù yóu jú yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù yóu jú yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ iấu chuý iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến Sở Di trú?",
+          "zh": "請問去移民署要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù yí mín shǔ yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù yí mín shǔ yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ í mín shủ iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Xin hỏi, lối ra số mấy để đi đến nhà vệ sinh?",
+          "zh": "請問去廁所要走哪一個出口？",
+          "pinyin": "Qǐng wèn qù cè suǒ yào zǒu nǎ yí gè chū kǒu?",
+          "pinyinSpoken": "Qǐng wèn qù cè suǒ yào zóu nǎ yí gè chū kǒu?",
+          "viRead": "ch'ỉnh uần ch'uỳ ts'ờ sủa iào tsấu nả í cờ tr'u khẩu",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu chuẩn xác, tự nhiên."
+    },
+    {
+      "id": "trn-001-006",
+      "category": "giao-thong",
+      "sub": "mrt-easycard",
+      "vi": "Xin hỏi, tuyến này có đi qua {place} không?",
+      "zh": "請問這條線有到{place}嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào {place} ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào {place} ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "有，會到.",
+          "pinyin": "Yǒu, huì dào.",
+          "vi": "Có, sẽ đến."
+        },
+        {
+          "zh": "沒有，請坐另一條線。",
+          "pinyin": "Méi yǒu, qǐng zuò lìng yì tiáo xiàn.",
+          "vi": "Không, vui lòng đi tuyến khác."
+        }
+      ],
+      "tags": [
+        "giao thông",
+        "mrt",
+        "tuyen",
+        "捷運",
+        "路線"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua bệnh viện không?",
+          "zh": "請問這條線有到醫院嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào yī yuàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào i uyền ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua phòng khám không?",
+          "zh": "請問這條線有到診所嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào zhěn suǒ ma?",
+          "pinyinSpoken": "Qǐng wèn zhè tiáo xiàn yǒu dào zhén suǒ ma?",
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào trấn sủa ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua hiệu thuốc không?",
+          "zh": "請問這條線有到藥局嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào yào jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào iào chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua đồn cảnh sát không?",
+          "zh": "請問這條線有到警察局嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào jǐng chá jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào chỉnh tr'á chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua ga MRT không?",
+          "zh": "請問這條線有到捷運站嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào jié yùn zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào chiế uỳn tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua cửa ra MRT không?",
+          "zh": "請問這條線有到捷運口嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào jié yùn kǒu ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào chiế uỳn khẩu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua ga tàu hỏa không?",
+          "zh": "請問這條線有到火車站嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào huǒ chē zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào hủa tr'ơ tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua ga tàu cao tốc không?",
+          "zh": "請問這條線有到高鐵站嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào gāo tiě zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào cao thiể tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua trạm xe buýt không?",
+          "zh": "請問這條線有到公車站嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào gōng chē zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào cung tr'ơ tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua cửa hàng tiện lợi không?",
+          "zh": "請問這條線有到便利商店嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào biàn lì shāng diàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào piền lì shang tiền ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (便)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua ngân hàng không?",
+          "zh": "請問這條線有到銀行嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào yín háng ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào ín háng ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (行)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua bưu điện không?",
+          "zh": "請問這條線有到郵局嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào yóu jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào iấu chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua Sở Di trú không?",
+          "zh": "請問這條線有到移民署嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào yí mín shǔ ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào í mín shủ ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Xin hỏi, tuyến này có đi qua nhà vệ sinh không?",
+          "zh": "請問這條線有到廁所嗎？",
+          "pinyin": "Qǐng wèn zhè tiáo xiàn yǒu dào cè suǒ ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ thiáo xiền iẩu tào ts'ờ sủa ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu chuẩn xác, tự nhiên."
+    },
+    {
+      "id": "trn-002-001",
+      "category": "giao-thong",
+      "sub": "xe-buyt",
+      "vi": "Xin hỏi xe buýt này có đến {place} không?",
+      "zh": "請問這輛公車有到{place}嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào {place} ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào {place} ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)"
+      ],
+      "replies": [
+        {
+          "zh": "有，會到。",
+          "pinyin": "Yǒu, huì dào.",
+          "vi": "Có, sẽ đến."
+        },
+        {
+          "zh": "沒有，你要換車。",
+          "pinyin": "Méi yǒu, nǐ yào huàn chē.",
+          "vi": "Không, bạn phải đổi xe."
+        }
+      ],
+      "tags": [
+        "xe buýt",
+        "tuyến xe",
+        "giao thông",
+        "公車",
+        "路線"
+      ],
+      "slots": [
+        "place"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "place": "hospital"
+          },
+          "vi": "Xin hỏi xe buýt này có đến bệnh viện không?",
+          "zh": "請問這輛公車有到醫院嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào yī yuàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào i uyền ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "clinic"
+          },
+          "vi": "Xin hỏi xe buýt này có đến phòng khám không?",
+          "zh": "請問這輛公車有到診所嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào zhěn suǒ ma?",
+          "pinyinSpoken": "Qǐng wèn zhè liàng gōng chē yǒu dào zhén suǒ ma?",
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào trấn sủa ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "pharmacy"
+          },
+          "vi": "Xin hỏi xe buýt này có đến hiệu thuốc không?",
+          "zh": "請問這輛公車有到藥局嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào yào jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào iào chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "police_station"
+          },
+          "vi": "Xin hỏi xe buýt này có đến đồn cảnh sát không?",
+          "zh": "請問這輛公車有到警察局嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào jǐng chá jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào chỉnh tr'á chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_station"
+          },
+          "vi": "Xin hỏi xe buýt này có đến ga MRT không?",
+          "zh": "請問這輛公車有到捷運站嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào jié yùn zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào chiế uỳn tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "mrt_exit"
+          },
+          "vi": "Xin hỏi xe buýt này có đến cửa ra MRT không?",
+          "zh": "請問這輛公車有到捷運口嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào jié yùn kǒu ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào chiế uỳn khẩu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "train_station"
+          },
+          "vi": "Xin hỏi xe buýt này có đến ga tàu hỏa không?",
+          "zh": "請問這輛公車有到火車站嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào huǒ chē zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào hủa tr'ơ tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "hsr_station"
+          },
+          "vi": "Xin hỏi xe buýt này có đến ga tàu cao tốc không?",
+          "zh": "請問這輛公車有到高鐵站嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào gāo tiě zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào cao thiể tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bus_stop"
+          },
+          "vi": "Xin hỏi xe buýt này có đến trạm xe buýt không?",
+          "zh": "請問這輛公車有到公車站嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào gōng chē zhàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào cung tr'ơ tràn ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "convenience_store"
+          },
+          "vi": "Xin hỏi xe buýt này có đến cửa hàng tiện lợi không?",
+          "zh": "請問這輛公車有到便利商店嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào biàn lì shāng diàn ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào piền lì shang tiền ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (便)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "bank"
+          },
+          "vi": "Xin hỏi xe buýt này có đến ngân hàng không?",
+          "zh": "請問這輛公車有到銀行嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào yín háng ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào ín háng ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (行)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "post_office"
+          },
+          "vi": "Xin hỏi xe buýt này có đến bưu điện không?",
+          "zh": "請問這輛公車有到郵局嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào yóu jú ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào iấu chuý ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "immigration"
+          },
+          "vi": "Xin hỏi xe buýt này có đến Sở Di trú không?",
+          "zh": "請問這輛公車有到移民署嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào yí mín shǔ ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào í mín shủ ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "place": "restroom"
+          },
+          "vi": "Xin hỏi xe buýt này có đến nhà vệ sinh không?",
+          "zh": "請問這輛公車有到廁所嗎？",
+          "pinyin": "Qǐng wèn zhè liàng gōng chē yǒu dào cè suǒ ma?",
+          "pinyinSpoken": null,
+          "viRead": "ch'ỉnh uần trờ liàng cung tr'ơ iẩu tào ts'ờ sủa ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu chuẩn xác, tự nhiên."
+    },
+    {
+      "id": "fod-004-001",
+      "category": "an-uong",
+      "sub": "nguyen-lieu-dac-san",
+      "vi": "Xin lỗi, món {food} này có chứa thịt heo không?",
+      "zh": "不好意思，請問這道 {food} 有豬肉嗎？",
+      "zhAlternatives": [
+        "不好意思，請問這個 {food} 有豬肉成分嗎？"
+      ],
+      "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào {food} yǒu zhū ròu ma?",
+      "pinyinSpoken": null,
+      "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào {food} iẩu tru rầu ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "đa âm - cần người xác nhận (好)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "我幫您確認一下。",
+          "pinyin": "Wǒ bāng nín què rèn yí xià.",
+          "vi": "Tôi giúp bạn xác nhận lại nhé."
+        },
+        {
+          "zh": "有的，裡面有豬肉。",
+          "pinyin": "Yǒu de, lǐ miàn yǒu zhū ròu.",
+          "vi": "Có, bên trong có thịt heo."
+        },
+        {
+          "zh": "沒有，裡面沒有豬肉。",
+          "pinyin": "Méi yǒu, lǐ miàn méi yǒu zhū ròu.",
+          "vi": "Không, bên trong không có thịt heo."
+        }
+      ],
+      "tags": [
+        "ăn uống",
+        "nguyên liệu",
+        "thịt heo",
+        "món ăn",
+        "di ung",
+        "thit heo",
+        "food"
+      ],
+      "slots": [
+        "food"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "food": "beef_noodle"
+          },
+          "vi": "Xin lỗi, món mì bò này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 牛肉麵 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào niú ròu miàn yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào niếu rầu miền iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "braised_pork_rice"
+          },
+          "vi": "Xin lỗi, món cơm thịt kho này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 滷肉飯 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǔ ròu fàn yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào lủ rầu phàn iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "fried_rice"
+          },
+          "vi": "Xin lỗi, món cơm chiên này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 炒飯 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào chǎo fàn yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào tr'ảo phàn iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "dumplings"
+          },
+          "vi": "Xin lỗi, món sủi cảo này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 水餃 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ jiǎo yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuẩy chiảo iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "chuỗi ≥3 thanh 3 liên tiếp '水餃有' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "bento"
+          },
+          "vi": "Xin lỗi, món cơm hộp này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 便當 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào biàn dāng yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào piền tang iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好, 便)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "bubble_tea"
+          },
+          "vi": "Xin lỗi, món trà sữa trân châu này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 珍珠奶茶 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào zhēn zhū nǎi chá yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào trân tru nải tr'á iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "black_tea"
+          },
+          "vi": "Xin lỗi, món trà đen này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 紅茶 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào hóng chá yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào húng tr'á iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "green_tea"
+          },
+          "vi": "Xin lỗi, món trà xanh này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 綠茶 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào lǜ chá yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào luỳ tr'á iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "water"
+          },
+          "vi": "Xin lỗi, món nước lọc này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 水 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào shuǐ yǒu zhū ròu ma?",
+          "pinyinSpoken": "Bù hǎo yì si, qǐng wèn zhè dào shuí yǒu zhū ròu ma?",
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào shuấy iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "food": "soup"
+          },
+          "vi": "Xin lỗi, món canh này có chứa thịt heo không?",
+          "zh": "不好意思，請問這道 湯 有豬肉嗎？",
+          "pinyin": "Bù hǎo yì si, qǐng wèn zhè dào tāng yǒu zhū ròu ma?",
+          "pinyinSpoken": null,
+          "viRead": "pù hảo ì sư ch'ỉnh uần trờ tào thang iẩu tru rầu ma",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "đa âm - cần người xác nhận (好)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好) | [eval=4.50] Câu hỏi hơi thừa vì đã gọi 'mì bò' (牛肉麵) mà còn hỏi có thịt heo không (dù có thể có nước dùng heo, nhưng cách đặt câu hơi lặp). Tuy nhiên vẫn chấp nhận được."
+    },
+    {
+      "id": "fod-006-001",
+      "category": "an-uong",
+      "sub": "giao-do-an",
+      "vi": "Xin lỗi, đồ ăn giao đến đặt ở cửa giúp tôi nhé.",
+      "zh": "不好意思，外送請放在門口就可以了。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wài sòng qǐng fàng zài mén kǒu jiù kě yǐ le.",
+      "pinyinSpoken": "Bù hǎo yì si, wài sòng qǐng fàng zài mén kǒu jiù ké yǐ le.",
+      "viRead": "pù hảo ì sư oài sùng ch'ỉnh phàng tsài mấn khẩu chiều khớ ỉ lơ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好, 了)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，,放門口了，,再幫我確認一下。",
+          "pinyin": "Hǎo de,, fàng mén kǒu le,, zài bāng wǒ què rèn yí xià.",
+          "vi": "Vâng, đã đặt ở cửa rồi, bạn kiểm tra lại giúp nhé."
+        },
+        {
+          "zh": "好，,我到了會傳訊息通知您。",
+          "pinyin": "Hǎo,, wǒ dào le huì chuán xùn xī tōng zhī nín.",
+          "vi": "Được, tôi đến nơi sẽ nhắn tin thông báo cho bạn."
+        }
+      ],
+      "tags": [
+        "ăn uống",
+        "giao đồ ăn",
+        "đặt đồ ăn",
+        "外送",
+        "門口"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 了) | [FLAG eval=4.50 raw=4.50 min=3] Câu trả lời (replies) chứa dấu phẩy thừa (,,) và khoảng trắng không cần thiết, cần chỉnh sửa lại định dạng."
+    },
+    {
+      "id": "trn-003-001",
+      "category": "giao-thong",
+      "sub": "youbike-xe-may",
+      "vi": "Xin hỏi trạm thuê xe đạp ở đâu vậy?",
+      "zh": "請問借車的地方在哪裡？",
+      "zhAlternatives": [
+        "請問腳踏車租借站在哪裡？"
+      ],
+      "pinyin": "Qǐng wèn jiè chē de dì fang zài nǎ lǐ?",
+      "pinyinSpoken": "Qǐng wèn jiè chē de dì fang zài ná lǐ?",
+      "viRead": "ch'ỉnh uần chiề tr'ơ tơ tì phang tsài ná lỉ",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (地)"
+      ],
+      "replies": [
+        {
+          "zh": "就在前面路口轉角處。",
+          "pinyin": "Jiù zài qián miàn lù kǒu zhuǎn jiǎo chù.",
+          "vi": "Ở ngay góc ngã tư phía trước."
+        },
+        {
+          "zh": "您可以看路邊的電子看板。",
+          "pinyin": "Nín kě yǐ kàn lù biān de diàn zi kàn bǎn.",
+          "vi": "Bạn có thể xem bảng điện tử ở ven đường."
+        }
+      ],
+      "tags": [
+        "YouBike",
+        "xe đạp",
+        "thuê xe",
+        "腳踏車",
+        "租車"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (地) | [eval=4.50] Câu hỏi '借車' (mượn xe) hơi chung chung, người Đài thường dùng '租車' (thuê xe) hoặc '借YouBike' sẽ rõ nghĩa hơn trong ngữ cảnh này."
+    },
+    {
+      "id": "fod-006-002",
+      "category": "an-uong",
+      "sub": "giao-do-an",
+      "vi": "Xin lỗi, đơn hàng của tôi vẫn chưa thấy giao đến.",
+      "zh": "不好意思，我的外送餐點好像還沒送到。",
+      "zhAlternatives": [],
+      "pinyin": "Bù hǎo yì si, wǒ de wài sòng cān diǎn hǎo xiàng hái méi sòng dào.",
+      "pinyinSpoken": "Bù hǎo yì si, wǒ de wài sòng cān dián hǎo xiàng hái méi sòng dào.",
+      "viRead": "pù hảo ì sư ủa tơ oài sùng ts'an tiến hảo xiàng hái mấy sùng tào",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (好, 還)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 不好意思 (yì si (thanh nhẹ) / yì sī)"
+      ],
+      "replies": [
+        {
+          "zh": "我幫您查詢一下目前的配送狀況。",
+          "pinyin": "Wǒ bāng nín chá xún yí xià mù qián de pèi sòng zhuàng kuàng.",
+          "vi": "Tôi giúp bạn kiểm tra tình hình giao hàng hiện tại."
+        },
+        {
+          "zh": "不好意思，外送員目前在路上了，請稍候。",
+          "pinyin": "Bù hǎo yì si, wài sòng yuán mù qián zài lù shàng le, qǐng shāo hòu.",
+          "vi": "Xin lỗi, nhân viên giao hàng đang trên đường, vui lòng đợi một chút."
+        }
+      ],
+      "tags": [
+        "ăn uống",
+        "giao đồ ăn",
+        "chưa nhận được hàng",
+        "外送",
+        "餐點"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3.5-flash-lite",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3.5-flash-lite",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (好, 還) | [eval=4.75] Natural and polite. '外送' is the correct term in Taiwan."
+    }
+  ]
+}

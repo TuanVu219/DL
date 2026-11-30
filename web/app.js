@@ -85,6 +85,22 @@
     "nhan-thuoc-hieu-thuoc": "Hiệu thuốc",
     "giay-kham-nhap-vien-thanh-toan": "Giấy khám / Nhập viện",
     "suc-khoe-tinh-than": "Sức khỏe tinh thần",
+    "mrt-easycard": "MRT & EasyCard",
+    "xe-buyt": "Xe buýt",
+    "youbike-xe-may": "YouBike / Xe máy",
+    "tau-tra-hsr": "Tàu TRA / HSR",
+    "taxi-uber": "Taxi / Gọi xe",
+    "hoi-duong": "Hỏi đường",
+    "di-nham-quen-do": "Đi nhầm / Quên đồ",
+    "san-bay-nhap-canh": "Sân bay / Nhập cảnh",
+    "goi-mon-menu": "Gọi món / Menu",
+    "yeu-cau-duong-da-cay": "Đường / Đá / Cay",
+    "an-chay-di-ung-ton-giao": "Ăn chay / Dị ứng",
+    "nguyen-lieu-dac-san": "Nguyên liệu / Đặc sản",
+    "tinh-tien-mang-ve": "Tính tiền / Mang về",
+    "giao-do-an": "Giao đồ ăn",
+    "phan-nan-mon-an": "Phàn nàn món ăn",
+    "nau-an-cho-nguyen-lieu-viet": "Nấu ăn / Đi chợ",
   };
 
   const SLOT_LABELS = {

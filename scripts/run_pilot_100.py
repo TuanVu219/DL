@@ -129,10 +129,12 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=int(os.getenv("PIPELINE_SEED", "42")))
     parser.add_argument(
         "--category",
-        choices=("all", "khan-cap", "kham-benh"),
+        choices=("all", "khan-cap", "kham-benh", "giao-thong", "an-uong", "dot3"),
         default="all",
-        help="Run Khẩn cấp first (8 subcats), then Y tế (11 subcats), or both.",
+        help="Run Khẩn cấp, Y tế, Giao thông, Ăn uống, dot3 (giao-thong+an-uong), or all (Đợt 1+2).",
     )
+    parser.add_argument("--model", type=str, default="", help="Override LLM_MODEL for generation.")
+    parser.add_argument("--eval-model", type=str, default="", help="Override LLM_EVAL_MODEL for evaluation.")
     parser.add_argument("--dry-run", action="store_true", help="Print call/cost estimate only.")
     parser.add_argument("--approve-over-budget", action="store_true")
     parser.add_argument("--allow-same-eval-model", action="store_true")
@@ -149,6 +151,10 @@ def main() -> int:
     )
 
     config = LLMConfig()
+    if args.model:
+        config.model = args.model.strip()
+    if args.eval_model:
+        config.eval_model = args.eval_model.strip()
     estimate = estimate_pilot_100_budget(config)
     print("=== ƯỚC TÍNH CHI PHÍ THÍ ĐIỂM 100 CÂU (NHÓM 1 KHẨN CẤP + NHÓM 2 Y TẾ) ===")
     print(json.dumps(estimate, ensure_ascii=False, indent=2))
@@ -175,8 +181,15 @@ def main() -> int:
         return 3
 
     client = OpenAICompatibleClient(config)
-    cats = ("khan-cap", "kham-benh") if args.category == "all" else (args.category,)
-    out_json = Path("data/pilot_100.json") if args.category == "all" else Path(f"data/pilot_{args.category.replace('-', '_')}.json")
+    if args.category == "all":
+        cats: tuple[str, ...] = ("khan-cap", "kham-benh")
+        out_json = Path("data/pilot_100.json")
+    elif args.category == "dot3":
+        cats = ("giao-thong", "an-uong")
+        out_json = Path("data/pilot_dot3.json")
+    else:
+        cats = (args.category,)
+        out_json = Path(f"data/pilot_{args.category.replace('-', '_')}.json")
 
     dataset, remaining_subs, rejected_log = generate_pilot_100(
         client, seed=args.seed, out_path=out_json, categories=cats
@@ -205,7 +218,11 @@ def main() -> int:
         json.dumps(dataset.model_dump(by_alias=True), ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    start_batch = 2 if args.category == "kham-benh" else 1
+    start_batch = (
+        3
+        if args.category in ("dot3", "giao-thong", "an-uong")
+        else 2 if args.category == "kham-benh" else 1
+    )
     csv_files = export_review_batches(out_json, review_dir=Path("review"), batch_size=100, start_batch_num=start_batch)
 
     phrase_dicts = [p.model_dump(by_alias=True) for p in dataset.phrases]

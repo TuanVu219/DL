@@ -25,6 +25,9 @@ SLOT_TOKEN_RE = re.compile(r"\{([a-z0-9_]+)\}")
 DEFAULT_INPUTS: tuple[Path, ...] = (
     Path("data/pilot_khan_cap.json"),
     Path("data/pilot_kham_benh.json"),
+    Path("data/pilot_giao_thong.json"),
+    Path("data/pilot_an_uong.json"),
+    Path("data/pilot_dot3.json"),
 )
 APP_OUT_PATH = Path("data/app/phrases.json")
 APP_REPORT_PATH = Path("sources/app_export_report.json")

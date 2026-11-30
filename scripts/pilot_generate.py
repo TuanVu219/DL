@@ -32,7 +32,9 @@ from scripts.taiwan_lint import (
     is_valid_vi_script,
     lint_safety,
     lint_phrase_records,
+    lint_reply_safety,
     lint_taiwan_text,
+    lint_zh_anomalies,
     normalize_to_taiwan,
 )
 from scripts.taxonomy import SUB_BY_PAIR, TAXONOMY
@@ -63,6 +65,28 @@ PILOT_100_PLAN: list[tuple[str, str, int, list[str]]] = [
     ("kham-benh", "giay-kham-nhap-vien-thanh-toan", 3, []),
     ("kham-benh", "suc-khoe-tinh-than", 4, []),
 ]
+
+# Đợt 3: 50 Giao thông (Group 5, 8 subcats) + 50 Ăn uống (Group 6, 8 subcats)
+DOT3_PLAN: list[tuple[str, str, int, list[str]]] = [
+    ("giao-thong", "mrt-easycard", 6, ["place"]),
+    ("giao-thong", "xe-buyt", 6, ["place"]),
+    ("giao-thong", "youbike-xe-may", 5, []),
+    ("giao-thong", "tau-tra-hsr", 7, ["date"]),
+    ("giao-thong", "taxi-uber", 6, ["place"]),
+    ("giao-thong", "hoi-duong", 7, ["place"]),
+    ("giao-thong", "di-nham-quen-do", 7, ["place"]),
+    ("giao-thong", "san-bay-nhap-canh", 6, []),
+    ("an-uong", "goi-mon-menu", 7, ["food", "number"]),
+    ("an-uong", "yeu-cau-duong-da-cay", 7, []),
+    ("an-uong", "an-chay-di-ung-ton-giao", 7, []),
+    ("an-uong", "nguyen-lieu-dac-san", 6, ["food"]),
+    ("an-uong", "tinh-tien-mang-ve", 6, []),
+    ("an-uong", "giao-do-an", 5, []),
+    ("an-uong", "phan-nan-mon-an", 6, ["food"]),
+    ("an-uong", "nau-an-cho-nguyen-lieu-viet", 6, []),
+]
+
+ALL_CATEGORY_PLANS: list[tuple[str, str, int, list[str]]] = PILOT_100_PLAN + DOT3_PLAN
 
 GEN_SYSTEM_PROMPT = """Bạn là biên tập viên ngôn ngữ Việt - Trung phồn thể Đài Loan cho ứng dụng bỏ túi "Alo Đài" dành cho người Việt mới sang Đài Loan (lao động, du học sinh, kết hôn).
 
@@ -122,6 +146,22 @@ def build_generation_prompt(
             "- TUYỆT ĐỐI KHÔNG nêu tên thuốc/thương hiệu thuốc cụ thể (普拿疼, Paracetamol...), KHÔNG nêu liều lượng hay đơn vị (mg, 毫克, 顆, 一天三次...), KHÔNG chẩn đoán khẳng định (你得了..., 這是...病), KHÔNG khuyên uống/ngừng thuốc trong cả `zh` lẫn `replies`.\n"
             "- KHÔNG tự bịa tên bệnh viện, tên thương hiệu hay số điện thoại; dùng 台 (không 臺), 皮夾 (không 錢包).\n"
             f"{sub_extra}"
+        )
+    elif cat_slug == "giao-thong":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM GIAO THÔNG:\n"
+            "- KHÔNG tự bịa tên tuyến (không 紅線, 藍線, 板南線, 307路...), KHÔNG tự bịa tên ga hay địa danh cụ thể (không 台北車站, 西門站, 板橋, 台中, 桃園機場...), KHÔNG tự bịa giá vé hay số tiền/số tuyến/số điện thoại cụ thể.\n"
+            "- Khi cần nhắc địa điểm/ga/trạm, hãy dùng slot {place} (KHÔNG viết '這裡{place}') hoặc cách nói chung ('這班車', '下一站', '這個出口', '機場', '火車站', '高鐵站').\n"
+            "- Dùng đúng từ Đài Loan: 捷運 (không 地鐵), 公車 (không 公交車), 計程車 (không 出租車), 叫車 (không 打車), 悠遊卡, 儲值 (không 充值), 機車 (không 摩托車), 台鐵, 高鐵, 轉車, 出口, 刷卡.\n"
+            "- Thống nhất dùng 台 (KHÔNG 臺), câu ngắn lịch sự (不好意思、請問、麻煩您).\n"
+        )
+    elif cat_slug == "an-uong":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM ĂN UỐNG:\n"
+            "- KHÔNG tự bịa tên quán, tên chuỗi cửa hàng hay tên thương hiệu/app giao hàng cụ thể (KHÔNG viết 五十嵐, 鼎泰豐, 7-11, 全家, Uber Eats, Foodpanda, 麥當勞, 星巴克...). Dùng cách nói chung: 這家店, 飲料店, 餐廳, 外送, 外送員, 傳統市場.\n"
+            "- Chú ý dị ứng, ăn chay, cay: đặt câu hỏi RÕ RÀNG, lịch sự cho nhân viên (ví dụ hỏi có đậu phộng/hải sản/thịt heo/thịt bò không, ăn chay trường 全素 hay ăn chay trứng sữa 蛋奶素, mức cay/đường/đá). TUYỆT ĐỐI KHÔNG tự đoán thành phần món ăn trong cả `zh` lẫn `replies` (trong `replies`, nhân viên xác nhận rõ hoặc nói '我幫您確認一下。').\n"
+            "- Dùng đúng từ Đài Loan: 店員 (không 服務員), 結帳 (không 買單), 外帶, 內用, 外送 (không 外賣), 便當 (không 盒飯), 番茄 (không 西紅柿), 鳳梨 (không 菠蘿), 起司 (không 芝士), 微糖/無糖/去冰/少冰, 全素/蛋奶素.\n"
+            "- KHÔNG tự bịa số tiền cụ thể hay số điện thoại; thống nhất dùng 台 (KHÔNG 臺).\n"
         )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
@@ -244,6 +284,7 @@ def enrich_raw_llm_item(
     # Verify Tier-1 Taiwan lint & safety lint on main zh & alternatives (fail hard if violated)
     for field_name, txt in [("zh", zh)] + [(f"zhAlternatives[{i}]", a) for i, a in enumerate(alts)]:
         errs = [v for v in lint_taiwan_text(txt, field=field_name, phrase_id=pid) if v.severity == "error"]
+        errs.extend(lint_zh_anomalies(txt, field=field_name, phrase_id=pid))
         errs.extend(lint_safety(txt, category=cat_slug, field=field_name, phrase_id=pid))
         if errs:
             raise TaiwanLintError(f"Generated phrase {pid} failed Tier-1 lint: {errs}")
@@ -272,8 +313,11 @@ def enrich_raw_llm_item(
         if has_cjk(rvi) or not is_valid_vi_script(rvi):
             raise ValueError(f"Disallowed non-Vietnamese script in replies[{idx}].vi on {pid}: {rvi!r}")
         r_errs = [v for v in lint_taiwan_text(rzh, field=f"replies[{idx}].zh", phrase_id=pid) if v.severity == "error"]
+        r_errs.extend(lint_zh_anomalies(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
         r_errs.extend(lint_safety(rzh, category=cat_slug, field=f"replies[{idx}].zh", phrase_id=pid))
         r_errs.extend(lint_safety(rvi, category=cat_slug, field=f"replies[{idx}].vi", phrase_id=pid))
+        r_errs.extend(lint_reply_safety(rzh, field=f"replies[{idx}].zh", phrase_id=pid))
+        r_errs.extend(lint_reply_safety(rvi, field=f"replies[{idx}].vi", phrase_id=pid))
         if r_errs:
             raise TaiwanLintError(f"Reply {idx} on {pid} failed Tier-1 lint: {r_errs}")
         replies.append(
@@ -388,6 +432,11 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
             if num not in ("119", "1925"):
                 return f"disallowed_medical_number:{num}"
+    elif cat_slug in ("giao-thong", "an-uong"):
+        if "這裡{place}" in zh:
+            return "bad_slot_pattern_zheli_place"
+        for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
+            return f"disallowed_invented_number:{num}"
     return None
 
 
@@ -432,7 +481,7 @@ def generate_pilot_100(
     existing_zh_list: list[str] = []
     rejected_log: list[dict[str, str]] = []
 
-    selected_plan = [row for row in PILOT_100_PLAN if row[0] in categories]
+    selected_plan = [row for row in (PILOT_100_PLAN + DOT3_PLAN) if row[0] in categories]
     remaining: list[str] = []
 
     for idx, (cat_slug, sub_slug, target_n, allowed_slots) in enumerate(selected_plan):
