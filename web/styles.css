@@ -372,6 +372,8 @@ h1, h2, h3, strong { font-weight: 800; }
 }
 .cat-circle-matcha { background: var(--matcha); color: var(--matcha-ink); }
 .cat-circle-red { background: var(--red-soft); color: var(--red); }
+.cat-circle-peach { background: var(--peach); color: #8A3A1B; }
+.cat-circle-butter { background: var(--butter); color: var(--butter-ink); }
 .cat-circle-sky { background: var(--sky, #D8ECFA); color: #1F4E78; }
 .cat-circle-pink { background: var(--pink, #FCE0E8); color: #7A2945; }
 .cat-name { font-weight: 800; font-size: 1.06em; color: var(--ink); line-height: 1.25; }

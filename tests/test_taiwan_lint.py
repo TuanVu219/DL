@@ -173,3 +173,25 @@ def test_lint_food_menu_term_and_opencc_protects_caidan() -> None:
     # OpenCC s2twp must NOT turn 菜單 or 菜单 into 選單
     assert normalize_to_taiwan("請給我菜單。") == "請給我菜單。"
     assert normalize_to_taiwan("请给我菜单。") == "請給我菜單。"
+
+
+def test_lint_safety_cong_viec_and_nha_o() -> None:
+    from scripts.taiwan_lint import lint_safety
+
+    # cong-viec: block threats, absconding (逃跑/落跑/偷跑), law/fine citations, 1955 outcome promises
+    assert any(v.rule == "labor_threat_or_violence" for v in lint_safety("我要告死你，讓你倒閉！", category="cong-viec"))
+    assert any(v.rule == "labor_advise_abscond" for v in lint_safety("受不了就落跑吧。", category="cong-viec"))
+    assert any(v.rule == "labor_advise_abscond" for v in lint_safety("不要偷偷離開工廠逃跑。", category="cong-viec"))
+    assert any(v.rule == "labor_cite_law_or_fine" for v in lint_safety("根據勞基法第24條，雇主會被罰款2萬元。", category="cong-viec"))
+    assert any(v.rule == "labor_promise_outcome" for v in lint_safety("打1955一定會幫你拿回薪水。", category="cong-viec"))
+    assert any(v.rule == "labor_promise_outcome" for v in lint_safety("Gọi 1955 chắc chắn đòi được tiền.", category="cong-viec"))
+    # Polite factual/dispute/1955 routing questions are allowed
+    assert lint_safety("不好意思，請問這張薪資單上的扣款項目是什麼？", category="cong-viec") == []
+    assert lint_safety("我想打1955專線詢問勞動權益。", category="cong-viec") == []
+
+    # nha-o: block legal guarantees on deposit/lease/eviction
+    assert any(v.rule == "housing_legal_guarantee" for v in lint_safety("房東依法必須退還押金，你一定可以拿回押金。", category="nha-o"))
+    assert any(v.rule == "housing_legal_guarantee" for v in lint_safety("Bạn chắc chắn lấy lại được tiền cọc.", category="nha-o"))
+    # Everyday housing questions are allowed
+    assert lint_safety("不好意思，請問退租的時候押金怎麼退還？", category="nha-o") == []
+    assert lint_safety("房東您好，房間的{appliance}壞掉了，可以請人來修嗎？", category="nha-o") == []

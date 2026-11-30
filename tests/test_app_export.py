@@ -65,7 +65,7 @@ def test_app_phrases_json_schema_and_cleanliness() -> None:
     assert APP_OUT_PATH.exists(), "Run python -m scripts.export_app_json first"
     data = json.loads(APP_OUT_PATH.read_text(encoding="utf-8"))
     assert isinstance(data["phrases"], list)
-    assert len(data["phrases"]) == 193  # 50 Đợt 1 + 52 Đợt 2 - 2 blocked + 93 Đợt 3 (giao-thong + an-uong)
+    assert len(data["phrases"]) == 287  # 50 Đợt 1 + 52 Đợt 2 - 2 blocked + 93 Đợt 3 + 94 Đợt 4
 
     for p in data["phrases"]:
         assert isinstance(p["replies"], list) and len(p["replies"]) >= 1

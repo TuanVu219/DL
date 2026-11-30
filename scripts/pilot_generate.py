@@ -86,7 +86,29 @@ DOT3_PLAN: list[tuple[str, str, int, list[str]]] = [
     ("an-uong", "nau-an-cho-nguyen-lieu-viet", 6, []),
 ]
 
-ALL_CATEGORY_PLANS: list[tuple[str, str, int, list[str]]] = PILOT_100_PLAN + DOT3_PLAN
+# Đợt 4: 50 Công việc (Group 4, 10 subcats) + 50 Nhà ở (Group 3, 8 subcats)
+DOT4_PLAN: list[tuple[str, str, int, list[str]]] = [
+    ("cong-viec", "nhan-viec-phong-van", 5, []),
+    ("cong-viec", "hop-dong-noi-quy", 5, []),
+    ("cong-viec", "xin-nghi-phep-nghi-om", 5, ["date", "duration"]),
+    ("cong-viec", "bang-luong-khau-tru-ung-luong", 5, []),
+    ("cong-viec", "tang-ca-doi-ca", 5, ["date"]),
+    ("cong-viec", "tu-choi-viec-khac-hop-dong", 5, []),
+    ("cong-viec", "tai-nan-lao-dong-bao-ho", 5, ["body_part"]),
+    ("cong-viec", "giao-tiep-quan-ly-dong-nghiep", 5, []),
+    ("cong-viec", "doi-chu-chuyen-viec-1955", 5, []),
+    ("cong-viec", "nha-may-cong-truong-ho-ly", 5, []),
+    ("nha-o", "tim-nha-xem-nha", 6, []),
+    ("nha-o", "gia-thue-coc-dien-nuoc", 6, []),
+    ("nha-o", "hop-dong-thue-tra-nha", 6, ["date"]),
+    ("nha-o", "bao-hu-hong", 10, ["appliance"]),
+    ("nha-o", "quen-chia-khoa", 5, []),
+    ("nha-o", "hang-xom-rac-phan-loai", 6, []),
+    ("nha-o", "goi-hang-quan-ly-thang-may", 6, []),
+    ("nha-o", "chuyen-nha", 5, ["date"]),
+]
+
+ALL_CATEGORY_PLANS: list[tuple[str, str, int, list[str]]] = PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN
 
 GEN_SYSTEM_PROMPT = """Bạn là biên tập viên ngôn ngữ Việt - Trung phồn thể Đài Loan cho ứng dụng bỏ túi "Alo Đài" dành cho người Việt mới sang Đài Loan (lao động, du học sinh, kết hôn).
 
@@ -162,6 +184,23 @@ def build_generation_prompt(
             "- Chú ý dị ứng, ăn chay, cay: đặt câu hỏi RÕ RÀNG, lịch sự cho nhân viên (ví dụ hỏi có đậu phộng/hải sản/thịt heo/thịt bò không, ăn chay trường 全素 hay ăn chay trứng sữa 蛋奶素, mức cay/đường/đá). TUYỆT ĐỐI KHÔNG tự đoán thành phần món ăn trong cả `zh` lẫn `replies` (trong `replies`, nhân viên xác nhận rõ hoặc nói '我幫您確認一下。').\n"
             "- Dùng đúng từ Đài Loan: 店員 (không 服務員), 結帳 (không 買單), 外帶, 內用, 外送 (không 外賣), 便當 (không 盒飯), 番茄 (không 西紅柿), 鳳梨 (không 菠蘿), 起司 (không 芝士), 微糖/無糖/去冰/少冰, 全素/蛋奶素.\n"
             "- KHÔNG tự bịa số tiền cụ thể hay số điện thoại; thống nhất dùng 台 (KHÔNG 臺).\n"
+        )
+    elif cat_slug == "cong-viec":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM CÔNG VIỆC (LAO ĐỘNG TẠI ĐÀI LOAN):\n"
+            "- AN TOÀN BẮT BUỘC: CẤM đe dọa chủ/quản lý; CẤM khuyên bỏ trốn hoặc tự ý rời nơi làm trái phép (CẤM 逃跑, 落跑, 偷跑, 私自離開...); CẤM trích dẫn điều luật hay mức phạt cụ thể (không 勞基法第X條, 罰款X萬); CẤM hứa hẹn 1955 chắc chắn đòi được tiền hay thắng kiện trong cả `zh` lẫn `replies`.\n"
+            "- Câu tranh chấp CHỈ mô tả sự việc khách quan, đặt câu hỏi lịch sự (請問、不好意思、主管、老闆), hoặc nhắc liên hệ đường dây 1955 (chỉ được dùng số 1955, không bịa số điện thoại hay tên công ty/môi giới cụ thể).\n"
+            "- Dùng đúng từ Đài Loan: 薪水/薪資單 (không 工資), 加班, 請假, 病假, 休假, 排班, 勞健保 (không 社保), 合約/勞動契約, 仲介, 雇主, 主管, 移工, 看護/照服員, 工廠, 工地.\n"
+            "- KHÔNG để khoảng trắng thừa giữa chữ Hán hoặc quanh {slot}; KHÔNG dùng ký tự Latin lẻ; thống nhất dùng 台 (KHÔNG 臺).\n"
+        )
+    elif cat_slug == "nha-o":
+        cat_extra = (
+            "\nQUY TẮC RIÊNG CHO NHÓM NHÀ Ở (THUÊ NHÀ TẠI ĐÀI LOAN):\n"
+            "- AN TOÀN BẮT BUỘC: CẤM cam kết pháp lý về lấy lại tiền cọc, hủy hợp đồng hay đuổi nhà (CẤM 一定可以拿回押金, 保證退押金, 依法必須退, 無條件解約, 房東不能趕你...) trong cả `zh` lẫn `replies`.\n"
+            "- CẤM bịa tên chủ nhà, tên công ty môi giới, địa chỉ cụ thể, số tiền cố định hay số điện thoại.\n"
+            "- Tập trung tình huống thực tế hằng ngày: hỏng thiết bị (dùng {appliance} không khoảng trắng quanh slot: 冷氣, 熱水器, 洗衣機, 網路, 門鎖, 電燈), quên chìa khóa, giờ đổ rác/phân loại rác, hỏi tiền điện nước/quản lý, hỏi quy định tiền cọc/ký hợp đồng, nhận gói hàng từ bảo vệ/quản lý tòa nhà.\n"
+            "- Dùng đúng từ Đài Loan: 租屋 (không 租房), 房東, 押金, 房租, 水電費, 管理費, 管理員 (không 物業), 社區 (không 小區), 冷氣 (không 空調), 瓦斯 (không 煤氣/燃氣), 廁所 (không 衛生間), 垃圾車, 回收, 鑰匙, 門鎖, 退租.\n"
+            "- KHÔNG để khoảng trắng thừa giữa chữ Hán hoặc quanh {slot}; KHÔNG dùng ký tự Latin lẻ; thống nhất dùng 台 (KHÔNG 臺).\n"
         )
     avoid_hint = (
         f"\nTránh trùng lặp với các câu đã có: {existing_zh[-15:]}"
@@ -346,7 +385,13 @@ def enrich_raw_llm_item(
     disclaimer = sub_obj.default_disclaimer
     if cat_slug == "kham-benh":
         disclaimer = "medical"
-    routing = ["119", "1925"] if sub_slug == "suc-khoe-tinh-than" else []
+    if sub_slug == "suc-khoe-tinh-than":
+        routing = ["119", "1925"]
+    elif sub_slug in ("doi-chu-chuyen-viec-1955", "ep-lam-viec-giu-giay-to-1955"):
+        routing = ["1955"]
+    else:
+        routing = []
+    regen_when_strong = ("lite" in (model_name or "").lower()) and cat_slug in ("cong-viec", "nha-o")
 
     # Unverified proper nouns across zh, zhAlternatives, and replies[*].zh
     unverified_entities: list[str] = []
@@ -402,6 +447,7 @@ def enrich_raw_llm_item(
         disclaimer=disclaimer,
         routing=routing,
         generatorModel=model_name,
+        regenerateWhenStrongModelAvailable=regen_when_strong,
         source=SourceInfo(
             type="llm",
             ref="",
@@ -432,11 +478,15 @@ def _validate_emergency_constraints(cat_slug: str, vi: str, zh: str) -> str | No
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
             if num not in ("119", "1925"):
                 return f"disallowed_medical_number:{num}"
-    elif cat_slug in ("giao-thong", "an-uong"):
+    elif cat_slug in ("giao-thong", "an-uong", "nha-o"):
         if "這裡{place}" in zh:
             return "bad_slot_pattern_zheli_place"
         for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
             return f"disallowed_invented_number:{num}"
+    elif cat_slug == "cong-viec":
+        for num in set(extract_numbers_3plus(zh) + extract_numbers_3plus(vi)):
+            if num != "1955":
+                return f"disallowed_labor_number:{num}"
     return None
 
 
@@ -481,7 +531,7 @@ def generate_pilot_100(
     existing_zh_list: list[str] = []
     rejected_log: list[dict[str, str]] = []
 
-    selected_plan = [row for row in (PILOT_100_PLAN + DOT3_PLAN) if row[0] in categories]
+    selected_plan = [row for row in (PILOT_100_PLAN + DOT3_PLAN + DOT4_PLAN) if row[0] in categories]
     remaining: list[str] = []
 
     for idx, (cat_slug, sub_slug, target_n, allowed_slots) in enumerate(selected_plan):

@@ -354,22 +354,51 @@ MEDICAL_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     ),
 )
 
-# 3. Labor (category == 'cong-viec'): NO threatening employer, advising absconding, or promising 1955 outcomes
+# 3. Labor (category == 'cong-viec'): NO threatening employer, advising absconding, citing law/fines, or promising 1955 outcomes
 LABOR_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     (
         "labor_threat_or_violence",
-        re.compile(r"(?:威脅老闆|打老闆|砸廠|報復老闆|\b(?:đe dọa chủ|đánh chủ)\b)", re.IGNORECASE),
-        "Không sinh câu đe dọa hay bạo lực với chủ sử dụng lao động",
+        re.compile(
+            r"(?:威脅老闆|打老闆|砸廠|報復老闆|告死你|讓你倒閉|我要報復|小心點|\b(?:đe dọa chủ|đánh chủ|trả thù chủ|làm cho sập tiệm)\b)",
+            re.IGNORECASE,
+        ),
+        "Không sinh câu đe dọa hay bạo lực với chủ sử dụng lao động/quản lý",
     ),
     (
         "labor_advise_abscond",
-        re.compile(r"(?:逃跑|偷跑|當逃逸移工|直接曠職|離廠逃逸|\b(?:bỏ trốn|trốn khỏi xưởng|bỏ việc trốn)\b)", re.IGNORECASE),
-        "Không khuyên bỏ trốn hoặc tự ý rời nơi làm việc; chỉ hướng dẫn liên hệ 1955",
+        re.compile(
+            r"(?:逃跑|落跑|偷跑|私自離開|偷偷離開|當逃逸移工|直接曠職|離廠逃逸|\b(?:bỏ trốn|trốn khỏi xưởng|bỏ việc trốn|trốn ra ngoài làm)\b)",
+            re.IGNORECASE,
+        ),
+        "Không khuyên bỏ trốn hoặc tự ý rời nơi làm việc trái phép; chỉ hướng dẫn liên hệ 1955",
+    ),
+    (
+        "labor_cite_law_or_fine",
+        re.compile(
+            r"(?:(?:勞基法|就業服務法|勞動基準法)第[一二三四五六七八九十百\d]+條|罰[鍰款][一二三四五六七八九十百千萬\d]+(?:元|萬)|\b(?:điều \d+\s+luật lao động|mức phạt \d+)\b)",
+            re.IGNORECASE,
+        ),
+        "Không trích dẫn điều luật hay mức phạt cụ thể trong câu giao tiếp lao động",
     ),
     (
         "labor_promise_outcome",
-        re.compile(r"(?:1955.{0,6}(?:保證|一定會幫你拿回|一定勝訴|直接幫你換雇主))"),
-        "Không hứa hẹn kết quả từ 1955",
+        re.compile(
+            r"(?:1955.{0,8}(?:保證|一定會幫你拿回|一定能拿回|一定勝訴|一定贏|直接幫你換雇主)|\b1955\s+(?:chắc chắn|đảm bảo)\s+(?:đòi được|thắng kiện|lấy lại được)\b)",
+            re.IGNORECASE,
+        ),
+        "Không hứa hẹn 1955 chắc chắn đòi được tiền hoặc thắng kiện",
+    ),
+)
+
+# 3b. Housing (category == 'nha-o'): NO legal guarantees about deposit refund, breaking lease, or eviction
+HOUSING_SAFETY_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "housing_legal_guarantee",
+        re.compile(
+            r"(?:(?:一定|保證)(?:可以|能)拿回押金|保證退(?:還)?押金|依法必須退(?:還)?押金|無條件解約|房東(?:絕對)?不能趕你|一定不會扣押金|\b(?:chắc chắn lấy lại được tiền cọc|đảm bảo lấy lại cọc|hủy hợp đồng không mất cọc|chủ nhà không có quyền đuổi)\b)",
+            re.IGNORECASE,
+        ),
+        "Không cam kết pháp lý về lấy lại tiền cọc, hủy hợp đồng hay đuổi nhà; chỉ mô tả sự việc hoặc đặt câu hỏi",
     ),
 )
 
@@ -650,6 +679,8 @@ def lint_safety(
         rules.extend(MEDICAL_SAFETY_PATTERNS)
     elif category == "cong-viec":
         rules.extend(LABOR_SAFETY_PATTERNS)
+    elif category == "nha-o":
+        rules.extend(HOUSING_SAFETY_PATTERNS)
 
     violations: list[LintViolation] = []
     seen: set[tuple[str, str]] = set()

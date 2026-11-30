@@ -129,9 +129,9 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=int(os.getenv("PIPELINE_SEED", "42")))
     parser.add_argument(
         "--category",
-        choices=("all", "khan-cap", "kham-benh", "giao-thong", "an-uong", "dot3"),
+        choices=("all", "khan-cap", "kham-benh", "giao-thong", "an-uong", "dot3", "cong-viec", "nha-o", "dot4"),
         default="all",
-        help="Run Khẩn cấp, Y tế, Giao thông, Ăn uống, dot3 (giao-thong+an-uong), or all (Đợt 1+2).",
+        help="Run Khẩn cấp, Y tế, Giao thông, Ăn uống, dot3, Công việc, Nhà ở, dot4 (cong-viec+nha-o), or all (Đợt 1+2).",
     )
     parser.add_argument("--model", type=str, default="", help="Override LLM_MODEL for generation.")
     parser.add_argument("--eval-model", type=str, default="", help="Override LLM_EVAL_MODEL for evaluation.")
@@ -187,6 +187,9 @@ def main() -> int:
     elif args.category == "dot3":
         cats = ("giao-thong", "an-uong")
         out_json = Path("data/pilot_dot3.json")
+    elif args.category == "dot4":
+        cats = ("cong-viec", "nha-o")
+        out_json = Path("data/pilot_dot4.json")
     else:
         cats = (args.category,)
         out_json = Path(f"data/pilot_{args.category.replace('-', '_')}.json")
@@ -219,7 +222,9 @@ def main() -> int:
         encoding="utf-8",
     )
     start_batch = (
-        3
+        4
+        if args.category in ("dot4", "cong-viec", "nha-o")
+        else 3
         if args.category in ("dot3", "giao-thong", "an-uong")
         else 2 if args.category == "kham-benh" else 1
     )

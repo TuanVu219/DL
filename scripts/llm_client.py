@@ -268,7 +268,7 @@ class OpenAICompatibleClient:
                 {"role": "user", "content": user_prompt},
             ],
         }
-        if effort and effort != "unset":
+        if effort and effort != "unset" and not model.lower().startswith("gemma"):
             payload["reasoning_effort"] = effort
 
         last_err: Exception | None = None

@@ -18,6 +18,8 @@
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   };
 
   function icon(name, cls) {
@@ -54,6 +56,8 @@
   const CATEGORY_META = {
     "khan-cap": { name: "Khẩn cấp", icon: "shield-alert", circle: "cat-circle-red", cardCls: "cat-card-emergency", chipActive: "active" },
     "kham-benh": { name: "Y tế / Khám bệnh", icon: "stethoscope", circle: "cat-circle-matcha", cardCls: "", chipActive: "active-matcha" },
+    "cong-viec": { name: "Công việc", icon: "briefcase", circle: "cat-circle-peach", cardCls: "", chipActive: "active" },
+    "nha-o": { name: "Nhà ở", icon: "home", circle: "cat-circle-butter", cardCls: "", chipActive: "active" },
     "giao-thong": { name: "Giao thông", icon: "bus", circle: "cat-circle-sky", cardCls: "", chipActive: "active" },
     "an-uong": { name: "Ăn uống", icon: "utensils", circle: "cat-circle-pink", cardCls: "", chipActive: "active" },
   };
@@ -101,6 +105,24 @@
     "giao-do-an": "Giao đồ ăn",
     "phan-nan-mon-an": "Phàn nàn món ăn",
     "nau-an-cho-nguyen-lieu-viet": "Nấu ăn / Đi chợ",
+    "nhan-viec-phong-van": "Phỏng vấn / Nhận việc",
+    "hop-dong-noi-quy": "Hợp đồng / Nội quy",
+    "xin-nghi-phep-nghi-om": "Xin nghỉ phép / Ốm",
+    "bang-luong-khau-tru-ung-luong": "Bảng lương / Khấu trừ",
+    "tang-ca-doi-ca": "Tăng ca / Đổi ca",
+    "tu-choi-viec-khac-hop-dong": "Việc khác hợp đồng",
+    "tai-nan-lao-dong-bao-ho": "Tai nạn / Bảo hộ",
+    "giao-tiep-quan-ly-dong-nghiep": "Quản lý / Đồng nghiệp",
+    "doi-chu-chuyen-viec-1955": "Đổi chủ / 1955",
+    "nha-may-cong-truong-ho-ly": "Xưởng / Hộ lý",
+    "tim-nha-xem-nha": "Tìm nhà / Xem nhà",
+    "gia-thue-coc-dien-nuoc": "Giá thuê / Điện nước",
+    "hop-dong-thue-tra-nha": "Hợp đồng / Trả cọc",
+    "bao-hu-hong": "Báo hư hỏng",
+    "quen-chia-khoa": "Quên chìa khóa",
+    "hang-xom-rac-phan-loai": "Hàng xóm / Đổ rác",
+    "goi-hang-quan-ly-thang-may": "Gói hàng / Quản lý",
+    "chuyen-nha": "Chuyển nhà",
   };
 
   const SLOT_LABELS = {

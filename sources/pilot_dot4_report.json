@@ -1,0 +1,1961 @@
+{
+  "category": "dot4",
+  "output_json": "data/pilot_dot4.json",
+  "review_csv_files": [
+    "review/review_batch_04.csv"
+  ],
+  "paused_remaining_subcats": [],
+  "eval_paused_on_429": false,
+  "actual_calls": 28,
+  "cache_hits": 0,
+  "actual_input_tokens": 47387,
+  "actual_output_tokens": 32854,
+  "per_model_usage": {
+    "gemini-3-flash-preview": {
+      "calls": 18,
+      "cache_hits": 0,
+      "input_tokens": 26013,
+      "output_tokens": 25006,
+      "spent_usd": 0.226565
+    },
+    "gemini-3.1-flash-lite": {
+      "calls": 10,
+      "cache_hits": 0,
+      "input_tokens": 21374,
+      "output_tokens": 7848,
+      "spent_usd": 0.09092
+    }
+  },
+  "total_phrases_kept": 94,
+  "total_rejected": 6,
+  "rejected_by_reason": {
+    "validation_error:TaiwanLintError:Generated phrase wrk-003-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {duration}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-001')]": 1,
+    "validation_error:TaiwanLintError:Generated phrase wrk-003-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-001')]": 1,
+    "validation_error:TaiwanLintError:Generated phrase wrk-003-002 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-002'), LintViolation(rule='stray_space_around_slot', found=' {duration}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-002')]": 1,
+    "validation_error:TaiwanLintError:Generated phrase wrk-005-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-005-001')]": 1,
+    "validation_error:TaiwanLintError:Generated phrase wrk-005-002 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-005-002')]": 1,
+    "validation_error:TaiwanLintError:Reply 0 on hou-004-008 failed Tier-1 lint: [LintViolation(rule='abnormal_char_duplication', found='關關', suggestion=\"Lặp chữ bất thường '關關' trong tiếng Trung\", severity='error', field='replies[0].zh', phrase_id='hou-004-008')]": 1
+  },
+  "rejected_log": [
+    {
+      "sub": "cong-viec/xin-nghi-phep-nghi-om",
+      "reason": "validation_error:TaiwanLintError:Generated phrase wrk-003-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {duration}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-001')]",
+      "vi": "Chào quản lý, tôi thấy không khỏe nên muốn xin nghỉ ốm {duration}.",
+      "zh": "主管您好，我身體不舒服，想請 {duration} 的病假。"
+    },
+    {
+      "sub": "cong-viec/xin-nghi-phep-nghi-om",
+      "reason": "validation_error:TaiwanLintError:Generated phrase wrk-003-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-001')]",
+      "vi": "Chào ông chủ, tôi có việc riêng nên muốn xin nghỉ phép vào ngày {date}.",
+      "zh": "老闆您好，我因為有私事，想在 {date} 請假。"
+    },
+    {
+      "sub": "cong-viec/xin-nghi-phep-nghi-om",
+      "reason": "validation_error:TaiwanLintError:Generated phrase wrk-003-002 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-002'), LintViolation(rule='stray_space_around_slot', found=' {duration}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-003-002')]",
+      "vi": "Tôi muốn xin nghỉ phép từ ngày {date}, dự kiến nghỉ trong {duration}.",
+      "zh": "我想從 {date} 開始請假，預計請 {duration}。"
+    },
+    {
+      "sub": "cong-viec/tang-ca-doi-ca",
+      "reason": "validation_error:TaiwanLintError:Generated phrase wrk-005-001 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-005-001')]",
+      "vi": "Chào cấp trên, tôi muốn hỏi về lịch tăng ca vào ngày {date}.",
+      "zh": "主管您好，我想請問 {date} 的加班排班情況。"
+    },
+    {
+      "sub": "cong-viec/tang-ca-doi-ca",
+      "reason": "validation_error:TaiwanLintError:Generated phrase wrk-005-002 failed Tier-1 lint: [LintViolation(rule='stray_space_around_slot', found=' {date}', suggestion='Không để khoảng trắng dính sát quanh {slot} trong câu tiếng Trung', severity='error', field='zh', phrase_id='wrk-005-002')]",
+      "vi": "Chào cấp trên, tôi muốn xin đổi ca làm việc vào ngày {date} được không?",
+      "zh": "主管您好，請問 {date} 我可以申請換班嗎？"
+    },
+    {
+      "sub": "nha-o/bao-hu-hong",
+      "reason": "validation_error:TaiwanLintError:Reply 0 on hou-004-008 failed Tier-1 lint: [LintViolation(rule='abnormal_char_duplication', found='關關', suggestion=\"Lặp chữ bất thường '關關' trong tiếng Trung\", severity='error', field='replies[0].zh', phrase_id='hou-004-008')]",
+      "vi": "Vòi nước bị rò rỉ, nước chảy liên tục không ngừng được.",
+      "zh": "水龍頭漏水了，水流不停關不掉。"
+    }
+  ],
+  "score_distribution": {
+    "count": 94,
+    "excluded_not_independent_count": 0,
+    "avg": 4.98,
+    "min": 4.5,
+    "max": 5.0,
+    "bands": {
+      "4.75-5.00": 93,
+      "4.25-4.74": 1
+    }
+  },
+  "eval_summary": {
+    "eval_model": "gemini-3.1-flash-lite",
+    "evaluated_count": 94,
+    "eval_not_independent_count": 0,
+    "eval_not_independent_ids": [],
+    "average_score": 4.98,
+    "meets_bar_4_3": true,
+    "flagged_count": 1,
+    "flagged_ids": [
+      "hou-008-004"
+    ],
+    "tier2_lint_warnings": 0,
+    "safety_issues": []
+  },
+  "polyphones_encountered": {
+    "好": 26,
+    "了": 17,
+    "還": 8,
+    "看": 6,
+    "得": 5,
+    "單": 4,
+    "假": 4,
+    "覺": 4,
+    "發": 3,
+    "重": 3,
+    "行": 2,
+    "為": 2,
+    "地": 2,
+    "轉": 2,
+    "數": 1,
+    "著": 1
+  },
+  "phrases_with_polyphones": 61,
+  "phrases_with_phone_numbers": 5,
+  "phrases_with_slots": 8,
+  "samples": [
+    {
+      "id": "hou-008-004",
+      "category": "nha-o",
+      "sub": "chuyen-nha",
+      "vi": "Xin hỏi tòa nhà mình có quy định gì về việc xe tải chuyển nhà vào đỗ không?",
+      "zh": "請問社群對於搬家貨車停靠有什麼規定嗎？",
+      "zhAlternatives": [
+        "請問搬家公司的車子可以停在門口卸貨嗎？"
+      ],
+      "pinyin": "Qǐng wèn shè qún duì yú bān jiā huò chē tíng kào yǒu shén me guī dìng ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần shờ ch'uýn tuầy uý pan chia hùa tr'ơ thính khào iẩu shấn mơ cuây tình ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')"
+      ],
+      "replies": [
+        {
+          "zh": "請先向管理室申請，並避開上下班尖峰時間。",
+          "pinyin": "Qǐng xiān xiàng guǎn lǐ shì shēn qǐng, bìng bì kāi shàng xià bān jiān fēng shí jiān.",
+          "vi": "Vui lòng đăng ký với văn phòng quản lý và tránh giờ cao điểm."
+        },
+        {
+          "zh": "貨車可以暫停在卸貨區，但不能超過一小時。",
+          "pinyin": "Huò chē kě yǐ zàn tíng zài xiè huò qū, dàn bù néng chāo guò yì xiǎo shí.",
+          "vi": "Xe tải có thể đỗ tạm ở khu vực bốc dỡ hàng, nhưng không quá một tiếng."
+        }
+      ],
+      "tags": [
+        "xe tai",
+        "chuyen nha",
+        "do xe",
+        "quy dinh chung cu",
+        "搬家貨車",
+        "停靠",
+        "社區規定"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.5,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[FLAG eval=4.50 raw=4.50 min=3] Từ '社群' (cộng đồng) trong câu hỏi không tự nhiên khi nói về quy định tòa nhà. Người Đài thường dùng '社區' (khu dân cư/tòa nhà) thay vì '社群' (thường dùng cho mạng xã hội hoặc cộng đồng chung chung)."
+    },
+    {
+      "id": "wrk-002-005",
+      "category": "cong-viec",
+      "sub": "hop-dong-noi-quy",
+      "vi": "Nếu có thắc mắc về hợp đồng, tôi có thể gọi 1955 để nhờ tư vấn không?",
+      "zh": "請問如果對合約內容有疑問，我可以撥打1955專線諮詢嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Qǐng wèn rú guǒ duì hé yuē nèi róng yǒu yí wèn, wǒ kě yǐ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn zī xún ma?",
+      "pinyinSpoken": null,
+      "viRead": "ch'ỉnh uần rú của tuầy hớ uyê nầy rúng iẩu í uần ủa khở ỉ pua tả iao chiểu ủ ủ troan xiền tsư xuýn ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "r (đọc nhẹ, không rung lưỡi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)",
+        "cần người Đài xác nhận cách đọc số (1955: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)"
+      ],
+      "replies": [
+        {
+          "zh": "可以，那是政府的諮詢電話。",
+          "pinyin": "Kě yǐ, nà shì zhèng fǔ de zī xún diàn huà.",
+          "vi": "Được, đó là điện thoại tư vấn của chính phủ."
+        },
+        {
+          "zh": "可以，他們有提供越文服務。",
+          "pinyin": "Kě yǐ, tā men yǒu tí gōng yuè wén fú wù.",
+          "vi": "Được, họ có cung cấp dịch vụ tiếng Việt."
+        }
+      ],
+      "tags": [
+        "1955",
+        "tu van",
+        "hop dong",
+        "tư vấn",
+        "hợp đồng",
+        "諮詢",
+        "專線"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Đề cập đúng số hotline 1955, rất hữu ích và chính xác."
+    },
+    {
+      "id": "wrk-005-002",
+      "category": "cong-viec",
+      "sub": "tang-ca-doi-ca",
+      "vi": "Nếu có thắc mắc về tiền lương mà không giải quyết được, tôi có thể gọi 1955 không?",
+      "zh": "如果薪資問題無法解決，我可以撥打1955專線諮詢嗎？",
+      "zhAlternatives": [
+        "請問關於薪水爭議，我可以聯絡1955尋求協助嗎？"
+      ],
+      "pinyin": "Rú guǒ xīn zī wèn tí wú fǎ jiě jué, wǒ kě yǐ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn zī xún ma?",
+      "pinyinSpoken": "Rú guǒ xīn zī wèn tí wú fá jiě jué, wǒ kě yǐ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn zī xún ma?",
+      "viRead": "rú của xin tsư uần thí ú phá chiể chuyế ủa khở ỉ pua tả iao chiểu ủ ủ troan xiền tsư xuýn ma",
+      "viReadWarn": [
+        "r (đọc nhẹ, không rung lưỡi)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)",
+        "cần người Đài xác nhận cách đọc số (1955: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)"
+      ],
+      "replies": [
+        {
+          "zh": "那是你的權利，可以撥打。",
+          "pinyin": "Nà shì nǐ de quán lì, kě yǐ bō dǎ.",
+          "vi": "Đó là quyền của bạn, có thể gọi."
+        },
+        {
+          "zh": "建議先跟公司溝通看看。",
+          "pinyin": "Jiàn yì xiān gēn gōng sī gōu tōng kàn kàn.",
+          "vi": "Khuyên bạn nên thương lượng với công ty trước xem sao."
+        }
+      ],
+      "tags": [
+        "1955",
+        "tu van",
+        "tien luong",
+        "khieu nai",
+        "薪資",
+        "諮詢",
+        "1955-tu-van"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | [eval=5.00] Đề cập đúng số hotline 1955, rất hữu ích và thực tế cho lao động nước ngoài tại Đài Loan."
+    },
+    {
+      "id": "wrk-006-003",
+      "category": "cong-viec",
+      "sub": "tu-choi-viec-khac-hop-dong",
+      "vi": "Về yêu cầu công việc mới này, tôi muốn gọi đường dây 1955 để tư vấn thêm có được không?",
+      "zh": "關於這項新的工作要求，請問我可以撥打1955專線諮詢看看嗎？",
+      "zhAlternatives": [],
+      "pinyin": "Guān yú zhè xiàng xīn de gōng zuò yāo qiú, qǐng wèn wǒ kě yǐ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn zī xún kàn kàn ma?",
+      "pinyinSpoken": null,
+      "viRead": "coan uý trờ xiàng xin tơ cung tsùa iao ch'iếu ch'ỉnh uần ủa khở ỉ pua tả iao chiểu ủ ủ troan xiền tsư xuýn khàn khàn ma",
+      "viReadWarn": [
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)",
+        "cần người Đài xác nhận cách đọc số (1955: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)",
+        "đa âm - cần người xác nhận (看)"
+      ],
+      "replies": [
+        {
+          "zh": "可以，那是你的權利。",
+          "pinyin": "Kě yǐ, nà shì nǐ de quán lì.",
+          "vi": "Được, đó là quyền lợi của bạn."
+        },
+        {
+          "zh": "我們先溝通看看，不需要打電話。",
+          "pinyin": "Wǒ men xiān gōu tōng kàn kàn, bù xū yào dǎ diàn huà.",
+          "vi": "Chúng ta trao đổi trước đã, không cần gọi điện đâu."
+        }
+      ],
+      "tags": [
+        "tu van 1955",
+        "cong viec moi",
+        "hoi y kien",
+        "1955專線",
+        "諮詢",
+        "工作要求"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (看) | [eval=5.00] None"
+    },
+    {
+      "id": "wrk-009-003",
+      "category": "cong-viec",
+      "sub": "doi-chu-chuyen-viec-1955",
+      "vi": "Tôi cảm thấy quyền lợi của mình không được đảm bảo, tôi có thể gọi 1955 để tư vấn không?",
+      "zh": "我覺得我的權益受損，請問我可以撥打1955專線諮詢嗎？",
+      "zhAlternatives": [
+        "關於勞資爭議，我想打1955電話尋求法律諮詢。"
+      ],
+      "pinyin": "Wǒ jué de wǒ de quán yì shòu sǔn, qǐng wèn wǒ kě yǐ bō dǎ yāo jiǔ wǔ wǔ zhuān xiàn zī xún ma?",
+      "pinyinSpoken": null,
+      "viRead": "ủa chuyế tơ ủa tơ ch'uyến ì shầu suẩn ch'ỉnh uần ủa khở ỉ pua tả iao chiểu ủ ủ troan xiền tsư xuýn ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "chuỗi ≥3 thanh 3 liên tiếp '我可以' (cần người duyệt xác nhận)",
+        "chuỗi ≥3 thanh 3 liên tiếp '九五五' (cần người duyệt xác nhận)",
+        "cần người Đài xác nhận cách đọc số (1955: yao vs yi; giọng zh-TW trình duyệt tự đọc chữ số, cần thử trên thiết bị thật)",
+        "đa âm - cần người xác nhận (覺, 得)"
+      ],
+      "replies": [
+        {
+          "zh": "那是你的權利，你可以撥打。",
+          "pinyin": "Nà shì nǐ de quán lì, nǐ kě yǐ bō dǎ.",
+          "vi": "Đó là quyền của bạn, bạn có thể gọi."
+        },
+        {
+          "zh": "有什麼問題我們可以先溝通。",
+          "pinyin": "Yǒu shén me wèn tí wǒ men kě yǐ xiān gōu tōng.",
+          "vi": "Có vấn đề gì chúng ta có thể trao đổi trước."
+        }
+      ],
+      "tags": [
+        "quyen loi",
+        "tu van",
+        "goi 1955",
+        "tranh chap",
+        "lao dong",
+        "權益",
+        "諮詢"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "labor",
+      "routing": [
+        "1955"
+      ],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "cần xác minh nguồn (Giai đoạn E: 1955) | cần người Đài xác nhận cách đọc số (1955) | Cần duyệt nhịp biến điệu chuỗi ≥3 thanh 3 | đa âm - cần người xác nhận (覺, 得) | [eval=5.00] None"
+    },
+    {
+      "id": "wrk-007-001",
+      "category": "cong-viec",
+      "sub": "tai-nan-lao-dong-bao-ho",
+      "vi": "Tôi bị thương ở {body_part} trong lúc làm việc, xin hãy giúp tôi.",
+      "zh": "我在工作時{body_part}受傷了，請幫幫我。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ zài gōng zuò shí {body_part} shòu shāng le, qǐng bāng bāng wǒ.",
+      "pinyinSpoken": null,
+      "viRead": "ủa tsài cung tsùa shứ {body_part} shầu shang lơ ch'ỉnh pang pang ủa",
+      "viReadWarn": [
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "我馬上帶你去醫務室或醫院。",
+          "pinyin": "Wǒ mǎ shàng dài nǐ qù yī wù shì huò yī yuàn.",
+          "vi": "Tôi đưa bạn đến phòng y tế hoặc bệnh viện ngay."
+        },
+        {
+          "zh": "請先坐下休息，我幫你叫救護車。",
+          "pinyin": "Qǐng xiān zuò xià xiū xi, wǒ bāng nǐ jiào jiù hù chē.",
+          "vi": "Hãy ngồi xuống nghỉ ngio, tôi giúp bạn gọi xe cấp cứu."
+        }
+      ],
+      "tags": [
+        "tai nan lao dong",
+        "bi thuong",
+        "cong viec",
+        "tai nan",
+        "職災",
+        "受傷",
+        "工作意外"
+      ],
+      "slots": [
+        "body_part"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "body_part": "head"
+          },
+          "vi": "Tôi bị thương ở đầu trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時頭受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí tóu shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ thấu shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat"
+          },
+          "vi": "Tôi bị thương ở họng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時喉嚨受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí hóu lóng shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ hấu lúng shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest"
+          },
+          "vi": "Tôi bị thương ở ngực trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時胸口受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí xiōng kǒu shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ xiung khẩu shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach"
+          },
+          "vi": "Tôi bị thương ở bụng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時肚子受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí dù zi shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ tù tsư shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back"
+          },
+          "vi": "Tôi bị thương ở lưng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時背受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí bèi shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ pầy shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist"
+          },
+          "vi": "Tôi bị thương ở thắt lưng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時腰受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí yāo shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ iao shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand"
+          },
+          "vi": "Tôi bị thương ở tay trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時手受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí shǒu shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ shẩu shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot"
+          },
+          "vi": "Tôi bị thương ở chân trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時腳受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí jiǎo shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ chiảo shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth"
+          },
+          "vi": "Tôi bị thương ở miệng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時嘴受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí zuǐ shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ tsuẩy shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye"
+          },
+          "vi": "Tôi bị thương ở mắt trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時眼睛受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí yǎn jīng shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ iển chinh shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear"
+          },
+          "vi": "Tôi bị thương ở tai trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時耳朵受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí ěr duo shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ ởr tua shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "er (cuốn lưỡi cuối âm)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth"
+          },
+          "vi": "Tôi bị thương ở răng trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時牙齒受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí yá chǐ shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ iá tr'ử shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin"
+          },
+          "vi": "Tôi bị thương ở da trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時皮膚受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí pí fū shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ p'í phu shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist"
+          },
+          "vi": "Tôi bị thương ở cổ tay trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時手腕受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí shǒu wàn shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": null,
+          "viRead": "ủa tsài cung tsùa shứ shẩu oàn shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger"
+          },
+          "vi": "Tôi bị thương ở ngón tay trong lúc làm việc, xin hãy giúp tôi.",
+          "zh": "我在工作時手指受傷了，請幫幫我。",
+          "pinyin": "Wǒ zài gōng zuò shí shǒu zhǐ shòu shāng le, qǐng bāng bāng wǒ.",
+          "pinyinSpoken": "Wǒ zài gōng zuò shí shóu zhǐ shòu shāng le, qǐng bāng bāng wǒ.",
+          "viRead": "ủa tsài cung tsùa shứ shấu trử shầu shang lơ ch'ỉnh pang pang ủa",
+          "viReadWarn": [
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (了)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=5.00] None"
+    },
+    {
+      "id": "wrk-007-004",
+      "category": "cong-viec",
+      "sub": "tai-nan-lao-dong-bao-ho",
+      "vi": "Cảm thấy {body_part} của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+      "zh": "我覺得我的{body_part}很不舒服，需要立刻去看醫生。",
+      "zhAlternatives": [],
+      "pinyin": "Wǒ jué de wǒ de {body_part} hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+      "pinyinSpoken": null,
+      "viRead": "ủa chuyế tơ ủa tơ {body_part} hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "đa âm - cần người xác nhận (覺, 得, 看)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+      ],
+      "replies": [
+        {
+          "zh": "好，我幫你跟主管請假。",
+          "pinyin": "Hǎo, wǒ bāng nǐ gēn zhǔ guǎn qǐng jiǎ.",
+          "vi": "Được, tôi giúp bạn xin nghỉ với quản lý."
+        },
+        {
+          "zh": "需要幫你掛號附近的診所嗎？",
+          "pinyin": "Xū yào bāng nǐ guà hào fù jìn de zhěn suǒ ma?",
+          "vi": "Có cần giúp bạn đăng ký khám ở phòng khám gần đây không?"
+        }
+      ],
+      "tags": [
+        "dau don",
+        "di kham",
+        "suc khoe",
+        "cap cuu",
+        "不舒服",
+        "看醫生",
+        "就醫"
+      ],
+      "slots": [
+        "body_part"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "body_part": "head"
+          },
+          "vi": "Cảm thấy đầu của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的頭很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de tóu hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ thấu hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "throat"
+          },
+          "vi": "Cảm thấy họng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的喉嚨很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de hóu lóng hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ hấu lúng hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "chest"
+          },
+          "vi": "Cảm thấy ngực của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的胸口很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de xiōng kǒu hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": "Wǒ jué de wǒ de xiōng kóu hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "viRead": "ủa chuyế tơ ủa tơ xiung khấu hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "stomach"
+          },
+          "vi": "Cảm thấy bụng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的肚子很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de dù zi hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ tù tsư hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "back"
+          },
+          "vi": "Cảm thấy lưng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的背很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de bèi hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ pầy hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "waist"
+          },
+          "vi": "Cảm thấy thắt lưng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的腰很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de yāo hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ iao hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "hand"
+          },
+          "vi": "Cảm thấy tay của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的手很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de shǒu hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": "Wǒ jué de wǒ de shóu hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "viRead": "ủa chuyế tơ ủa tơ shấu hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "foot"
+          },
+          "vi": "Cảm thấy chân của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的腳很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de jiǎo hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": "Wǒ jué de wǒ de jiáo hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "viRead": "ủa chuyế tơ ủa tơ chiáo hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "mouth"
+          },
+          "vi": "Cảm thấy miệng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的嘴很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de zuǐ hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": "Wǒ jué de wǒ de zuí hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "viRead": "ủa chuyế tơ ủa tơ tsuấy hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "eye"
+          },
+          "vi": "Cảm thấy mắt của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的眼睛很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de yǎn jīng hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ iển chinh hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "ear"
+          },
+          "vi": "Cảm thấy tai của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的耳朵很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de ěr duo hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ ởr tua hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "er (cuốn lưỡi cuối âm)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú), 耳朵 (ěr duo / ěr duǒ)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "tooth"
+          },
+          "vi": "Cảm thấy răng của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的牙齒很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de yá chǐ hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": "Wǒ jué de wǒ de yá chí hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "viRead": "ủa chuyế tơ ủa tơ iá tr'ứ hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "skin"
+          },
+          "vi": "Cảm thấy da của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的皮膚很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de pí fū hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ p'í phu hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "wrist"
+          },
+          "vi": "Cảm thấy cổ tay của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的手腕很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de shǒu wàn hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ shẩu oàn hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        },
+        {
+          "slotValues": {
+            "body_part": "finger"
+          },
+          "vi": "Cảm thấy ngón tay của tôi không ổn, tôi cần đi khám bác sĩ ngay.",
+          "zh": "我覺得我的手指很不舒服，需要立刻去看醫生。",
+          "pinyin": "Wǒ jué de wǒ de shǒu zhǐ hěn bù shū fu, xū yào lì kè qù kàn yī shēng.",
+          "pinyinSpoken": null,
+          "viRead": "ủa chuyế tơ ủa tơ shẩu trử hẩn pù shu phu xuy iào lì khờ ch'uỳ khàn i shâng",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "chuỗi ≥3 thanh 3 liên tiếp '手指很' (cần người duyệt xác nhận)",
+            "đa âm - cần người xác nhận (覺, 得, 看)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 舒服 (shū fu / shū fú)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "high",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (覺, 得, 看) | [eval=5.00] None"
+    },
+    {
+      "id": "hou-003-001",
+      "category": "nha-o",
+      "sub": "hop-dong-thue-tra-nha",
+      "vi": "Tôi dự định sẽ trả nhà vào ngày {date}, xin hỏi thủ tục trả phòng như thế nào?",
+      "zh": "我預計在{date}退租，請問退房手續要如何辦理？",
+      "zhAlternatives": [
+        "我想在{date}搬走，請問退租手續怎麼處理？"
+      ],
+      "pinyin": "Wǒ yù jì zài {date} tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+      "pinyinSpoken": null,
+      "viRead": "ủa uỳ chì tsài {date} thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+      "viReadWarn": [
+        "ü (tròn môi như 'uy')",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "r (đọc nhẹ, không rung lưỡi)"
+      ],
+      "replies": [
+        {
+          "zh": "好的，我會先檢查房間狀況。",
+          "pinyin": "Hǎo de, wǒ huì xiān jiǎn chá fáng jiān zhuàng kuàng.",
+          "vi": "Được, tôi sẽ kiểm tra tình trạng phòng trước."
+        },
+        {
+          "zh": "請在當天把鑰匙交還給我。",
+          "pinyin": "Qǐng zài dāng tiān bǎ yào shi jiāo huán gěi wǒ.",
+          "vi": "Vui lòng trả lại chìa khóa cho tôi vào ngày đó."
+        }
+      ],
+      "tags": [
+        "tra nha",
+        "thue nha",
+        "ngay thang",
+        "thu tuc",
+        "退租",
+        "日期",
+        "手續"
+      ],
+      "slots": [
+        "date"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "date": "today"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày hôm nay, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在今天退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài jīn tiān tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài chin thiên thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "yesterday"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày hôm qua, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在昨天退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài zuó tiān tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài tsúa thiên thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "tomorrow"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày ngày mai, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在明天退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài míng tiān tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài mính thiên thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "monday"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày thứ Hai, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在星期一退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài xīng qí yī tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài xinh ch'í i thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "friday"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày thứ Sáu, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在星期五退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài xīng qí wǔ tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài xinh ch'í ủ thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_week"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày tuần này, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在這週退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài zhè zhōu tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài trờ trâu thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "next_week"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày tuần sau, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在下週退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài xià zhōu tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài xià trâu thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_month"
+          },
+          "vi": "Tôi dự định sẽ trả nhà vào ngày tháng này, xin hỏi thủ tục trả phòng như thế nào?",
+          "zh": "我預計在這個月退租，請問退房手續要如何辦理？",
+          "pinyin": "Wǒ yù jì zài zhè gè yuè tuì zū, qǐng wèn tuì fáng shǒu xù yào rú hé bàn lǐ?",
+          "pinyinSpoken": null,
+          "viRead": "ủa uỳ chì tsài trờ cờ uyề thuầy tsu ch'ỉnh uần thuầy pháng shẩu xuỳ iào rú hớ pàn lỉ",
+          "viReadWarn": [
+            "ü (tròn môi như 'uy')",
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "r (đọc nhẹ, không rung lưỡi)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "legal",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] None"
+    },
+    {
+      "id": "hou-003-005",
+      "category": "nha-o",
+      "sub": "hop-dong-thue-tra-nha",
+      "vi": "Tôi muốn gia hạn hợp đồng vào ngày {date}, khi nào chúng ta có thể ký lại?",
+      "zh": "我想在{date}續約，請問什麼時候可以重新簽名？",
+      "zhAlternatives": [
+        "我想繼續租下去，請問什麼時候辦理續約？"
+      ],
+      "pinyin": "Wǒ xiǎng zài {date} xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+      "pinyinSpoken": "Wó xiǎng zài {date} xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+      "viRead": "úa xiảng tsài {date} xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (重)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+      ],
+      "replies": [
+        {
+          "zh": "我這幾天會把新合約拿給你。",
+          "pinyin": "Wǒ zhè jǐ tiān huì bǎ xīn hé yuē ná gěi nǐ.",
+          "vi": "Tôi sẽ đưa hợp đồng mới cho bạn trong vài ngày tới."
+        },
+        {
+          "zh": "我們找個時間見面簽字。",
+          "pinyin": "Wǒ men zhǎo gè shí jiān jiàn miàn qiān zì.",
+          "vi": "Chúng ta tìm lúc nào đó gặp mặt để ký tên."
+        }
+      ],
+      "tags": [
+        "gia han",
+        "hop dong",
+        "ky ten",
+        "續約",
+        "合約",
+        "簽名"
+      ],
+      "slots": [
+        "date"
+      ],
+      "slotVariants": [
+        {
+          "slotValues": {
+            "date": "today"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày hôm nay, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在今天續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài jīn tiān xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài jīn tiān xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài chin thiên xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "yesterday"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày hôm qua, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在昨天續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài zuó tiān xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài zuó tiān xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài tsúa thiên xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "tomorrow"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày ngày mai, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在明天續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài míng tiān xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài míng tiān xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài mính thiên xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "monday"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày thứ Hai, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在星期一續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài xīng qí yī xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài xīng qí yī xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài xinh ch'í i xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī), 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "friday"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày thứ Sáu, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在星期五續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài xīng qí wǔ xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài xīng qí wǔ xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài xinh ch'í ủ xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "ü (tròn môi như 'uy')",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 星期 (xīng qí (âm Đài) / xīng qī), 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_week"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày tuần này, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在這週續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài zhè zhōu xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài zhè zhōu xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài trờ trâu xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "next_week"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày tuần sau, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在下週續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài xià zhōu xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài xià zhōu xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài xià trâu xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 時候 (shí hou / shí hòu)"
+          ]
+        },
+        {
+          "slotValues": {
+            "date": "this_month"
+          },
+          "vi": "Tôi muốn gia hạn hợp đồng vào ngày tháng này, khi nào chúng ta có thể ký lại?",
+          "zh": "我想在這個月續約，請問什麼時候可以重新簽名？",
+          "pinyin": "Wǒ xiǎng zài zhè gè yuè xù yuē, qǐng wèn shén me shí hou kě yǐ chóng xīn qiān míng?",
+          "pinyinSpoken": "Wó xiǎng zài zhè gè yuè xù yuē, qǐng wèn shén me shí hou ké yǐ chóng xīn qiān míng?",
+          "viRead": "úa xiảng tsài trờ cờ uyề xuỳ uyê ch'ỉnh uần shấn mơ shứ hâu khớ ỉ tr'úng xin ch'iên mính",
+          "viReadWarn": [
+            "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+            "z/c (đầu lưỡi chạm răng, c bật hơi)",
+            "zh/ch/sh (uốn lưỡi nhẹ)",
+            "ü (tròn môi như 'uy')",
+            "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+            "đa âm - cần người xác nhận (重)",
+            "cần người Đài xác nhận thanh nhẹ/âm Đài: 這個 (zhè gè / khẩu ngữ Đài hay đọc zhèi ge), 時候 (shí hou / shí hòu)"
+          ]
+        }
+      ],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "legal",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (重) | [eval=4.75] Câu '重新簽名' (ký lại tên) hơi lạ, người Đài thường dùng '重新簽約' (ký lại hợp đồng) hoặc '補簽' (ký bổ sung) sẽ tự nhiên hơn."
+    },
+    {
+      "id": "hou-006-005",
+      "category": "nha-o",
+      "sub": "hang-xom-rac-phan-loai",
+      "vi": "Tôi mới chuyển đến, xin hỏi ở đây có khu vực tập kết rác chung không hay phải chờ xe rác?",
+      "zh": "我是新搬來的，請問社群有統一收垃圾的地方，還是要等垃圾車？",
+      "zhAlternatives": [
+        "請問這棟大樓有垃圾集中場嗎？還是一定要追垃圾車？"
+      ],
+      "pinyin": "Wǒ shì xīn bān lái de, qǐng wèn shè qún yǒu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
+      "pinyinSpoken": "Wǒ shì xīn bān lái de, qǐng wèn shè qún yóu tǒng yī shōu lè sè de dì fang, hái shì yào děng lè sè chē?",
+      "viRead": "ủa shừ xin pan lái tơ ch'ỉnh uần shờ ch'uýn iấu thủng i shâu lờ sờ tơ tì phang hái shừ iào tẩng lờ sờ tr'ơ",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (地, 還)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 垃圾 (lè sè (âm Đài, khác Đại lục lājī))"
+      ],
+      "replies": [
+        {
+          "zh": "地下一樓有垃圾集中區，隨時都可以拿下去丟。",
+          "pinyin": "Dì xià yī lóu yǒu lè sè jí zhōng qū, suí shí dōu kě yǐ ná xià qù diū.",
+          "vi": "Tầng hầm B1 có khu tập kết rác, có thể mang xuống bỏ bất cứ lúc nào."
+        },
+        {
+          "zh": "這裡沒有集中場，每天晚上要自己去等垃圾車。",
+          "pinyin": "Zhè lǐ méi yǒu jí zhōng chǎng, měi tiān wǎn shàng yào zì jǐ qù děng lè sè chē.",
+          "vi": "Ở đây không có khu tập kết, mỗi tối bạn phải tự đi chờ xe rác."
+        }
+      ],
+      "tags": [
+        "khu tap ket rac",
+        "do rac",
+        "moi den",
+        "垃圾集中場",
+        "追垃圾車"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (地, 還) | [eval=4.75] The term '社群' (community) is technically correct but in the context of residential buildings, '社區' (residential community) is the standard term used in Taiwan. '社群' usually refers to social media groups."
+    },
+    {
+      "id": "hou-007-006",
+      "category": "nha-o",
+      "sub": "goi-hang-quan-ly-thang-may",
+      "vi": "Gói hàng của tôi là đồ đông lạnh, phiền quản lý cho vào tủ lạnh giúp.",
+      "zh": "我的包裹是冷凍食品，麻煩幫我冰起來。",
+      "zhAlternatives": [
+        "這件包裹需要冷藏，可以幫我先放冰箱嗎？"
+      ],
+      "pinyin": "Wǒ de bāo guǒ shì lěng dòng shí pǐn, má fan bāng wǒ bīng qǐ lái.",
+      "pinyinSpoken": null,
+      "viRead": "ủa tơ pao của shừ lẩng tùng shứ p'ỉn má phan pang ủa pinh ch'ỉ lái",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "p' (bật hơi mạnh, phân biệt p của b và ph của f)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 麻煩 (má fan / má fán)"
+      ],
+      "replies": [
+        {
+          "zh": "沒問題，我幫您放進社群冰箱。",
+          "pinyin": "Méi wèn tí, wǒ bāng nín fàng jìn shè qún bīng xiāng.",
+          "vi": "Không vấn đề gì, tôi giúp bạn cho vào tủ lạnh của khu nhà."
+        },
+        {
+          "zh": "抱歉，我們的冰箱已經滿了。",
+          "pinyin": "Bào qiàn, wǒ men de bīng xiāng yǐ jīng mǎn le.",
+          "vi": "Xin lỗi, tủ lạnh của chúng tôi đã đầy rồi."
+        }
+      ],
+      "tags": [
+        "do dong lanh",
+        "nhan hang",
+        "tu lanh",
+        "quan ly",
+        "goi hang",
+        "冷凍",
+        "冷藏",
+        "包裹"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=4.75] The reply '社群冰箱' is slightly unnatural; '管理室冰箱' or '公共冰箱' is more common in Taiwanese residential contexts."
+    },
+    {
+      "id": "wrk-010-004",
+      "category": "cong-viec",
+      "sub": "nha-may-cong-truong-ho-ly",
+      "vi": "Bà ơi, đến giờ uống thuốc rồi, để cháu giúp bà uống nhé.",
+      "zh": "阿嬤，吃藥的時間到了，我來幫您喝藥喔。",
+      "zhAlternatives": [
+        "阿公，該吃藥了，我幫您準備好了。"
+      ],
+      "pinyin": "Ā mā, chī yào de shí jiān dào le, wǒ lái bāng nín hē yào ō.",
+      "pinyinSpoken": null,
+      "viRead": "a ma tr'ư iào tơ shứ chiên tào lơ ủa lái pang nín hơ iào ô",
+      "viReadWarn": [
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "đa âm - cần người xác nhận (了)"
+      ],
+      "replies": [
+        {
+          "zh": "好，謝謝妳，麻煩妳了。",
+          "pinyin": "Hǎo, xiè xie nǐ, má fan nǐ le.",
+          "vi": "Được, cảm ơn cháu, làm phiền cháu rồi."
+        },
+        {
+          "zh": "我現在不想吃，等一下再說。",
+          "pinyin": "Wǒ xiàn zài bù xiǎng chī, děng yí xià zài shuō.",
+          "vi": "Bây giờ ta không muốn uống, lát nữa hãy hay."
+        }
+      ],
+      "tags": [
+        "uong thuoc",
+        "cham soc nguoi gia",
+        "ho ly",
+        "khan ho",
+        "吃藥",
+        "看護",
+        "照服員"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": "labor",
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 4.75,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (了) | [eval=4.75] Câu '幫您喝藥' (giúp bà uống thuốc) nghe hơi lạ, người Đài thường nói '幫您吃藥' hoặc '餵您吃藥' (đút thuốc cho bà). Tuy nhiên vẫn hiểu được."
+    },
+    {
+      "id": "hou-001-001",
+      "category": "nha-o",
+      "sub": "tim-nha-xem-nha",
+      "vi": "Xin hỏi tiền thuê nhà hàng tháng đã bao gồm tiền nước và tiền quản lý chưa?",
+      "zh": "請問每個月的房租有包含水費和管理費嗎？",
+      "zhAlternatives": [
+        "請問房租是否包含水電費和管理費？"
+      ],
+      "pinyin": "Qǐng wèn měi gè yuè de fáng zū yǒu bāo hán shuǐ fèi hé guǎn lǐ fèi ma?",
+      "pinyinSpoken": "Qǐng wèn měi gè yuè de fáng zū yǒu bāo hán shuǐ fèi hé guán lǐ fèi ma?",
+      "viRead": "ch'ỉnh uần mẩy cờ uyề tơ pháng tsu iẩu pao hán shuẩy phầy hớ coán lỉ phầy ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)"
+      ],
+      "replies": [
+        {
+          "zh": "有包含水費，但電費要另外算。",
+          "pinyin": "Yǒu bāo hán shuǐ fèi, dàn diàn fèi yào lìng wài suàn.",
+          "vi": "Có bao gồm tiền nước, nhưng tiền điện tính riêng."
+        },
+        {
+          "zh": "都不包含，要按照帳單繳費。",
+          "pinyin": "Dōu bù bāo hán, yào àn zhào zhàng dān jiǎo fèi.",
+          "vi": "Đều không bao gồm, phải đóng theo hóa đơn."
+        }
+      ],
+      "tags": [
+        "thue nha",
+        "tien thue nha",
+        "tien quan ly",
+        "tien nuoc",
+        "租屋",
+        "房租",
+        "管理費",
+        "水費"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu hỏi thông dụng, tự nhiên."
+    },
+    {
+      "id": "hou-001-002",
+      "category": "nha-o",
+      "sub": "tim-nha-xem-nha",
+      "vi": "Tôi muốn xem phòng, xin hỏi tiền cọc thường là mấy tháng tiền nhà?",
+      "zh": "我想看房，請問押金通常是幾個月的房租？",
+      "zhAlternatives": [
+        "請問租這間房需要付幾個月押金？"
+      ],
+      "pinyin": "Wǒ xiǎng kàn fáng, qǐng wèn yā jīn tōng cháng shì jǐ gè yuè de fáng zū?",
+      "pinyinSpoken": "Wó xiǎng kàn fáng, qǐng wèn yā jīn tōng cháng shì jǐ gè yuè de fáng zū?",
+      "viRead": "úa xiảng khàn pháng ch'ỉnh uần ia chin thung tr'áng shừ chỉ cờ uyề tơ pháng tsu",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "đa âm - cần người xác nhận (看)"
+      ],
+      "replies": [
+        {
+          "zh": "通常是兩個月的押金。",
+          "pinyin": "Tōng cháng shì liǎng gè yuè de yā jīn.",
+          "vi": "Thông thường là hai tháng tiền cọc."
+        },
+        {
+          "zh": "押金是兩個月，簽約時要付清。",
+          "pinyin": "Yā jīn shì liǎng gè yuè, qiān yuē shí yào fù qīng.",
+          "vi": "Tiền cọc là hai tháng, phải trả đủ khi ký hợp đồng."
+        }
+      ],
+      "tags": [
+        "xem nha",
+        "tien coc",
+        "thue nha",
+        "kan fang",
+        "看房",
+        "押金",
+        "租屋"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "đa âm - cần người xác nhận (看) | [eval=5.00] Sử dụng từ '押金' (tiền cọc) chính xác theo văn hóa thuê nhà Đài Loan."
+    },
+    {
+      "id": "hou-001-003",
+      "category": "nha-o",
+      "sub": "tim-nha-xem-nha",
+      "vi": "Xin hỏi xe rác thường đến vào lúc mấy giờ và có cần phân loại rác không?",
+      "zh": "請問垃圾車通常幾點會到？需要做垃圾分類嗎？",
+      "zhAlternatives": [
+        "請問這區的垃圾車什麼時候來？"
+      ],
+      "pinyin": "Qǐng wèn lè sè chē tōng cháng jǐ diǎn huì dào? Xū yào zuò lè sè fēn lèi ma?",
+      "pinyinSpoken": "Qǐng wèn lè sè chē tōng cháng jí diǎn huì dào? Xū yào zuò lè sè fēn lèi ma?",
+      "viRead": "ch'ỉnh uần lờ sờ tr'ơ thung tr'áng chí tiển huầy tào xuy iào tsùa lờ sờ phân lầy ma",
+      "viReadWarn": [
+        "j/q/x (mặt lưỡi phẳng, q bật hơi)",
+        "zh/ch/sh (uốn lưỡi nhẹ)",
+        "ü (tròn môi như 'uy')",
+        "z/c (đầu lưỡi chạm răng, c bật hơi)",
+        "biến điệu thanh 3 (đã áp dụng cho cặp 2 thanh 3 liền nhau)",
+        "cần người Đài xác nhận thanh nhẹ/âm Đài: 垃圾 (lè sè (âm Đài, khác Đại lục lājī))"
+      ],
+      "replies": [
+        {
+          "zh": "晚上八點在巷口，一定要分類。",
+          "pinyin": "Wǎn shàng bā diǎn zài xiàng kǒu, yí dìng yào fēn lèi.",
+          "vi": "8 giờ tối ở đầu hẻm, nhất định phải phân loại."
+        },
+        {
+          "zh": "社群有統一收垃圾的地方，不用等垃圾車。",
+          "pinyin": "Shè qún yǒu tǒng yī shōu lè sè de dì fang, bú yòng děng lè sè chē.",
+          "vi": "Khu nhà có nơi thu gom rác tập trung, không cần chờ xe rác."
+        }
+      ],
+      "tags": [
+        "do rac",
+        "xe rac",
+        "phan loai rac",
+        "nha o",
+        "垃圾車",
+        "垃圾分類",
+        "資源回收"
+      ],
+      "slots": [],
+      "slotVariants": [],
+      "register": "polite",
+      "urgency": "normal",
+      "disclaimer": null,
+      "routing": [],
+      "generatorModel": "gemini-3-flash-preview",
+      "regenerateWhenStrongModelAvailable": false,
+      "source": {
+        "type": "llm",
+        "ref": "",
+        "author": "gemini-3-flash-preview",
+        "license": "project-owned",
+        "derivedFrom": null
+      },
+      "qualityFlag": "ok",
+      "evalScore": 5.0,
+      "evalNotIndependent": false,
+      "reviewed": false,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewerType": null,
+      "languageIssue": "",
+      "pronunciationIssue": "",
+      "dataIssue": "",
+      "businessIssue": "",
+      "reviewNotes": "[eval=5.00] Câu hỏi rất thực tế về văn hóa đổ rác tại Đài Loan."
+    }
+  ]
+}

@@ -28,6 +28,9 @@ DEFAULT_INPUTS: tuple[Path, ...] = (
     Path("data/pilot_giao_thong.json"),
     Path("data/pilot_an_uong.json"),
     Path("data/pilot_dot3.json"),
+    Path("data/pilot_cong_viec.json"),
+    Path("data/pilot_nha_o.json"),
+    Path("data/pilot_dot4.json"),
 )
 APP_OUT_PATH = Path("data/app/phrases.json")
 APP_REPORT_PATH = Path("sources/app_export_report.json")
