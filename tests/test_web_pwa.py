@@ -17,6 +17,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "weather-locations.js",
         "weather.js",
         "recipes.js",
+        "translate.js",
         "app.js",
         "sw.js",
         "manifest.webmanifest",
@@ -77,6 +78,16 @@ def test_web_pwa_zero_external_urls_or_tracking() -> None:
     loc_urls = re.findall(r"https?://[^\s\"'`]+", loc_txt)
     assert loc_urls and all(u.startswith("https://geocoding-api.open-meteo.com/") for u in loc_urls), (
         f"Unexpected external URL in web/weather-locations.js: {loc_urls}"
+    )
+    tr_txt = (WEB_DIR / "translate.js").read_text(encoding="utf-8")
+    tr_urls = re.findall(r"https?://[^\s\"'`]+", tr_txt)
+    allowed_tr = (
+        "https://alodai-translate.supersaza219.workers.dev",
+        "https://translate.googleapis.com/",
+        "https://api.mymemory.translated.net/",
+    )
+    assert tr_urls and all(u.startswith(allowed_tr) for u in tr_urls), (
+        f"Unexpected external URL in web/translate.js: {tr_urls}"
     )
 
 
@@ -165,16 +176,17 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     # Header quick SOS pills
     assert 'href="tel:119"' in html and 'href="tel:110"' in html
-    # Exact 4 bottom tabs in order: Trang chủ | Bếp Việt | Khẩn cấp | Cài đặt
+    # Exact 5 bottom tabs in order: Trang chủ | Dịch | Bếp Việt | Khẩn cấp | Cài đặt
     nav_match = re.search(r'<nav id="bottom-nav"[^>]*>(.*?)</nav>', html, re.S)
     assert nav_match, "Missing #bottom-nav in web/index.html"
     nav_html = nav_match.group(1)
     tabs = re.findall(r'data-tab="([^"]+)"[^>]*>.*?<span>([^<]+)</span>', nav_html, re.S)
     assert tabs == [
         ("home", "Trang chủ"),
+        ("translate", "Dịch"),
         ("recipes", "Bếp Việt"),
         ("emergency", "Khẩn cấp"),
         ("settings", "Cài đặt"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v18' in sw, "Expected web/sw.js cache version alodai-pwa-v18"
+    assert 'alodai-pwa-v19' in sw, "Expected web/sw.js cache version alodai-pwa-v19"

@@ -1512,10 +1512,29 @@
     );
   }
 
+  function speakLang(text, lang, slow) {
+    if (!("speechSynthesis" in window) || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || "zh-TW";
+      u.rate = slow ? 0.65 : 0.95;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const prefix = (lang || "zh-TW").toLowerCase();
+      const match =
+        voices.find((v) => v.lang && v.lang.toLowerCase() === prefix) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix.split("-")[0]));
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
   function syncBottomNav() {
     const activeTab =
       state.view === "emergency"
         ? "emergency"
+        : state.view === "translate"
+        ? "translate"
         : state.view === "recipes" || state.view === "recipe-detail"
         ? "recipes"
         : "home";
@@ -1542,7 +1561,13 @@
     else if (state.view === "emergency") renderEmergencyHub();
     else if (state.view === "category") renderCategory();
     else if (state.view === "detail") renderDetail();
-    else if (state.view === "recipes" && window.ALODAI_RECIPES) {
+    else if (state.view === "translate" && window.ALODAI_TRANSLATE) {
+      window.ALODAI_TRANSLATE.renderTranslateView(main, {
+        onShowModal: (res) => openShowModal(res),
+        onSpeak: (text, lang) => speakLang(text, lang, false),
+        onGoHome: () => navigateTo({ view: "home" }),
+      });
+    } else if (state.view === "recipes" && window.ALODAI_RECIPES) {
       window.ALODAI_RECIPES.renderRecipesList(main, {
         recipes: state.recipes,
         state,
