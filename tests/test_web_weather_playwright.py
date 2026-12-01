@@ -124,6 +124,8 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
                     rain: w.getWeatherAdvice(61, 20, 26, 20),
                     rainProb: w.getWeatherAdvice(2, 20, 26, 55),
                     cold: w.getWeatherAdvice(1, 16, 22, 10),
+                    coldCur: w.getWeatherAdvice(1, 14, 19, 10, 17),
+                    warmDayCoolNight: w.getWeatherAdvice(1, 14, 27, 10, 26),
                     hot: w.getWeatherAdvice(0, 25, 33, 10),
                     mild: w.getWeatherAdvice(2, 20, 27, 20),
                 };
@@ -136,6 +138,9 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
             assert unit_check["advice"]["rain"] == "Nhớ mang ô nhé"
             assert unit_check["advice"]["rainProb"] == "Nhớ mang ô nhé"
             assert unit_check["advice"]["cold"] == "Trời lạnh, nhớ mặc áo ấm"
+            assert unit_check["advice"]["coldCur"] == "Trời lạnh, nhớ mặc áo ấm"
+            assert unit_check["advice"]["warmDayCoolNight"] == "Ngày ấm, tối se lạnh 14°, mang áo khoác mỏng"
+            assert "Trời lạnh" not in unit_check["advice"]["warmDayCoolNight"]
             assert unit_check["advice"]["hot"] == "Trời nắng, nhớ che nắng & uống nước"
             assert unit_check["advice"]["mild"] == "Thời tiết dễ chịu"
 

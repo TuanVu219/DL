@@ -842,25 +842,9 @@
     const upcomingNames = UPCOMING_CANDIDATES.filter((c) => !(counts[c.slug] > 0)).map((c) => c.name);
 
     main.innerHTML = `
-      <div class="hero-greeting">
-        ${MASCOT_SVG}
-        <div>
-          <h1 class="greeting-title">Chào bạn! Bạn cần nói gì hôm nay?</h1>
-          <p class="greeting-sub">Chạm để mở nhanh hoặc đưa màn hình cho người Đài</p>
-        </div>
-      </div>
-
       <div class="search-wrap">
         <span class="search-icon">${icon("search", "ic-sm")}</span>
         <input id="home-search-input" class="search-input" type="search" placeholder="Tìm câu cần nói..." value="${escapeHtml(state.searchQuery)}">
-      </div>
-
-      <div class="emergency-bar" role="region" aria-label="Gọi khẩn cấp ngay">
-        <span class="emergency-bar-label">Nguy hiểm ngay: gọi</span>
-        <div class="emergency-bar-btns">
-          <a class="emergency-call-chip" href="tel:119" aria-label="Gọi 119">${icon("phone", "ic-sm")} 119</a>
-          <a class="emergency-call-chip" href="tel:110" aria-label="Gọi 110">${icon("phone", "ic-sm")} 110</a>
-        </div>
       </div>
 
       <div id="home-weather-slot"></div>
@@ -878,8 +862,8 @@
           .map(
             ([slug, meta]) => `
             <button class="cat-card ${meta.cardCls || ""}" data-open-cat="${slug}">
-              <span class="cat-circle ${meta.circle}">${icon(meta.icon, "ic-lg")}</span>
-              <div>
+              <span class="cat-circle ${meta.circle}">${icon(meta.icon)}</span>
+              <div class="cat-text">
                 <div class="cat-name">${escapeHtml(meta.name)}</div>
                 <div class="cat-count">${counts[slug]} câu</div>
               </div>
@@ -887,21 +871,6 @@
           )
           .join("")}
       </div>
-
-      ${
-        state.recipes && state.recipes.length
-          ? `<button type="button" class="bep-viet-banner" id="btn-open-bep-viet">
-              <div class="bep-viet-banner-left">
-                <span class="bep-viet-icon-circle">${icon("utensils-crossed", "ic-lg")}</span>
-                <div>
-                  <div class="bep-viet-title">Bếp Việt ở Đài</div>
-                  <div class="bep-viet-sub">${state.recipes.length} món dễ nấu • Kèm tên nguyên liệu Đài Loan</div>
-                </div>
-              </div>
-              ${icon("chevron-right", "ic-sm")}
-            </button>`
-          : ""
-      }
 
       ${upcomingNames.length ? `<p class="upcoming-line">Sắp có: ${upcomingNames.join(", ")}.</p>` : ""}
     `;
@@ -914,12 +883,6 @@
       if (state.view !== "search") navigateTo({ view: "search" });
     });
     updateWeatherCardInPlace();
-    const bepBtn = document.getElementById("btn-open-bep-viet");
-    if (bepBtn) {
-      bepBtn.addEventListener("click", () => {
-        navigateTo({ view: "recipes" });
-      });
-    }
     bindCommonEvents(main);
   }
 
@@ -1376,7 +1339,11 @@
 
   function syncBottomNav() {
     const activeTab =
-      state.view === "emergency" ? "emergency" : state.view === "search" ? "search" : "home";
+      state.view === "emergency"
+        ? "emergency"
+        : state.view === "recipes" || state.view === "recipe-detail"
+        ? "recipes"
+        : "home";
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
     });

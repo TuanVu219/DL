@@ -77,11 +77,22 @@ def test_bep_viet_recipes_flow_and_history_back_playwright() -> None:
             )
 
             page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
-            page.wait_for_selector("#btn-open-bep-viet")
+            page.wait_for_selector(".cat-card")
 
-            # 1. Click "Bếp Việt ở Đài" card on Home
-            page.locator("#btn-open-bep-viet").click()
+            # 0. Verify 4 bottom tabs, no old #btn-open-bep-viet banner on Home, and Search opens from Home box
+            tab_labels = page.locator("#bottom-nav .tab-btn span").all_inner_texts()
+            assert tab_labels == ["Trang chủ", "Bếp Việt", "Khẩn cấp", "Cài đặt"], f"Unexpected tabs: {tab_labels}"
+            assert page.locator("#btn-open-bep-viet").count() == 0
+            page.locator("#home-search-input").click()
+            page.wait_for_selector("#search-input")
+            page.go_back()
+            page.wait_for_timeout(150)
+            assert page.locator(".cat-card").count() == 8
+
+            # 1. Click "Bếp Việt" tab in bottom bar
+            page.locator("#bottom-nav [data-tab='recipes']").click()
             page.wait_for_selector(".recipe-card")
+            assert page.locator(".recipes-header-block h1").inner_text().strip() == "Bếp Việt"
             assert page.locator(".recipe-card").count() == 30
 
             # 2. Filter "Nồi cơm điện" -> narrowed; toggle off -> back to 30
@@ -127,8 +138,8 @@ def test_bep_viet_recipes_flow_and_history_back_playwright() -> None:
 
             page.go_back()
             page.wait_for_timeout(150)
-            assert page.locator("#btn-open-bep-viet").count() == 1
             assert page.locator(".cat-card").count() == 8
+            assert page.locator("#bottom-nav [data-tab='home'].active").count() == 1
 
             assert not failed_404, f"HTTP >=400 errors: {failed_404}"
             assert not errors, f"Console/page errors: {errors}"

@@ -128,8 +128,8 @@
 
     main.innerHTML = `
       <div class="recipes-header-block">
-        <h1 class="greeting-title">Bếp Việt ở Đài</h1>
-        <p class="greeting-sub">30 món cơm nhà dễ nấu • Kèm tên nguyên liệu siêu thị Đài Loan</p>
+        <h1 class="greeting-title">Bếp Việt</h1>
+        <p class="greeting-sub">30 món dễ nấu • Nguyên liệu Đài Loan</p>
       </div>
 
       <div class="search-wrap">

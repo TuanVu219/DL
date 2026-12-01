@@ -141,16 +141,30 @@
     return { key: "cloudy", label: "Nhiều mây", svg: WEATHER_ICONS.cloudy };
   }
 
-  function getWeatherAdvice(code, minTemp, maxTemp, precipProb) {
+  function getWeatherAdvice(code, minTemp, maxTemp, precipProb, curTemp) {
     const c = Number(code);
     const rainPct = Number(precipProb || 0);
+    const hasCur = curTemp !== undefined && curTemp !== null && Number.isFinite(Number(curTemp));
+    const cur = hasCur ? Number(curTemp) : null;
+    const minT = Number.isFinite(Number(minTemp)) ? Number(minTemp) : null;
+    const maxT = Number.isFinite(Number(maxTemp)) ? Number(maxTemp) : null;
+
     if (rainPct >= 50 || RAIN_CODES.has(c)) {
       return "Nhớ mang ô nhé";
     }
-    if (Number.isFinite(Number(minTemp)) && Number(minTemp) <= 17) {
+    // Only warn "Trời lạnh" when current temp is actually chilly (<=18) or daytime max is cool (<=20)
+    if ((cur !== null && cur <= 18) || (maxT !== null && maxT <= 20)) {
       return "Trời lạnh, nhớ mặc áo ấm";
     }
-    if (Number.isFinite(Number(maxTemp)) && Number(maxTemp) >= 32) {
+    // Warm daytime now (>=22) but chilly night (<=16): practical light jacket reminder
+    if (cur !== null && cur >= 22 && minT !== null && minT <= 16) {
+      return `Ngày ấm, tối se lạnh ${Math.round(minT)}°, mang áo khoác mỏng`;
+    }
+    // Fallback when curTemp isn't passed and minTemp <= 17
+    if (cur === null && minT !== null && minT <= 17) {
+      return "Trời lạnh, nhớ mặc áo ấm";
+    }
+    if ((cur !== null && cur >= 32) || (maxT !== null && maxT >= 32)) {
       return "Trời nắng, nhớ che nắng & uống nước";
     }
     return "Thời tiết dễ chịu";
@@ -234,7 +248,7 @@
     const isDay = cur.is_day === 0 ? 0 : 1;
     const curInfo = mapWmoCode(curCode, isDay);
     const curTemp = cur.temperature_2m != null ? Math.round(Number(cur.temperature_2m)) : today.maxTemp;
-    const advice = getWeatherAdvice(curCode, today.minTemp, today.maxTemp, today.precipProb);
+    const advice = getWeatherAdvice(curCode, today.minTemp, today.maxTemp, today.precipProb, curTemp);
 
     return {
       ok: true,

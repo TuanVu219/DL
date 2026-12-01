@@ -151,3 +151,22 @@ def test_web_recipes_schema_lint_and_local_images() -> None:
         assert not tip_errs, f"Taiwan lint failed on {rec['id']} taiwanTip: {tip_errs}"
 
     assert total_img_bytes < 2 * 1024 * 1024, f"Total recipe images exceed 2 MB: {total_img_bytes}"
+
+
+def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
+    html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    # Header quick SOS pills
+    assert 'href="tel:119"' in html and 'href="tel:110"' in html
+    # Exact 4 bottom tabs in order: Trang chủ | Bếp Việt | Khẩn cấp | Cài đặt
+    nav_match = re.search(r'<nav id="bottom-nav"[^>]*>(.*?)</nav>', html, re.S)
+    assert nav_match, "Missing #bottom-nav in web/index.html"
+    nav_html = nav_match.group(1)
+    tabs = re.findall(r'data-tab="([^"]+)"[^>]*>.*?<span>([^<]+)</span>', nav_html, re.S)
+    assert tabs == [
+        ("home", "Trang chủ"),
+        ("recipes", "Bếp Việt"),
+        ("emergency", "Khẩn cấp"),
+        ("settings", "Cài đặt"),
+    ], f"Unexpected bottom nav tabs: {tabs}"
+    sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
+    assert 'alodai-pwa-v16' in sw, "Expected web/sw.js cache version alodai-pwa-v16"
