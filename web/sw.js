@@ -1,10 +1,11 @@
-const CACHE_NAME = "alodai-pwa-v14";
+const CACHE_NAME = "alodai-pwa-v15";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./config.js",
   "./weather.js",
+  "./recipes.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
@@ -19,12 +20,13 @@ const ASSETS = [
   "./data/emergency.json",
   "./data/emergency_routing.json",
   "./data/slots.json",
+  "./data/recipes.json",
 ];
 
 function isCoreNetworkFirst(pathname) {
   return (
     pathname.endsWith("/") ||
-    /(?:index\.html|app\.js|weather\.js|styles\.css|config\.js|\.json)$/.test(pathname)
+    /(?:index\.html|app\.js|weather\.js|recipes\.js|styles\.css|config\.js|\.json)$/.test(pathname)
   );
 }
 

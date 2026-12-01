@@ -15,6 +15,7 @@ FILES_TO_SYNC: list[tuple[Path, str]] = [
     (Path("data/emergency.json"), "emergency.json"),
     (Path("data/emergency_routing.json"), "emergency_routing.json"),
     (Path("data/slots.json"), "slots.json"),
+    (Path("data/recipes.json"), "recipes.json"),
 ]
 
 

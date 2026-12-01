@@ -18,6 +18,7 @@
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    "utensils-crossed": '<path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/>',
     briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
     home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
@@ -167,6 +168,11 @@
     currentDetailResolved: null,
     weather: null,
     weatherLoading: false,
+    recipes: [],
+    activeRecipeSlug: null,
+    recipeCategory: "all",
+    recipeRiceCookerOnly: false,
+    recipeSearch: "",
     activeModal: null, // null | "show" | "weather" | "settings" | "feedback"
     historyDepth: 0,
     previousView: "home",
@@ -182,6 +188,10 @@
       activePhraseId: state.activePhraseId,
       searchQuery: state.searchQuery,
       previousView: state.previousView,
+      activeRecipeSlug: state.activeRecipeSlug,
+      recipeCategory: state.recipeCategory,
+      recipeRiceCookerOnly: state.recipeRiceCookerOnly,
+      recipeSearch: state.recipeSearch,
       modal: state.activeModal,
     };
   }
@@ -274,6 +284,11 @@
       render();
       return;
     }
+    if (state.view === "recipe-detail") {
+      state.view = "recipes";
+      render();
+      return;
+    }
     if (state.view !== "home") {
       state.view = "home";
       render();
@@ -286,6 +301,7 @@
     const prevCat = state.activeCategory;
     const prevSub = state.activeSub;
     const prevPhrase = state.activePhraseId;
+    const prevRecipe = state.activeRecipeSlug;
 
     if (s && s.alodai) {
       state.historyDepth = typeof s.depth === "number" ? s.depth : Math.max(0, state.historyDepth - 1);
@@ -295,11 +311,17 @@
       state.activePhraseId = s.activePhraseId || null;
       state.searchQuery = s.searchQuery || "";
       state.previousView = s.previousView || "home";
+      state.activeRecipeSlug = s.activeRecipeSlug || null;
+      state.recipeCategory = s.recipeCategory || "all";
+      state.recipeRiceCookerOnly = Boolean(s.recipeRiceCookerOnly);
+      state.recipeSearch = s.recipeSearch || "";
       state.activeModal = s.modal || null;
     } else {
       state.historyDepth = Math.max(0, state.historyDepth - 1);
       if (state.activeModal) {
         state.activeModal = null;
+      } else if (state.view === "recipe-detail") {
+        state.view = "recipes";
       } else if (state.view === "detail") {
         state.view = state.previousView === "search" ? "search" : state.activeCategory ? "category" : "home";
       } else {
@@ -313,7 +335,8 @@
       prevView !== state.view ||
       prevCat !== state.activeCategory ||
       prevSub !== state.activeSub ||
-      prevPhrase !== state.activePhraseId;
+      prevPhrase !== state.activePhraseId ||
+      prevRecipe !== state.activeRecipeSlug;
     if (viewChanged) {
       if (state.view === "detail" && state.activePhraseId) {
         const phrase = state.phrases.find((p) => p.id === state.activePhraseId);
@@ -865,6 +888,21 @@
           .join("")}
       </div>
 
+      ${
+        state.recipes && state.recipes.length
+          ? `<button type="button" class="bep-viet-banner" id="btn-open-bep-viet">
+              <div class="bep-viet-banner-left">
+                <span class="bep-viet-icon-circle">${icon("utensils-crossed", "ic-lg")}</span>
+                <div>
+                  <div class="bep-viet-title">Bếp Việt ở Đài</div>
+                  <div class="bep-viet-sub">${state.recipes.length} món dễ nấu • Kèm tên nguyên liệu Đài Loan</div>
+                </div>
+              </div>
+              ${icon("chevron-right", "ic-sm")}
+            </button>`
+          : ""
+      }
+
       ${upcomingNames.length ? `<p class="upcoming-line">Sắp có: ${upcomingNames.join(", ")}.</p>` : ""}
     `;
 
@@ -876,6 +914,12 @@
       if (state.view !== "search") navigateTo({ view: "search" });
     });
     updateWeatherCardInPlace();
+    const bepBtn = document.getElementById("btn-open-bep-viet");
+    if (bepBtn) {
+      bepBtn.addEventListener("click", () => {
+        navigateTo({ view: "recipes" });
+      });
+    }
     bindCommonEvents(main);
   }
 
@@ -1264,7 +1308,9 @@
 
   function openShowModal(res) {
     state.currentShowData = res;
-    document.getElementById("show-modal-zh").textContent = res.zh;
+    const zhEl = document.getElementById("show-modal-zh");
+    zhEl.textContent = res.zh;
+    zhEl.classList.toggle("is-list", Boolean(res.isList));
     document.getElementById("show-modal-pinyin").textContent = res.pinyin;
     document.getElementById("show-modal-vi").textContent = res.vi;
     openModalState("show");
@@ -1354,6 +1400,25 @@
     else if (state.view === "emergency") renderEmergencyHub();
     else if (state.view === "category") renderCategory();
     else if (state.view === "detail") renderDetail();
+    else if (state.view === "recipes" && window.ALODAI_RECIPES) {
+      window.ALODAI_RECIPES.renderRecipesList(main, {
+        recipes: state.recipes,
+        state,
+        onOpenRecipe: (slug) => navigateTo({ view: "recipe-detail", activeRecipeSlug: slug }),
+        onFilterChange: () => render(),
+      });
+    } else if (state.view === "recipe-detail" && window.ALODAI_RECIPES) {
+      const recipe = state.recipes.find((r) => r.slug === state.activeRecipeSlug);
+      if (!recipe) {
+        state.view = "recipes";
+        render();
+        return;
+      }
+      window.ALODAI_RECIPES.renderRecipeDetail(main, {
+        recipe,
+        onShowIngredient: (res) => openShowModal(res),
+      });
+    }
   }
 
   function setupGlobalControls() {
@@ -1555,11 +1620,12 @@
     registerServiceWorker();
     loadAnalyticsIfProduction();
     try {
-      const [phrasesResp, emgResp, routeResp, slotsResp] = await Promise.all([
+      const [phrasesResp, emgResp, routeResp, slotsResp, recipesResp] = await Promise.all([
         fetch("./data/phrases.json"),
         fetch("./data/emergency.json"),
         fetch("./data/emergency_routing.json"),
         fetch("./data/slots.json"),
+        fetch("./data/recipes.json").catch(() => null),
       ]);
       const phrasesData = await phrasesResp.json();
       state.phrases = phrasesData.phrases || [];
@@ -1567,6 +1633,10 @@
       state.routing = await routeResp.json();
       const slotsData = await slotsResp.json();
       state.slots = slotsData.slots || {};
+      if (recipesResp && recipesResp.ok) {
+        const recipesData = await recipesResp.json();
+        state.recipes = recipesData.recipes || [];
+      }
       render();
       refreshWeather(false);
     } catch {

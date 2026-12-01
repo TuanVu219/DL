@@ -15,6 +15,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "styles.css",
         "config.js",
         "weather.js",
+        "recipes.js",
         "app.js",
         "sw.js",
         "manifest.webmanifest",
@@ -26,6 +27,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "data/emergency.json",
         "data/emergency_routing.json",
         "data/slots.json",
+        "data/recipes.json",
     ]
     for rel in required:
         assert (WEB_DIR / rel).exists(), f"Missing PWA asset: web/{rel}"
@@ -55,7 +57,7 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
 def test_web_pwa_zero_external_urls_or_tracking() -> None:
     # Ensure HTML/CSS/SW contain zero external http(s) font/CSS/JS CDNs;
     # ONLY https://api.open-meteo.com (in weather.js) and production-guarded https://cloud.umami.is (in app.js) are allowed
-    for rel in ("index.html", "styles.css", "sw.js"):
+    for rel in ("index.html", "styles.css", "recipes.js", "sw.js"):
         txt = (WEB_DIR / rel).read_text(encoding="utf-8")
         assert not re.search(r"https?://", txt), f"External URL found in web/{rel} (must be 100% offline/static)"
     app_txt = (WEB_DIR / "app.js").read_text(encoding="utf-8")
@@ -79,6 +81,10 @@ def test_web_data_in_sync_with_app_json() -> None:
 def test_web_noto_tc_font_covers_all_cjk_in_web_data() -> None:
     from fontTools.ttLib import TTFont
 
+    required_json = [WEB_DIR / "data" / "phrases.json", WEB_DIR / "data" / "recipes.json"]
+    for p in required_json:
+        assert p.exists(), f"Missing {p}"
+
     cjk_chars: set[str] = set()
     for path in (WEB_DIR / "data").glob("*.json"):
         txt = path.read_text(encoding="utf-8")
@@ -94,3 +100,54 @@ def test_web_noto_tc_font_covers_all_cjk_in_web_data() -> None:
         cmap = TTFont(str(font_path)).getBestCmap() or {}
         missing = sorted(ch for ch in cjk_chars if ord(ch) not in cmap)
         assert not missing, f"{font_name} missing {len(missing)} Hanzi char(s) from web/data/: {''.join(missing[:30])}"
+
+
+def test_web_recipes_schema_lint_and_local_images() -> None:
+    from scripts.taiwan_lint import lint_taiwan_text, lint_zh_anomalies
+
+    src = json.loads(Path("data/recipes.json").read_text(encoding="utf-8"))
+    dst = json.loads((WEB_DIR / "data/recipes.json").read_text(encoding="utf-8"))
+    assert src["recipes"] == dst["recipes"], "web/data/recipes.json is out of sync with data/recipes.json"
+
+    recipes = dst["recipes"]
+    assert len(recipes) == 30, f"Expected 30 recipes, got {len(recipes)}"
+
+    valid_cats = {"mon-man", "mon-canh", "mon-xao-rau", "nhanh-noi-com"}
+    seen_slugs: set[str] = set()
+    total_img_bytes = 0
+
+    for rec in recipes:
+        for field in ("id", "slug", "name", "category", "timeMinutes", "servings", "equipment", "difficulty", "image", "ingredients", "steps", "taiwanTip"):
+            assert field in rec and rec[field], f"Missing {field} in recipe {rec.get('id')}"
+        assert rec["slug"] not in seen_slugs, f"Duplicate slug: {rec['slug']}"
+        seen_slugs.add(rec["slug"])
+        assert rec["category"] in valid_cats, f"Invalid category: {rec['category']}"
+
+        # Local image only (0 external URLs), must exist and be valid WebP or SVG
+        img = str(rec["image"])
+        assert img.startswith("./assets/recipes/"), f"Image must be local relative path: {img}"
+        assert not re.search(r"https?://", img), f"External image URL forbidden: {img}"
+        img_path = WEB_DIR / img.lstrip("./")
+        assert img_path.exists(), f"Missing local recipe image: {img_path}"
+        raw = img_path.read_bytes()
+        assert len(raw) > 200, f"Empty/corrupt recipe image: {img_path}"
+        total_img_bytes += len(raw)
+        if img_path.suffix == ".webp":
+            assert raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", f"Invalid WebP header: {img_path}"
+            assert len(raw) <= 55 * 1024, f"WebP exceeds 55 KB: {img_path} ({len(raw)} bytes)"
+        elif img_path.suffix == ".svg":
+            assert b"<svg" in raw[:200], f"Invalid SVG header: {img_path}"
+        else:
+            raise AssertionError(f"Unsupported recipe image extension: {img_path}")
+
+        # Strict Taiwan Traditional lint on every ingredient zh and taiwanTip
+        for idx, ing in enumerate(rec["ingredients"]):
+            for k in ("vi", "amount", "zh", "pinyin"):
+                assert ing.get(k), f"Missing {k} on {rec['id']} ingredient[{idx}]"
+            errs = [v for v in lint_taiwan_text(ing["zh"], field=f"ingredients[{idx}].zh", phrase_id=rec["id"]) if v.severity == "error"]
+            errs.extend(lint_zh_anomalies(ing["zh"], field=f"ingredients[{idx}].zh", phrase_id=rec["id"]))
+            assert not errs, f"Taiwan lint failed on {rec['id']} '{ing['zh']}': {errs}"
+        tip_errs = [v for v in lint_taiwan_text(rec["taiwanTip"], field="taiwanTip", phrase_id=rec["id"]) if v.severity == "error"]
+        assert not tip_errs, f"Taiwan lint failed on {rec['id']} taiwanTip: {tip_errs}"
+
+    assert total_img_bytes < 2 * 1024 * 1024, f"Total recipe images exceed 2 MB: {total_img_bytes}"

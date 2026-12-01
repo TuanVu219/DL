@@ -1,0 +1,308 @@
+{
+  "totalRecipes": 30,
+  "wikimediaWebpCount": 16,
+  "localSvgCount": 14,
+  "totalAssetBytes": 599086,
+  "items": [
+    {
+      "slug": "thit-kho-trung",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/thit-kho-trung.webp",
+      "bytes": 25202,
+      "title": "File:Thịt kho Tàu.jpg",
+      "author": "Viethavvh",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8Bt_kho_T%C3%A0u.jpg"
+    },
+    {
+      "slug": "thit-rang-chay-canh",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/thit-rang-chay-canh.webp",
+      "bytes": 27202,
+      "title": "File:Thit rang chay canh.jpg",
+      "author": "Buileducanh (thảo luận)",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thit_rang_chay_canh.jpg"
+    },
+    {
+      "slug": "dau-hu-sot-ca-chua",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/dau-hu-sot-ca-chua.webp",
+      "bytes": 42994,
+      "title": "File:Dau sot ca, tofu stuffed with pork, in tomato sauce.jpg",
+      "author": "HungryHuy",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dau_sot_ca,_tofu_stuffed_with_pork,_in_tomato_sauce.jpg"
+    },
+    {
+      "slug": "trung-chien-thit-bam",
+      "type": "local_svg",
+      "file": "./assets/recipes/trung-chien-thit-bam.svg",
+      "bytes": 1052,
+      "title": "Local pastel SVG illustration for Trứng chiên thịt bằm",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "ga-kho-gung",
+      "type": "local_svg",
+      "file": "./assets/recipes/ga-kho-gung.svg",
+      "bytes": 1052,
+      "title": "Local pastel SVG illustration for Gà kho gừng",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "suon-xao-chua-ngot",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/suon-xao-chua-ngot.webp",
+      "bytes": 25550,
+      "title": "File:Suon xao chua ngot.png",
+      "author": "Nguyen Thi Quynh Tram",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suon_xao_chua_ngot.png"
+    },
+    {
+      "slug": "tom-rim-man-ngot",
+      "type": "local_svg",
+      "file": "./assets/recipes/tom-rim-man-ngot.svg",
+      "bytes": 1052,
+      "title": "Local pastel SVG illustration for Tôm rim mặn ngọt",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "ca-basa-ap-chao-mam-toi",
+      "type": "local_svg",
+      "file": "./assets/recipes/ca-basa-ap-chao-mam-toi.svg",
+      "bytes": 1052,
+      "title": "Local pastel SVG illustration for Cá basa áp chảo sốt mắm tỏi",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "thit-bo-xao-hanh-tay",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/thit-bo-xao-hanh-tay.webp",
+      "bytes": 44926,
+      "title": "File:Món cúng Tết năm 2019 tại Đông Hà (thịt bò xào hành tây).jpg",
+      "author": "Phương Huy",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%B3n_c%C3%BAng_T%E1%BA%BFt_n%C4%83m_2019_t%E1%BA%A1i_%C4%90%C3%B4ng_H%C3%A0_(th%E1%BB%8Bt_b%C3%B2_x%C3%A0o_h%C3%A0nh_t%C3%A2y).jpg"
+    },
+    {
+      "slug": "trung-hap-thit-bam",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/trung-hap-thit-bam.webp",
+      "bytes": 44158,
+      "title": "File:HK food Hennessy Road shop steamed egg salted duck egg pork meat March 2021 SS2.jpg",
+      "author": "MaKwanKwan Yuening",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_Hennessy_Road_shop_steamed_egg_salted_duck_egg_pork_meat_March_2021_SS2.jpg"
+    },
+    {
+      "slug": "canh-trung-ca-chua",
+      "type": "local_svg",
+      "file": "./assets/recipes/canh-trung-ca-chua.svg",
+      "bytes": 1200,
+      "title": "Local pastel SVG illustration for Canh trứng cà chua (canh mây)",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "canh-bi-do-thit-bam",
+      "type": "local_svg",
+      "file": "./assets/recipes/canh-bi-do-thit-bam.svg",
+      "bytes": 1200,
+      "title": "Local pastel SVG illustration for Canh bí đỏ thịt bằm",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "canh-cai-ngot-thit-bam",
+      "type": "local_svg",
+      "file": "./assets/recipes/canh-cai-ngot-thit-bam.svg",
+      "bytes": 1200,
+      "title": "Local pastel SVG illustration for Canh cải ngọt thịt bằm",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "canh-chua-tom",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/canh-chua-tom.webp",
+      "bytes": 25428,
+      "title": "File:Canh chua cá lóc ở Thủy Trúc Quán, đường Nguyễn Nhữ Lãm (1).jpg",
+      "author": "Phương Huy (thảo luận)",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canh_chua_c%C3%A1_l%C3%B3c_%E1%BB%9F_Th%E1%BB%A7y_Tr%C3%BAc_Qu%C3%A1n,_%C4%91%C6%B0%E1%BB%9Dng_Nguy%E1%BB%85n_Nh%E1%BB%AF_L%C3%A3m_(1).jpg"
+    },
+    {
+      "slug": "canh-rong-bien-thit-bam",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/canh-rong-bien-thit-bam.webp",
+      "bytes": 47888,
+      "title": "File:Món ăn Tết 2023 (canh rong biển chay cúng Tết) (1).jpg",
+      "author": "Phương Huy",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%B3n_%C4%83n_T%E1%BA%BFt_2023_(canh_rong_bi%E1%BB%83n_chay_c%C3%BAng_T%E1%BA%BFt)_(1).jpg"
+    },
+    {
+      "slug": "canh-suon-ham-cu-qua",
+      "type": "local_svg",
+      "file": "./assets/recipes/canh-suon-ham-cu-qua.svg",
+      "bytes": 1200,
+      "title": "Local pastel SVG illustration for Canh sườn hầm củ quả",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "canh-rau-muong-luoc-chanh",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/canh-rau-muong-luoc-chanh.webp",
+      "bytes": 46724,
+      "title": "File:Noi rau muong luoc.jpg",
+      "author": "Buileducanh (thảo luận)",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Noi_rau_muong_luoc.jpg"
+    },
+    {
+      "slug": "rau-muong-xao-toi",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/rau-muong-xao-toi.webp",
+      "bytes": 27722,
+      "title": "File:Rau muống xào tỏi, tháng 4 năm 2018.jpg",
+      "author": "Phương Huy (thảo luận)",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi,_th%C3%A1ng_4_n%C4%83m_2018.jpg"
+    },
+    {
+      "slug": "bap-cai-xao-trung",
+      "type": "local_svg",
+      "file": "./assets/recipes/bap-cai-xao-trung.svg",
+      "bytes": 849,
+      "title": "Local pastel SVG illustration for Bắp cải xào trứng",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "cai-thia-xao-dau-hao",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/cai-thia-xao-dau-hao.webp",
+      "bytes": 45572,
+      "title": "File:Bok Choy Delight (2782704581).jpg",
+      "author": "cogdogblog",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bok_Choy_Delight_(2782704581).jpg"
+    },
+    {
+      "slug": "dau-que-xao-thit",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/dau-que-xao-thit.webp",
+      "bytes": 48070,
+      "title": "File:Sichuan-style-dried fried Green Beans with Minced Pork - Aberdeen Seafood, Brighton 2026-07-19.jpg",
+      "author": "Andy Li",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sichuan-style-dried_fried_Green_Beans_with_Minced_Pork_-_Aberdeen_Seafood,_Brighton_2026-07-19.jpg"
+    },
+    {
+      "slug": "gia-do-xao-thit-bo",
+      "type": "local_svg",
+      "file": "./assets/recipes/gia-do-xao-thit-bo.svg",
+      "bytes": 849,
+      "title": "Local pastel SVG illustration for Giá đỗ xào thịt bò",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "nam-xao-toi-bo",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/nam-xao-toi-bo.webp",
+      "bytes": 43334,
+      "title": "File:Sautéed field mushrooms at The Wooden Whisk in St Leonards.jpg",
+      "author": "Katherine Lim from Melbourne, Australia",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_field_mushrooms_at_The_Wooden_Whisk_in_St_Leonards.jpg"
+    },
+    {
+      "slug": "com-chien-trung",
+      "type": "local_svg",
+      "file": "./assets/recipes/com-chien-trung.svg",
+      "bytes": 967,
+      "title": "Local pastel SVG illustration for Cơm chiên trứng",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "com-ga-noi-com-dien",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/com-ga-noi-com-dien.webp",
+      "bytes": 26896,
+      "title": "File:Hainanese Chicken Rice, with asparagus.jpg",
+      "author": "T.Tseng",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice,_with_asparagus.jpg"
+    },
+    {
+      "slug": "mi-xao-trung-rau-cai",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/mi-xao-trung-rau-cai.webp",
+      "bytes": 49470,
+      "title": "File:Mì xào trứng và bột chiên ở Bình Tân ngày 26 tháng 4 năm 2020 ở Bình Tân (2).jpg",
+      "author": "Phương Huy",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%AC_x%C3%A0o_tr%E1%BB%A9ng_v%C3%A0_b%E1%BB%99t_chi%C3%AAn_%E1%BB%9F_B%C3%ACnh_T%C3%A2n_ng%C3%A0y_26_th%C3%A1ng_4_n%C4%83m_2020_%E1%BB%9F_B%C3%ACnh_T%C3%A2n_(2).jpg"
+    },
+    {
+      "slug": "bun-thit-xao-sa",
+      "type": "local_svg",
+      "file": "./assets/recipes/bun-thit-xao-sa.svg",
+      "bytes": 967,
+      "title": "Local pastel SVG illustration for Bún thịt xào sả",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "chao-thit-bam-trung-bac-thao",
+      "type": "wikimedia_webp",
+      "file": "./assets/recipes/chao-thit-bam-trung-bac-thao.webp",
+      "bytes": 13376,
+      "title": "File:A century eggs and Pork Congee from Chi Kee Congee Shop.jpg",
+      "author": "Peachyeung316",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_century_eggs_and_Pork_Congee_from_Chi_Kee_Congee_Shop.jpg"
+    },
+    {
+      "slug": "banh-mi-op-la-xiu-mai",
+      "type": "local_svg",
+      "file": "./assets/recipes/banh-mi-op-la-xiu-mai.svg",
+      "bytes": 967,
+      "title": "Local pastel SVG illustration for Bánh mì ốp la xíu mại nhanh",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    },
+    {
+      "slug": "mien-xao-thap-cam",
+      "type": "local_svg",
+      "file": "./assets/recipes/mien-xao-thap-cam.svg",
+      "bytes": 967,
+      "title": "Local pastel SVG illustration for Miến xào thập cẩm",
+      "author": "Alo Đài (project-owned)",
+      "license": "project-owned",
+      "sourceUrl": ""
+    }
+  ]
+}
