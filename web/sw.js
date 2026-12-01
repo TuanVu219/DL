@@ -1,14 +1,14 @@
-const CACHE_NAME = "alodai-pwa-v19";
-const ASSETS = [
+const CACHE_NAME = "alodai-pwa-v20";
+const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./config.js",
-  "./weather-locations.js",
-  "./weather.js",
-  "./recipes.js",
-  "./translate.js",
-  "./app.js",
+  "./styles.css?v=20",
+  "./config.js?v=20",
+  "./weather-locations.js?v=20",
+  "./weather.js?v=20",
+  "./recipes.js?v=20",
+  "./translate.js?v=20",
+  "./app.js?v=20",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icons/apple-touch-icon.png",
@@ -28,13 +28,18 @@ const ASSETS = [
 function isCoreNetworkFirst(pathname) {
   return (
     pathname.endsWith("/") ||
-    /(?:index\.html|app\.js|weather-locations\.js|weather\.js|recipes\.js|translate\.js|styles\.css|config\.js|\.json)$/.test(pathname)
+    /(?:index\.html|app\.js|weather-locations\.js|weather\.js|recipes\.js|translate\.js|styles\.css|config\.js|\.json)$/.test(
+      pathname
+    )
   );
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -50,13 +55,13 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const reqUrl = new URL(event.request.url);
-  // Ignore cross-origin requests (e.g. Open-Meteo API goes straight to network)
+  // Ignore cross-origin requests (Open-Meteo, Cloudflare Worker, Google Translate, MyMemory, Umami)
   if (reqUrl.origin !== self.location.origin) return;
 
   if (isCoreNetworkFirst(reqUrl.pathname)) {
-    // Network-First for core HTML/JS/CSS/JSON so phone picks up updates immediately, fallback to cache offline
+    // Unified Network-First strategy for HTML/CSS/JS/JSON so HTML and its CSS/JS stay strictly in sync
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-cache" })
         .then((resp) => {
           if (resp && resp.status === 200 && resp.type === "basic") {
             const clone = resp.clone();

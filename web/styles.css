@@ -1458,7 +1458,8 @@ h1, h2, h3, strong { font-weight: 800; }
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: column;
   padding: 4px 4px env(safe-area-inset-bottom, 4px);
 }
 .tab-btn {
@@ -1466,7 +1467,7 @@ h1, h2, h3, strong { font-weight: 800; }
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-vi);
-  font-size: 0.7em;
+  font-size: 0.68em;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -1474,11 +1475,26 @@ h1, h2, h3, strong { font-weight: 800; }
   align-items: center;
   justify-content: center;
   gap: 3px;
+  min-width: 0;
   min-height: 48px;
   padding: 4px 2px;
   white-space: nowrap;
+  overflow: hidden;
   border-radius: 12px;
   transition: transform 0.12s ease;
+}
+.tab-btn span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 375px) {
+  .tab-btn {
+    font-size: 0.64em;
+    gap: 2px;
+    padding: 4px 1px;
+  }
 }
 .tab-btn:active { transform: scale(0.95); }
 .tab-btn.active { color: var(--taro); }

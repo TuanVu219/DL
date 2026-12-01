@@ -189,3 +189,59 @@ def test_translate_two_layer_fallback_taiwan_norm_and_history_playwright() -> No
             browser.close()
     finally:
         server.shutdown()
+
+
+@pytest.mark.parametrize("width,height", [(360, 800), (390, 844)])
+def test_bottom_nav_five_tabs_single_row_and_home_back_hidden_playwright(width: int, height: int) -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=2)
+            page = ctx.new_page()
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.wait_for_selector("#bottom-nav .tab-btn")
+
+            # Back arrow in header must be hidden on Home
+            assert page.locator("#btn-back.hidden").count() == 1
+
+            # All 5 tabs must share the exact same y coordinate (single horizontal row, no wrapping)
+            boxes = page.evaluate("""() => Array.from(document.querySelectorAll('#bottom-nav .tab-btn')).map(el => {
+                const r = el.getBoundingClientRect();
+                return { tab: el.getAttribute('data-tab'), x: r.x, y: r.y, right: r.right, h: r.height };
+            })""")
+            assert len(boxes) == 5, f"Expected 5 tabs, got {len(boxes)}"
+            y0 = boxes[0]["y"]
+            for b in boxes:
+                assert abs(b["y"] - y0) <= 1.0, f"Tab {b['tab']} wrapped to another row at {width}x{height}: {boxes}"
+                assert b["right"] <= width + 1.0, f"Tab {b['tab']} overflowed viewport {width}: {boxes}"
+
+            # Clicking Dịch tab opens Translate screen cleanly
+            page.locator("#bottom-nav [data-tab='translate']").click()
+            page.wait_for_selector("#translate-input")
+            assert page.locator(".translate-head h1").inner_text().strip() == "Dịch Việt ↔ Đài"
+
+            browser.close()
+    finally:
+        server.shutdown()

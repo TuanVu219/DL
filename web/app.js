@@ -1802,6 +1802,7 @@
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
     const hadController = Boolean(navigator.serviceWorker.controller);
+    let swReloading = false;
     navigator.serviceWorker
       .register("./sw.js", { scope: "./" })
       .then((reg) => {
@@ -1823,7 +1824,9 @@
       .catch(() => {});
 
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (hadController) showUpdateBanner();
+      if (!hadController || swReloading) return;
+      swReloading = true;
+      window.location.reload();
     });
   }
 
