@@ -72,6 +72,7 @@
 
 html {
   font-synthesis: none;
+  background: var(--bg);
 }
 html[data-font-scale="large"] { --scale: 1.12; }
 html[data-font-scale="xlarge"] { --scale: 1.24; }

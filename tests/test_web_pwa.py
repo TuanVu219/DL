@@ -36,6 +36,8 @@ def test_web_pwa_required_files_and_manifest() -> None:
     manifest = json.loads((WEB_DIR / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["display"] == "standalone"
     assert manifest["short_name"] == "Alo Đài"
+    assert manifest["background_color"] == "#7B61A8"
+    assert manifest["theme_color"] == "#7B61A8"
     assert manifest["start_url"].startswith("./")
     assert manifest["scope"].startswith("./")
     assert all(ic["src"].startswith("./") for ic in manifest.get("icons", []))
@@ -175,4 +177,4 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("settings", "Cài đặt"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v17' in sw, "Expected web/sw.js cache version alodai-pwa-v17"
+    assert 'alodai-pwa-v18' in sw, "Expected web/sw.js cache version alodai-pwa-v18"
