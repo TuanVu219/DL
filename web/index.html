@@ -189,12 +189,18 @@
     </div>
   </div>
 
-  <!-- 7-Day Weather Modal (NTNU Taipei, Open-Meteo CC BY 4.0) -->
-  <div id="weather-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dự báo thời tiết 7 ngày tại NTNU Đài Bắc">
+  <!-- 7-Day Weather Modal (Open-Meteo CC BY 4.0) -->
+  <div id="weather-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dự báo thời tiết 7 ngày">
     <div class="modal-card weather-modal-card">
       <div class="modal-header">
-        <div>
-          <h2>Thời tiết NTNU · 7 ngày</h2>
+        <div class="weather-modal-head-info">
+          <div class="weather-modal-title-row">
+            <h2 id="weather-modal-title">Thời tiết NTNU · 7 ngày</h2>
+            <button id="btn-weather-change-loc" type="button" class="weather-change-loc-btn" aria-label="Đổi địa điểm thời tiết">
+              <svg class="ic ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Đổi địa điểm
+            </button>
+          </div>
           <div id="weather-modal-meta" class="weather-modal-meta">Đài Bắc · Đang tải...</div>
         </div>
         <div class="weather-modal-header-btns">
@@ -211,11 +217,46 @@
     </div>
   </div>
 
+  <!-- Weather Location Picker Modal -->
+  <div id="weather-location-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Chọn địa điểm thời tiết">
+    <div class="modal-card weather-loc-modal-card">
+      <div class="modal-header">
+        <h2>Chọn địa điểm thời tiết</h2>
+        <button id="btn-weather-loc-close" type="button" class="icon-btn" aria-label="Đóng">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body weather-loc-modal-body">
+        <div class="search-wrap weather-loc-search-wrap">
+          <span class="search-icon">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="weather-loc-search" class="search-input" type="search" placeholder="Nhập tên thành phố hoặc trường (vd: NTNU, Đài Trung)..." autocomplete="off">
+          <button id="btn-weather-loc-clear" type="button" class="search-clear hidden" aria-label="Xóa">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-weather-use-gps" type="button" class="weather-gps-btn">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span>Dùng vị trí hiện tại (GPS)</span>
+        </button>
+        <div id="weather-loc-gps-status" class="weather-loc-status hidden" role="status" aria-live="polite"></div>
+
+        <div id="weather-loc-quick" class="weather-loc-quick-row" aria-label="Địa điểm phổ biến"></div>
+
+        <div id="weather-loc-remote-status" class="weather-loc-status hidden"></div>
+        <div id="weather-loc-results" class="weather-loc-list"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="edge-back-indicator" class="edge-back-indicator" aria-hidden="true">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
   </div>
 
   <script src="./config.js"></script>
+  <script src="./weather-locations.js"></script>
   <script src="./weather.js"></script>
   <script src="./recipes.js"></script>
   <script src="./app.js"></script>

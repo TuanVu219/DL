@@ -14,6 +14,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "index.html",
         "styles.css",
         "config.js",
+        "weather-locations.js",
         "weather.js",
         "recipes.js",
         "app.js",
@@ -69,6 +70,11 @@ def test_web_pwa_zero_external_urls_or_tracking() -> None:
     urls = re.findall(r"https?://[^\s\"'`]+", weather_txt)
     assert urls and all(u.startswith("https://api.open-meteo.com/") for u in urls), (
         f"Unexpected external URL in web/weather.js: {urls}"
+    )
+    loc_txt = (WEB_DIR / "weather-locations.js").read_text(encoding="utf-8")
+    loc_urls = re.findall(r"https?://[^\s\"'`]+", loc_txt)
+    assert loc_urls and all(u.startswith("https://geocoding-api.open-meteo.com/") for u in loc_urls), (
+        f"Unexpected external URL in web/weather-locations.js: {loc_urls}"
     )
 
 
@@ -169,4 +175,4 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("settings", "Cài đặt"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v16' in sw, "Expected web/sw.js cache version alodai-pwa-v16"
+    assert 'alodai-pwa-v17' in sw, "Expected web/sw.js cache version alodai-pwa-v17"

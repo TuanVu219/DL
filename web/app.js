@@ -23,6 +23,8 @@
     home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
     store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    "map-pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
   };
 
   function icon(name, cls) {
@@ -214,7 +216,7 @@
   }
 
   function closeAllModalsDOM() {
-    ["show-modal", "weather-modal", "settings-modal", "feedback-modal"].forEach((id) => {
+    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal", "feedback-modal"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     });
@@ -227,6 +229,7 @@
     const map = {
       show: "show-modal",
       weather: "weather-modal",
+      "weather-location": "weather-location-modal",
       settings: "settings-modal",
       feedback: "feedback-modal",
     };
@@ -679,36 +682,54 @@
     `;
   }
 
+  function getWeatherLocation() {
+    if (window.ALODAI_WEATHER_LOCATIONS && window.ALODAI_WEATHER_LOCATIONS.getSavedLocation) {
+      return window.ALODAI_WEATHER_LOCATIONS.getSavedLocation();
+    }
+    return { name: "Đài Bắc · NTNU", lat: 25.0261, lon: 121.5275 };
+  }
+
+  function renderWeatherLocButtonHtml(locName) {
+    return `
+      <button type="button" id="btn-change-weather-loc" class="weather-loc-btn" aria-label="Đổi địa điểm thời tiết">
+        ${icon("map-pin", "ic-xs")}
+        <span class="weather-card-loc">${escapeHtml(locName)}</span>
+        ${icon("chevron-down", "ic-xs")}
+      </button>
+    `;
+  }
+
   function renderWeatherCardHtml() {
     const w = state.weather;
     const api = window.ALODAI_WEATHER;
     if (!api) return "";
+    const loc = getWeatherLocation();
 
     if (!w) {
       return `
-        <button type="button" class="weather-card" id="btn-open-weather" aria-label="Xem dự báo thời tiết 7 ngày NTNU Đài Bắc">
+        <div class="weather-card" id="btn-open-weather" role="button" tabindex="0" aria-label="Xem dự báo thời tiết 7 ngày tại ${escapeHtml(loc.name)}">
           <div class="weather-card-top">
-            <span class="weather-card-loc">Đài Bắc · NTNU</span>
+            ${renderWeatherLocButtonHtml(loc.name)}
             <span class="weather-card-7d">7 ngày</span>
           </div>
           <div class="weather-offline-row">
             <span>Đang cập nhật thời tiết...</span>
           </div>
-        </button>
+        </div>
       `;
     }
 
     if (!w.ok) {
       return `
-        <button type="button" class="weather-card" id="btn-open-weather" aria-label="Thử tải lại thời tiết NTNU Đài Bắc">
+        <div class="weather-card" id="btn-open-weather" role="button" tabindex="0" aria-label="Thử tải lại thời tiết tại ${escapeHtml(loc.name)}">
           <div class="weather-card-top">
-            <span class="weather-card-loc">Đài Bắc · NTNU</span>
+            ${renderWeatherLocButtonHtml(loc.name)}
             <span class="weather-card-7d">Thử lại</span>
           </div>
           <div class="weather-offline-row">
             <span>Cần mạng để xem thời tiết</span>
           </div>
-        </button>
+        </div>
       `;
     }
 
@@ -717,9 +738,9 @@
       ? `<div class="weather-stale-note">Ngoại tuyến · Cập nhật lúc ${escapeHtml(w.updatedTime)}</div>`
       : "";
     return `
-      <button type="button" class="weather-card" id="btn-open-weather" aria-label="Xem dự báo thời tiết 7 ngày tại NTNU Đài Bắc">
+      <div class="weather-card" id="btn-open-weather" role="button" tabindex="0" aria-label="Xem dự báo thời tiết 7 ngày tại ${escapeHtml(loc.name)}">
         <div class="weather-card-top">
-          <span class="weather-card-loc">Đài Bắc · NTNU</span>
+          ${renderWeatherLocButtonHtml(loc.name)}
           <span class="weather-card-7d">7 ngày</span>
         </div>
         <div class="weather-card-main">
@@ -736,7 +757,7 @@
           </div>
         </div>
         ${staleHtml}
-      </button>
+      </div>
     `;
   }
 
@@ -744,31 +765,51 @@
     const slot = document.getElementById("home-weather-slot");
     if (!slot) return;
     slot.innerHTML = renderWeatherCardHtml();
-    const btn = document.getElementById("btn-open-weather");
-    if (btn) {
-      btn.addEventListener("click", () => {
+    const locBtn = document.getElementById("btn-change-weather-loc");
+    if (locBtn) {
+      locBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openWeatherLocationModal();
+      });
+    }
+    const card = document.getElementById("btn-open-weather");
+    if (card) {
+      const openForecast = () => {
         if (state.weather && !state.weather.ok) {
           refreshWeather(true);
         }
         openWeatherModal();
+      };
+      card.addEventListener("click", openForecast);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openForecast();
+        }
       });
     }
   }
 
   function renderWeatherModalBody() {
+    const titleEl = document.getElementById("weather-modal-title");
     const metaEl = document.getElementById("weather-modal-meta");
     const bodyEl = document.getElementById("weather-modal-body");
     const api = window.ALODAI_WEATHER;
     if (!metaEl || !bodyEl || !api) return;
 
+    const loc = getWeatherLocation();
+    if (titleEl) {
+      titleEl.textContent = `Thời tiết ${loc.name}`;
+    }
+
     const w = state.weather;
     if (state.weatherLoading && (!w || !w.ok)) {
-      metaEl.textContent = "Đài Bắc · Đang tải...";
+      metaEl.textContent = `${loc.name} · Đang tải...`;
       bodyEl.innerHTML = `<div class="weather-offline-row">Đang tải dự báo 7 ngày...</div>`;
       return;
     }
     if (!w || !w.ok) {
-      metaEl.textContent = "Đài Bắc · Không có kết nối mạng";
+      metaEl.textContent = `${loc.name} · Không có kết nối mạng`;
       bodyEl.innerHTML = `
         <div class="weather-offline-row">
           <span>Cần mạng để xem thời tiết. Khi có mạng, chạm nút làm mới ở góc trên.</span>
@@ -799,6 +840,140 @@
       .join("");
   }
 
+  let weatherLocDebounceTimer = null;
+  let weatherLocAbortCtrl = null;
+  let weatherLocRenderedList = [];
+
+  function renderWeatherLocationResults(query, remoteResults) {
+    const locApi = window.ALODAI_WEATHER_LOCATIONS;
+    const listEl = document.getElementById("weather-loc-results");
+    const clearBtn = document.getElementById("btn-weather-loc-clear");
+    if (!locApi || !listEl) return;
+
+    if (clearBtn) clearBtn.classList.toggle("hidden", !String(query || "").length);
+    const activeLoc = getWeatherLocation();
+    const presets = locApi.searchPresetLocations(query);
+    const merged = locApi.dedupeLocations(presets, remoteResults || []);
+    weatherLocRenderedList = merged;
+
+    if (!merged.length) {
+      listEl.innerHTML = `<div class="weather-offline-row">Không tìm thấy địa điểm phù hợp. Thử gõ tên thành phố (vd: Đài Trung, Taichung, NTNU)...</div>`;
+      return;
+    }
+
+    listEl.innerHTML = merged
+      .map((item, idx) => {
+        const isActive =
+          item.name === activeLoc.name ||
+          (locApi.isSameCoord && locApi.isSameCoord(item, activeLoc));
+        return `
+          <button type="button" class="weather-loc-item ${isActive ? "is-active" : ""}" data-loc-idx="${idx}">
+            <div class="weather-loc-item-main">
+              <div class="weather-loc-item-name">${escapeHtml(item.name)}</div>
+              ${item.sub ? `<div class="weather-loc-item-sub">${escapeHtml(item.sub)}</div>` : ""}
+            </div>
+            ${isActive ? `<span class="weather-loc-active-badge">${icon("check", "ic-xs")} Đang chọn</span>` : ""}
+          </button>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-loc-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-loc-idx"));
+        const picked = weatherLocRenderedList[idx];
+        if (picked) selectWeatherLocation(picked);
+      });
+    });
+  }
+
+  function renderWeatherLocationQuickChips() {
+    const locApi = window.ALODAI_WEATHER_LOCATIONS;
+    const quickEl = document.getElementById("weather-loc-quick");
+    if (!locApi || !quickEl) return;
+    const activeLoc = getWeatherLocation();
+    const quicks = locApi.getQuickLocations();
+    quickEl.innerHTML = quicks
+      .map((loc, idx) => {
+        const isActive = loc.name === activeLoc.name;
+        return `<button type="button" class="filter-chip ${isActive ? "active" : ""}" data-quick-loc-idx="${idx}">${escapeHtml(loc.name)}</button>`;
+      })
+      .join("");
+    quickEl.querySelectorAll("[data-quick-loc-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-quick-loc-idx"));
+        if (quicks[idx]) selectWeatherLocation(quicks[idx]);
+      });
+    });
+  }
+
+  function handleWeatherLocationInput(rawQuery) {
+    const locApi = window.ALODAI_WEATHER_LOCATIONS;
+    const remoteStatusEl = document.getElementById("weather-loc-remote-status");
+    if (!locApi) return;
+
+    if (weatherLocDebounceTimer) {
+      clearTimeout(weatherLocDebounceTimer);
+      weatherLocDebounceTimer = null;
+    }
+    if (weatherLocAbortCtrl) {
+      try { weatherLocAbortCtrl.abort(); } catch {}
+      weatherLocAbortCtrl = null;
+    }
+
+    // Layer 1: instant local preset filter
+    renderWeatherLocationResults(rawQuery, []);
+
+    const q = String(rawQuery || "").trim();
+    if (q.length < 2 || !navigator.onLine) {
+      if (remoteStatusEl) remoteStatusEl.classList.add("hidden");
+      return;
+    }
+
+    // Layer 2: debounced Open-Meteo Geocoding API
+    if (remoteStatusEl) {
+      remoteStatusEl.textContent = "Đang tìm thêm địa điểm trực tuyến...";
+      remoteStatusEl.classList.remove("hidden");
+    }
+    weatherLocDebounceTimer = setTimeout(async () => {
+      weatherLocAbortCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const remotes = await locApi.searchRemoteLocations(q, weatherLocAbortCtrl ? weatherLocAbortCtrl.signal : undefined);
+      const inputEl = document.getElementById("weather-loc-search");
+      if (!inputEl || inputEl.value.trim() !== q) return;
+      if (remoteStatusEl) remoteStatusEl.classList.add("hidden");
+      renderWeatherLocationResults(inputEl.value, remotes);
+    }, 350);
+  }
+
+  function selectWeatherLocation(loc) {
+    const locApi = window.ALODAI_WEATHER_LOCATIONS;
+    const weatherApi = window.ALODAI_WEATHER;
+    if (!locApi) return;
+    locApi.saveLocation(loc);
+    if (weatherApi && weatherApi.clearCache) {
+      weatherApi.clearCache();
+    }
+    state.weather = null;
+    updateWeatherCardInPlace();
+    renderWeatherModalBody();
+    goBack();
+    refreshWeather(true);
+  }
+
+  function openWeatherLocationModal() {
+    const modal = document.getElementById("weather-location-modal");
+    const inputEl = document.getElementById("weather-loc-search");
+    const gpsStatusEl = document.getElementById("weather-loc-gps-status");
+    const remoteStatusEl = document.getElementById("weather-loc-remote-status");
+    if (!modal) return;
+    if (inputEl) inputEl.value = "";
+    if (gpsStatusEl) gpsStatusEl.classList.add("hidden");
+    if (remoteStatusEl) remoteStatusEl.classList.add("hidden");
+    renderWeatherLocationQuickChips();
+    renderWeatherLocationResults("", []);
+    openModalState("weather-location");
+  }
+
   function openWeatherModal() {
     const modal = document.getElementById("weather-modal");
     if (!modal) return;
@@ -811,9 +986,9 @@
     state.weatherLoading = true;
     renderWeatherModalBody();
     try {
-      state.weather = await window.ALODAI_WEATHER.loadWeather(Boolean(forceRefresh));
+      state.weather = await window.ALODAI_WEATHER.loadWeather(Boolean(forceRefresh), getWeatherLocation());
     } catch {
-      if (!state.weather) state.weather = { ok: false, offline: true };
+      if (!state.weather) state.weather = { ok: false, offline: true, location: getWeatherLocation() };
     } finally {
       state.weatherLoading = false;
       updateWeatherCardInPlace();
@@ -1515,6 +1690,69 @@
       document.getElementById("btn-weather-refresh").addEventListener("click", () => {
         refreshWeather(true);
       });
+      const changeLocBtn = document.getElementById("btn-weather-change-loc");
+      if (changeLocBtn) {
+        changeLocBtn.addEventListener("click", () => {
+          openWeatherLocationModal();
+        });
+      }
+    }
+
+    // Weather Location Picker modal controls
+    const weatherLocModal = document.getElementById("weather-location-modal");
+    if (weatherLocModal) {
+      document.getElementById("btn-weather-loc-close").addEventListener("click", goBack);
+      weatherLocModal.addEventListener("click", (e) => {
+        if (e.target === weatherLocModal) goBack();
+      });
+      const locInput = document.getElementById("weather-loc-search");
+      const locClear = document.getElementById("btn-weather-loc-clear");
+      if (locInput) {
+        locInput.addEventListener("input", (e) => {
+          handleWeatherLocationInput(e.target.value);
+        });
+      }
+      if (locClear) {
+        locClear.addEventListener("click", () => {
+          if (locInput) {
+            locInput.value = "";
+            locInput.focus();
+          }
+          handleWeatherLocationInput("");
+        });
+      }
+      const gpsBtn = document.getElementById("btn-weather-use-gps");
+      const gpsStatus = document.getElementById("weather-loc-gps-status");
+      if (gpsBtn) {
+        gpsBtn.addEventListener("click", () => {
+          if (!navigator.geolocation) {
+            if (gpsStatus) {
+              gpsStatus.textContent = "Thiết bị không hỗ trợ định vị GPS.";
+              gpsStatus.classList.remove("hidden");
+            }
+            return;
+          }
+          if (gpsStatus) {
+            gpsStatus.textContent = "Đang lấy vị trí hiện tại...";
+            gpsStatus.classList.remove("hidden");
+          }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const lat = Number(pos.coords.latitude.toFixed(4));
+              const lon = Number(pos.coords.longitude.toFixed(4));
+              if (gpsStatus) gpsStatus.classList.add("hidden");
+              selectWeatherLocation({ name: "Vị trí hiện tại", lat, lon });
+            },
+            () => {
+              if (gpsStatus) {
+                gpsStatus.textContent = "Không lấy được vị trí (đã từ chối quyền hoặc hết thời gian). Bạn có thể gõ tên thành phố bên trên.";
+                gpsStatus.classList.remove("hidden");
+              }
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+          );
+        });
+      }
     }
 
     // Reload button for Service Worker update banner

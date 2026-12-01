@@ -182,3 +182,96 @@ def test_weather_wmo_mapping_ui_and_offline_fallback_playwright() -> None:
             browser.close()
     finally:
         server.shutdown()
+
+
+def test_weather_location_picker_persistence_and_history_back_playwright() -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            page = context.new_page()
+            page_errors: list[str] = []
+            forecast_urls: list[str] = []
+            page.on("pageerror", lambda e: page_errors.append(str(e)))
+
+            def _handle_forecast(route):
+                url = route.request.url
+                forecast_urls.append(url)
+                payload = json.loads(json.dumps(MOCK_OPEN_METEO_PAYLOAD))
+                if "latitude=24.1477" in url:
+                    payload["current"]["temperature_2m"] = 28.0
+                    payload["current"]["weather_code"] = 0
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(payload))
+
+            page.route("https://api.open-meteo.com/v1/forecast*", _handle_forecast)
+            page.route(
+                "https://geocoding-api.open-meteo.com/v1/search*",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps({"results": []}),
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.wait_for_selector("#btn-change-weather-loc")
+            assert "Đài Bắc · NTNU" in page.locator("#btn-change-weather-loc").inner_text()
+
+            # 1. Click location button on weather card -> search "Đài Trung" -> select "Đài Trung"
+            page.locator("#btn-change-weather-loc").click()
+            page.wait_for_selector("#weather-location-modal:not(.hidden)")
+            page.locator("#weather-loc-search").fill("Đài Trung")
+            page.wait_for_timeout(100)
+            page.locator("#weather-loc-results .weather-loc-item").first.click()
+            page.wait_for_timeout(300)
+
+            assert page.locator("#weather-location-modal.hidden").count() == 1
+            assert "Đài Trung" in page.locator("#btn-change-weather-loc").inner_text()
+            assert "28°C" in page.locator("#btn-open-weather").inner_text()
+            assert any(
+                "latitude=24.1477" in u and "longitude=120.6736" in u and "timezone=auto" in u
+                for u in forecast_urls
+            ), f"Expected Taichung forecast request, got: {forecast_urls}"
+
+            # 2. Reload page -> verify "Đài Trung" persists from localStorage
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("#btn-change-weather-loc")
+            assert "Đài Trung" in page.locator("#btn-change-weather-loc").inner_text()
+
+            # 3. Search "NTNU" -> pick "Đài Bắc · NTNU"
+            page.locator("#btn-change-weather-loc").click()
+            page.wait_for_selector("#weather-location-modal:not(.hidden)")
+            page.locator("#weather-loc-search").fill("NTNU")
+            page.wait_for_timeout(100)
+            page.locator("#weather-loc-results .weather-loc-item").first.click()
+            page.wait_for_timeout(300)
+            assert "Đài Bắc · NTNU" in page.locator("#btn-change-weather-loc").inner_text()
+
+            # 4. Open modal again -> page.go_back() closes location modal cleanly
+            page.locator("#btn-change-weather-loc").click()
+            page.wait_for_selector("#weather-location-modal:not(.hidden)")
+            page.go_back()
+            page.wait_for_timeout(150)
+            assert page.locator("#weather-location-modal.hidden").count() == 1
+            assert page.locator(".cat-card").count() == 8
+            assert not page_errors, f"Page errors: {page_errors}"
+
+            browser.close()
+    finally:
+        server.shutdown()

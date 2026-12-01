@@ -2,8 +2,14 @@
 (function () {
   "use strict";
 
-  const WEATHER_URL =
-    "https://api.open-meteo.com/v1/forecast?latitude=25.0261&longitude=121.5275&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
+  const DEFAULT_LOCATION = { name: "Đài Bắc · NTNU", lat: 25.0261, lon: 121.5275 };
+  function buildWeatherUrl(loc) {
+    const target = loc && Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lon))
+      ? loc
+      : DEFAULT_LOCATION;
+    return `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(target.lat)}&longitude=${encodeURIComponent(target.lon)}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
+  }
+  const WEATHER_URL = buildWeatherUrl(DEFAULT_LOCATION);
   const CACHE_KEY = "alodai_weather_ntnu_v1";
   const CACHE_TTL_MS = 60 * 60 * 1000; // 60 minutes
 
@@ -195,12 +201,37 @@
     }
   }
 
-  function readCache() {
+  function getActiveLocation() {
+    if (window.ALODAI_WEATHER_LOCATIONS && window.ALODAI_WEATHER_LOCATIONS.getSavedLocation) {
+      return window.ALODAI_WEATHER_LOCATIONS.getSavedLocation();
+    }
+    return Object.assign({}, DEFAULT_LOCATION);
+  }
+
+  function makeLocKey(loc) {
+    const target = loc || DEFAULT_LOCATION;
+    return `${Number(target.lat).toFixed(3)},${Number(target.lon).toFixed(3)}`;
+  }
+
+  function clearCache() {
+    try {
+      localStorage.removeItem(CACHE_KEY);
+    } catch {}
+  }
+
+  function readCache(loc) {
     try {
       const raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (parsed && parsed.data && parsed.data.daily && Array.isArray(parsed.data.daily.time)) {
+        const expectedKey = makeLocKey(loc || getActiveLocation());
+        if (parsed.locKey && parsed.locKey !== expectedKey) {
+          return null;
+        }
+        if (!parsed.locKey && expectedKey !== makeLocKey(DEFAULT_LOCATION)) {
+          return null;
+        }
         return parsed;
       }
       return null;
@@ -209,8 +240,14 @@
     }
   }
 
-  function writeCache(data) {
-    const entry = { fetchedAt: Date.now(), data };
+  function writeCache(data, loc) {
+    const target = loc || getActiveLocation();
+    const entry = {
+      fetchedAt: Date.now(),
+      locKey: makeLocKey(target),
+      location: { name: target.name, lat: target.lat, lon: target.lon },
+      data,
+    };
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
     } catch {}
@@ -270,25 +307,32 @@
     };
   }
 
-  async function loadWeather(forceRefresh) {
-    const cached = readCache();
+  async function loadWeather(forceRefresh, customLoc) {
+    const loc = customLoc || getActiveLocation();
+    const cached = readCache(loc);
     if (!forceRefresh && cached && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
-      return normalizePayload(cached, false);
+      const norm = normalizePayload(cached, false);
+      norm.location = loc;
+      return norm;
     }
     try {
-      const resp = await fetch(WEATHER_URL, { cache: "no-store" });
+      const resp = await fetch(buildWeatherUrl(loc), { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       if (!json || !json.daily || !Array.isArray(json.daily.time)) {
         throw new Error("Invalid Open-Meteo payload");
       }
-      const saved = writeCache(json);
-      return normalizePayload(saved, false);
+      const saved = writeCache(json, loc);
+      const norm = normalizePayload(saved, false);
+      norm.location = loc;
+      return norm;
     } catch {
       if (cached) {
-        return normalizePayload(cached, true);
+        const norm = normalizePayload(cached, true);
+        norm.location = loc;
+        return norm;
       }
-      return { ok: false, offline: true };
+      return { ok: false, offline: true, location: loc };
     }
   }
 
@@ -297,6 +341,9 @@
     CACHE_KEY,
     CACHE_TTL_MS,
     DROPLET_ICON,
+    buildWeatherUrl,
+    getActiveLocation,
+    clearCache,
     mapWmoCode,
     getWeatherAdvice,
     formatDayLabel,

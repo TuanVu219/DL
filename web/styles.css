@@ -1624,6 +1624,163 @@ h1, h2, h3, strong { font-weight: 800; }
   text-align: center;
 }
 
+/* Weather Location Picker */
+.weather-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 4px;
+  margin: -2px 0 -2px -4px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--taro-deep);
+  font-family: var(--font-vi);
+  font-size: 0.8em;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 72%;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+.weather-loc-btn:hover,
+.weather-loc-btn:active {
+  background: rgba(123, 97, 168, 0.12);
+}
+.weather-loc-btn .weather-card-loc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weather-modal-head-info {
+  min-width: 0;
+  flex: 1;
+}
+.weather-modal-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.weather-change-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  border: 1px solid var(--taro-border);
+  background: var(--taro-soft);
+  color: var(--taro-deep);
+  font-family: var(--font-vi);
+  font-size: 0.76em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.weather-change-loc-btn:active { transform: scale(0.97); }
+.weather-loc-modal-card {
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+}
+.weather-loc-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.weather-loc-search-wrap {
+  margin: 0;
+}
+.weather-gps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--taro-border);
+  background: var(--taro-soft);
+  color: var(--taro-deep);
+  font-family: var(--font-vi);
+  font-size: 0.9em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.weather-gps-btn:active { transform: scale(0.99); }
+.weather-loc-status {
+  font-size: 0.8em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  padding: 0 2px;
+}
+.weather-loc-quick-row {
+  margin: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.weather-loc-quick-row::-webkit-scrollbar { display: none; }
+.weather-loc-quick-row .filter-chip { flex-shrink: 0; white-space: nowrap; }
+.weather-loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 44dvh;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
+.weather-loc-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-vi);
+}
+.weather-loc-item.is-active {
+  border-color: var(--taro);
+  background: var(--taro-soft);
+}
+.weather-loc-item-main {
+  min-width: 0;
+  flex: 1;
+}
+.weather-loc-item-name {
+  font-size: 0.94em;
+  font-weight: 800;
+  color: var(--ink);
+}
+.weather-loc-item-sub {
+  font-size: 0.78em;
+  color: var(--ink-muted);
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weather-loc-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75em;
+  font-weight: 800;
+  color: var(--taro-deep);
+  flex-shrink: 0;
+}
+
 .hidden { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
