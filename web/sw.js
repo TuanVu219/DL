@@ -1,14 +1,14 @@
-const CACHE_NAME = "alodai-pwa-v21";
+const CACHE_NAME = "alodai-pwa-v22";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=21",
-  "./config.js?v=21",
-  "./weather-locations.js?v=21",
-  "./weather.js?v=21",
-  "./recipes.js?v=21",
-  "./translate.js?v=21",
-  "./app.js?v=21",
+  "./styles.css?v=22",
+  "./config.js?v=22",
+  "./weather-locations.js?v=22",
+  "./weather.js?v=22",
+  "./recipes.js?v=22",
+  "./translate.js?v=22",
+  "./app.js?v=22",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icons/apple-touch-icon.png",

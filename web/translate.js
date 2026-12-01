@@ -522,6 +522,13 @@
           placeholder="${escapeHtml(ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder)}"
           aria-label="Nhập câu cần dịch"
         ></textarea>
+        <div id="translate-mic-status" class="translate-mic-status ${ui.listening ? "" : "hidden"}" role="status" aria-live="polite">
+          <span class="mic-status-left">
+            <span class="mic-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="mic-status-text">${isViToZh ? "Đang nghe tiếng Việt..." : "Đang nghe tiếng Đài..."}</span>
+          </span>
+          <span class="mic-stop-hint">Chạm mic để dừng</span>
+        </div>
         <div class="translate-input-footer">
           <div class="translate-input-tools">
             ${
@@ -534,11 +541,7 @@
             <button type="button" id="btn-translate-clear" class="translate-tool-btn ${ui.input.length ? "" : "hidden"}" aria-label="Xóa chữ" title="Xóa">
               ${svgIcon("x", "ic-sm")}
             </button>
-            <span id="translate-mic-status" class="translate-mic-status ${ui.listening ? "" : "hidden"}" role="status" aria-live="polite">
-              <span class="mic-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="mic-status-text">${isViToZh ? "Đang nghe tiếng Việt..." : "Đang nghe tiếng Đài..."}</span>
-            </span>
-            <span id="translate-char-count" class="translate-char-count ${ui.listening ? "hidden" : ""}">${ui.input.length}/${MAX_CHARS}</span>
+            <span id="translate-char-count" class="translate-char-count">${ui.input.length}/${MAX_CHARS}</span>
           </div>
           <button type="button" id="btn-translate-go" class="btn-pill btn-primary translate-go-btn">Dịch ngay</button>
         </div>
@@ -620,7 +623,6 @@
     const micBtn = document.getElementById("btn-translate-mic");
     const inputCard = document.getElementById("translate-input-card");
     const micStatusEl = document.getElementById("translate-mic-status");
-    const charCountEl = document.getElementById("translate-char-count");
 
     function setListeningUI(active) {
       ui.listening = Boolean(active);
@@ -631,7 +633,6 @@
       }
       if (inputCard) inputCard.classList.toggle("is-listening", ui.listening);
       if (micStatusEl) micStatusEl.classList.toggle("hidden", !ui.listening);
-      if (charCountEl) charCountEl.classList.toggle("hidden", ui.listening);
       if (inputEl) {
         inputEl.placeholder = ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder;
       }

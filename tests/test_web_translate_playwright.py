@@ -213,6 +213,12 @@ def test_bottom_nav_five_tabs_single_row_and_home_back_hidden_playwright(width: 
 
             ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=2)
             page = ctx.new_page()
+            page.add_init_script("""(() => {
+                window.SpeechRecognition = class MockRec {
+                    start() {}
+                    stop() { if (this.onend) this.onend(); }
+                };
+            })();""")
             page.route(
                 "https://api.open-meteo.com/v1/forecast*",
                 lambda route: route.fulfill(
@@ -226,21 +232,32 @@ def test_bottom_nav_five_tabs_single_row_and_home_back_hidden_playwright(width: 
             # Back arrow in header must be hidden on Home
             assert page.locator("#btn-back.hidden").count() == 1
 
-            # All 5 tabs must share the exact same y coordinate (single horizontal row, no wrapping)
+            # All 5 tabs must share the exact same y coordinate (single horizontal row) and labels fully inside viewport
             boxes = page.evaluate("""() => Array.from(document.querySelectorAll('#bottom-nav .tab-btn')).map(el => {
                 const r = el.getBoundingClientRect();
-                return { tab: el.getAttribute('data-tab'), x: r.x, y: r.y, right: r.right, h: r.height };
+                const sp = el.querySelector('span').getBoundingClientRect();
+                return { tab: el.getAttribute('data-tab'), x: r.x, y: r.y, right: r.right, h: r.height, labelBottom: sp.bottom };
             })""")
             assert len(boxes) == 5, f"Expected 5 tabs, got {len(boxes)}"
             y0 = boxes[0]["y"]
             for b in boxes:
                 assert abs(b["y"] - y0) <= 1.0, f"Tab {b['tab']} wrapped to another row at {width}x{height}: {boxes}"
                 assert b["right"] <= width + 1.0, f"Tab {b['tab']} overflowed viewport {width}: {boxes}"
+                assert b["labelBottom"] <= height, f"Tab {b['tab']} label clipped below viewport {height}: {boxes}"
 
-            # Clicking Dịch tab opens Translate screen cleanly
+            # Clicking Dịch tab -> fill text (shows X button) AND turn on Mic (shows listening bar) -> "Dịch ngay" stays inside card
             page.locator("#bottom-nav [data-tab='translate']").click()
             page.wait_for_selector("#translate-input")
             assert page.locator(".translate-head h1").inner_text().strip() == "Dịch Việt ↔ Đài"
+            page.locator("#translate-input").fill("Cho 1 trà sữa ít đường ít đá")
+            page.locator("#btn-translate-mic").click()
+            page.wait_for_selector("#translate-mic-status:not(.hidden)")
+            fit = page.evaluate("""() => {
+                const card = document.getElementById('translate-input-card').getBoundingClientRect();
+                const btn = document.getElementById('btn-translate-go').getBoundingClientRect();
+                return { cardRight: card.right, btnRight: btn.right, cardLeft: card.left, btnLeft: btn.left };
+            }""")
+            assert fit["btnRight"] <= fit["cardRight"] + 0.5, f"Dịch ngay overflowed input card at {width}x{height}: {fit}"
 
             browser.close()
     finally:
