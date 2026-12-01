@@ -203,6 +203,8 @@ EXTENDED_FORBIDDEN_VOCAB: dict[str, str] = {
     "肉末": "豬絞肉",
     "生抽": "醬油",
     "老抽": "醬油膏",
+    "松花蛋": "皮蛋",
+    "豆角": "四季豆",
     "包邮": "免運",
     "包郵": "免運",
     # Work, documents, banking, tech (unambiguous)

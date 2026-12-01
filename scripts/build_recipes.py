@@ -213,7 +213,7 @@ RAW_RECIPES: list[dict[str, Any]] = [
         "equipment": ["Bếp đơn"],
         "difficulty": "Dễ",
         "ingredients": [
-            {"vi": "Phi lê cá basa (hoặc cá hồi)", "amount": "250g", "zh": "巴沙魚片", "note": "Cá basa phi lê 巴沙魚片 rẻ, không xương; cá hồi là 鮭魚"},
+            {"vi": "Phi lê cá basa (hoặc cá hồi)", "amount": "250g", "zh": "巴沙魚片", "note": "Cá basa phi lê 巴沙魚片 (siêu thị hay ghi 多利魚) rẻ, không xương; cá hồi là 鮭魚"},
             {"vi": "Tỏi", "amount": "4 tép", "zh": "蒜頭", "note": ""},
             {"vi": "Ớt tươi (tùy chọn)", "amount": "1 quả", "zh": "辣椒", "note": ""},
             {"vi": "Nước mắm", "amount": "1.5 thìa canh", "zh": "魚露", "note": ""},
