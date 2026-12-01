@@ -556,6 +556,13 @@
     return sel;
   }
 
+  const TTS_RATE = {
+    zhNormal: 0.80,
+    zhSlow: 0.65,
+    viNormal: 0.88,
+    viSlow: 0.72,
+  };
+
   function speakZhTW(zhText, slow) {
     if (!("speechSynthesis" in window)) {
       alert("Trình duyệt này chưa hỗ trợ đọc giọng nói (speechSynthesis).");
@@ -565,7 +572,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(zhText);
       utter.lang = "zh-TW";
-      utter.rate = slow ? 0.62 : 0.95;
+      utter.rate = slow ? TTS_RATE.zhSlow : TTS_RATE.zhNormal;
       const voices = window.speechSynthesis.getVoices() || [];
       const normLang = (v) => String((v && v.lang) || "").toLowerCase().replace(/_/g, "-");
       const twVoice =
@@ -1517,10 +1524,18 @@
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || "zh-TW";
-      u.rate = slow ? 0.65 : 0.95;
+      const targetLang = lang || "zh-TW";
+      u.lang = targetLang;
+      const isVi = targetLang.toLowerCase().startsWith("vi");
+      u.rate = isVi
+        ? slow
+          ? TTS_RATE.viSlow
+          : TTS_RATE.viNormal
+        : slow
+        ? TTS_RATE.zhSlow
+        : TTS_RATE.zhNormal;
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const prefix = (lang || "zh-TW").toLowerCase();
+      const prefix = targetLang.toLowerCase();
       const match =
         voices.find((v) => v.lang && v.lang.toLowerCase() === prefix) ||
         voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix.split("-")[0]));

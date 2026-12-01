@@ -245,3 +245,122 @@ def test_bottom_nav_five_tabs_single_row_and_home_back_hidden_playwright(width: 
             browser.close()
     finally:
         server.shutdown()
+
+
+def test_mic_listening_ui_and_slower_tts_rates_playwright() -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            page = ctx.new_page()
+            page.add_init_script("""(() => {
+                window.__spoken = [];
+                window.__lastRec = null;
+                window.SpeechRecognition = class MockSpeechRecognition {
+                    constructor() {
+                        this.lang = '';
+                        this.interimResults = false;
+                        this.maxAlternatives = 1;
+                        window.__lastRec = this;
+                    }
+                    start() {}
+                    stop() { if (this.onend) this.onend(); }
+                };
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel = () => {};
+                    window.speechSynthesis.getVoices = () => [];
+                    window.speechSynthesis.speak = (u) => {
+                        window.__spoken.push({ text: u.text, lang: u.lang, rate: u.rate });
+                    };
+                }
+            })();""")
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+            page.route(
+                "https://alodai-translate.supersaza219.workers.dev*",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(
+                        {
+                            "translated": "謝謝" if "vi-zh" in (route.request.post_data or "") else "Cảm ơn",
+                            "pinyin": "xiè xie",
+                            "docBoi": "xiê xiệ",
+                            "note": "",
+                        },
+                        ensure_ascii=False,
+                    ),
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+
+            # 1. Check phrasebook speakZhTW rate == 0.80
+            page.locator("[data-open-cat='an-uong']").click()
+            page.wait_for_selector("[data-quick-speak]")
+            page.locator("[data-quick-speak]").first.click()
+            spoken = page.evaluate("() => window.__spoken")
+            assert len(spoken) == 1 and spoken[0]["lang"] == "zh-TW" and spoken[0]["rate"] == pytest.approx(0.80, abs=0.01)
+
+            # 2. Open Dịch -> click Mic -> verify listening animations, "Đang nghe..." badge, interimResults
+            page.locator("#bottom-nav [data-tab='translate']").click()
+            page.wait_for_selector("#btn-translate-mic")
+            page.locator("#btn-translate-mic").click()
+
+            assert page.locator("#btn-translate-mic.is-listening").count() == 1
+            assert page.locator("#translate-input-card.is-listening").count() == 1
+            assert page.locator("#translate-mic-status:not(.hidden)").count() == 1
+            assert "Đang nghe" in page.locator("#translate-mic-status").inner_text()
+            assert page.locator("#translate-input").get_attribute("placeholder") == "Đang nghe, bạn cứ nói đi nha..."
+            assert page.evaluate("() => window.__lastRec && window.__lastRec.interimResults === true") is True
+
+            # Simulate interim speech result -> live update in textarea -> stop mic cleans up animations
+            page.evaluate("""() => {
+                window.__lastRec.onresult({
+                    results: [{ 0: { transcript: 'Cảm ơn nhiều' }, isFinal: false }]
+                });
+            }""")
+            assert page.locator("#translate-input").input_value() == "Cảm ơn nhiều"
+            page.locator("#btn-translate-mic").click()
+            assert page.locator("#btn-translate-mic.is-listening").count() == 0
+            assert page.locator("#translate-mic-status.hidden").count() == 1
+
+            # 3. Check Translate zh-TW rate == 0.80 and vi-VN rate == 0.88
+            page.locator("#btn-translate-go").click()
+            page.wait_for_selector("#btn-translate-speak")
+            page.locator("#btn-translate-speak").click()
+
+            page.locator("#btn-translate-swap").click()
+            page.locator("#translate-input").fill("謝謝")
+            page.locator("#btn-translate-go").click()
+            page.wait_for_timeout(200)
+            page.locator("#btn-translate-speak").click()
+
+            spoken_all = page.evaluate("() => window.__spoken")
+            zh_rates = [s["rate"] for s in spoken_all if s["lang"] == "zh-TW"]
+            vi_rates = [s["rate"] for s in spoken_all if s["lang"] == "vi-VN"]
+            assert zh_rates and all(r <= 0.85 and abs(r - 0.80) < 0.01 for r in zh_rates), f"Bad zh-TW rates: {zh_rates}"
+            assert vi_rates and all(r <= 0.90 and abs(r - 0.88) < 0.01 for r in vi_rates), f"Bad vi-VN rates: {vi_rates}"
+
+            browser.close()
+    finally:
+        server.shutdown()

@@ -513,20 +513,20 @@
         <span class="translate-dir-lang ${!isViToZh ? "is-src" : ""}" id="translate-lang-right">${isViToZh ? "Trung Đài Loan" : "Tiếng Việt"}</span>
       </div>
 
-      <div class="translate-input-card">
+      <div id="translate-input-card" class="translate-input-card ${ui.listening ? "is-listening" : ""}">
         <textarea
           id="translate-input"
           class="translate-textarea ${!isViToZh ? "is-zh" : ""}"
           rows="2"
           maxlength="${MAX_CHARS}"
-          placeholder="${escapeHtml(placeholder)}"
+          placeholder="${escapeHtml(ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder)}"
           aria-label="Nhập câu cần dịch"
         ></textarea>
         <div class="translate-input-footer">
           <div class="translate-input-tools">
             ${
               hasSpeech
-                ? `<button type="button" id="btn-translate-mic" class="translate-tool-btn ${ui.listening ? "is-listening" : ""}" aria-label="Nói bằng micro" title="Nói bằng micro">
+                ? `<button type="button" id="btn-translate-mic" class="translate-tool-btn ${ui.listening ? "is-listening" : ""}" aria-label="${ui.listening ? "Dừng thu âm" : "Nói bằng micro"}" title="${ui.listening ? "Bấm để dừng" : "Nói bằng micro"}">
                     ${svgIcon("mic", "ic-sm")}
                   </button>`
                 : ""
@@ -534,7 +534,11 @@
             <button type="button" id="btn-translate-clear" class="translate-tool-btn ${ui.input.length ? "" : "hidden"}" aria-label="Xóa chữ" title="Xóa">
               ${svgIcon("x", "ic-sm")}
             </button>
-            <span id="translate-char-count" class="translate-char-count">${ui.input.length}/${MAX_CHARS}</span>
+            <span id="translate-mic-status" class="translate-mic-status ${ui.listening ? "" : "hidden"}" role="status" aria-live="polite">
+              <span class="mic-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="mic-status-text">${isViToZh ? "Đang nghe tiếng Việt..." : "Đang nghe tiếng Đài..."}</span>
+            </span>
+            <span id="translate-char-count" class="translate-char-count ${ui.listening ? "hidden" : ""}">${ui.input.length}/${MAX_CHARS}</span>
           </div>
           <button type="button" id="btn-translate-go" class="btn-pill btn-primary translate-go-btn">Dịch ngay</button>
         </div>
@@ -614,29 +618,53 @@
     }
 
     const micBtn = document.getElementById("btn-translate-mic");
+    const inputCard = document.getElementById("translate-input-card");
+    const micStatusEl = document.getElementById("translate-mic-status");
+    const charCountEl = document.getElementById("translate-char-count");
+
+    function setListeningUI(active) {
+      ui.listening = Boolean(active);
+      if (micBtn) {
+        micBtn.classList.toggle("is-listening", ui.listening);
+        micBtn.setAttribute("aria-label", ui.listening ? "Dừng thu âm" : "Nói bằng micro");
+        micBtn.setAttribute("title", ui.listening ? "Bấm để dừng" : "Nói bằng micro");
+      }
+      if (inputCard) inputCard.classList.toggle("is-listening", ui.listening);
+      if (micStatusEl) micStatusEl.classList.toggle("hidden", !ui.listening);
+      if (charCountEl) charCountEl.classList.toggle("hidden", ui.listening);
+      if (inputEl) {
+        inputEl.placeholder = ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder;
+      }
+    }
+
     if (micBtn) {
       micBtn.addEventListener("click", () => {
         const Ctor = getSpeechRecognitionCtor();
         if (!Ctor) return;
         if (ui.listening && activeRecognition) {
           try { activeRecognition.stop(); } catch {}
-          ui.listening = false;
-          micBtn.classList.remove("is-listening");
+          setListeningUI(false);
           return;
         }
         try {
           const rec = new Ctor();
           activeRecognition = rec;
           rec.lang = ui.direction === "vi-zh" ? "vi-VN" : "zh-TW";
-          rec.interimResults = false;
+          rec.interimResults = true;
           rec.maxAlternatives = 1;
-          ui.listening = true;
-          micBtn.classList.add("is-listening");
+          setListeningUI(true);
           rec.onresult = (ev) => {
-            const transcript =
-              ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-            if (transcript) {
-              ui.input = transcript.slice(0, MAX_CHARS);
+            let finalText = "";
+            let interimText = "";
+            for (let i = 0; i < (ev.results ? ev.results.length : 0); i += 1) {
+              const res = ev.results[i];
+              const chunk = res && res[0] ? res[0].transcript : "";
+              if (res && res.isFinal) finalText += chunk;
+              else interimText += chunk;
+            }
+            const combined = (finalText + interimText).trim();
+            if (combined) {
+              ui.input = combined.slice(0, MAX_CHARS);
               if (inputEl) {
                 inputEl.value = ui.input;
                 autoResizeTextarea(inputEl);
@@ -645,17 +673,14 @@
             }
           };
           rec.onerror = () => {
-            ui.listening = false;
-            micBtn.classList.remove("is-listening");
+            setListeningUI(false);
           };
           rec.onend = () => {
-            ui.listening = false;
-            micBtn.classList.remove("is-listening");
+            setListeningUI(false);
           };
           rec.start();
         } catch {
-          ui.listening = false;
-          micBtn.classList.remove("is-listening");
+          setListeningUI(false);
         }
       });
     }
