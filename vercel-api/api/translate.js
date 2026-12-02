@@ -57,6 +57,17 @@ function resolveLangs(body) {
   return { sourceLang, targetLang };
 }
 
+const VI_DOCBOI_DISALLOWED_RE =
+  /[^a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ0-9\s.,!?;:\-–()'"/]/g;
+
+function sanitizeDocBoi(text) {
+  return String(text || "")
+    .normalize("NFC")
+    .replace(VI_DOCBOI_DISALLOWED_RE, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function buildSystemInstruction(sourceLang, targetLang) {
   return [
     "You are Alo Đài, an expert translator for Vietnamese people living, studying, and traveling in Taiwan.",
@@ -68,8 +79,8 @@ function buildSystemInstruction(sourceLang, targetLang) {
     "- translated: the natural translation.",
     "- pinyin: Hanyu Pinyin with tone marks if targetLang is 'zh' (or pinyin of source if sourceLang is 'zh'), otherwise empty string ''.",
     "- ipa: IPA pronunciation enclosed in /.../ ONLY when targetLang is 'en', otherwise empty string ''.",
-    "- docBoi: easy Vietnamese phonetic approximation of Taiwanese Mandarin ONLY when targetLang is 'zh', otherwise empty string ''.",
-    "- note: a concise, friendly 1-sentence cultural or vocabulary tip in Vietnamese if genuinely helpful, otherwise empty string ''.",
+    "- docBoi: ONLY when targetLang is 'zh' (otherwise ''). STRICT RULES: use ONLY standard Vietnamese alphabet letters with Vietnamese tone marks, spaces, and basic punctuation/hyphens. ABSOLUTELY NO English letters like w, f, j, z and NO Thai, Chinese, or other foreign scripts. Transcribe close to natural Vietnamese pronunciation of Taiwan Mandarin (examples: wǒ -> uổ, nǎichá -> nải chá, dōngfěn -> tung phẩn, wàidài -> oai tai, xièxie -> xia xịa, gōngchē -> cung chơ, zhēnzhū -> chân chu).",
+    "- note: a concise, natural 1-sentence cultural or vocabulary tip written 100% in natural Vietnamese if genuinely helpful (otherwise ''). When citing a Taiwanese term, write ONLY the Traditional Chinese word with Pinyin in parentheses like 外帶 (wàidài); NEVER invent odd phonetic glosses or fake translations like 'ngoài đà'.",
   ].join("\n");
 }
 
@@ -154,7 +165,7 @@ async function callGeminiModel({ apiKey, model, text, sourceLang, targetLang }) 
       translated: String(parsed.translated || "").trim(),
       pinyin: String(parsed.pinyin || "").trim(),
       ipa: String(parsed.ipa || "").trim(),
-      docBoi: String(parsed.docBoi || "").trim(),
+      docBoi: targetLang === "zh" ? sanitizeDocBoi(parsed.docBoi) : "",
       note: String(parsed.note || "").trim(),
     },
   };
