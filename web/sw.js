@@ -1,15 +1,15 @@
-const CACHE_NAME = "alodai-pwa-v26";
+const CACHE_NAME = "alodai-pwa-v27";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=26",
-  "./config.js?v=26",
-  "./weather-locations.js?v=26",
-  "./weather.js?v=26",
-  "./recipes.js?v=26",
-  "./translate.js?v=26",
-  "./feedback.js?v=26",
-  "./app.js?v=26",
+  "./styles.css?v=27",
+  "./config.js?v=27",
+  "./weather-locations.js?v=27",
+  "./weather.js?v=27",
+  "./recipes.js?v=27",
+  "./translate.js?v=27",
+  "./feedback.js?v=27",
+  "./app.js?v=27",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icons/apple-touch-icon.png",
@@ -56,7 +56,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const reqUrl = new URL(event.request.url);
-  // Ignore cross-origin requests (Open-Meteo, Cloudflare Worker, Google Translate, MyMemory, Umami)
+  // Ignore cross-origin requests (Open-Meteo, dl-gold-beta.vercel.app, Google Translate, MyMemory, Apps Script, Umami)
   if (reqUrl.origin !== self.location.origin) return;
 
   if (isCoreNetworkFirst(reqUrl.pathname)) {

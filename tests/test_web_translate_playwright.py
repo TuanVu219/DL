@@ -114,7 +114,7 @@ def test_translate_two_layer_fallback_taiwan_norm_and_history_playwright() -> No
                 else:
                     route.fulfill(status=502, content_type="application/json", body='{"error":"upstream"}')
 
-            page.route("https://alodai-translate.supersaza219.workers.dev*", _handle_worker)
+            page.route("https://dl-gold-beta.vercel.app/api/translate*", _handle_worker)
             page.route(
                 "https://translate.googleapis.com/translate_a/single*",
                 lambda route: route.fulfill(
@@ -313,7 +313,7 @@ def test_mic_listening_ui_and_slower_tts_rates_playwright() -> None:
                 ),
             )
             page.route(
-                "https://alodai-translate.supersaza219.workers.dev*",
+                "https://dl-gold-beta.vercel.app/api/translate*",
                 lambda route: route.fulfill(
                     status=200,
                     content_type="application/json",
@@ -463,7 +463,7 @@ def test_translate_three_languages_picker_ipa_and_en_zh_fallback_playwright() ->
                 else:
                     route.fulfill(status=200, content_type="application/json", body='{"translated":"OK"}')
 
-            page.route("https://alodai-translate.supersaza219.workers.dev*", _handle_worker)
+            page.route("https://dl-gold-beta.vercel.app/api/translate*", _handle_worker)
             page.route(
                 "https://translate.googleapis.com/translate_a/single*",
                 lambda route: route.fulfill(

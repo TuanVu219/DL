@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const TRANSLATE_WORKER_URL = "https://alodai-translate.supersaza219.workers.dev";
+  const TRANSLATE_WORKER_URL = "https://dl-gold-beta.vercel.app/api/translate";
   const GOOGLE_GTX_BASE = "https://translate.googleapis.com/translate_a/single";
   const MYMEMORY_BASE = "https://api.mymemory.translated.net/get";
   const HISTORY_KEY = "alodai_translate_history";
