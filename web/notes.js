@@ -762,7 +762,7 @@
     const editBtn = document.getElementById("btn-viewer-edit");
     if (editBtn) {
       editBtn.addEventListener("click", () => {
-        openNoteEditor(item.id, "note");
+        openNoteEditor(item.id, "note", { replaceModal: true });
       });
     }
 
@@ -783,7 +783,7 @@
     }
   }
 
-  function openNoteEditor(editId, defaultType) {
+  function openNoteEditor(editId, defaultType, opts) {
     const bodyEl = document.getElementById("note-editor-body");
     const titleHeaderEl = document.getElementById("note-editor-heading");
     if (!bodyEl) return;
@@ -1047,16 +1047,18 @@
           pinned: pinVal,
         });
       }
+      ui.editingId = null;
       ui.activeTab = selType;
       if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
       renderNotesListsInPlace();
+      if (activeCallbacks && activeCallbacks.onNotesChanged) activeCallbacks.onNotesChanged();
     });
 
     applyModeUI();
     renderDraftSteps();
 
     if (activeCallbacks && activeCallbacks.onOpenEditorModal) {
-      activeCallbacks.onOpenEditorModal();
+      activeCallbacks.onOpenEditorModal(opts || {});
     }
   }
 

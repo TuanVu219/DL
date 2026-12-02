@@ -255,3 +255,88 @@ def test_notes_offline_flow_templates_undo_and_persistence_playwright(width: int
             browser.close()
     finally:
         server.shutdown()
+
+
+def test_note_edit_from_viewer_updates_list_and_reopen_viewer_playwright() -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            page = ctx.new_page()
+            errors: list[str] = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.locator("#btn-open-notes").click()
+            page.locator("[data-notes-tab='note']").click()
+
+            # 1. Create note "Đổ rác" / "Đổ rác hôm nay"
+            page.locator("#btn-notes-new-note").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            page.locator("#note-edit-title").fill("Đổ rác")
+            page.locator("#note-edit-detail").fill("Đổ rác hôm nay")
+            page.locator("#btn-note-save").click()
+            page.wait_for_selector("#note-editor-modal", state="hidden")
+            assert "Đổ rác hôm nay" in page.locator("#notes-active-list").inner_text()
+
+            # 2. Open Viewer -> click "Chỉnh sửa" -> edit to long multi-line text -> click "Lưu ghi chú"
+            page.locator("[data-note-view]").first.click()
+            page.wait_for_selector("#note-viewer-modal:not(.hidden)")
+            page.locator("#btn-viewer-edit").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+
+            new_body = "Xe rác đến lúc 20:30 thứ 2, 4, 6\nDùng túi rác xanh Đài Bắc (專用垃圾袋)\nPhân loại rác tái chế riêng"
+            page.locator("#note-edit-detail").fill(new_body)
+            page.locator("#btn-note-save").click()
+            page.wait_for_timeout(200)
+
+            # Both Editor AND Viewer must be closed cleanly (no stale Viewer popping back up!)
+            assert page.locator("#note-editor-modal.hidden").count() == 1
+            assert page.locator("#note-viewer-modal.hidden").count() == 1
+
+            # List immediately shows new text, NOT old "Đổ rác hôm nay"
+            list_txt = page.locator("#notes-active-list").inner_text()
+            assert "Xe rác đến lúc 20:30" in list_txt
+            assert "Đổ rác hôm nay" not in list_txt
+
+            # Re-open Viewer -> displays fresh saved text, NOT old text
+            page.locator("[data-note-view]").first.click()
+            page.wait_for_selector("#note-viewer-modal:not(.hidden)")
+            viewer_txt = page.locator("#note-viewer-content").inner_text()
+            assert "Phân loại rác tái chế riêng" in viewer_txt
+            assert "Đổ rác hôm nay" not in viewer_txt
+
+            # Reload page -> still shows new text cleanly
+            page.reload(wait_until="networkidle")
+            page.locator("#btn-open-notes").click()
+            page.locator("[data-notes-tab='note']").click()
+            page.locator("[data-note-view]").first.click()
+            page.wait_for_selector("#note-viewer-modal:not(.hidden)")
+            assert "Phân loại rác tái chế riêng" in page.locator("#note-viewer-content").inner_text()
+            assert "Đổ rác hôm nay" not in page.locator("#note-viewer-content").inner_text()
+            assert not errors, f"Page errors: {errors}"
+
+            browser.close()
+    finally:
+        server.shutdown()

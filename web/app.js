@@ -258,6 +258,16 @@
     syncModalsDOM();
   }
 
+  function replaceModalState(name) {
+    if (!state.activeModal) {
+      openModalState(name);
+      return;
+    }
+    state.activeModal = name;
+    replaceHistoryState();
+    syncModalsDOM();
+  }
+
   function navigateTo(patch, opts) {
     const fromPopState = Boolean(opts && opts.fromPopState);
     if (patch && patch.view === "detail" && state.view !== "detail") {
@@ -1616,10 +1626,26 @@
       });
     } else if (state.view === "notes" && window.ALODAI_NOTES) {
       window.ALODAI_NOTES.renderNotesView(main, {
-        onOpenEditorModal: () => openModalState("note-editor"),
+        onOpenEditorModal: (opts) =>
+          opts && opts.replaceModal ? replaceModalState("note-editor") : openModalState("note-editor"),
         onOpenViewerModal: () => openModalState("note-viewer"),
         onOpenTemplatesModal: () => openModalState("note-templates"),
-        onCloseModal: goBack,
+        onCloseModal: () => {
+          closeAllModalsDOM();
+          goBack();
+        },
+        onNotesChanged: () => {
+          const homeSlot = document.getElementById("home-notes-slot");
+          if (homeSlot && window.ALODAI_NOTES) {
+            window.ALODAI_NOTES.renderHomeSummaryInto(homeSlot, {
+              onOpenNotes: () => navigateTo({ view: "notes" }),
+              onOpenNotesCreate: () => {
+                navigateTo({ view: "notes" });
+                if (window.ALODAI_NOTES) window.ALODAI_NOTES.openNoteEditor(null);
+              },
+            });
+          }
+        },
       });
     } else if (state.view === "translate" && window.ALODAI_TRANSLATE) {
       window.ALODAI_TRANSLATE.renderTranslateView(main, {
