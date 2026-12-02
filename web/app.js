@@ -335,6 +335,14 @@
       state.recipeSearch = s.recipeSearch || "";
       state.feedbackContext = s.feedbackContext || null;
       state.activeModal = s.modal || null;
+      // Never resurrect a stale/cleared Note Viewer sheet on popstate
+      if (state.activeModal === "note-viewer") {
+        const vb = document.getElementById("note-viewer-body");
+        if (!vb || !vb.innerHTML.trim()) {
+          state.activeModal = null;
+          replaceHistoryState();
+        }
+      }
     } else {
       state.historyDepth = Math.max(0, state.historyDepth - 1);
       if (state.activeModal) {

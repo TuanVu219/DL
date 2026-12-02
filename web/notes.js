@@ -762,6 +762,7 @@
     const editBtn = document.getElementById("btn-viewer-edit");
     if (editBtn) {
       editBtn.addEventListener("click", () => {
+        bodyEl.innerHTML = "";
         openNoteEditor(item.id, "note", { replaceModal: true });
       });
     }
@@ -769,6 +770,7 @@
     const delBtn = document.getElementById("btn-viewer-delete");
     if (delBtn) {
       delBtn.addEventListener("click", () => {
+        bodyEl.innerHTML = "";
         const removed = deleteNoteById(item.id);
         if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
         if (removed) {
@@ -1047,6 +1049,8 @@
           pinned: pinVal,
         });
       }
+      const viewerBody = document.getElementById("note-viewer-body");
+      if (viewerBody) viewerBody.innerHTML = "";
       ui.editingId = null;
       ui.activeTab = selType;
       if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
