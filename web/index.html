@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="stylesheet" href="./styles.css?v=23">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -158,6 +158,19 @@
         </div>
 
         <div class="setting-group">
+          <button type="button" id="btn-settings-feedback" class="settings-feedback-card">
+            <span class="settings-feedback-ic">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+            </span>
+            <span class="settings-feedback-text">
+              <span class="settings-feedback-title">Góp ý & Đề xuất thêm</span>
+              <span class="settings-feedback-sub">Báo từ chưa chuẩn Đài, đề xuất thêm câu giao tiếp hoặc món ăn</span>
+            </span>
+            <svg class="ic ic-sm settings-feedback-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="setting-group">
           <div class="setting-label">Chế độ duyệt cho người Đài</div>
           <p class="setting-hint">Mở qua <code>?review=1</code> để chấm tự nhiên, chọn phương án và xuất CSV/JSON.</p>
           <button id="btn-toggle-review-mode" class="btn-pill btn-soft btn-full">Mở chế độ duyệt (?review=1)</button>
@@ -170,26 +183,19 @@
     </div>
   </div>
 
-  <!-- Feedback / Report Modal (works 100% offline: copy phrase or open ?review=1) -->
-  <div id="feedback-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Góp ý câu chưa tự nhiên">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Góp ý câu chưa tự nhiên</h2>
-        <button id="btn-feedback-close" class="icon-btn" aria-label="Đóng">
+  <!-- Feedback & Correction Modal (direct to Google Sheets via Apps Script) -->
+  <div id="feedback-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Góp ý cho Alo Đài">
+    <div class="modal-card fb-modal-card">
+      <div class="modal-header fb-modal-header">
+        <div>
+          <h2>Góp ý cho Alo Đài</h2>
+          <p class="fb-modal-sub">Mỗi góp ý của bạn giúp app chuẩn giọng Đài hơn nhiều đó</p>
+        </div>
+        <button id="btn-feedback-close" type="button" class="icon-btn" aria-label="Đóng">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="modal-body">
-        <p class="setting-hint">
-          Sao chép nội dung câu bên dưới để gửi cho nhóm biên tập, hoặc bật chế độ duyệt <code>?review=1</code> để chấm và xuất file CSV/JSON trực tiếp.
-        </p>
-        <textarea id="feedback-copy-text" class="feedback-textarea" rows="5" readonly></textarea>
-        <div class="feedback-actions">
-          <button id="btn-feedback-copy" class="btn-pill btn-primary btn-full">Sao chép nội dung câu</button>
-          <button id="btn-feedback-review" class="btn-pill btn-soft btn-full">Mở chế độ duyệt (?review=1)</button>
-          <a id="btn-feedback-external" class="btn-pill btn-soft btn-full hidden" target="_blank" rel="noopener">Mở biểu mẫu góp ý</a>
-        </div>
-      </div>
+      <div id="feedback-modal-body" class="modal-body fb-modal-body"></div>
     </div>
   </div>
 
@@ -259,11 +265,12 @@
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
   </div>
 
-  <script src="./config.js?v=22"></script>
-  <script src="./weather-locations.js?v=22"></script>
-  <script src="./weather.js?v=22"></script>
-  <script src="./recipes.js?v=22"></script>
-  <script src="./translate.js?v=22"></script>
-  <script src="./app.js?v=22"></script>
+  <script src="./config.js?v=23"></script>
+  <script src="./weather-locations.js?v=23"></script>
+  <script src="./weather.js?v=23"></script>
+  <script src="./recipes.js?v=23"></script>
+  <script src="./translate.js?v=23"></script>
+  <script src="./feedback.js?v=23"></script>
+  <script src="./app.js?v=23"></script>
 </body>
 </html>

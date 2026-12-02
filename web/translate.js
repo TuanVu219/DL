@@ -51,6 +51,7 @@
     clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     wifiOff: '<line x1="2" x2="22" y1="2" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" x2="12.01" y1="20" y2="20"/>',
     trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   };
 
   function svgIcon(name, cls) {
@@ -339,6 +340,12 @@
             ${svgIcon("copy", "ic-sm")}
           </button>
         </div>
+
+        <div class="translate-report-row">
+          <button type="button" id="btn-translate-feedback" class="btn-report-subtle">
+            ${svgIcon("message", "ic-xs")} Báo sai / Góp ý bản dịch
+          </button>
+        </div>
       </div>
     `;
 
@@ -382,6 +389,17 @@
           copyBtn.classList.remove("is-copied");
           copyBtn.innerHTML = svgIcon("copy", "ic-sm");
         }, 1600);
+      });
+    }
+
+    const fbBtn = document.getElementById("btn-translate-feedback");
+    if (fbBtn && ctx.onOpenFeedback) {
+      fbBtn.addEventListener("click", () => {
+        const dirText = isToZh ? "Việt → Đài" : "Đài → Việt";
+        ctx.onOpenFeedback({
+          contextLabel: `Dịch (${dirText} · ${badgeLabel})`,
+          originalContent: `${r.source} → ${r.translated}`,
+        });
       });
     }
   }

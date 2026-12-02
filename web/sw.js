@@ -1,14 +1,15 @@
-const CACHE_NAME = "alodai-pwa-v22";
+const CACHE_NAME = "alodai-pwa-v23";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=22",
-  "./config.js?v=22",
-  "./weather-locations.js?v=22",
-  "./weather.js?v=22",
-  "./recipes.js?v=22",
-  "./translate.js?v=22",
-  "./app.js?v=22",
+  "./styles.css?v=23",
+  "./config.js?v=23",
+  "./weather-locations.js?v=23",
+  "./weather.js?v=23",
+  "./recipes.js?v=23",
+  "./translate.js?v=23",
+  "./feedback.js?v=23",
+  "./app.js?v=23",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icons/apple-touch-icon.png",
@@ -28,7 +29,7 @@ const PRECACHE_URLS = [
 function isCoreNetworkFirst(pathname) {
   return (
     pathname.endsWith("/") ||
-    /(?:index\.html|app\.js|weather-locations\.js|weather\.js|recipes\.js|translate\.js|styles\.css|config\.js|\.json)$/.test(
+    /(?:index\.html|app\.js|weather-locations\.js|weather\.js|recipes\.js|translate\.js|feedback\.js|styles\.css|config\.js|\.json)$/.test(
       pathname
     )
   );

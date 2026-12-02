@@ -18,6 +18,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "weather.js",
         "recipes.js",
         "translate.js",
+        "feedback.js",
         "app.js",
         "sw.js",
         "manifest.webmanifest",
@@ -88,6 +89,11 @@ def test_web_pwa_zero_external_urls_or_tracking() -> None:
     )
     assert tr_urls and all(u.startswith(allowed_tr) for u in tr_urls), (
         f"Unexpected external URL in web/translate.js: {tr_urls}"
+    )
+    fb_txt = (WEB_DIR / "feedback.js").read_text(encoding="utf-8")
+    fb_urls = re.findall(r"https?://[^\s\"'`]+", fb_txt)
+    assert fb_urls and all(u.startswith("https://script.google.com/") for u in fb_urls), (
+        f"Unexpected external URL in web/feedback.js: {fb_urls}"
     )
 
 
@@ -189,16 +195,17 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("settings", "Cài đặt"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v22' in sw, "Expected web/sw.js cache version alodai-pwa-v22"
+    assert 'alodai-pwa-v23' in sw, "Expected web/sw.js cache version alodai-pwa-v23"
     assert "self.skipWaiting()" in sw and "self.clients.claim()" in sw
     for asset in (
-        "./styles.css?v=22",
-        "./config.js?v=22",
-        "./weather-locations.js?v=22",
-        "./weather.js?v=22",
-        "./recipes.js?v=22",
-        "./translate.js?v=22",
-        "./app.js?v=22",
+        "./styles.css?v=23",
+        "./config.js?v=23",
+        "./weather-locations.js?v=23",
+        "./weather.js?v=23",
+        "./recipes.js?v=23",
+        "./translate.js?v=23",
+        "./feedback.js?v=23",
+        "./app.js?v=23",
     ):
         assert asset in html, f"Missing versioned asset {asset} in web/index.html"
         assert asset in sw, f"Missing versioned asset {asset} in web/sw.js PRECACHE_URLS"

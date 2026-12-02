@@ -25,6 +25,7 @@
     store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
     "map-pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     check: '<polyline points="20 6 9 17 4 12"/>',
+    "message-square": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   };
 
   function icon(name, cls) {
@@ -596,24 +597,24 @@
     return phrase ? `${base}${sep}id=${encodeURIComponent(phrase.id)}` : base;
   }
 
-  function openFeedbackModal(phrase, resolved) {
+  function openFeedbackModal(contextOrPhrase, resolved) {
     const modal = document.getElementById("feedback-modal");
-    const textarea = document.getElementById("feedback-copy-text");
-    const copyBtn = document.getElementById("btn-feedback-copy");
-    const extLink = document.getElementById("btn-feedback-external");
-    if (!modal || !textarea) return;
-    textarea.value = phrase && resolved
-      ? `ID: ${phrase.id}\nTiếng Việt: ${resolved.vi}\nTiếng Trung: ${resolved.zh}\nGóp ý sửa: `
-      : "Alo Đài — Góp ý câu chưa tự nhiên:\nID câu: \nGóp ý sửa: ";
-    copyBtn.textContent = "Sao chép nội dung câu";
-    const extUrl = buildReportUrl(phrase, resolved);
-    if (extUrl && extLink) {
-      extLink.href = extUrl;
-      extLink.classList.remove("hidden");
-    } else if (extLink) {
-      extLink.removeAttribute("href");
-      extLink.classList.add("hidden");
+    const bodyEl = document.getElementById("feedback-modal-body");
+    if (!modal || !bodyEl || !window.ALODAI_FEEDBACK) return;
+    let ctx = { contextLabel: "Góp ý chung", originalContent: "" };
+    if (contextOrPhrase && typeof contextOrPhrase === "object") {
+      if (contextOrPhrase.contextLabel) {
+        ctx = contextOrPhrase;
+      } else if (contextOrPhrase.id && resolved) {
+        const catMeta = CATEGORY_META[contextOrPhrase.category];
+        const catName = catMeta ? catMeta.name : contextOrPhrase.category || "Câu giao tiếp";
+        ctx = {
+          contextLabel: `${catName} — ${contextOrPhrase.id}`,
+          originalContent: `${resolved.vi} | ${resolved.zh}`,
+        };
+      }
     }
+    window.ALODAI_FEEDBACK.renderFeedbackForm(bodyEl, ctx, goBack);
     openModalState("feedback");
   }
 
@@ -1365,6 +1366,12 @@
         ${repliesHtml}
       </div>
 
+      <div class="report-subtle-row">
+        <button type="button" id="btn-phrase-report" class="btn-report-subtle">
+          ${icon("message-square", "ic-xs")} Báo sai / Góp ý câu này
+        </button>
+      </div>
+
       ${reviewPanelHtml}
     `;
 
@@ -1384,6 +1391,8 @@
 
     const detailFb = document.getElementById("btn-detail-feedback");
     if (detailFb) detailFb.addEventListener("click", () => openFeedbackModal(phrase, res));
+    const phraseReportBtn = document.getElementById("btn-phrase-report");
+    if (phraseReportBtn) phraseReportBtn.addEventListener("click", () => openFeedbackModal(phrase, res));
 
     if (state.reviewMode) {
       const updateRev = (patch) => {
@@ -1581,6 +1590,7 @@
         onShowModal: (res) => openShowModal(res),
         onSpeak: (text, lang) => speakLang(text, lang, false),
         onGoHome: () => navigateTo({ view: "home" }),
+        onOpenFeedback: (ctx) => openFeedbackModal(ctx),
       });
     } else if (state.view === "recipes" && window.ALODAI_RECIPES) {
       window.ALODAI_RECIPES.renderRecipesList(main, {
@@ -1599,6 +1609,7 @@
       window.ALODAI_RECIPES.renderRecipeDetail(main, {
         recipe,
         onShowIngredient: (res) => openShowModal(res),
+        onOpenFeedback: (ctx) => openFeedbackModal(ctx),
       });
     }
   }
@@ -1648,35 +1659,19 @@
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) goBack();
     });
+    const settingsFbBtn = document.getElementById("btn-settings-feedback");
+    if (settingsFbBtn) {
+      settingsFbBtn.addEventListener("click", () => {
+        openFeedbackModal({ contextLabel: "Góp ý chung", originalContent: "" });
+      });
+    }
 
-    // Feedback modal (offline copy + ?review=1)
+    // Feedback modal (direct to Google Sheets via Apps Script)
     const feedbackModal = document.getElementById("feedback-modal");
     if (feedbackModal) {
       document.getElementById("btn-feedback-close").addEventListener("click", goBack);
       feedbackModal.addEventListener("click", (e) => {
         if (e.target === feedbackModal) goBack();
-      });
-      document.getElementById("btn-feedback-copy").addEventListener("click", () => {
-        const ta = document.getElementById("feedback-copy-text");
-        const btn = document.getElementById("btn-feedback-copy");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(ta.value).catch(() => {
-            ta.select();
-            document.execCommand("copy");
-          });
-        } else {
-          ta.select();
-          document.execCommand("copy");
-        }
-        btn.textContent = "Đã sao chép!";
-      });
-      document.getElementById("btn-feedback-review").addEventListener("click", () => {
-        state.reviewMode = true;
-        const url = new URL(window.location.href);
-        url.searchParams.set("review", "1");
-        window.history.replaceState(buildHistoryState(state.historyDepth), "", url.pathname + url.search);
-        goBack();
-        render();
       });
     }
 
