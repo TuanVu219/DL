@@ -726,6 +726,11 @@
       inputEl.addEventListener("input", (e) => {
         ui.input = e.target.value;
         autoResizeTextarea(inputEl);
+        if (!ui.input.trim() && (ui.result || ui.error)) {
+          ui.result = null;
+          ui.error = "";
+          renderResultSlot(ctx);
+        }
         updateSubmitButtonState();
       });
       inputEl.addEventListener("keydown", (e) => {
@@ -777,6 +782,7 @@
           }
         }
         ui.openPicker = null;
+        ui.result = null;
         ui.error = "";
         renderTranslateView(main, ctx);
       });
@@ -790,18 +796,16 @@
         ui.targetLang = oldSrc;
         ui.openPicker = null;
         ui.swapSpin = !ui.swapSpin;
-        if (ui.result && ui.result.translated) {
-          const prevSrc = ui.result.source;
+        const curInput = ui.input.trim();
+        if (
+          curInput &&
+          ui.result &&
+          ui.result.translated &&
+          curInput === String(ui.result.source || "").trim()
+        ) {
           ui.input = ui.result.translated;
-          ui.result = {
-            ...ui.result,
-            sourceLang: ui.sourceLang,
-            targetLang: ui.targetLang,
-            direction: `${ui.sourceLang}-${ui.targetLang}`,
-            source: ui.result.translated,
-            translated: prevSrc,
-          };
         }
+        ui.result = null;
         ui.error = "";
         renderTranslateView(main, ctx);
       });

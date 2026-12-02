@@ -4,7 +4,7 @@
 
   const FEEDBACK_ENDPOINT_URL =
     "https://script.google.com/macros/s/AKfycbyoOm4Ua82LGOeALE8EmiK1nubIWDgE3Pundyias8SZkFeOn1B_3AR-xVaeq4mzb65Z3g/exec";
-  const APP_VERSION = "alodai-pwa-v27";
+  const APP_VERSION = "alodai-pwa-v28";
   const COOLDOWN_KEY = "alodai_feedback_last_sent";
   const COOLDOWN_MS = 30000; // 30 seconds
   const MIN_LEN = 5;

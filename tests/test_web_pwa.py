@@ -196,17 +196,17 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("feedback", "Góp ý"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v27' in sw, "Expected web/sw.js cache version alodai-pwa-v27"
+    assert 'alodai-pwa-v28' in sw, "Expected web/sw.js cache version alodai-pwa-v28"
     assert "self.skipWaiting()" in sw and "self.clients.claim()" in sw
     for asset in (
-        "./styles.css?v=27",
-        "./config.js?v=27",
-        "./weather-locations.js?v=27",
-        "./weather.js?v=27",
-        "./recipes.js?v=27",
-        "./translate.js?v=27",
-        "./feedback.js?v=27",
-        "./app.js?v=27",
+        "./styles.css?v=28",
+        "./config.js?v=28",
+        "./weather-locations.js?v=28",
+        "./weather.js?v=28",
+        "./recipes.js?v=28",
+        "./translate.js?v=28",
+        "./feedback.js?v=28",
+        "./app.js?v=28",
     ):
         assert asset in html, f"Missing versioned asset {asset} in web/index.html"
         assert asset in sw, f"Missing versioned asset {asset} in web/sw.js PRECACHE_URLS"

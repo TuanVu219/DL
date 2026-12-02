@@ -546,3 +546,110 @@ def test_translate_three_languages_picker_ipa_and_en_zh_fallback_playwright() ->
             browser.close()
     finally:
         server.shutdown()
+
+
+def test_translate_clear_swap_and_lang_change_state_sync_playwright() -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            page = ctx.new_page()
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+            page.route(
+                "https://dl-gold-beta.vercel.app/api/translate*",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(
+                        {
+                            "translated": "謝謝",
+                            "pinyin": "xièxie",
+                            "ipa": "",
+                            "docBoi": "xia xịa",
+                            "note": "Câu cảm ơn thông dụng nhất ở Đài Loan.",
+                        },
+                        ensure_ascii=False,
+                    ),
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.locator("#bottom-nav [data-tab='translate']").click()
+            page.wait_for_selector("#btn-lang-src")
+
+            def _switch_to_en_zh():
+                page.locator("#btn-lang-src").click()
+                page.locator("[data-pick-lang='en']").click()
+                page.locator("#btn-lang-tgt").click()
+                page.locator("[data-pick-lang='zh']").click()
+
+            # Case 1: Translate en -> zh ("thank you" -> "謝謝"), click × to clear -> result hides;
+            # then switch lang & click ⇄ -> input stays EMPTY and result stays HIDDEN
+            _switch_to_en_zh()
+            page.locator("#translate-input").fill("thank you")
+            page.locator("#btn-translate-go").click()
+            page.wait_for_selector(".translate-result-card")
+
+            page.locator("#btn-translate-clear").click()
+            assert page.locator("#translate-input").input_value() == ""
+            assert page.locator(".translate-result-card").count() == 0
+
+            page.locator("#btn-lang-src").click()
+            page.locator("[data-pick-lang='vi']").click()
+            page.locator("#btn-translate-swap").click()
+            assert page.locator("#translate-input").input_value() == ""
+            assert page.locator(".translate-result-card").count() == 0
+
+            # Case 2: Translate en -> zh ("thank you" -> "謝謝"), keep result then click ⇄ ->
+            # languages swap to zh -> en, input becomes "謝謝", and old result card ("Chuẩn Đài", "xia xịa", "xièxie") is hidden
+            _switch_to_en_zh()
+            page.locator("#translate-input").fill("thank you")
+            page.locator("#btn-translate-go").click()
+            page.wait_for_selector(".translate-result-card")
+            assert "Chuẩn Đài" in page.locator(".translate-result-card").inner_text()
+
+            page.locator("#btn-translate-swap").click()
+            assert page.locator("#translate-lang-left").inner_text().strip() == "Trung Đài"
+            assert page.locator("#translate-lang-right").inner_text().strip() == "Tiếng Anh"
+            assert page.locator("#translate-input").input_value() == "謝謝"
+            assert page.locator(".translate-result-card").count() == 0
+
+            # Case 3: Translate en -> zh, then change languages to vi -> en ->
+            # old result card is hidden and input is NOT overwritten with "謝謝"
+            _switch_to_en_zh()
+            page.locator("#translate-input").fill("thank you")
+            page.locator("#btn-translate-go").click()
+            page.wait_for_selector(".translate-result-card")
+
+            page.locator("#btn-lang-src").click()
+            page.locator("[data-pick-lang='vi']").click()
+            page.locator("#btn-lang-tgt").click()
+            page.locator("[data-pick-lang='en']").click()
+            assert page.locator("#translate-lang-left").inner_text().strip() == "Tiếng Việt"
+            assert page.locator("#translate-lang-right").inner_text().strip() == "Tiếng Anh"
+            assert page.locator(".translate-result-card").count() == 0
+            assert page.locator("#translate-input").input_value() != "謝謝"
+
+            browser.close()
+    finally:
+        server.shutdown()
