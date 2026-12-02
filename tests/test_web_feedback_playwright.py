@@ -155,11 +155,13 @@ def test_feedback_tab_submit_cooldown_and_contextual_clear_playwright() -> None:
             page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
             page.wait_for_selector("#bottom-nav [data-tab='feedback']")
 
-            # 1. Open Góp ý tab directly -> pick chip -> fill -> submit
+            # 1. Open Góp ý tab directly -> verify 5 chips (incl. "Khác") -> pick chip -> fill -> submit
             page.locator("#bottom-nav [data-tab='feedback']").click()
             page.wait_for_selector("#fb-message")
             assert page.locator("#bottom-nav [data-tab='feedback'].active").count() == 1
             assert page.locator("#fb-context-box").count() == 0
+            assert page.locator("[data-fb-type]").count() == 5
+            assert page.locator("[data-fb-type='Khác']").count() == 1
 
             page.locator("[data-fb-type='Đề xuất câu mới']").click()
             page.locator("#fb-message").fill("Thêm câu hỏi đường ra chợ đêm Sĩ Lâm nhé!")
@@ -176,7 +178,7 @@ def test_feedback_tab_submit_cooldown_and_contextual_clear_playwright() -> None:
             assert body["originalContent"] == ""
             assert body["message"] == "Thêm câu hỏi đường ra chợ đêm Sĩ Lâm nhé!"
             assert body["contact"] == "@testuser"
-            assert body["appVersion"] == "alodai-pwa-v24"
+            assert body["appVersion"] == "alodai-pwa-v25"
 
             # 2. Click "Gửi góp ý khác" -> try submitting immediately -> 30s cooldown triggers
             page.locator("#btn-fb-another").click()

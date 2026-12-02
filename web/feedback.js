@@ -4,7 +4,7 @@
 
   const FEEDBACK_ENDPOINT_URL =
     "https://script.google.com/macros/s/AKfycbyoOm4Ua82LGOeALE8EmiK1nubIWDgE3Pundyias8SZkFeOn1B_3AR-xVaeq4mzb65Z3g/exec";
-  const APP_VERSION = "alodai-pwa-v24";
+  const APP_VERSION = "alodai-pwa-v25";
   const COOLDOWN_KEY = "alodai_feedback_last_sent";
   const COOLDOWN_MS = 30000; // 30 seconds
   const MIN_LEN = 5;
@@ -31,6 +31,11 @@
       id: "Báo lỗi app",
       label: "Báo lỗi app",
       placeholder: "VD: Bấm nút ... trên máy iPhone/Android thì bị...",
+    },
+    {
+      id: "Khác",
+      label: "Khác",
+      placeholder: "VD: Góp ý giao diện, tính năng mới hoặc bất kỳ điều gì bạn muốn nhắn cho Alo Đài...",
     },
   ];
 
