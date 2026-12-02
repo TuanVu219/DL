@@ -1654,11 +1654,11 @@ h1, h2, h3, strong { font-weight: 800; }
 .show-modal-pinyin { font-size: 1.05rem; color: #524F49; }
 .show-modal-vi { font-size: 0.95rem; color: #524F49; max-width: 640px; }
 
-/* Settings Modal */
+/* Settings & Bottom Sheet Modals (always above 5-tab .bottom-nav) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 1100;
   background: rgba(42, 34, 51, 0.45);
   display: flex;
   align-items: flex-end;
@@ -3323,6 +3323,224 @@ h1, h2, h3, strong { font-weight: 800; }
   padding: 6px 14px;
   border-radius: var(--pill);
   cursor: pointer;
+}
+
+/* Slim Pastel Progress Bar */
+.notes-progress-box {
+  background: var(--surface);
+  border: 1px solid var(--taro-border);
+  border-radius: 16px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.notes-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.notes-progress-meta strong {
+  color: var(--taro-deep);
+}
+.notes-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--pill);
+  background: var(--taro-soft);
+  overflow: hidden;
+}
+.notes-progress-fill {
+  height: 100%;
+  border-radius: var(--pill);
+  background: linear-gradient(90deg, var(--taro) 0%, #9A7FD1 100%);
+  transition: width 0.25s ease;
+}
+
+/* Distinct Note Card (Left Pastel Accent + 1-Tap Copy Pill) */
+.note-card.is-note {
+  border-left-width: 4px;
+}
+.note-card.accent-giay-to { border-left-color: #E89678; }
+.note-card.accent-hoc-tap { border-left-color: var(--taro); }
+.note-card.accent-doi-song { border-left-color: #6EA86B; }
+.note-card.accent-lam-them { border-left-color: #5B9BD5; }
+.note-card.accent-khac { border-left-color: #D6B04C; }
+.note-card-excerpt.is-note-body {
+  -webkit-line-clamp: 3;
+  color: var(--ink);
+  font-size: 0.85em;
+}
+.note-card-copy-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+.note-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  border: 1px solid var(--taro-border);
+  background: var(--taro-soft);
+  color: var(--taro-deep);
+  font-family: var(--font-vi);
+  font-size: 0.78em;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.note-copy-pill:active { transform: scale(0.95); }
+.note-copy-pill.is-copied {
+  background: var(--matcha);
+  color: var(--matcha-ink);
+  border-color: #B7D6AB;
+}
+
+/* Inline Checklist Sub-steps inside Todo Card */
+.note-step-pill {
+  padding: 2px 8px;
+  border-radius: var(--pill);
+  background: var(--taro-soft);
+  color: var(--taro-deep);
+  font-size: 0.72em;
+  font-weight: 800;
+}
+.note-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.note-step-row {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: var(--surface-warm);
+  border-radius: 11px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-vi);
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.note-step-row.is-done {
+  opacity: 0.65;
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+.note-step-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--taro);
+  background: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.note-step-row.is-done .note-step-box {
+  background: var(--taro);
+}
+
+/* Note Editor Sticky Footer + Scrollable Body */
+#note-editor-modal .modal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  padding: 18px 18px 0;
+  overflow: hidden;
+}
+#note-editor-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+.note-editor-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.note-editor-footer {
+  flex-shrink: 0;
+  padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fb-textarea.is-tall-note {
+  min-height: 126px;
+}
+.note-step-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.note-step-input { flex: 1; }
+.note-edit-steps-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.note-edit-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 10px;
+  border-radius: var(--pill);
+  background: var(--taro-soft);
+  border: 1px solid var(--taro-border);
+  color: var(--taro-deep);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.note-edit-step-del {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(123, 97, 168, 0.16);
+  color: var(--taro-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.note-mode-hint {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--surface-warm);
+  border: 1px dashed var(--taro-border);
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.4;
 }
 
 .hidden { display: none !important; }

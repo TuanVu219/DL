@@ -166,15 +166,26 @@
 
   function createNote(patch) {
     const notes = loadNotes();
+    const isNote = patch && patch.type === "note";
+    const steps = !isNote && Array.isArray(patch && patch.steps)
+      ? patch.steps
+          .filter((s) => s && String(s.text || "").trim())
+          .map((s) => ({
+            id: s.id || `st_${Math.random().toString(36).slice(2, 8)}`,
+            text: String(s.text).trim(),
+            done: Boolean(s.done),
+          }))
+      : [];
     const item = {
       id: makeId(),
-      type: patch && patch.type === "note" ? "note" : "todo",
+      type: isNote ? "note" : "todo",
       title: String((patch && patch.title) || "").trim(),
       body: String((patch && patch.body) || "").trim(),
       category: CATEGORIES.some((c) => c.id === (patch && patch.category)) ? patch.category : "khac",
-      dueDate: patch && patch.dueDate ? String(patch.dueDate).trim() : "",
+      dueDate: !isNote && patch && patch.dueDate ? String(patch.dueDate).trim() : "",
+      steps,
       pinned: Boolean(patch && patch.pinned),
-      done: Boolean(patch && patch.done),
+      done: isNote ? false : Boolean(patch && patch.done),
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
@@ -376,26 +387,73 @@
 
   function renderNoteCardHtml(item) {
     const cat = getCategoryMeta(item.category);
-    const due = getDueBadge(item.dueDate);
     const isTodo = item.type === "todo";
+    const due = isTodo ? getDueBadge(item.dueDate) : null;
     const isDone = isTodo && Boolean(item.done);
+    const steps = isTodo && Array.isArray(item.steps) ? item.steps : [];
+    const doneSteps = steps.filter((s) => s.done).length;
+
+    if (!isTodo) {
+      // Distinct "Ghi chú" card: pastel left accent bar, no checkbox, prominent 1-tap "Sao chép" pill
+      return `
+        <article class="note-card is-note accent-${cat.id} ${item.pinned ? "is-pinned" : ""}" data-note-id="${escapeHtml(item.id)}">
+          <div class="note-card-row">
+            <span class="note-type-dot" title="Ghi chú">${svgIcon("notebook", "ic-xs")}</span>
+            <div class="note-card-body" data-note-edit="${escapeHtml(item.id)}" role="button" tabindex="0">
+              <div class="note-card-title">${escapeHtml(item.title)}</div>
+              ${item.body ? `<div class="note-card-excerpt is-note-body">${escapeHtml(item.body)}</div>` : ""}
+              <div class="note-card-tags">
+                <span class="note-cat-chip ${cat.cls}">${escapeHtml(cat.label)}</span>
+                ${item.pinned ? `<span class="note-pin-tag">Đã ghim</span>` : ""}
+              </div>
+            </div>
+            <div class="note-card-actions">
+              <button type="button" class="note-act-btn ${item.pinned ? "is-active" : ""}" data-note-pin="${escapeHtml(item.id)}" aria-label="${item.pinned ? "Bỏ ghim" : "Ghim lên đầu"}" title="Ghim">
+                ${svgIcon("pin", "ic-xs")}
+              </button>
+              <button type="button" class="note-act-btn note-act-del" data-note-delete="${escapeHtml(item.id)}" aria-label="Xóa ghi chú" title="Xóa">
+                ${svgIcon("trash", "ic-xs")}
+              </button>
+            </div>
+          </div>
+          <div class="note-card-copy-bar">
+            <button type="button" class="note-copy-pill" data-note-copy="${escapeHtml(item.id)}" aria-label="Sao chép nhanh ghi chú">
+              ${svgIcon("copy", "ic-xs")} <span>Sao chép</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // Distinct "Việc cần làm" card: circular tick + due tag + inline interactive checklist sub-steps
+    const checklistHtml = steps.length
+      ? `<div class="note-steps-list">
+          ${steps
+            .map(
+              (st) => `
+            <button type="button" class="note-step-row ${st.done ? "is-done" : ""}" data-step-toggle="${escapeHtml(item.id)}::${escapeHtml(st.id)}">
+              <span class="note-step-box">${st.done ? svgIcon("check", "ic-xs") : ""}</span>
+              <span class="note-step-text">${escapeHtml(st.text)}</span>
+            </button>
+          `
+            )
+            .join("")}
+        </div>`
+      : "";
 
     return `
-      <article class="note-card ${isDone ? "is-done" : ""} ${item.pinned ? "is-pinned" : ""}" data-note-id="${escapeHtml(item.id)}">
+      <article class="note-card is-todo ${isDone ? "is-done" : ""} ${item.pinned ? "is-pinned" : ""}" data-note-id="${escapeHtml(item.id)}">
         <div class="note-card-row">
-          ${
-            isTodo
-              ? `<button type="button" class="note-check-btn ${isDone ? "checked" : ""}" data-note-toggle="${escapeHtml(item.id)}" aria-label="${isDone ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành"}">
-                  ${isDone ? svgIcon("check", "ic-xs") : ""}
-                </button>`
-              : `<span class="note-type-dot" title="Ghi chú">${svgIcon("notebook", "ic-xs")}</span>`
-          }
+          <button type="button" class="note-check-btn ${isDone ? "checked" : ""}" data-note-toggle="${escapeHtml(item.id)}" aria-label="${isDone ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành"}">
+            ${isDone ? svgIcon("check", "ic-xs") : ""}
+          </button>
           <div class="note-card-body" data-note-edit="${escapeHtml(item.id)}" role="button" tabindex="0">
             <div class="note-card-title">${escapeHtml(item.title)}</div>
             ${item.body ? `<div class="note-card-excerpt">${escapeHtml(item.body)}</div>` : ""}
             <div class="note-card-tags">
               <span class="note-cat-chip ${cat.cls}">${escapeHtml(cat.label)}</span>
               ${due && !isDone ? `<span class="note-due-tag ${due.cls}">${svgIcon("calendar", "ic-xs")} ${escapeHtml(due.label)}</span>` : ""}
+              ${steps.length ? `<span class="note-step-pill">${doneSteps}/${steps.length} bước</span>` : ""}
               ${item.pinned ? `<span class="note-pin-tag">Đã ghim</span>` : ""}
             </div>
           </div>
@@ -411,18 +469,43 @@
             </button>
           </div>
         </div>
+        ${checklistHtml}
       </article>
     `;
   }
 
   function renderNotesListsInPlace() {
     const subEl = document.getElementById("notes-view-sub");
+    const progressSlot = document.getElementById("notes-progress-slot");
     const activeSlot = document.getElementById("notes-active-list");
     const doneSlot = document.getElementById("notes-completed-section");
     const clrBtn = document.getElementById("btn-notes-search-clear");
     if (!activeSlot || !doneSlot) return;
 
     if (clrBtn) clrBtn.classList.toggle("hidden", !(ui.search || "").length);
+
+    const all = loadNotes();
+    const allTodos = all.filter((n) => n.type === "todo");
+    const doneTodosCount = allTodos.filter((n) => n.done).length;
+
+    if (progressSlot) {
+      if (allTodos.length > 0) {
+        const pct = Math.round((doneTodosCount / allTodos.length) * 100);
+        progressSlot.innerHTML = `
+          <div class="notes-progress-box">
+            <div class="notes-progress-meta">
+              <span>Tiến độ việc cần làm</span>
+              <strong>Đã xong ${doneTodosCount}/${allTodos.length} việc</strong>
+            </div>
+            <div class="notes-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="notes-progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      } else {
+        progressSlot.innerHTML = "";
+      }
+    }
 
     const sum = getNotesSummary();
     if (subEl) {
@@ -433,7 +516,6 @@
       subEl.innerHTML = `${escapeHtml(parts.join(" • "))}${alerts.length ? " " + alerts.join(" ") : ""}`;
     }
 
-    const all = loadNotes();
     const filtered = filterNotes(all);
     const activeItems = sortActiveNotes(filtered.filter((n) => !(n.type === "todo" && n.done)));
     const doneItems = filtered
@@ -530,6 +612,20 @@
       });
     });
 
+    container.querySelectorAll("[data-step-toggle]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const raw = btn.getAttribute("data-step-toggle") || "";
+        const [noteId, stepId] = raw.split("::");
+        const cur = loadNotes().find((n) => n.id === noteId);
+        if (!cur || !Array.isArray(cur.steps)) return;
+        const nextSteps = cur.steps.map((s) => (s.id === stepId ? Object.assign({}, s, { done: !s.done }) : s));
+        const allStepsDone = nextSteps.length > 0 && nextSteps.every((s) => s.done);
+        updateNote(noteId, { steps: nextSteps, done: allStepsDone });
+        renderNotesListsInPlace();
+      });
+    });
+
     container.querySelectorAll("[data-note-copy]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -540,11 +636,14 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).catch(() => {});
         }
+        const prevHtml = btn.innerHTML;
         btn.classList.add("is-copied");
-        btn.innerHTML = svgIcon("check", "ic-xs");
+        btn.innerHTML = btn.classList.contains("note-copy-pill")
+          ? `${svgIcon("check", "ic-xs")} <span>Đã chép</span>`
+          : svgIcon("check", "ic-xs");
         setTimeout(() => {
           btn.classList.remove("is-copied");
-          btn.innerHTML = svgIcon("copy", "ic-xs");
+          btn.innerHTML = prevHtml;
         }, 1400);
       });
     });
@@ -569,84 +668,178 @@
 
     const existing = editId ? loadNotes().find((n) => n.id === editId) : null;
     ui.editingId = existing ? existing.id : null;
-    if (titleHeaderEl) {
-      titleHeaderEl.textContent = existing ? "Chỉnh sửa ghi chú" : "Tạo ghi chú mới";
-    }
 
     let selType = existing ? existing.type : "todo";
     let selCat = existing ? existing.category : ui.category !== "all" ? ui.category : "giay-to";
-    let selDue = existing ? existing.dueDate || "" : "";
+    let selDue = existing && existing.type === "todo" ? existing.dueDate || "" : "";
     let selPin = existing ? Boolean(existing.pinned) : false;
+    let draftSteps =
+      existing && Array.isArray(existing.steps)
+        ? existing.steps.map((s) => ({ id: s.id, text: s.text, done: Boolean(s.done) }))
+        : [];
 
     const todayIso = getTodayIso();
     const tomorrowIso = addDaysIso(1);
     const nextWeekIso = addDaysIso(7);
 
     bodyEl.innerHTML = `
-      <div class="note-type-seg" role="radiogroup" aria-label="Chọn loại">
-        <button type="button" class="note-seg-btn ${selType === "todo" ? "active" : ""}" data-edit-type="todo">Việc cần làm</button>
-        <button type="button" class="note-seg-btn ${selType === "note" ? "active" : ""}" data-edit-type="note">Ghi chú</button>
-      </div>
-
-      <div class="fb-field">
-        <label class="fb-label" for="note-edit-title">Tiêu đề *</label>
-        <input id="note-edit-title" class="fb-contact-input" type="text" maxlength="140" placeholder="VD: Gia hạn thẻ ARC, Nộp bài tập..." value="${escapeHtml(existing ? existing.title : "")}">
-      </div>
-
-      <div class="fb-field">
-        <label class="fb-label" for="note-edit-detail">Nội dung chi tiết (tùy chọn)</label>
-        <textarea id="note-edit-detail" class="fb-textarea" rows="3" maxlength="1200" placeholder="Ghi thêm địa chỉ, giấy tờ cần mang, lưu ý...">${escapeHtml(existing ? existing.body : "")}</textarea>
-      </div>
-
-      <div class="fb-field">
-        <div class="fb-label">Nhóm</div>
-        <div class="fb-type-chips">
-          ${CATEGORIES.map(
-            (c) => `<button type="button" class="fb-type-chip ${c.id === selCat ? "active" : ""}" data-edit-cat="${c.id}">${escapeHtml(c.label)}</button>`
-          ).join("")}
+      <div class="note-editor-scroll">
+        <div class="note-type-seg" role="radiogroup" aria-label="Chọn loại">
+          <button type="button" class="note-seg-btn ${selType === "todo" ? "active" : ""}" data-edit-type="todo">Việc cần làm</button>
+          <button type="button" class="note-seg-btn ${selType === "note" ? "active" : ""}" data-edit-type="note">Ghi chú</button>
         </div>
+
+        <div class="fb-field">
+          <label class="fb-label" for="note-edit-title">Tiêu đề *</label>
+          <input id="note-edit-title" class="fb-contact-input" type="text" maxlength="140" value="${escapeHtml(existing ? existing.title : "")}">
+        </div>
+
+        <div class="fb-field">
+          <label id="note-detail-label" class="fb-label" for="note-edit-detail">Ghi chú thêm (tùy chọn)</label>
+          <textarea id="note-edit-detail" class="fb-textarea" rows="2" maxlength="1200">${escapeHtml(existing ? existing.body : "")}</textarea>
+        </div>
+
+        <div class="fb-field">
+          <div class="fb-label">Nhóm</div>
+          <div class="fb-type-chips">
+            ${CATEGORIES.map(
+              (c) => `<button type="button" class="fb-type-chip ${c.id === selCat ? "active" : ""}" data-edit-cat="${c.id}">${escapeHtml(c.label)}</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <div id="note-due-section" class="fb-field">
+          <div class="fb-label">Hạn chót (tùy chọn)</div>
+          <div class="note-due-row">
+            <input id="note-edit-due" class="fb-contact-input note-due-input" type="date" value="${escapeHtml(selDue)}">
+            <button type="button" id="btn-note-clear-due" class="btn-pill btn-sm btn-soft ${selDue ? "" : "hidden"}">Bỏ ngày</button>
+          </div>
+          <div class="note-quick-dates">
+            <button type="button" class="note-date-chip" data-quick-due="${todayIso}">Hôm nay</button>
+            <button type="button" class="note-date-chip" data-quick-due="${tomorrowIso}">Ngày mai</button>
+            <button type="button" class="note-date-chip" data-quick-due="${nextWeekIso}">Tuần sau</button>
+          </div>
+        </div>
+
+        <div id="note-checklist-section" class="fb-field">
+          <div class="fb-label">Các bước cần làm (Checklist - tùy chọn)</div>
+          <div class="note-step-add-row">
+            <input id="note-step-input" class="fb-contact-input note-step-input" type="text" maxlength="100" placeholder="VD: Hộ chiếu, Ảnh thẻ 2 inch...">
+            <button type="button" id="btn-note-add-step" class="notes-quick-plus" aria-label="Thêm bước" title="Thêm bước">
+              ${svgIcon("plus", "ic-sm")}
+            </button>
+          </div>
+          <div id="note-edit-steps-list" class="note-edit-steps-list"></div>
+        </div>
+
+        <div class="setting-toggle-row note-pin-row">
+          <div>
+            <div class="fb-label">Ghim lên đầu danh sách</div>
+            <div class="setting-hint">Hiện nổi bật trên đầu sổ tay và thẻ Trang chủ.</div>
+          </div>
+          <input type="checkbox" id="note-edit-pin" class="toggle-checkbox" ${selPin ? "checked" : ""}>
+        </div>
+
+        <p id="note-mode-hint" class="note-mode-hint hidden">
+          Ghi chú không có ô tick hoàn thành và có nút Sao chép nhanh ngoài danh sách.
+        </p>
       </div>
 
-      <div class="fb-field">
-        <div class="fb-label">Hạn chót (tùy chọn)</div>
-        <div class="note-due-row">
-          <input id="note-edit-due" class="fb-contact-input note-due-input" type="date" value="${escapeHtml(selDue)}">
-          <button type="button" id="btn-note-clear-due" class="btn-pill btn-sm btn-soft ${selDue ? "" : "hidden"}">Bỏ ngày</button>
-        </div>
-        <div class="note-quick-dates">
-          <button type="button" class="note-date-chip" data-quick-due="${todayIso}">Hôm nay</button>
-          <button type="button" class="note-date-chip" data-quick-due="${tomorrowIso}">Ngày mai</button>
-          <button type="button" class="note-date-chip" data-quick-due="${nextWeekIso}">Tuần sau</button>
-        </div>
+      <div class="note-editor-footer">
+        <div id="note-edit-error" class="fb-status hidden" role="alert"></div>
+        <button type="button" id="btn-note-save" class="btn-pill btn-primary btn-full fb-submit-btn">Lưu việc cần làm</button>
       </div>
-
-      <div class="setting-toggle-row note-pin-row">
-        <div>
-          <div class="fb-label">Ghim lên đầu danh sách</div>
-          <div class="setting-hint">Hiện nổi bật trên đầu sổ tay và thẻ Trang chủ.</div>
-        </div>
-        <input type="checkbox" id="note-edit-pin" class="toggle-checkbox" ${selPin ? "checked" : ""}>
-      </div>
-
-      <div id="note-edit-error" class="fb-status hidden" role="alert"></div>
-
-      <button type="button" id="btn-note-save" class="btn-pill btn-primary btn-full fb-submit-btn">
-        ${existing ? "Lưu thay đổi" : "Lưu ghi chú"}
-      </button>
     `;
 
+    const titleInput = document.getElementById("note-edit-title");
+    const detailLabel = document.getElementById("note-detail-label");
+    const detailInput = document.getElementById("note-edit-detail");
+    const dueSection = document.getElementById("note-due-section");
+    const checklistSection = document.getElementById("note-checklist-section");
+    const modeHintEl = document.getElementById("note-mode-hint");
+    const saveBtn = document.getElementById("btn-note-save");
     const dueInput = document.getElementById("note-edit-due");
     const clearDueBtn = document.getElementById("btn-note-clear-due");
     const errEl = document.getElementById("note-edit-error");
+    const stepInput = document.getElementById("note-step-input");
+    const stepsListEl = document.getElementById("note-edit-steps-list");
 
     const syncDueClear = () => {
       if (clearDueBtn && dueInput) clearDueBtn.classList.toggle("hidden", !dueInput.value);
+    };
+
+    const renderDraftSteps = () => {
+      if (!stepsListEl) return;
+      if (!draftSteps.length) {
+        stepsListEl.innerHTML = "";
+        return;
+      }
+      stepsListEl.innerHTML = draftSteps
+        .map(
+          (st, idx) => `
+          <div class="note-edit-step-chip">
+            <span>${escapeHtml(st.text)}</span>
+            <button type="button" class="note-edit-step-del" data-del-step="${idx}" aria-label="Xóa bước">${svgIcon("x", "ic-xs")}</button>
+          </div>
+        `
+        )
+        .join("");
+      stepsListEl.querySelectorAll("[data-del-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          draftSteps.splice(Number(btn.getAttribute("data-del-step")), 1);
+          renderDraftSteps();
+        });
+      });
+    };
+
+    const addDraftStep = () => {
+      if (!stepInput) return;
+      const v = stepInput.value.trim();
+      if (!v) return;
+      draftSteps.push({ id: `st_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text: v, done: false });
+      stepInput.value = "";
+      renderDraftSteps();
+    };
+
+    const applyModeUI = () => {
+      const isTodo = selType === "todo";
+      if (titleHeaderEl) {
+        titleHeaderEl.textContent = existing
+          ? isTodo
+            ? "Sửa việc cần làm"
+            : "Sửa ghi chú"
+          : isTodo
+          ? "Tạo việc cần làm"
+          : "Tạo ghi chú mới";
+      }
+      if (saveBtn) {
+        saveBtn.textContent = isTodo ? "Lưu việc cần làm" : "Lưu ghi chú";
+      }
+      if (titleInput) {
+        titleInput.placeholder = isTodo
+          ? "VD: Gia hạn thẻ ARC, Nộp bài tập, Mua thẻ EasyCard..."
+          : "VD: Địa chỉ KTX tiếng Trung, Mật khẩu Wi-Fi, Lịch đổ rác...";
+      }
+      if (detailLabel) {
+        detailLabel.textContent = isTodo ? "Ghi chú thêm (tùy chọn)" : "Nội dung ghi chú";
+      }
+      if (detailInput) {
+        detailInput.rows = isTodo ? 2 : 5;
+        detailInput.classList.toggle("is-tall-note", !isTodo);
+        detailInput.placeholder = isTodo
+          ? "Ghi thêm giấy tờ cần mang, địa điểm, lưu ý nhỏ..."
+          : "Dán địa chỉ tiếng Trung, số tài khoản, thông tin cần copy nhanh khi đặt đồ/gọi xe...";
+      }
+      if (dueSection) dueSection.classList.toggle("hidden", !isTodo);
+      if (checklistSection) checklistSection.classList.toggle("hidden", !isTodo);
+      if (modeHintEl) modeHintEl.classList.toggle("hidden", isTodo);
     };
 
     bodyEl.querySelectorAll("[data-edit-type]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selType = btn.getAttribute("data-edit-type") || "todo";
         bodyEl.querySelectorAll("[data-edit-type]").forEach((b) => b.classList.toggle("active", b === btn));
+        applyModeUI();
       });
     });
 
@@ -679,14 +872,31 @@
       });
     }
 
-    document.getElementById("btn-note-save").addEventListener("click", () => {
-      const titleVal = (document.getElementById("note-edit-title").value || "").trim();
-      const bodyVal = (document.getElementById("note-edit-detail").value || "").trim();
+    document.getElementById("btn-note-add-step").addEventListener("click", addDraftStep);
+    if (stepInput) {
+      stepInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addDraftStep();
+        }
+      });
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const titleVal = (titleInput.value || "").trim();
+      const bodyVal = (detailInput.value || "").trim();
       const pinVal = Boolean(document.getElementById("note-edit-pin").checked);
-      const dueVal = dueInput ? dueInput.value : selDue;
+      const isTodo = selType === "todo";
+      // Also capture any typed but unsubmitted step text
+      if (isTodo && stepInput && stepInput.value.trim()) {
+        addDraftStep();
+      }
+      const dueVal = isTodo ? (dueInput ? dueInput.value : selDue) : "";
+      const stepsVal = isTodo ? draftSteps : [];
+
       if (!titleVal) {
         if (errEl) {
-          errEl.textContent = "Bạn hãy nhập tiêu đề ghi chú nhé.";
+          errEl.textContent = "Bạn hãy nhập tiêu đề nhé.";
           errEl.classList.remove("hidden");
         }
         return;
@@ -698,7 +908,9 @@
           body: bodyVal,
           category: selCat,
           dueDate: dueVal,
+          steps: stepsVal,
           pinned: pinVal,
+          done: isTodo ? existing.done : false,
         });
       } else {
         createNote({
@@ -707,12 +919,16 @@
           body: bodyVal,
           category: selCat,
           dueDate: dueVal,
+          steps: stepsVal,
           pinned: pinVal,
         });
       }
       if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
       renderNotesListsInPlace();
     });
+
+    applyModeUI();
+    renderDraftSteps();
 
     if (activeCallbacks && activeCallbacks.onOpenEditorModal) {
       activeCallbacks.onOpenEditorModal();
@@ -778,6 +994,8 @@
           <p id="notes-view-sub" class="greeting-sub"></p>
         </div>
       </div>
+
+      <div id="notes-progress-slot"></div>
 
       <div class="notes-toolbar">
         <div class="search-wrap notes-search-wrap">

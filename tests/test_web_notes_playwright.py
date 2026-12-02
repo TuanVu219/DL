@@ -92,22 +92,63 @@ def test_notes_offline_flow_templates_undo_and_persistence_playwright(width: int
             page.locator("#btn-notes-quick-add").click()
             assert page.locator("#notes-active-list .note-card").count() == 1
 
-            # 3. Create detailed note via Bottom Sheet with category "Giấy tờ", due Today, and Pinned
+            # 3. Open Create modal -> verify Todo mode vs Note mode distinction + Save button visibility & z-index
             page.locator("#btn-notes-open-editor").click()
             page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            assert page.locator("#note-editor-heading").inner_text().strip() == "Tạo việc cần làm"
+            assert page.locator("#btn-note-save").inner_text().strip() == "Lưu việc cần làm"
+            assert page.locator("#note-due-section:not(.hidden)").count() == 1
+            assert page.locator("#note-checklist-section:not(.hidden)").count() == 1
+
+            # Verify Save button is inside viewport and modal sits above .bottom-nav (z-index)
+            modal_layout = page.evaluate("""() => {
+                const modal = document.getElementById('note-editor-modal');
+                const nav = document.getElementById('bottom-nav');
+                const saveBtn = document.getElementById('btn-note-save').getBoundingClientRect();
+                return {
+                    modalZ: Number(getComputedStyle(modal).zIndex || 0),
+                    navZ: Number(getComputedStyle(nav).zIndex || 0),
+                    saveBottom: saveBtn.bottom,
+                    saveTop: saveBtn.top,
+                };
+            }""")
+            assert modal_layout["modalZ"] > modal_layout["navZ"], f"Modal z-index not above bottom-nav: {modal_layout}"
+            assert modal_layout["saveBottom"] <= height + 1.0, f"Save button clipped below {height}: {modal_layout}"
+
+            # Switch to "Ghi chú" tab -> dueDate & checklist MUST be hidden, button text -> "Lưu ghi chú"
+            page.locator("[data-edit-type='note']").click()
+            assert page.locator("#note-editor-heading").inner_text().strip() == "Tạo ghi chú mới"
+            assert page.locator("#btn-note-save").inner_text().strip() == "Lưu ghi chú"
+            assert page.locator("#note-due-section.hidden").count() == 1
+            assert page.locator("#note-checklist-section.hidden").count() == 1
+            assert "Địa chỉ KTX" in (page.locator("#note-edit-title").get_attribute("placeholder") or "")
+
+            # Switch back to "Việc cần làm" -> create Todo with 2 checklist sub-steps, due Today, and Pinned
+            page.locator("[data-edit-type='todo']").click()
             page.locator("#note-edit-title").fill("Nộp hồ sơ học bổng")
             page.locator("#note-edit-detail").fill("Phòng sinh viên quốc tế trước 17h")
             page.locator("[data-edit-cat='giay-to']").click()
             page.locator(".note-date-chip", has_text="Hôm nay").click()
+            page.locator("#note-step-input").fill("Hộ chiếu")
+            page.locator("#btn-note-add-step").click()
+            page.locator("#note-step-input").fill("Ảnh thẻ 2 inch")
+            page.locator("#btn-note-add-step").click()
             page.locator("#note-edit-pin").check()
             page.locator("#btn-note-save").click()
             page.wait_for_selector("#note-editor-modal", state="hidden")
 
-            # Pinned item must appear FIRST with "Hôm nay" badge
-            first_card_txt = page.locator("#notes-active-list .note-card").first.inner_text()
+            # Pinned item must appear FIRST with "Hôm nay" badge & "0/2 bước" checklist
+            first_card = page.locator("#notes-active-list .note-card").first
+            first_card_txt = first_card.inner_text()
             assert "Nộp hồ sơ học bổng" in first_card_txt
             assert "Hôm nay" in first_card_txt
             assert "Giấy tờ" in first_card_txt
+            assert "0/2 bước" in first_card_txt
+            assert "Đã xong 0/2 việc" in page.locator("#notes-progress-slot").inner_text()
+
+            # Tick 1st checklist sub-step -> "1/2 bước"
+            first_card.locator("[data-step-toggle]").first.click()
+            assert "1/2 bước" in page.locator("#notes-active-list .note-card").first.inner_text()
 
             # Also create an Overdue todo (yesterday) to verify "Quá hạn" badge
             yesterday_iso = page.evaluate("() => window.ALODAI_NOTES.addDaysIso(-2)")
