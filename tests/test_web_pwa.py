@@ -180,9 +180,10 @@ def test_web_recipes_schema_lint_and_local_images() -> None:
 
 def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
-    # Header quick SOS pills
+    # Header quick SOS pills & Settings gear button
     assert 'href="tel:119"' in html and 'href="tel:110"' in html
-    # Exact 5 bottom tabs in order: Trang chủ | Dịch | Bếp Việt | Khẩn cấp | Cài đặt
+    assert 'id="btn-header-settings"' in html
+    # Exact 5 bottom tabs in order: Trang chủ | Dịch | Bếp Việt | Khẩn cấp | Góp ý
     nav_match = re.search(r'<nav id="bottom-nav"[^>]*>(.*?)</nav>', html, re.S)
     assert nav_match, "Missing #bottom-nav in web/index.html"
     nav_html = nav_match.group(1)
@@ -192,20 +193,20 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("translate", "Dịch"),
         ("recipes", "Bếp Việt"),
         ("emergency", "Khẩn cấp"),
-        ("settings", "Cài đặt"),
+        ("feedback", "Góp ý"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v23' in sw, "Expected web/sw.js cache version alodai-pwa-v23"
+    assert 'alodai-pwa-v24' in sw, "Expected web/sw.js cache version alodai-pwa-v24"
     assert "self.skipWaiting()" in sw and "self.clients.claim()" in sw
     for asset in (
-        "./styles.css?v=23",
-        "./config.js?v=23",
-        "./weather-locations.js?v=23",
-        "./weather.js?v=23",
-        "./recipes.js?v=23",
-        "./translate.js?v=23",
-        "./feedback.js?v=23",
-        "./app.js?v=23",
+        "./styles.css?v=24",
+        "./config.js?v=24",
+        "./weather-locations.js?v=24",
+        "./weather.js?v=24",
+        "./recipes.js?v=24",
+        "./translate.js?v=24",
+        "./feedback.js?v=24",
+        "./app.js?v=24",
     ):
         assert asset in html, f"Missing versioned asset {asset} in web/index.html"
         assert asset in sw, f"Missing versioned asset {asset} in web/sw.js PRECACHE_URLS"

@@ -176,7 +176,8 @@
     recipeCategory: "all",
     recipeRiceCookerOnly: false,
     recipeSearch: "",
-    activeModal: null, // null | "show" | "weather" | "settings" | "feedback"
+    feedbackContext: null,
+    activeModal: null, // null | "show" | "weather" | "weather-location" | "settings"
     historyDepth: 0,
     previousView: "home",
   };
@@ -195,6 +196,7 @@
       recipeCategory: state.recipeCategory,
       recipeRiceCookerOnly: state.recipeRiceCookerOnly,
       recipeSearch: state.recipeSearch,
+      feedbackContext: state.feedbackContext,
       modal: state.activeModal,
     };
   }
@@ -217,7 +219,7 @@
   }
 
   function closeAllModalsDOM() {
-    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal", "feedback-modal"].forEach((id) => {
+    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     });
@@ -232,7 +234,6 @@
       weather: "weather-modal",
       "weather-location": "weather-location-modal",
       settings: "settings-modal",
-      feedback: "feedback-modal",
     };
     Object.entries(map).forEach(([name, id]) => {
       const el = document.getElementById(id);
@@ -319,6 +320,7 @@
       state.recipeCategory = s.recipeCategory || "all";
       state.recipeRiceCookerOnly = Boolean(s.recipeRiceCookerOnly);
       state.recipeSearch = s.recipeSearch || "";
+      state.feedbackContext = s.feedbackContext || null;
       state.activeModal = s.modal || null;
     } else {
       state.historyDepth = Math.max(0, state.historyDepth - 1);
@@ -598,13 +600,13 @@
   }
 
   function openFeedbackModal(contextOrPhrase, resolved) {
-    const modal = document.getElementById("feedback-modal");
-    const bodyEl = document.getElementById("feedback-modal-body");
-    if (!modal || !bodyEl || !window.ALODAI_FEEDBACK) return;
-    let ctx = { contextLabel: "Góp ý chung", originalContent: "" };
+    let ctx = null;
     if (contextOrPhrase && typeof contextOrPhrase === "object") {
-      if (contextOrPhrase.contextLabel) {
-        ctx = contextOrPhrase;
+      if (contextOrPhrase.contextLabel && contextOrPhrase.contextLabel !== "Góp ý chung") {
+        ctx = {
+          contextLabel: contextOrPhrase.contextLabel,
+          originalContent: contextOrPhrase.originalContent || "",
+        };
       } else if (contextOrPhrase.id && resolved) {
         const catMeta = CATEGORY_META[contextOrPhrase.category];
         const catName = catMeta ? catMeta.name : contextOrPhrase.category || "Câu giao tiếp";
@@ -614,8 +616,7 @@
         };
       }
     }
-    window.ALODAI_FEEDBACK.renderFeedbackForm(bodyEl, ctx, goBack);
-    openModalState("feedback");
+    navigateTo({ view: "feedback", feedbackContext: ctx });
   }
 
   function getHotlineMap() {
@@ -1559,6 +1560,8 @@
         ? "emergency"
         : state.view === "translate"
         ? "translate"
+        : state.view === "feedback"
+        ? "feedback"
         : state.view === "recipes" || state.view === "recipe-detail"
         ? "recipes"
         : "home";
@@ -1585,7 +1588,15 @@
     else if (state.view === "emergency") renderEmergencyHub();
     else if (state.view === "category") renderCategory();
     else if (state.view === "detail") renderDetail();
-    else if (state.view === "translate" && window.ALODAI_TRANSLATE) {
+    else if (state.view === "feedback" && window.ALODAI_FEEDBACK) {
+      window.ALODAI_FEEDBACK.renderFeedbackView(main, {
+        context: state.feedbackContext,
+        onClearContext: () => {
+          state.feedbackContext = null;
+          replaceHistoryState();
+        },
+      });
+    } else if (state.view === "translate" && window.ALODAI_TRANSLATE) {
       window.ALODAI_TRANSLATE.renderTranslateView(main, {
         onShowModal: (res) => openShowModal(res),
         onSpeak: (text, lang) => speakLang(text, lang, false),
@@ -1659,28 +1670,19 @@
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) goBack();
     });
-    const settingsFbBtn = document.getElementById("btn-settings-feedback");
-    if (settingsFbBtn) {
-      settingsFbBtn.addEventListener("click", () => {
-        openFeedbackModal({ contextLabel: "Góp ý chung", originalContent: "" });
-      });
-    }
-
-    // Feedback modal (direct to Google Sheets via Apps Script)
-    const feedbackModal = document.getElementById("feedback-modal");
-    if (feedbackModal) {
-      document.getElementById("btn-feedback-close").addEventListener("click", goBack);
-      feedbackModal.addEventListener("click", (e) => {
-        if (e.target === feedbackModal) goBack();
-      });
+    const headerSettingsBtn = document.getElementById("btn-header-settings");
+    if (headerSettingsBtn) {
+      headerSettingsBtn.addEventListener("click", openSettings);
     }
 
     // Bottom navigation tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.getAttribute("data-tab");
-        if (tab === "settings") {
-          openSettings();
+        if (tab === "feedback") {
+          if (state.view !== "feedback" || state.feedbackContext || state.activeModal) {
+            navigateTo({ view: "feedback", feedbackContext: null });
+          }
           return;
         }
         if (state.view !== tab || state.activeModal) {

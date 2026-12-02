@@ -81,7 +81,7 @@ def test_bep_viet_recipes_flow_and_history_back_playwright() -> None:
 
             # 0. Verify 5 bottom tabs, no old #btn-open-bep-viet banner on Home, and Search opens from Home box
             tab_labels = page.locator("#bottom-nav .tab-btn span").all_inner_texts()
-            assert tab_labels == ["Trang chủ", "Dịch", "Bếp Việt", "Khẩn cấp", "Cài đặt"], f"Unexpected tabs: {tab_labels}"
+            assert tab_labels == ["Trang chủ", "Dịch", "Bếp Việt", "Khẩn cấp", "Góp ý"], f"Unexpected tabs: {tab_labels}"
             assert page.locator("#btn-open-bep-viet").count() == 0
             page.locator("#home-search-input").click()
             page.wait_for_selector("#search-input")

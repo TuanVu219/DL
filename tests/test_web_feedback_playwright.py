@@ -1,4 +1,4 @@
-"""Playwright E2E tests for Alo Đài Feedback & Correction modal (Google Apps Script POST + cooldown + contextual triggers)."""
+"""Playwright E2E tests for dedicated Góp ý tab, Header Settings gear button, Google Apps Script POST, cooldown & contextual triggers."""
 
 from __future__ import annotations
 
@@ -43,7 +43,74 @@ class _SubpathHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def test_feedback_modal_submit_cooldown_and_contextual_triggers_playwright() -> None:
+@pytest.mark.parametrize("width,height", [(360, 800), (390, 844)])
+def test_header_settings_gear_and_five_tabs_layout_playwright(width: int, height: int) -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=2)
+            page = ctx.new_page()
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.wait_for_selector("#btn-header-settings")
+
+            # Verify 5 bottom tabs (Trang chủ | Dịch | Bếp Việt | Khẩn cấp | Góp ý) on 1 row, no clipped labels
+            boxes = page.evaluate("""() => Array.from(document.querySelectorAll('#bottom-nav .tab-btn')).map(el => {
+                const r = el.getBoundingClientRect();
+                const sp = el.querySelector('span').getBoundingClientRect();
+                return { tab: el.getAttribute('data-tab'), text: el.querySelector('span').innerText.trim(), y: r.y, right: r.right, labelBottom: sp.bottom };
+            })""")
+            assert [b["text"] for b in boxes] == ["Trang chủ", "Dịch", "Bếp Việt", "Khẩn cấp", "Góp ý"]
+            y0 = boxes[0]["y"]
+            for b in boxes:
+                assert abs(b["y"] - y0) <= 1.0, f"Tab wrapped at {width}x{height}: {boxes}"
+                assert b["right"] <= width + 1.0, f"Tab overflowed at {width}x{height}: {boxes}"
+                assert b["labelBottom"] <= height, f"Tab label clipped at {width}x{height}: {boxes}"
+
+            # Verify header gear button fits inside viewport without overlapping brand title, and opens Settings modal
+            hdr = page.evaluate("""() => {
+                const gear = document.getElementById('btn-header-settings').getBoundingClientRect();
+                const brand = document.querySelector('.brand-title').getBoundingClientRect();
+                const calls = document.querySelector('.header-call-group').getBoundingClientRect();
+                return { gearRight: gear.right, brandRight: brand.right, callsLeft: calls.left };
+            }""")
+            assert hdr["gearRight"] <= width + 1.0, f"Gear button overflowed {width}: {hdr}"
+            assert hdr["brandRight"] <= hdr["callsLeft"] + 1.0, f"Header brand overlapped calls at {width}: {hdr}"
+
+            page.locator("#btn-header-settings").click()
+            page.wait_for_selector("#settings-modal:not(.hidden)")
+            assert page.locator("#btn-settings-feedback").count() == 0
+            page.go_back()
+            page.wait_for_timeout(150)
+            assert page.locator("#settings-modal.hidden").count() == 1
+
+            browser.close()
+    finally:
+        server.shutdown()
+
+
+def test_feedback_tab_submit_cooldown_and_contextual_clear_playwright() -> None:
     sync_api = pytest.importorskip("playwright.sync_api")
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
@@ -86,13 +153,13 @@ def test_feedback_modal_submit_cooldown_and_contextual_triggers_playwright() -> 
             page.route("https://script.google.com/macros/s/**", _handle_feedback_post)
 
             page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
-            page.wait_for_selector("#bottom-nav [data-tab='settings']")
+            page.wait_for_selector("#bottom-nav [data-tab='feedback']")
 
-            # 1. Open Settings -> click "Góp ý & Đề xuất thêm" -> pick chip -> fill -> submit
-            page.locator("#bottom-nav [data-tab='settings']").click()
-            page.wait_for_selector("#btn-settings-feedback")
-            page.locator("#btn-settings-feedback").click()
-            page.wait_for_selector("#feedback-modal:not(.hidden)")
+            # 1. Open Góp ý tab directly -> pick chip -> fill -> submit
+            page.locator("#bottom-nav [data-tab='feedback']").click()
+            page.wait_for_selector("#fb-message")
+            assert page.locator("#bottom-nav [data-tab='feedback'].active").count() == 1
+            assert page.locator("#fb-context-box").count() == 0
 
             page.locator("[data-fb-type='Đề xuất câu mới']").click()
             page.locator("#fb-message").fill("Thêm câu hỏi đường ra chợ đêm Sĩ Lâm nhé!")
@@ -109,28 +176,20 @@ def test_feedback_modal_submit_cooldown_and_contextual_triggers_playwright() -> 
             assert body["originalContent"] == ""
             assert body["message"] == "Thêm câu hỏi đường ra chợ đêm Sĩ Lâm nhé!"
             assert body["contact"] == "@testuser"
-            assert body["appVersion"] == "alodai-pwa-v23"
+            assert body["appVersion"] == "alodai-pwa-v24"
 
-            # Close thank-you modal via "Xong"
-            page.locator("#btn-fb-done").click()
-            page.wait_for_timeout(150)
-
-            # 2. Try submitting again immediately -> 30s anti-spam cooldown message
-            page.locator("#btn-settings-feedback").click()
+            # 2. Click "Gửi góp ý khác" -> try submitting immediately -> 30s cooldown triggers
+            page.locator("#btn-fb-another").click()
             page.wait_for_selector("#fb-message")
             page.locator("#fb-message").fill("Thử gửi lại ngay trong vòng 30 giây")
             page.locator("#btn-fb-submit").click()
             page.wait_for_selector("#fb-status:not(.hidden)")
             assert "đợi chút xíu" in page.locator("#fb-status").inner_text()
-            assert len(captured_posts) == 1  # Blocked locally before hitting network
+            assert len(captured_posts) == 1
 
-            # Close feedback + settings modals back to Home
-            page.go_back()
-            page.wait_for_timeout(100)
-            page.go_back()
-            page.wait_for_timeout(150)
-
-            # 3. Open Phrase Detail -> click "Báo sai / Góp ý câu này" -> verify context box + pre-selected chip + go_back
+            # 3. Navigate to Phrase Detail -> click "Báo sai / Góp ý câu này" -> navigates to Góp ý tab with context box -> clear × -> go_back returns to Phrase Detail
+            page.locator("#bottom-nav [data-tab='home']").click()
+            page.wait_for_selector("[data-open-cat='an-uong']")
             page.locator("[data-open-cat='an-uong']").click()
             page.wait_for_selector(".phrase-card-body")
             page.locator(".phrase-card-body").first.click()
@@ -138,27 +197,18 @@ def test_feedback_modal_submit_cooldown_and_contextual_triggers_playwright() -> 
             page.locator("#btn-phrase-report").click()
             page.wait_for_selector("#fb-context-box")
 
-            ctx_text = page.locator("#fb-context-box").inner_text()
-            assert "Ăn uống" in ctx_text
+            assert "Ăn uống" in page.locator("#fb-context-box").inner_text()
             assert page.locator("[data-fb-type='Sửa từ / phát âm'].active").count() == 1
 
+            # Clear context via × button
+            page.locator("#btn-fb-clear-ctx").click()
+            page.wait_for_timeout(100)
+            assert page.locator("#fb-context-box").count() == 0
+
+            # go_back returns cleanly to Phrase Detail
             page.go_back()
             page.wait_for_timeout(150)
-            assert page.locator("#feedback-modal.hidden").count() == 1
-
-            # 4. Open Bếp Việt recipe detail -> click "Báo sai / Góp ý món này" -> verify context box + go_back
-            page.locator("#bottom-nav [data-tab='recipes']").click()
-            page.wait_for_selector(".recipe-card")
-            page.locator(".recipe-card").first.click()
-            page.wait_for_selector("#btn-recipe-feedback")
-            page.locator("#btn-recipe-feedback").click()
-            page.wait_for_selector("#fb-context-box")
-            assert "Bếp Việt —" in page.locator("#fb-context-box").inner_text()
-            assert page.locator("[data-fb-type='Sửa từ / phát âm'].active").count() == 1
-
-            page.go_back()
-            page.wait_for_timeout(150)
-            assert page.locator("#feedback-modal.hidden").count() == 1
+            assert page.locator("#btn-phrase-report").count() == 1
             assert not errors, f"Console/page errors: {errors}"
 
             browser.close()

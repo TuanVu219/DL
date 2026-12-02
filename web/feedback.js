@@ -1,10 +1,10 @@
-/* Alo Đài — Direct Feedback & Correction Module (Google Apps Script -> Google Sheets, 30s anti-spam cooldown) */
+/* Alo Đài — Dedicated Feedback & Correction Tab (Google Apps Script -> Google Sheets, 30s anti-spam cooldown) */
 (function () {
   "use strict";
 
   const FEEDBACK_ENDPOINT_URL =
     "https://script.google.com/macros/s/AKfycbyoOm4Ua82LGOeALE8EmiK1nubIWDgE3Pundyias8SZkFeOn1B_3AR-xVaeq4mzb65Z3g/exec";
-  const APP_VERSION = "alodai-pwa-v23";
+  const APP_VERSION = "alodai-pwa-v24";
   const COOLDOWN_KEY = "alodai_feedback_last_sent";
   const COOLDOWN_MS = 30000; // 30 seconds
   const MIN_LEN = 5;
@@ -40,6 +40,7 @@
     tag: '<path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/>',
     send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
     checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   };
 
   function svgIcon(name, cls) {
@@ -76,7 +77,7 @@
   function autoResize(el) {
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(180, Math.max(82, el.scrollHeight))}px`;
+    el.style.height = `${Math.min(200, Math.max(92, el.scrollHeight))}px`;
   }
 
   async function submitFeedback(payload) {
@@ -135,14 +136,16 @@
     }
   }
 
-  function renderFeedbackForm(container, context, onClose) {
-    if (!container) return;
-    const hasSpecificContext = Boolean(context && context.contextLabel && context.contextLabel !== "Góp ý chung");
-    const contextLabel = hasSpecificContext ? String(context.contextLabel) : "Góp ý chung";
-    const originalContent = String((context && context.originalContent) || "");
-    let selectedType = hasSpecificContext
-      ? FEEDBACK_TYPES[0].id
-      : String((context && context.defaultType) || FEEDBACK_TYPES[0].id);
+  function renderFeedbackView(main, opts) {
+    if (!main) return;
+    let activeCtx = opts && opts.context && opts.context.contextLabel && opts.context.contextLabel !== "Góp ý chung"
+      ? {
+          contextLabel: String(opts.context.contextLabel),
+          originalContent: String(opts.context.originalContent || ""),
+        }
+      : null;
+
+    let selectedType = activeCtx ? FEEDBACK_TYPES[0].id : FEEDBACK_TYPES[0].id;
     let sending = false;
 
     const getPlaceholder = (typeId) => {
@@ -150,146 +153,181 @@
       return found ? found.placeholder : FEEDBACK_TYPES[0].placeholder;
     };
 
-    const offline = !navigator.onLine;
+    const renderBody = (sentSuccess) => {
+      const offline = !navigator.onLine;
+      const bodyHtml = sentSuccess
+        ? `
+          <div class="fb-thankyou-card fb-view-card" role="status">
+            <img src="./icon.svg" alt="Alo Đài" class="fb-thankyou-logo" width="60" height="60">
+            <div class="fb-thankyou-badge">${svgIcon("checkCircle", "ic-sm")} Đã gửi thành công</div>
+            <h2 class="fb-thankyou-title">Cảm ơn bạn nhiều nha!</h2>
+            <p class="fb-thankyou-desc">Góp ý của bạn đã được lưu lại. Nhờ có bạn mà Alo Đài ngày càng chuẩn giọng Đài và dễ dùng hơn mỗi ngày.</p>
+            <button type="button" id="btn-fb-another" class="btn-pill btn-primary btn-full">Gửi góp ý khác</button>
+          </div>
+        `
+        : `
+          ${
+            offline
+              ? `<div id="fb-offline-banner" class="fb-offline-banner" role="status">
+                  ${svgIcon("wifiOff", "ic-sm")}
+                  <span>Đang mất mạng — kết nối mạng để gửi góp ý nha</span>
+                </div>`
+              : ""
+          }
 
-    container.innerHTML = `
-      ${
-        offline
-          ? `<div id="fb-offline-banner" class="fb-offline-banner" role="status">
-              ${svgIcon("wifiOff", "ic-sm")}
-              <span>Đang mất mạng — kết nối mạng để gửi góp ý nha</span>
-            </div>`
-          : ""
-      }
+          ${
+            activeCtx
+              ? `<div id="fb-context-box" class="fb-context-box">
+                  <div class="fb-context-top">
+                    <div class="fb-context-label">${svgIcon("tag", "ic-xs")} Đang góp ý cho: <strong>${escapeHtml(activeCtx.contextLabel)}</strong></div>
+                    <button type="button" id="btn-fb-clear-ctx" class="fb-ctx-clear-btn" aria-label="Bỏ ngữ cảnh" title="Bỏ ngữ cảnh">
+                      ${svgIcon("x", "ic-xs")}
+                    </button>
+                  </div>
+                  ${activeCtx.originalContent ? `<div class="fb-context-orig">${escapeHtml(activeCtx.originalContent)}</div>` : ""}
+                </div>`
+              : ""
+          }
 
-      ${
-        hasSpecificContext
-          ? `<div id="fb-context-box" class="fb-context-box">
-              <div class="fb-context-label">${svgIcon("tag", "ic-xs")} Đang góp ý cho: <strong>${escapeHtml(contextLabel)}</strong></div>
-              ${originalContent ? `<div class="fb-context-orig">${escapeHtml(originalContent)}</div>` : ""}
-            </div>`
-          : ""
-      }
-
-      <div class="fb-field">
-        <div class="fb-label">Loại góp ý</div>
-        <div class="fb-type-chips" role="radiogroup" aria-label="Chọn loại góp ý">
-          ${FEEDBACK_TYPES.map(
-            (t) =>
-              `<button type="button" class="fb-type-chip ${t.id === selectedType ? "active" : ""}" data-fb-type="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
-          ).join("")}
-        </div>
-      </div>
-
-      <div class="fb-field">
-        <div class="fb-label-row">
-          <label class="fb-label" for="fb-message">Nội dung góp ý</label>
-          <span id="fb-char-count" class="fb-char-count">0/${MAX_LEN}</span>
-        </div>
-        <textarea
-          id="fb-message"
-          class="fb-textarea"
-          rows="3"
-          maxlength="${MAX_LEN}"
-          placeholder="${escapeHtml(getPlaceholder(selectedType))}"
-        ></textarea>
-      </div>
-
-      <div class="fb-field">
-        <input
-          id="fb-contact"
-          class="fb-contact-input"
-          type="text"
-          maxlength="120"
-          placeholder="Threads / Email nếu muốn mình nhắn lại (không bắt buộc)"
-          aria-label="Liên hệ tùy chọn"
-        >
-      </div>
-
-      <div id="fb-status" class="fb-status hidden" role="alert"></div>
-
-      <button type="button" id="btn-fb-submit" class="btn-pill btn-primary btn-full fb-submit-btn" ${offline ? "disabled" : ""}>
-        ${svgIcon("send", "ic-sm")}
-        <span>Gửi góp ý</span>
-      </button>
-    `;
-
-    const msgEl = container.querySelector("#fb-message");
-    const countEl = container.querySelector("#fb-char-count");
-    const contactEl = container.querySelector("#fb-contact");
-    const statusEl = container.querySelector("#fb-status");
-    const submitBtn = container.querySelector("#btn-fb-submit");
-
-    const showStatus = (text) => {
-      if (!statusEl) return;
-      if (!text) {
-        statusEl.textContent = "";
-        statusEl.classList.add("hidden");
-      } else {
-        statusEl.textContent = text;
-        statusEl.classList.remove("hidden");
-      }
-    };
-
-    const setSubmitLoading = (isLoading) => {
-      sending = isLoading;
-      if (!submitBtn) return;
-      submitBtn.disabled = isLoading || !navigator.onLine;
-      if (isLoading) {
-        submitBtn.innerHTML = `<span class="typing-dots" aria-label="Đang gửi"><span></span><span></span><span></span></span>`;
-      } else {
-        submitBtn.innerHTML = `${svgIcon("send", "ic-sm")}<span>Gửi góp ý</span>`;
-      }
-    };
-
-    container.querySelectorAll("[data-fb-type]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedType = btn.getAttribute("data-fb-type") || FEEDBACK_TYPES[0].id;
-        container.querySelectorAll("[data-fb-type]").forEach((b) => {
-          b.classList.toggle("active", b === btn);
-        });
-        if (msgEl) msgEl.placeholder = getPlaceholder(selectedType);
-      });
-    });
-
-    if (msgEl) {
-      msgEl.addEventListener("input", () => {
-        autoResize(msgEl);
-        if (countEl) countEl.textContent = `${msgEl.value.length}/${MAX_LEN}`;
-        showStatus("");
-      });
-    }
-
-    if (submitBtn) {
-      submitBtn.addEventListener("click", async () => {
-        if (sending) return;
-        showStatus("");
-        setSubmitLoading(true);
-        const res = await submitFeedback({
-          type: selectedType,
-          contextLabel,
-          originalContent,
-          message: msgEl ? msgEl.value : "",
-          contact: contactEl ? contactEl.value : "",
-        });
-        setSubmitLoading(false);
-        if (res.ok) {
-          container.innerHTML = `
-            <div class="fb-thankyou-card" role="status">
-              <img src="./icon.svg" alt="Alo Đài" class="fb-thankyou-logo" width="56" height="56">
-              <div class="fb-thankyou-badge">${svgIcon("checkCircle", "ic-sm")} Đã gửi thành công</div>
-              <h3 class="fb-thankyou-title">Cảm ơn bạn nhiều nha!</h3>
-              <p class="fb-thankyou-desc">Góp ý của bạn đã được lưu lại. Nhờ có bạn mà Alo Đài ngày càng chuẩn giọng Đài và dễ dùng hơn đó.</p>
-              <button type="button" id="btn-fb-done" class="btn-pill btn-primary btn-full">Xong</button>
+          <div class="fb-field">
+            <div class="fb-label">Bạn muốn góp ý về điều gì?</div>
+            <div class="fb-type-chips" role="radiogroup" aria-label="Chọn loại góp ý">
+              ${FEEDBACK_TYPES.map(
+                (t) =>
+                  `<button type="button" class="fb-type-chip ${t.id === selectedType ? "active" : ""}" data-fb-type="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
+              ).join("")}
             </div>
-          `;
-          const doneBtn = container.querySelector("#btn-fb-done");
-          if (doneBtn && onClose) doneBtn.addEventListener("click", onClose);
-        } else {
-          showStatus(res.error || "Chưa gửi được góp ý, bạn thử lại nha.");
+          </div>
+
+          <div class="fb-form-card">
+            <div class="fb-label-row">
+              <label class="fb-label" for="fb-message">Nội dung góp ý</label>
+              <span id="fb-char-count" class="fb-char-count">0/${MAX_LEN}</span>
+            </div>
+            <textarea
+              id="fb-message"
+              class="fb-textarea"
+              rows="3"
+              maxlength="${MAX_LEN}"
+              placeholder="${escapeHtml(getPlaceholder(selectedType))}"
+            ></textarea>
+            <input
+              id="fb-contact"
+              class="fb-contact-input"
+              type="text"
+              maxlength="120"
+              placeholder="Threads / Email nếu muốn mình nhắn lại (không bắt buộc)"
+              aria-label="Liên hệ tùy chọn"
+            >
+            <div id="fb-status" class="fb-status hidden" role="alert"></div>
+            <button type="button" id="btn-fb-submit" class="btn-pill btn-primary btn-full fb-submit-btn" ${offline ? "disabled" : ""}>
+              ${svgIcon("send", "ic-sm")}
+              <span>Gửi góp ý</span>
+            </button>
+          </div>
+        `;
+
+      main.innerHTML = `
+        <div class="fb-view-head">
+          <img src="./icon.svg" alt="Alo Đài" class="fb-view-logo" width="46" height="46">
+          <div>
+            <h1 class="greeting-title">Góp ý cho Alo Đài</h1>
+            <p class="greeting-sub">Mỗi góp ý nhỏ của bạn giúp app chuẩn giọng Đài hơn mỗi ngày</p>
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+
+      if (sentSuccess) {
+        const anotherBtn = document.getElementById("btn-fb-another");
+        if (anotherBtn) {
+          anotherBtn.addEventListener("click", () => {
+            activeCtx = null;
+            if (opts && opts.onClearContext) opts.onClearContext();
+            renderBody(false);
+          });
         }
+        return;
+      }
+
+      const clearCtxBtn = document.getElementById("btn-fb-clear-ctx");
+      if (clearCtxBtn) {
+        clearCtxBtn.addEventListener("click", () => {
+          activeCtx = null;
+          if (opts && opts.onClearContext) opts.onClearContext();
+          renderBody(false);
+        });
+      }
+
+      const msgEl = document.getElementById("fb-message");
+      const countEl = document.getElementById("fb-char-count");
+      const contactEl = document.getElementById("fb-contact");
+      const statusEl = document.getElementById("fb-status");
+      const submitBtn = document.getElementById("btn-fb-submit");
+
+      const showStatus = (text) => {
+        if (!statusEl) return;
+        if (!text) {
+          statusEl.textContent = "";
+          statusEl.classList.add("hidden");
+        } else {
+          statusEl.textContent = text;
+          statusEl.classList.remove("hidden");
+        }
+      };
+
+      const setSubmitLoading = (isLoading) => {
+        sending = isLoading;
+        if (!submitBtn) return;
+        submitBtn.disabled = isLoading || !navigator.onLine;
+        if (isLoading) {
+          submitBtn.innerHTML = `<span class="typing-dots" aria-label="Đang gửi"><span></span><span></span><span></span></span>`;
+        } else {
+          submitBtn.innerHTML = `${svgIcon("send", "ic-sm")}<span>Gửi góp ý</span>`;
+        }
+      };
+
+      main.querySelectorAll("[data-fb-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedType = btn.getAttribute("data-fb-type") || FEEDBACK_TYPES[0].id;
+          main.querySelectorAll("[data-fb-type]").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          if (msgEl) msgEl.placeholder = getPlaceholder(selectedType);
+        });
       });
-    }
+
+      if (msgEl) {
+        msgEl.addEventListener("input", () => {
+          autoResize(msgEl);
+          if (countEl) countEl.textContent = `${msgEl.value.length}/${MAX_LEN}`;
+          showStatus("");
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", async () => {
+          if (sending) return;
+          showStatus("");
+          setSubmitLoading(true);
+          const res = await submitFeedback({
+            type: selectedType,
+            contextLabel: activeCtx ? activeCtx.contextLabel : "Góp ý chung",
+            originalContent: activeCtx ? activeCtx.originalContent : "",
+            message: msgEl ? msgEl.value : "",
+            contact: contactEl ? contactEl.value : "",
+          });
+          setSubmitLoading(false);
+          if (res.ok) {
+            renderBody(true);
+          } else {
+            showStatus(res.error || "Chưa gửi được góp ý, bạn thử lại nha.");
+          }
+        });
+      }
+    };
+
+    renderBody(false);
   }
 
   window.ALODAI_FEEDBACK = {
@@ -300,6 +338,6 @@
     FEEDBACK_TYPES,
     getRemainingCooldownMs,
     submitFeedback,
-    renderFeedbackForm,
+    renderFeedbackView,
   };
 })();
