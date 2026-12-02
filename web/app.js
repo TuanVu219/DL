@@ -219,7 +219,7 @@
   }
 
   function closeAllModalsDOM() {
-    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal"].forEach((id) => {
+    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal", "note-editor-modal", "note-templates-modal"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     });
@@ -234,6 +234,8 @@
       weather: "weather-modal",
       "weather-location": "weather-location-modal",
       settings: "settings-modal",
+      "note-editor": "note-editor-modal",
+      "note-templates": "note-templates-modal",
     };
     Object.entries(map).forEach(([name, id]) => {
       const el = document.getElementById(id);
@@ -1034,6 +1036,7 @@
       </div>
 
       <div id="home-weather-slot"></div>
+      <div id="home-notes-slot"></div>
 
       <div class="section-label">Tình huống hay gặp</div>
       <div class="quick-chips">
@@ -1069,6 +1072,15 @@
       if (state.view !== "search") navigateTo({ view: "search" });
     });
     updateWeatherCardInPlace();
+    if (window.ALODAI_NOTES) {
+      window.ALODAI_NOTES.renderHomeSummaryInto(document.getElementById("home-notes-slot"), {
+        onOpenNotes: () => navigateTo({ view: "notes" }),
+        onOpenNotesCreate: () => {
+          navigateTo({ view: "notes" });
+          if (window.ALODAI_NOTES) window.ALODAI_NOTES.openNoteEditor(null);
+        },
+      });
+    }
     bindCommonEvents(main);
   }
 
@@ -1601,6 +1613,12 @@
           replaceHistoryState();
         },
       });
+    } else if (state.view === "notes" && window.ALODAI_NOTES) {
+      window.ALODAI_NOTES.renderNotesView(main, {
+        onOpenEditorModal: () => openModalState("note-editor"),
+        onOpenTemplatesModal: () => openModalState("note-templates"),
+        onCloseModal: goBack,
+      });
     } else if (state.view === "translate" && window.ALODAI_TRANSLATE) {
       window.ALODAI_TRANSLATE.renderTranslateView(main, {
         onShowModal: (res) => openShowModal(res),
@@ -1679,6 +1697,22 @@
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) goBack();
     });
+
+    // Notes editor & templates bottom sheets
+    const noteEditorModal = document.getElementById("note-editor-modal");
+    if (noteEditorModal) {
+      document.getElementById("btn-note-editor-close").addEventListener("click", goBack);
+      noteEditorModal.addEventListener("click", (e) => {
+        if (e.target === noteEditorModal) goBack();
+      });
+    }
+    const noteTplModal = document.getElementById("note-templates-modal");
+    if (noteTplModal) {
+      document.getElementById("btn-note-templates-close").addEventListener("click", goBack);
+      noteTplModal.addEventListener("click", (e) => {
+        if (e.target === noteTplModal) goBack();
+      });
+    }
     const headerSettingsBtn = document.getElementById("btn-header-settings");
     if (headerSettingsBtn) {
       headerSettingsBtn.addEventListener("click", openSettings);

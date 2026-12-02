@@ -1,0 +1,172 @@
+"""Playwright E2E tests for 100% Offline Notes & Todo (Sổ tay du học sinh) on 360x800 and 390x844."""
+
+from __future__ import annotations
+
+import http.server
+import json
+import threading
+from pathlib import Path
+
+import pytest
+
+WEB_ROOT = Path("web").resolve()
+SUBPATH = "/DL"
+
+MOCK_WEATHER = {
+    "latitude": 25.0261,
+    "longitude": 121.5275,
+    "timezone": "Asia/Taipei",
+    "current": {"temperature_2m": 24.0, "weather_code": 1, "is_day": 1},
+    "daily": {
+        "time": ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"],
+        "weather_code": [1, 0, 2, 3, 51, 61, 45],
+        "temperature_2m_max": [26, 27, 25, 24, 22, 21, 23],
+        "temperature_2m_min": [19, 20, 18, 18, 17, 16, 17],
+        "precipitation_probability_max": [10, 10, 20, 30, 50, 70, 20],
+    },
+}
+
+
+class _SubpathHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path: str) -> str:
+        clean = path.split("?", 1)[0].split("#", 1)[0]
+        if clean == SUBPATH:
+            clean = SUBPATH + "/"
+        if not clean.startswith(SUBPATH + "/"):
+            return str(WEB_ROOT / "__FORBIDDEN_ROOT_PATH__")
+        rel = clean[len(SUBPATH) + 1 :]
+        if not rel or rel.endswith("/"):
+            rel = rel + "index.html"
+        return str(WEB_ROOT / rel)
+
+    def log_message(self, format: str, *args) -> None:
+        pass
+
+
+@pytest.mark.parametrize("width,height", [(360, 800), (390, 844)])
+def test_notes_offline_flow_templates_undo_and_persistence_playwright(width: int, height: int) -> None:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SubpathHandler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = None
+            for ch in ("msedge", "chrome"):
+                try:
+                    browser = p.chromium.launch(channel=ch, headless=True)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                pytest.skip("No Chromium/Edge channel available for Playwright")
+
+            ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=2)
+            page = ctx.new_page()
+            errors: list[str] = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            page.route(
+                "https://api.open-meteo.com/v1/forecast*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(MOCK_WEATHER)
+                ),
+            )
+
+            page.goto(f"http://127.0.0.1:{port}{SUBPATH}/", wait_until="networkidle")
+            page.wait_for_selector("#btn-open-notes")
+
+            # 1. Verify Home summary card fits inside viewport with zero horizontal overflow
+            card_box = page.evaluate("""() => {
+                const r = document.getElementById('btn-open-notes').getBoundingClientRect();
+                return { left: r.left, right: r.right, width: r.width };
+            }""")
+            assert card_box["left"] >= 0 and card_box["right"] <= width + 1.0, f"Home notes card overflowed {width}: {card_box}"
+
+            # 2. Open Notes view -> quick-add a todo
+            page.locator("#btn-open-notes").click()
+            page.wait_for_selector("#notes-quick-input")
+            page.locator("#notes-quick-input").fill("Mua thẻ EasyCard mới")
+            page.locator("#btn-notes-quick-add").click()
+            assert page.locator("#notes-active-list .note-card").count() == 1
+
+            # 3. Create detailed note via Bottom Sheet with category "Giấy tờ", due Today, and Pinned
+            page.locator("#btn-notes-open-editor").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            page.locator("#note-edit-title").fill("Nộp hồ sơ học bổng")
+            page.locator("#note-edit-detail").fill("Phòng sinh viên quốc tế trước 17h")
+            page.locator("[data-edit-cat='giay-to']").click()
+            page.locator(".note-date-chip", has_text="Hôm nay").click()
+            page.locator("#note-edit-pin").check()
+            page.locator("#btn-note-save").click()
+            page.wait_for_selector("#note-editor-modal", state="hidden")
+
+            # Pinned item must appear FIRST with "Hôm nay" badge
+            first_card_txt = page.locator("#notes-active-list .note-card").first.inner_text()
+            assert "Nộp hồ sơ học bổng" in first_card_txt
+            assert "Hôm nay" in first_card_txt
+            assert "Giấy tờ" in first_card_txt
+
+            # Also create an Overdue todo (yesterday) to verify "Quá hạn" badge
+            yesterday_iso = page.evaluate("() => window.ALODAI_NOTES.addDaysIso(-2)")
+            page.locator("#btn-notes-open-editor").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            page.locator("#note-edit-title").fill("Trả sách thư viện")
+            page.locator("[data-edit-cat='hoc-tap']").click()
+            page.locator("#note-edit-due").fill(yesterday_iso)
+            page.locator("#btn-note-save").click()
+            page.wait_for_selector("#note-editor-modal", state="hidden")
+            assert "Quá hạn 2 ngày" in page.locator("#notes-active-list").inner_text()
+
+            # 4. Filter by category ("Giấy tờ") & search keyword
+            page.locator("[data-notes-cat='giay-to']").click()
+            assert page.locator("#notes-active-list .note-card").count() == 1
+            page.locator("[data-notes-cat='all']").click()
+            assert page.locator("#notes-active-list .note-card").count() == 3
+
+            page.locator("#notes-search-input").fill("thư viện")
+            assert page.locator("#notes-active-list .note-card").count() == 1
+            page.locator("#btn-notes-search-clear").click()
+            assert page.locator("#notes-active-list .note-card").count() == 3
+
+            # 5. Tick 1 todo done -> moves to collapsed "Đã hoàn thành (1)" & updates Home count
+            page.locator("[data-note-toggle]").first.click()
+            assert page.locator("#notes-active-list .note-card").count() == 2
+            assert "Đã hoàn thành (1)" in page.locator("#notes-completed-section").inner_text()
+
+            # Navigate back to Home -> verify Home card shows "2 việc chưa xong"
+            page.go_back()
+            page.wait_for_selector("#home-notes-count")
+            assert "2 việc chưa xong" in page.locator("#home-notes-count").inner_text()
+
+            # 6. Re-open Notes -> delete 1 item -> Undo toast appears -> click "Hoàn tác" restores it
+            page.locator("#btn-open-notes").click()
+            page.wait_for_selector("#notes-active-list .note-card")
+            before_del = page.locator("#notes-active-list .note-card").count()
+            page.locator("[data-note-delete]").first.click()
+            page.wait_for_selector("#notes-undo-toast:not(.hidden)")
+            assert page.locator("#notes-active-list .note-card").count() == before_del - 1
+
+            page.locator("#btn-notes-undo").click()
+            page.wait_for_selector("#notes-undo-toast", state="hidden")
+            assert page.locator("#notes-active-list .note-card").count() == before_del
+
+            # 7. Add 1 item from "Mẫu DHS" -> reload page -> verify 100% persistence in localStorage
+            page.locator("#btn-open-dhs-templates").click()
+            page.wait_for_selector("#note-templates-modal:not(.hidden)")
+            page.locator("[data-add-tpl='0']").click()
+            page.wait_for_selector("#note-templates-modal", state="hidden")
+            assert "Gia hạn thẻ cư trú ARC" in page.locator("#notes-active-list").inner_text()
+
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("#home-notes-count")
+            assert "3 việc chưa xong" in page.locator("#home-notes-count").inner_text()
+            saved_len = page.evaluate("() => JSON.parse(localStorage.getItem('alodai_notes_v1') || '[]').length")
+            assert saved_len == 4
+            assert not errors, f"Console/page errors: {errors}"
+
+            browser.close()
+    finally:
+        server.shutdown()

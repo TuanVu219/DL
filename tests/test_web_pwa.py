@@ -19,6 +19,7 @@ def test_web_pwa_required_files_and_manifest() -> None:
         "recipes.js",
         "translate.js",
         "feedback.js",
+        "notes.js",
         "app.js",
         "sw.js",
         "manifest.webmanifest",
@@ -62,7 +63,7 @@ def test_web_pwa_uses_relative_paths_for_subpath_deploy() -> None:
 def test_web_pwa_zero_external_urls_or_tracking() -> None:
     # Ensure HTML/CSS/SW contain zero external http(s) font/CSS/JS CDNs;
     # ONLY https://api.open-meteo.com (in weather.js) and production-guarded https://cloud.umami.is (in app.js) are allowed
-    for rel in ("index.html", "styles.css", "recipes.js", "sw.js"):
+    for rel in ("index.html", "styles.css", "recipes.js", "notes.js", "sw.js"):
         txt = (WEB_DIR / rel).read_text(encoding="utf-8")
         assert not re.search(r"https?://", txt), f"External URL found in web/{rel} (must be 100% offline/static)"
     app_txt = (WEB_DIR / "app.js").read_text(encoding="utf-8")
@@ -196,17 +197,18 @@ def test_web_bottom_nav_4_tabs_header_sos_and_sw_version() -> None:
         ("feedback", "Góp ý"),
     ], f"Unexpected bottom nav tabs: {tabs}"
     sw = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
-    assert 'alodai-pwa-v28' in sw, "Expected web/sw.js cache version alodai-pwa-v28"
+    assert 'alodai-pwa-v29' in sw, "Expected web/sw.js cache version alodai-pwa-v29"
     assert "self.skipWaiting()" in sw and "self.clients.claim()" in sw
     for asset in (
-        "./styles.css?v=28",
-        "./config.js?v=28",
-        "./weather-locations.js?v=28",
-        "./weather.js?v=28",
-        "./recipes.js?v=28",
-        "./translate.js?v=28",
-        "./feedback.js?v=28",
-        "./app.js?v=28",
+        "./styles.css?v=29",
+        "./config.js?v=29",
+        "./weather-locations.js?v=29",
+        "./weather.js?v=29",
+        "./recipes.js?v=29",
+        "./translate.js?v=29",
+        "./feedback.js?v=29",
+        "./notes.js?v=29",
+        "./app.js?v=29",
     ):
         assert asset in html, f"Missing versioned asset {asset} in web/index.html"
         assert asset in sw, f"Missing versioned asset {asset} in web/sw.js PRECACHE_URLS"
