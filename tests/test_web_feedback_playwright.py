@@ -178,7 +178,7 @@ def test_feedback_tab_submit_cooldown_and_contextual_clear_playwright() -> None:
             assert body["originalContent"] == ""
             assert body["message"] == "Thêm câu hỏi đường ra chợ đêm Sĩ Lâm nhé!"
             assert body["contact"] == "@testuser"
-            assert body["appVersion"] == "alodai-pwa-v25"
+            assert body["appVersion"] == "alodai-pwa-v26"
 
             # 2. Click "Gửi góp ý khác" -> try submitting immediately -> 30s cooldown triggers
             page.locator("#btn-fb-another").click()

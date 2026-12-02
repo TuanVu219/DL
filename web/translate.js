@@ -1,4 +1,4 @@
-/* Alo Đài — 2-Layer Vietnamese ↔ Taiwan Traditional Chinese Translator (AI Worker + Google/MyMemory fallback + Taiwan term normalizer) */
+/* Alo Đài — 3-Language (Việt · Trung Đài · Anh) 2-Layer Translator (AI Worker + Google/MyMemory fallback + Taiwan normalizer) */
 (function () {
   "use strict";
 
@@ -10,12 +10,61 @@
   const MAX_CHARS = 500;
   const WORKER_TIMEOUT_MS = 6000;
 
-  const QUICK_SUGGESTIONS = [
-    "Ít đường, ít đá, mang về",
-    "Cho mình 1 túi nilon",
-    "Quán này có nhận thẻ không?",
-    "Gần đây có trạm MRT không?",
-  ];
+  const LANG_ORDER = ["vi", "zh", "en"];
+
+  const LANGS = {
+    vi: {
+      code: "vi",
+      label: "Tiếng Việt",
+      short: "Việt",
+      full: "Tiếng Việt",
+      apiCode: "vi",
+      speechLang: "vi-VN",
+      listenLabel: "Đang nghe tiếng Việt...",
+      placeholder: "Gõ câu cần nói, ví dụ: Ít đường, ít đá, mang về...",
+    },
+    zh: {
+      code: "zh",
+      label: "Trung Đài",
+      short: "Đài",
+      full: "Trung Phồn thể (Đài Loan)",
+      apiCode: "zh-TW",
+      speechLang: "zh-TW",
+      listenLabel: "Đang nghe tiếng Đài...",
+      placeholder: "Nhập hoặc dán tiếng Trung Phồn thể cần dịch...",
+    },
+    en: {
+      code: "en",
+      label: "Tiếng Anh",
+      short: "Anh",
+      full: "Tiếng Anh",
+      apiCode: "en",
+      speechLang: "en-US",
+      listenLabel: "Đang nghe tiếng Anh...",
+      placeholder: "Type in English, e.g. Less sugar, less ice, to go...",
+    },
+  };
+
+  const QUICK_SUGGESTIONS_BY_LANG = {
+    vi: [
+      "Ít đường, ít đá, mang về",
+      "Cho mình 1 túi nilon",
+      "Quán này có nhận thẻ không?",
+      "Gần đây có trạm MRT không?",
+    ],
+    en: [
+      "Less sugar, less ice, to go",
+      "Do you take credit cards?",
+      "Where is the nearest MRT station?",
+      "Excuse me, how much is this?",
+    ],
+    zh: [
+      "不好意思，請問這裡可以刷卡嗎？",
+      "請問捷運站怎麼走？",
+      "我要外帶，不要袋子",
+      "請問這個多少錢？",
+    ],
+  };
 
   // Mainland China -> Taiwan Traditional Chinese term normalizer (synced with scripts/taiwan_lint.py)
   const TAIWAN_TERM_MAP = [
@@ -41,6 +90,7 @@
 
   const ICONS = {
     swap: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+    chevronDown: '<path d="m6 9 6 6 6-6"/>',
     mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     maximize: '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>',
@@ -66,6 +116,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function normalizeLang(code, fallback) {
+    return LANGS[code] ? code : fallback;
+  }
+
+  function resolveEntryLangs(entry) {
+    if (entry && LANGS[entry.sourceLang] && LANGS[entry.targetLang]) {
+      return { sourceLang: entry.sourceLang, targetLang: entry.targetLang };
+    }
+    const dir = String((entry && entry.direction) || "vi-zh");
+    const parts = dir.split("-");
+    if (parts.length === 2 && LANGS[parts[0]] && LANGS[parts[1]]) {
+      return { sourceLang: parts[0], targetLang: parts[1] };
+    }
+    return { sourceLang: "vi", targetLang: "zh" };
+  }
+
+  function formatPairShort(sourceLang, targetLang) {
+    const s = LANGS[sourceLang] ? LANGS[sourceLang].short : "Việt";
+    const t = LANGS[targetLang] ? LANGS[targetLang].short : "Đài";
+    return `${s} → ${t}`;
+  }
+
+  function getAiBadgeLabel(targetLang) {
+    return targetLang === "zh" ? "Chuẩn Đài" : "Dịch AI";
+  }
+
   function normalizeTaiwanTerms(zh) {
     let out = String(zh || "");
     for (let i = 0; i < TAIWAN_TERM_MAP.length; i += 1) {
@@ -82,7 +158,16 @@
       const raw = localStorage.getItem(HISTORY_KEY);
       if (!raw) return [];
       const arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr.slice(0, MAX_HISTORY) : [];
+      return Array.isArray(arr)
+        ? arr.slice(0, MAX_HISTORY).map((item) => {
+            const langs = resolveEntryLangs(item);
+            return Object.assign({}, item, {
+              sourceLang: langs.sourceLang,
+              targetLang: langs.targetLang,
+              direction: `${langs.sourceLang}-${langs.targetLang}`,
+            });
+          })
+        : [];
     } catch {
       return [];
     }
@@ -96,19 +181,24 @@
 
   function addHistoryItem(entry) {
     if (!entry || !entry.source || !entry.translated) return loadHistory();
+    const { sourceLang, targetLang } = resolveEntryLangs(entry);
+    const direction = `${sourceLang}-${targetLang}`;
     const list = loadHistory().filter(
-      (item) => !(item.source === entry.source && item.direction === entry.direction)
+      (item) => !(item.source === entry.source && item.sourceLang === sourceLang && item.targetLang === targetLang)
     );
     list.unshift({
       id: Date.now(),
-      direction: entry.direction,
+      sourceLang,
+      targetLang,
+      direction,
       source: entry.source,
       translated: entry.translated,
       pinyin: entry.pinyin || "",
+      ipa: entry.ipa || "",
       docBoi: entry.docBoi || "",
       note: entry.note || "",
       layer: entry.layer || 1,
-      badge: entry.badge || (entry.layer === 1 ? "Chuẩn Đài" : "Dịch nhanh"),
+      badge: entry.badge || (entry.layer === 1 ? getAiBadgeLabel(targetLang) : "Dịch nhanh"),
     });
     const trimmed = list.slice(0, MAX_HISTORY);
     saveHistory(trimmed);
@@ -121,14 +211,15 @@
     } catch {}
   }
 
-  async function callLayer1Worker(text, direction) {
+  async function callLayer1Worker(text, sourceLang, targetLang) {
+    const direction = `${sourceLang}-${targetLang}`;
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), WORKER_TIMEOUT_MS) : null;
     try {
       const resp = await fetch(TRANSLATE_WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, direction }),
+        body: JSON.stringify({ text, sourceLang, targetLang, direction }),
         signal: ctrl ? ctrl.signal : undefined,
         cache: "no-store",
       });
@@ -139,11 +230,14 @@
       return {
         ok: true,
         layer: 1,
-        badge: "Chuẩn Đài",
+        badge: getAiBadgeLabel(targetLang),
+        sourceLang,
+        targetLang,
         direction,
         source: text,
         translated,
         pinyin: String((json && json.pinyin) || "").trim(),
+        ipa: String((json && json.ipa) || "").trim(),
         docBoi: String((json && json.docBoi) || "").trim(),
         note: String((json && json.note) || "").trim(),
       };
@@ -152,9 +246,9 @@
     }
   }
 
-  async function callLayer2Google(text, direction) {
-    const sl = direction === "vi-zh" ? "vi" : "zh-TW";
-    const tl = direction === "vi-zh" ? "zh-TW" : "vi";
+  async function callLayer2Google(text, sourceLang, targetLang) {
+    const sl = LANGS[sourceLang].apiCode;
+    const tl = LANGS[targetLang].apiCode;
     const url = `${GOOGLE_GTX_BASE}?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
     const resp = await fetch(url, { cache: "no-store" });
     if (!resp.ok) throw new Error(`Google gtx HTTP ${resp.status}`);
@@ -168,73 +262,91 @@
     segs.forEach((seg) => {
       if (Array.isArray(seg)) {
         if (typeof seg[0] === "string") translated += seg[0];
-        if (direction === "vi-zh" && typeof seg[2] === "string" && seg[2].trim()) {
+        if (targetLang === "zh" && typeof seg[2] === "string" && seg[2].trim()) {
           pinyin = pinyin ? `${pinyin} ${seg[2].trim()}` : seg[2].trim();
-        } else if (direction === "zh-vi" && typeof seg[3] === "string" && seg[3].trim()) {
+        } else if (sourceLang === "zh" && typeof seg[3] === "string" && seg[3].trim()) {
           pinyin = pinyin ? `${pinyin} ${seg[3].trim()}` : seg[3].trim();
         }
       }
     });
     translated = translated.trim();
     if (!translated) throw new Error("Empty gtx translation");
-    if (direction === "vi-zh") {
+    if (targetLang === "zh") {
       translated = normalizeTaiwanTerms(translated);
     }
     return {
       ok: true,
       layer: 2,
       badge: "Dịch nhanh",
-      direction,
+      sourceLang,
+      targetLang,
+      direction: `${sourceLang}-${targetLang}`,
       source: text,
       translated,
       pinyin: pinyin.trim(),
+      ipa: "",
       docBoi: "",
       note: "",
     };
   }
 
-  async function callLayer2MyMemory(text, direction) {
-    const pair = direction === "vi-zh" ? "vi|zh-TW" : "zh-TW|vi";
+  async function callLayer2MyMemory(text, sourceLang, targetLang) {
+    const sl = LANGS[sourceLang].apiCode;
+    const tl = LANGS[targetLang].apiCode;
+    const pair = `${sl}|${tl}`;
     const url = `${MYMEMORY_BASE}?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
     const resp = await fetch(url, { cache: "no-store" });
     if (!resp.ok) throw new Error(`MyMemory HTTP ${resp.status}`);
     const json = await resp.json();
     let translated = String((json && json.responseData && json.responseData.translatedText) || "").trim();
     if (!translated) throw new Error("Empty MyMemory translation");
-    if (direction === "vi-zh") {
+    if (targetLang === "zh") {
       translated = normalizeTaiwanTerms(translated);
     }
     return {
       ok: true,
       layer: 2,
       badge: "Dịch nhanh",
-      direction,
+      sourceLang,
+      targetLang,
+      direction: `${sourceLang}-${targetLang}`,
       source: text,
       translated,
       pinyin: "",
+      ipa: "",
       docBoi: "",
       note: "",
     };
   }
 
-  async function translateText(rawText, direction) {
+  async function translateText(rawText, sourceOrDir, maybeTarget) {
     const text = String(rawText || "").trim().slice(0, MAX_CHARS);
     if (!text) return { ok: false, error: "Bạn hãy nhập câu cần dịch nhé." };
-    const dir = direction === "zh-vi" ? "zh-vi" : "vi-zh";
 
-    // Layer 1: Cloudflare AI Worker (Taiwan-native phrasing, pinyin, docBoi, note)
+    let sourceLang = "vi";
+    let targetLang = "zh";
+    if (maybeTarget && LANGS[sourceOrDir] && LANGS[maybeTarget]) {
+      sourceLang = sourceOrDir;
+      targetLang = maybeTarget;
+    } else if (typeof sourceOrDir === "string" && sourceOrDir.includes("-")) {
+      const parsed = resolveEntryLangs({ direction: sourceOrDir });
+      sourceLang = parsed.sourceLang;
+      targetLang = parsed.targetLang;
+    }
+
+    // Layer 1: Cloudflare AI Worker (Taiwan-native phrasing, pinyin, ipa, docBoi, note)
     try {
-      return await callLayer1Worker(text, dir);
+      return await callLayer1Worker(text, sourceLang, targetLang);
     } catch {}
 
-    // Layer 2a: Google Translate gtx + Taiwan term normalizer
+    // Layer 2a: Google Translate gtx + Taiwan term normalizer (when targetLang === "zh")
     try {
-      return await callLayer2Google(text, dir);
+      return await callLayer2Google(text, sourceLang, targetLang);
     } catch {}
 
-    // Layer 2b: MyMemory API + Taiwan term normalizer
+    // Layer 2b: MyMemory API + Taiwan term normalizer (when targetLang === "zh")
     try {
-      return await callLayer2MyMemory(text, dir);
+      return await callLayer2MyMemory(text, sourceLang, targetLang);
     } catch {}
 
     return {
@@ -248,7 +360,9 @@
 
   // Local UI state for Translate view (persists cleanly across re-renders)
   const ui = {
-    direction: "vi-zh",
+    sourceLang: "vi",
+    targetLang: "zh",
+    openPicker: null, // null | "src" | "tgt"
     input: "",
     loading: false,
     result: null,
@@ -287,26 +401,27 @@
         <div class="translate-empty-card">
           <img src="./icon.svg" alt="Alo Đài" class="translate-empty-logo" width="54" height="54">
           <div class="translate-empty-title">Xin chào! Bạn muốn nói gì nè?</div>
-          <p class="translate-empty-desc">Gõ hoặc bấm mic để nói, Alo Đài dịch chuẩn giọng Đài cho bạn nha</p>
+          <p class="translate-empty-desc">Gõ hoặc bấm mic để nói, Alo Đài dịch chuẩn giọng Đài, tiếng Anh & tiếng Việt cho bạn nha</p>
         </div>
       `;
       return;
     }
 
     const r = ui.result;
-    const isToZh = r.direction === "vi-zh";
+    const { sourceLang, targetLang } = resolveEntryLangs(r);
+    const isTargetZh = targetLang === "zh";
     const badgeCls = r.layer === 1 ? "translate-badge-ai" : "translate-badge-fast";
-    const badgeLabel = r.badge || (r.layer === 1 ? "Chuẩn Đài" : "Dịch nhanh");
-    const targetLangLabel = isToZh ? "Trung Phồn thể (Đài Loan)" : "Tiếng Việt";
+    const badgeLabel = r.badge || (r.layer === 1 ? getAiBadgeLabel(targetLang) : "Dịch nhanh");
+    const targetLangLabel = LANGS[targetLang].full;
 
     slot.innerHTML = `
       <div class="translate-result-card">
         <div class="translate-result-top">
-          <span class="translate-result-lang">${targetLangLabel}</span>
+          <span class="translate-result-lang">${escapeHtml(targetLangLabel)}</span>
           <span class="translate-badge ${badgeCls}">${escapeHtml(badgeLabel)}</span>
         </div>
 
-        <div class="translate-result-text ${isToZh ? "is-zh" : ""}" ${isToZh ? 'lang="zh-Hant-TW"' : ""}>${escapeHtml(r.translated)}</div>
+        <div class="translate-result-text ${isTargetZh ? "is-zh" : ""}" ${isTargetZh ? 'lang="zh-Hant-TW"' : ""}>${escapeHtml(r.translated)}</div>
 
         ${
           r.docBoi
@@ -318,6 +433,7 @@
         }
 
         ${r.pinyin ? `<div class="translate-result-pinyin">${escapeHtml(r.pinyin)}</div>` : ""}
+        ${r.ipa ? `<div class="translate-result-ipa">${escapeHtml(r.ipa)}</div>` : ""}
 
         ${
           r.note
@@ -353,9 +469,11 @@
     if (showBtn && ctx.onShowModal) {
       showBtn.addEventListener("click", () => {
         ctx.onShowModal({
-          zh: isToZh ? r.translated : r.source,
-          pinyin: r.pinyin || "",
-          vi: isToZh ? r.source : r.translated,
+          zh: r.translated,
+          pinyin: r.ipa || r.pinyin || "",
+          vi: r.source,
+          lang: LANGS[targetLang].speechLang,
+          isZh: isTargetZh,
         });
       });
     }
@@ -363,7 +481,7 @@
     const speakBtn = document.getElementById("btn-translate-speak");
     if (speakBtn && ctx.onSpeak) {
       speakBtn.addEventListener("click", () => {
-        ctx.onSpeak(r.translated, isToZh ? "zh-TW" : "vi-VN");
+        ctx.onSpeak(r.translated, LANGS[targetLang].speechLang);
       });
     }
 
@@ -395,9 +513,9 @@
     const fbBtn = document.getElementById("btn-translate-feedback");
     if (fbBtn && ctx.onOpenFeedback) {
       fbBtn.addEventListener("click", () => {
-        const dirText = isToZh ? "Việt → Đài" : "Đài → Việt";
+        const pairText = formatPairShort(sourceLang, targetLang);
         ctx.onOpenFeedback({
-          contextLabel: `Dịch (${dirText} · ${badgeLabel})`,
+          contextLabel: `Dịch (${pairText} · ${badgeLabel})`,
           originalContent: `${r.source} → ${r.translated}`,
         });
       });
@@ -422,17 +540,19 @@
       </div>
       <div class="translate-history-list">
         ${list
-          .map(
-            (item, idx) => `
+          .map((item, idx) => {
+            const { sourceLang, targetLang } = resolveEntryLangs(item);
+            const isDstZh = targetLang === "zh";
+            return `
           <button type="button" class="translate-history-item" data-hist-idx="${idx}">
             <div class="translate-hist-top">
               <span class="translate-hist-src">${escapeHtml(item.source)}</span>
-              <span class="translate-hist-dir">${item.direction === "vi-zh" ? "Việt → Đài" : "Đài → Việt"}</span>
+              <span class="translate-hist-dir">${escapeHtml(formatPairShort(sourceLang, targetLang))}</span>
             </div>
-            <div class="translate-hist-dst ${item.direction === "vi-zh" ? "is-zh" : ""}" ${item.direction === "vi-zh" ? 'lang="zh-Hant-TW"' : ""}>${escapeHtml(item.translated)}</div>
+            <div class="translate-hist-dst ${isDstZh ? "is-zh" : ""}" ${isDstZh ? 'lang="zh-Hant-TW"' : ""}>${escapeHtml(item.translated)}</div>
           </button>
-        `
-          )
+        `;
+          })
           .join("")}
       </div>
     `;
@@ -450,7 +570,10 @@
         const idx = Number(btn.getAttribute("data-hist-idx"));
         const picked = list[idx];
         if (!picked) return;
-        ui.direction = picked.direction || "vi-zh";
+        const langs = resolveEntryLangs(picked);
+        ui.sourceLang = langs.sourceLang;
+        ui.targetLang = langs.targetLang;
+        ui.openPicker = null;
         ui.input = picked.source || "";
         ui.result = picked;
         ui.error = "";
@@ -480,9 +603,12 @@
     if (!clean || ui.loading) return;
     ui.loading = true;
     ui.error = "";
+    ui.openPicker = null;
+    const pickerEl = document.getElementById("translate-lang-picker");
+    if (pickerEl) pickerEl.classList.add("hidden");
     updateSubmitButtonState();
 
-    const res = await translateText(clean, ui.direction);
+    const res = await translateText(clean, ui.sourceLang, ui.targetLang);
     ui.loading = false;
     if (res && res.ok) {
       ui.result = res;
@@ -498,17 +624,17 @@
 
   function renderTranslateView(main, ctx) {
     if (!main) return;
-    const isViToZh = ui.direction === "vi-zh";
+    const srcInfo = LANGS[normalizeLang(ui.sourceLang, "vi")];
+    const tgtInfo = LANGS[normalizeLang(ui.targetLang, "zh")];
     const hasSpeech = Boolean(getSpeechRecognitionCtor());
     const offline = !navigator.onLine;
-    const placeholder = isViToZh
-      ? "Gõ câu cần nói, ví dụ: Ít đường, ít đá, mang về..."
-      : "Nhập hoặc dán tiếng Trung Phồn thể cần dịch sang tiếng Việt...";
+    const suggestions = QUICK_SUGGESTIONS_BY_LANG[srcInfo.code] || QUICK_SUGGESTIONS_BY_LANG.vi;
+    const pickerActiveLang = ui.openPicker === "src" ? srcInfo.code : ui.openPicker === "tgt" ? tgtInfo.code : null;
 
     main.innerHTML = `
       <div class="translate-head">
-        <h1 class="greeting-title">Dịch Việt ↔ Đài</h1>
-        <p class="greeting-sub">Chuẩn giọng Đài Loan • Có cách đọc bồi dễ nói</p>
+        <h1 class="greeting-title">Dịch Việt · Đài · Anh</h1>
+        <p class="greeting-sub">Chuẩn khẩu ngữ Đài Loan • Hỗ trợ đọc bồi & phát âm</p>
       </div>
 
       ${
@@ -523,27 +649,43 @@
           : ""
       }
 
-      <div class="translate-dir-bar" role="group" aria-label="Chọn chiều dịch">
-        <span class="translate-dir-lang ${isViToZh ? "is-src" : ""}" id="translate-lang-left">${isViToZh ? "Tiếng Việt" : "Trung Đài Loan"}</span>
-        <button type="button" id="btn-translate-swap" class="translate-swap-btn ${ui.swapSpin ? "is-spun" : ""}" aria-label="Đảo chiều dịch" title="Đảo chiều dịch">
-          ${svgIcon("swap", "ic-sm")}
-        </button>
-        <span class="translate-dir-lang ${!isViToZh ? "is-src" : ""}" id="translate-lang-right">${isViToZh ? "Trung Đài Loan" : "Tiếng Việt"}</span>
+      <div class="translate-dir-wrap">
+        <div class="translate-dir-bar" role="group" aria-label="Chọn chiều dịch">
+          <button type="button" id="btn-lang-src" class="translate-lang-btn ${ui.openPicker === "src" ? "is-open" : ""}" aria-expanded="${ui.openPicker === "src"}">
+            <span id="translate-lang-left">${escapeHtml(srcInfo.label)}</span>
+            ${svgIcon("chevronDown", "ic-xs")}
+          </button>
+          <button type="button" id="btn-translate-swap" class="translate-swap-btn ${ui.swapSpin ? "is-spun" : ""}" aria-label="Đảo chiều dịch" title="Đảo chiều dịch">
+            ${svgIcon("swap", "ic-sm")}
+          </button>
+          <button type="button" id="btn-lang-tgt" class="translate-lang-btn ${ui.openPicker === "tgt" ? "is-open" : ""}" aria-expanded="${ui.openPicker === "tgt"}">
+            <span id="translate-lang-right">${escapeHtml(tgtInfo.label)}</span>
+            ${svgIcon("chevronDown", "ic-xs")}
+          </button>
+        </div>
+
+        <div id="translate-lang-picker" class="translate-lang-picker ${ui.openPicker ? "" : "hidden"}" role="listbox" aria-label="Chọn ngôn ngữ">
+          ${LANG_ORDER.map((code) => {
+            const info = LANGS[code];
+            const isSelected = pickerActiveLang === code;
+            return `<button type="button" class="translate-lang-chip ${isSelected ? "active" : ""}" data-pick-lang="${code}">${escapeHtml(info.label)}</button>`;
+          }).join("")}
+        </div>
       </div>
 
       <div id="translate-input-card" class="translate-input-card ${ui.listening ? "is-listening" : ""}">
         <textarea
           id="translate-input"
-          class="translate-textarea ${!isViToZh ? "is-zh" : ""}"
+          class="translate-textarea ${srcInfo.code === "zh" ? "is-zh" : ""}"
           rows="2"
           maxlength="${MAX_CHARS}"
-          placeholder="${escapeHtml(ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder)}"
+          placeholder="${escapeHtml(ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : srcInfo.placeholder)}"
           aria-label="Nhập câu cần dịch"
         ></textarea>
         <div id="translate-mic-status" class="translate-mic-status ${ui.listening ? "" : "hidden"}" role="status" aria-live="polite">
           <span class="mic-status-left">
             <span class="mic-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="mic-status-text">${isViToZh ? "Đang nghe tiếng Việt..." : "Đang nghe tiếng Đài..."}</span>
+            <span class="mic-status-text">${escapeHtml(srcInfo.listenLabel)}</span>
           </span>
           <span class="mic-stop-hint">Chạm mic để dừng</span>
         </div>
@@ -566,9 +708,11 @@
       </div>
 
       <div class="translate-quick-chips" aria-label="Gợi ý câu hay dùng">
-        ${QUICK_SUGGESTIONS.map(
-          (q, idx) => `<button type="button" class="quick-chip translate-suggest-chip" data-suggest-idx="${idx}">${escapeHtml(q)}</button>`
-        ).join("")}
+        ${suggestions
+          .map(
+            (q, idx) => `<button type="button" class="quick-chip translate-suggest-chip" data-suggest-idx="${idx}">${escapeHtml(q)}</button>`
+          )
+          .join("")}
       </div>
 
       <div id="translate-result-slot"></div>
@@ -597,17 +741,63 @@
       goOfflineBtn.addEventListener("click", ctx.onGoHome);
     }
 
+    const srcBtn = document.getElementById("btn-lang-src");
+    const tgtBtn = document.getElementById("btn-lang-tgt");
+    if (srcBtn) {
+      srcBtn.addEventListener("click", () => {
+        ui.openPicker = ui.openPicker === "src" ? null : "src";
+        renderTranslateView(main, ctx);
+      });
+    }
+    if (tgtBtn) {
+      tgtBtn.addEventListener("click", () => {
+        ui.openPicker = ui.openPicker === "tgt" ? null : "tgt";
+        renderTranslateView(main, ctx);
+      });
+    }
+
+    main.querySelectorAll("[data-pick-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.getAttribute("data-pick-lang");
+        if (!picked || !LANGS[picked]) return;
+        if (ui.openPicker === "src") {
+          if (picked === ui.targetLang) {
+            // Auto-swap to prevent identical source & target
+            ui.targetLang = ui.sourceLang;
+            ui.sourceLang = picked;
+          } else {
+            ui.sourceLang = picked;
+          }
+        } else if (ui.openPicker === "tgt") {
+          if (picked === ui.sourceLang) {
+            ui.sourceLang = ui.targetLang;
+            ui.targetLang = picked;
+          } else {
+            ui.targetLang = picked;
+          }
+        }
+        ui.openPicker = null;
+        ui.error = "";
+        renderTranslateView(main, ctx);
+      });
+    });
+
     const swapBtn = document.getElementById("btn-translate-swap");
     if (swapBtn) {
       swapBtn.addEventListener("click", () => {
-        ui.direction = ui.direction === "vi-zh" ? "zh-vi" : "vi-zh";
+        const oldSrc = ui.sourceLang;
+        ui.sourceLang = ui.targetLang;
+        ui.targetLang = oldSrc;
+        ui.openPicker = null;
         ui.swapSpin = !ui.swapSpin;
         if (ui.result && ui.result.translated) {
           const prevSrc = ui.result.source;
           ui.input = ui.result.translated;
           ui.result = {
             ...ui.result,
-            direction: ui.direction,
+            sourceLang: ui.sourceLang,
+            targetLang: ui.targetLang,
+            direction: `${ui.sourceLang}-${ui.targetLang}`,
             source: ui.result.translated,
             translated: prevSrc,
           };
@@ -652,7 +842,7 @@
       if (inputCard) inputCard.classList.toggle("is-listening", ui.listening);
       if (micStatusEl) micStatusEl.classList.toggle("hidden", !ui.listening);
       if (inputEl) {
-        inputEl.placeholder = ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : placeholder;
+        inputEl.placeholder = ui.listening ? "Đang nghe, bạn cứ nói đi nha..." : srcInfo.placeholder;
       }
     }
 
@@ -668,7 +858,7 @@
         try {
           const rec = new Ctor();
           activeRecognition = rec;
-          rec.lang = ui.direction === "vi-zh" ? "vi-VN" : "zh-TW";
+          rec.lang = srcInfo.speechLang;
           rec.interimResults = true;
           rec.maxAlternatives = 1;
           setListeningUI(true);
@@ -707,11 +897,11 @@
     main.querySelectorAll("[data-suggest-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.getAttribute("data-suggest-idx"));
-        const text = QUICK_SUGGESTIONS[idx];
+        const text = suggestions[idx];
         if (!text) return;
-        ui.direction = "vi-zh";
         ui.input = text;
         ui.error = "";
+        ui.openPicker = null;
         renderTranslateView(main, ctx);
         runTranslate(ctx);
       });
@@ -725,7 +915,8 @@
   window.ALODAI_TRANSLATE = {
     TRANSLATE_WORKER_URL,
     HISTORY_KEY,
-    QUICK_SUGGESTIONS,
+    LANGS,
+    QUICK_SUGGESTIONS_BY_LANG,
     TAIWAN_TERM_MAP,
     normalizeTaiwanTerms,
     translateText,

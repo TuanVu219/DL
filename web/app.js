@@ -564,6 +564,8 @@
     zhSlow: 0.65,
     viNormal: 0.88,
     viSlow: 0.72,
+    enNormal: 0.88,
+    enSlow: 0.72,
   };
 
   function speakZhTW(zhText, slow) {
@@ -1464,12 +1466,15 @@
   function openShowModal(res) {
     state.currentShowData = res;
     const zhEl = document.getElementById("show-modal-zh");
+    const isZh = res.isZh !== false;
     zhEl.textContent = res.zh;
+    zhEl.setAttribute("lang", isZh ? "zh-Hant-TW" : res.lang || "vi");
     zhEl.classList.toggle("is-list", Boolean(res.isList));
-    document.getElementById("show-modal-pinyin").textContent = res.pinyin;
-    document.getElementById("show-modal-vi").textContent = res.vi;
+    zhEl.classList.toggle("is-non-zh", !isZh);
+    document.getElementById("show-modal-pinyin").textContent = res.pinyin || "";
+    document.getElementById("show-modal-vi").textContent = res.vi || "";
     openModalState("show");
-    if (state.settings.autoSpeak) speakZhTW(res.zh, false);
+    if (state.settings.autoSpeak) speakLang(res.zh, res.lang || "zh-TW", false);
   }
 
   function closeShowModal() {
@@ -1536,19 +1541,19 @@
       const u = new SpeechSynthesisUtterance(text);
       const targetLang = lang || "zh-TW";
       u.lang = targetLang;
-      const isVi = targetLang.toLowerCase().startsWith("vi");
-      u.rate = isVi
-        ? slow
-          ? TTS_RATE.viSlow
-          : TTS_RATE.viNormal
-        : slow
-        ? TTS_RATE.zhSlow
-        : TTS_RATE.zhNormal;
+      const lower = targetLang.toLowerCase();
+      if (lower.startsWith("vi")) {
+        u.rate = slow ? TTS_RATE.viSlow : TTS_RATE.viNormal;
+      } else if (lower.startsWith("en")) {
+        u.rate = slow ? TTS_RATE.enSlow : TTS_RATE.enNormal;
+      } else {
+        u.rate = slow ? TTS_RATE.zhSlow : TTS_RATE.zhNormal;
+      }
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const prefix = targetLang.toLowerCase();
+      const norm = (v) => String((v && v.lang) || "").toLowerCase().replace(/_/g, "-");
       const match =
-        voices.find((v) => v.lang && v.lang.toLowerCase() === prefix) ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix.split("-")[0]));
+        voices.find((v) => norm(v) === lower) ||
+        voices.find((v) => norm(v).startsWith(lower.split("-")[0]));
       if (match) u.voice = match;
       window.speechSynthesis.speak(u);
     } catch {}
@@ -1645,10 +1650,14 @@
     // Show modal
     document.getElementById("btn-show-close").addEventListener("click", closeShowModal);
     document.getElementById("btn-show-speak").addEventListener("click", () => {
-      if (state.currentShowData) speakZhTW(state.currentShowData.zh, false);
+      if (state.currentShowData) {
+        speakLang(state.currentShowData.zh, state.currentShowData.lang || "zh-TW", false);
+      }
     });
     document.getElementById("btn-show-slow").addEventListener("click", () => {
-      if (state.currentShowData) speakZhTW(state.currentShowData.zh, true);
+      if (state.currentShowData) {
+        speakLang(state.currentShowData.zh, state.currentShowData.lang || "zh-TW", true);
+      }
     });
 
     // Settings modal
