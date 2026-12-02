@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=30">
+  <link rel="stylesheet" href="./styles.css?v=31">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -235,6 +235,22 @@
     </div>
   </div>
 
+  <!-- Note Read-Only Viewer Bottom Sheet -->
+  <div id="note-viewer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Xem chi tiết ghi chú">
+    <div class="modal-card fb-modal-card note-viewer-card">
+      <div class="modal-header fb-modal-header">
+        <div class="note-viewer-head-info">
+          <h2 id="note-viewer-heading">Ghi chú</h2>
+          <div id="note-viewer-meta" class="fb-modal-sub"></div>
+        </div>
+        <button id="btn-note-viewer-close" type="button" class="icon-btn" aria-label="Đóng">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="note-viewer-body" class="modal-body fb-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Note Create / Edit Bottom Sheet -->
   <div id="note-editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tạo hoặc sửa ghi chú">
     <div class="modal-card fb-modal-card">
@@ -271,13 +287,13 @@
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
   </div>
 
-  <script src="./config.js?v=30"></script>
-  <script src="./weather-locations.js?v=30"></script>
-  <script src="./weather.js?v=30"></script>
-  <script src="./recipes.js?v=30"></script>
-  <script src="./translate.js?v=30"></script>
-  <script src="./feedback.js?v=30"></script>
-  <script src="./notes.js?v=30"></script>
-  <script src="./app.js?v=30"></script>
+  <script src="./config.js?v=31"></script>
+  <script src="./weather-locations.js?v=31"></script>
+  <script src="./weather.js?v=31"></script>
+  <script src="./recipes.js?v=31"></script>
+  <script src="./translate.js?v=31"></script>
+  <script src="./feedback.js?v=31"></script>
+  <script src="./notes.js?v=31"></script>
+  <script src="./app.js?v=31"></script>
 </body>
 </html>

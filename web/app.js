@@ -219,7 +219,7 @@
   }
 
   function closeAllModalsDOM() {
-    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal", "note-editor-modal", "note-templates-modal"].forEach((id) => {
+    ["show-modal", "weather-modal", "weather-location-modal", "settings-modal", "note-editor-modal", "note-viewer-modal", "note-templates-modal"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     });
@@ -235,6 +235,7 @@
       "weather-location": "weather-location-modal",
       settings: "settings-modal",
       "note-editor": "note-editor-modal",
+      "note-viewer": "note-viewer-modal",
       "note-templates": "note-templates-modal",
     };
     Object.entries(map).forEach(([name, id]) => {
@@ -1616,6 +1617,7 @@
     } else if (state.view === "notes" && window.ALODAI_NOTES) {
       window.ALODAI_NOTES.renderNotesView(main, {
         onOpenEditorModal: () => openModalState("note-editor"),
+        onOpenViewerModal: () => openModalState("note-viewer"),
         onOpenTemplatesModal: () => openModalState("note-templates"),
         onCloseModal: goBack,
       });
@@ -1704,6 +1706,13 @@
       document.getElementById("btn-note-editor-close").addEventListener("click", goBack);
       noteEditorModal.addEventListener("click", (e) => {
         if (e.target === noteEditorModal) goBack();
+      });
+    }
+    const noteViewerModal = document.getElementById("note-viewer-modal");
+    if (noteViewerModal) {
+      document.getElementById("btn-note-viewer-close").addEventListener("click", goBack);
+      noteViewerModal.addEventListener("click", (e) => {
+        if (e.target === noteViewerModal) goBack();
       });
     }
     const noteTplModal = document.getElementById("note-templates-modal");

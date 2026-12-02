@@ -277,17 +277,15 @@
     }
 
     const countText =
-      sum.openTodosCount > 0
-        ? `${sum.openTodosCount} việc chưa xong`
-        : sum.notesCount > 0
-        ? `${sum.notesCount} ghi chú đã lưu`
+      sum.openTodosCount > 0 || sum.notesCount > 0
+        ? `${sum.openTodosCount} việc chưa xong • ${sum.notesCount} ghi chú`
         : "Sổ tay cá nhân offline";
 
     const previewHtml = sum.previewItems.length
       ? `<div class="notes-home-preview">
           ${sum.previewItems
             .map((item) => {
-              const due = getDueBadge(item.dueDate);
+              const due = item.type === "todo" ? getDueBadge(item.dueDate) : null;
               return `
                 <div class="notes-home-preview-row">
                   <span class="notes-home-dot ${item.pinned ? "is-pin" : ""}"></span>
@@ -301,12 +299,12 @@
       : `<div class="notes-home-empty">Ghi hạn thẻ ARC, bài tập, địa chỉ nhà...</div>`;
 
     slot.innerHTML = `
-      <div id="btn-open-notes" class="notes-home-card" role="button" tabindex="0" aria-label="Mở Sổ tay việc cần làm">
+      <div id="btn-open-notes" class="notes-home-card" role="button" tabindex="0" aria-label="Mở Sổ tay và Ghi chú">
         <div class="notes-home-top">
           <div class="notes-home-left">
             <span class="notes-home-ic">${svgIcon("notebook", "ic-sm")}</span>
             <div>
-              <div class="notes-home-title">Sổ tay việc cần làm</div>
+              <div class="notes-home-title">Sổ tay & Ghi chú</div>
               <div class="notes-home-meta">
                 <span id="home-notes-count">${escapeHtml(countText)}</span>
                 ${badges.join("")}
@@ -345,11 +343,25 @@
 
   // ---- View State ----
   const ui = {
+    activeTab: "todo", // "todo" | "note"
     category: "all",
     search: "",
     showCompleted: false,
     editingId: null,
   };
+
+  function formatNoteTimestamp(ts) {
+    try {
+      const d = new Date(ts || Date.now());
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      return `${hh}:${mm} · ${dd}/${mo}`;
+    } catch {
+      return "";
+    }
+  }
 
   let undoRecord = null;
   let undoTimer = null;
@@ -378,7 +390,8 @@
     const q = (ui.search || "").trim();
     const nq = stripAccents(q);
     return items.filter((item) => {
-      if (ui.category !== "all" && item.category !== ui.category) return false;
+      if (item.type !== ui.activeTab) return false;
+      if (ui.activeTab === "todo" && ui.category !== "all" && item.category !== ui.category) return false;
       if (!q) return true;
       const hay = stripAccents(`${item.title} ${item.body || ""} ${getCategoryMeta(item.category).label}`);
       return hay.includes(nq) || item.title.includes(q) || (item.body || "").includes(q);
@@ -394,32 +407,27 @@
     const doneSteps = steps.filter((s) => s.done).length;
 
     if (!isTodo) {
-      // Distinct "Ghi chú" card: pastel left accent bar, no checkbox, prominent 1-tap "Sao chép" pill
+      // Clean Notepad card: Title + 2-3 line preview (preserves line breaks) + timestamp + compact Pin & Copy
+      const timeText = formatNoteTimestamp(item.updatedAt || item.createdAt);
       return `
-        <article class="note-card is-note accent-${cat.id} ${item.pinned ? "is-pinned" : ""}" data-note-id="${escapeHtml(item.id)}">
+        <article class="note-card is-notepad ${item.pinned ? "is-pinned" : ""}" data-note-id="${escapeHtml(item.id)}">
           <div class="note-card-row">
-            <span class="note-type-dot" title="Ghi chú">${svgIcon("notebook", "ic-xs")}</span>
-            <div class="note-card-body" data-note-edit="${escapeHtml(item.id)}" role="button" tabindex="0">
-              <div class="note-card-title">${escapeHtml(item.title)}</div>
-              ${item.body ? `<div class="note-card-excerpt is-note-body">${escapeHtml(item.body)}</div>` : ""}
-              <div class="note-card-tags">
-                <span class="note-cat-chip ${cat.cls}">${escapeHtml(cat.label)}</span>
+            <div class="note-card-body" data-note-view="${escapeHtml(item.id)}" role="button" tabindex="0">
+              <div class="notepad-title-row">
+                <div class="note-card-title">${escapeHtml(item.title)}</div>
                 ${item.pinned ? `<span class="note-pin-tag">Đã ghim</span>` : ""}
               </div>
+              ${item.body ? `<div class="notepad-preview">${escapeHtml(item.body)}</div>` : `<div class="notepad-preview is-empty">Chưa có nội dung...</div>`}
+              <div class="notepad-footer-meta">${escapeHtml(timeText)}</div>
             </div>
             <div class="note-card-actions">
               <button type="button" class="note-act-btn ${item.pinned ? "is-active" : ""}" data-note-pin="${escapeHtml(item.id)}" aria-label="${item.pinned ? "Bỏ ghim" : "Ghim lên đầu"}" title="Ghim">
                 ${svgIcon("pin", "ic-xs")}
               </button>
-              <button type="button" class="note-act-btn note-act-del" data-note-delete="${escapeHtml(item.id)}" aria-label="Xóa ghi chú" title="Xóa">
-                ${svgIcon("trash", "ic-xs")}
+              <button type="button" class="note-act-btn" data-note-copy="${escapeHtml(item.id)}" aria-label="Sao chép nhanh ghi chú" title="Sao chép">
+                ${svgIcon("copy", "ic-xs")}
               </button>
             </div>
-          </div>
-          <div class="note-card-copy-bar">
-            <button type="button" class="note-copy-pill" data-note-copy="${escapeHtml(item.id)}" aria-label="Sao chép nhanh ghi chú">
-              ${svgIcon("copy", "ic-xs")} <span>Sao chép</span>
-            </button>
           </div>
         </article>
       `;
@@ -480,16 +488,41 @@
     const activeSlot = document.getElementById("notes-active-list");
     const doneSlot = document.getElementById("notes-completed-section");
     const clrBtn = document.getElementById("btn-notes-search-clear");
+    const todoOnlyWrap = document.getElementById("notes-todo-controls");
+    const noteOnlyWrap = document.getElementById("notes-note-controls");
+    const tplBtn = document.getElementById("btn-open-dhs-templates");
+    const tabTodoCountEl = document.getElementById("tab-todo-count");
+    const tabNoteCountEl = document.getElementById("tab-note-count");
     if (!activeSlot || !doneSlot) return;
 
+    const isTodoTab = ui.activeTab === "todo";
     if (clrBtn) clrBtn.classList.toggle("hidden", !(ui.search || "").length);
+    if (todoOnlyWrap) todoOnlyWrap.classList.toggle("hidden", !isTodoTab);
+    if (noteOnlyWrap) noteOnlyWrap.classList.toggle("hidden", isTodoTab);
+    if (tplBtn) tplBtn.classList.toggle("hidden", !isTodoTab);
+
+    document.querySelectorAll("[data-notes-tab]").forEach((btn) => {
+      const isAct = btn.getAttribute("data-notes-tab") === ui.activeTab;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", String(isAct));
+    });
 
     const all = loadNotes();
     const allTodos = all.filter((n) => n.type === "todo");
     const doneTodosCount = allTodos.filter((n) => n.done).length;
+    const sum = getNotesSummary();
+
+    if (tabTodoCountEl) {
+      tabTodoCountEl.textContent = sum.openTodosCount > 0 ? String(sum.openTodosCount) : "";
+      tabTodoCountEl.classList.toggle("hidden", sum.openTodosCount === 0);
+    }
+    if (tabNoteCountEl) {
+      tabNoteCountEl.textContent = sum.notesCount > 0 ? String(sum.notesCount) : "";
+      tabNoteCountEl.classList.toggle("hidden", sum.notesCount === 0);
+    }
 
     if (progressSlot) {
-      if (allTodos.length > 0) {
+      if (isTodoTab && allTodos.length > 0) {
         const pct = Math.round((doneTodosCount / allTodos.length) * 100);
         progressSlot.innerHTML = `
           <div class="notes-progress-box">
@@ -507,7 +540,6 @@
       }
     }
 
-    const sum = getNotesSummary();
     if (subEl) {
       const parts = [`${sum.openTodosCount} việc chưa xong`, `${sum.notesCount} ghi chú`];
       const alerts = [];
@@ -518,19 +550,29 @@
 
     const filtered = filterNotes(all);
     const activeItems = sortActiveNotes(filtered.filter((n) => !(n.type === "todo" && n.done)));
-    const doneItems = filtered
-      .filter((n) => n.type === "todo" && n.done)
-      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const doneItems = isTodoTab
+      ? filtered
+          .filter((n) => n.type === "todo" && n.done)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+      : [];
 
     if (!activeItems.length && !doneItems.length) {
       activeSlot.innerHTML = `
         <div class="notes-empty-card">
           <img src="./icon.svg" alt="Alo Đài" width="52" height="52" class="translate-empty-logo">
-          <div class="translate-empty-title">${ui.search || ui.category !== "all" ? "Không tìm thấy mục nào" : "Sổ tay của bạn đang trống"}</div>
+          <div class="translate-empty-title">${
+            ui.search || (isTodoTab && ui.category !== "all")
+              ? "Không tìm thấy mục nào"
+              : isTodoTab
+              ? "Chưa có việc cần làm nào"
+              : "Chưa có ghi chú nào"
+          }</div>
           <p class="translate-empty-desc">${
-            ui.search || ui.category !== "all"
+            ui.search || (isTodoTab && ui.category !== "all")
               ? "Thử đổi từ khóa hoặc chọn nhóm 'Tất cả' nha."
-              : "Thêm nhanh việc cần làm phía trên hoặc chạm 'Mẫu DHS' để tạo gợi ý chuẩn du học sinh Đài Loan."
+              : isTodoTab
+              ? "Thêm nhanh việc cần làm phía trên hoặc chạm 'Mẫu DHS' để tạo gợi ý chuẩn du học sinh Đài Loan."
+              : "Bấm '+ Viết ghi chú mới' để lưu địa chỉ KTX, mật khẩu Wi-Fi hay thông tin cần xem lại nhanh."
           }</p>
         </div>
       `;
@@ -540,7 +582,7 @@
       activeSlot.innerHTML = activeItems.map(renderNoteCardHtml).join("");
     }
 
-    if (doneItems.length > 0) {
+    if (isTodoTab && doneItems.length > 0) {
       doneSlot.innerHTML = `
         <div class="notes-done-wrap">
           <div class="notes-done-head">
@@ -598,6 +640,13 @@
       el.addEventListener("click", () => {
         const id = el.getAttribute("data-note-edit");
         openNoteEditor(id);
+      });
+    });
+
+    container.querySelectorAll("[data-note-view]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-note-view");
+        openNoteViewer(id);
       });
     });
 
@@ -661,7 +710,80 @@
     });
   }
 
-  function openNoteEditor(editId) {
+  function openNoteViewer(noteId) {
+    const bodyEl = document.getElementById("note-viewer-body");
+    const titleEl = document.getElementById("note-viewer-heading");
+    const metaEl = document.getElementById("note-viewer-meta");
+    if (!bodyEl) return;
+
+    const item = loadNotes().find((n) => n.id === noteId);
+    if (!item) return;
+
+    if (titleEl) titleEl.textContent = item.title;
+    if (metaEl) {
+      metaEl.textContent = `Cập nhật lúc ${formatNoteTimestamp(item.updatedAt || item.createdAt)}${item.pinned ? " • Đã ghim" : ""}`;
+    }
+
+    bodyEl.innerHTML = `
+      <div class="note-viewer-scroll">
+        <div id="note-viewer-content" class="note-viewer-content">${
+          item.body ? escapeHtml(item.body) : `<span class="note-viewer-empty">Chưa có nội dung chi tiết. Bấm "Chỉnh sửa" để thêm nhé.</span>`
+        }</div>
+      </div>
+      <div class="note-viewer-footer">
+        <button type="button" id="btn-viewer-copy" class="btn-pill btn-soft note-viewer-btn">
+          ${svgIcon("copy", "ic-xs")} <span>Sao chép</span>
+        </button>
+        <button type="button" id="btn-viewer-edit" class="btn-pill btn-primary note-viewer-btn">
+          Chỉnh sửa
+        </button>
+        <button type="button" id="btn-viewer-delete" class="btn-pill btn-soft note-viewer-btn note-viewer-del">
+          ${svgIcon("trash", "ic-xs")} Xóa
+        </button>
+      </div>
+    `;
+
+    const copyBtn = document.getElementById("btn-viewer-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const txt = item.body ? `${item.title}\n${item.body}` : item.title;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        copyBtn.classList.add("is-copied");
+        copyBtn.innerHTML = `${svgIcon("check", "ic-xs")} <span>Đã chép</span>`;
+        setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          copyBtn.innerHTML = `${svgIcon("copy", "ic-xs")} <span>Sao chép</span>`;
+        }, 1500);
+      });
+    }
+
+    const editBtn = document.getElementById("btn-viewer-edit");
+    if (editBtn) {
+      editBtn.addEventListener("click", () => {
+        openNoteEditor(item.id, "note");
+      });
+    }
+
+    const delBtn = document.getElementById("btn-viewer-delete");
+    if (delBtn) {
+      delBtn.addEventListener("click", () => {
+        const removed = deleteNoteById(item.id);
+        if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
+        if (removed) {
+          renderNotesListsInPlace();
+          showUndoToast(removed);
+        }
+      });
+    }
+
+    if (activeCallbacks && activeCallbacks.onOpenViewerModal) {
+      activeCallbacks.onOpenViewerModal();
+    }
+  }
+
+  function openNoteEditor(editId, defaultType) {
     const bodyEl = document.getElementById("note-editor-body");
     const titleHeaderEl = document.getElementById("note-editor-heading");
     if (!bodyEl) return;
@@ -669,7 +791,7 @@
     const existing = editId ? loadNotes().find((n) => n.id === editId) : null;
     ui.editingId = existing ? existing.id : null;
 
-    let selType = existing ? existing.type : "todo";
+    let selType = existing ? existing.type : defaultType === "note" ? "note" : defaultType === "todo" ? "todo" : ui.activeTab;
     let selCat = existing ? existing.category : ui.category !== "all" ? ui.category : "giay-to";
     let selDue = existing && existing.type === "todo" ? existing.dueDate || "" : "";
     let selPin = existing ? Boolean(existing.pinned) : false;
@@ -699,7 +821,7 @@
           <textarea id="note-edit-detail" class="fb-textarea" rows="2" maxlength="1200">${escapeHtml(existing ? existing.body : "")}</textarea>
         </div>
 
-        <div class="fb-field">
+        <div id="note-cat-section" class="fb-field">
           <div class="fb-label">Nhóm</div>
           <div class="fb-type-chips">
             ${CATEGORIES.map(
@@ -754,6 +876,7 @@
     const titleInput = document.getElementById("note-edit-title");
     const detailLabel = document.getElementById("note-detail-label");
     const detailInput = document.getElementById("note-edit-detail");
+    const catSection = document.getElementById("note-cat-section");
     const dueSection = document.getElementById("note-due-section");
     const checklistSection = document.getElementById("note-checklist-section");
     const modeHintEl = document.getElementById("note-mode-hint");
@@ -821,18 +944,19 @@
           : "VD: Địa chỉ KTX tiếng Trung, Mật khẩu Wi-Fi, Lịch đổ rác...";
       }
       if (detailLabel) {
-        detailLabel.textContent = isTodo ? "Ghi chú thêm (tùy chọn)" : "Nội dung ghi chú";
+        detailLabel.textContent = isTodo ? "Ghi chú thêm (tùy chọn)" : "Nội dung";
       }
       if (detailInput) {
-        detailInput.rows = isTodo ? 2 : 5;
+        detailInput.rows = isTodo ? 2 : 7;
         detailInput.classList.toggle("is-tall-note", !isTodo);
         detailInput.placeholder = isTodo
           ? "Ghi thêm giấy tờ cần mang, địa điểm, lưu ý nhỏ..."
-          : "Dán địa chỉ tiếng Trung, số tài khoản, thông tin cần copy nhanh khi đặt đồ/gọi xe...";
+          : "Dán địa chỉ tiếng Trung, mật khẩu Wi-Fi, số tài khoản, hoặc bất kỳ ghi chú tự do nào...";
       }
+      if (catSection) catSection.classList.toggle("hidden", !isTodo);
       if (dueSection) dueSection.classList.toggle("hidden", !isTodo);
       if (checklistSection) checklistSection.classList.toggle("hidden", !isTodo);
-      if (modeHintEl) modeHintEl.classList.toggle("hidden", isTodo);
+      if (modeHintEl) modeHintEl.classList.toggle("hidden", true);
     };
 
     bodyEl.querySelectorAll("[data-edit-type]").forEach((btn) => {
@@ -923,6 +1047,7 @@
           pinned: pinVal,
         });
       }
+      ui.activeTab = selType;
       if (activeCallbacks && activeCallbacks.onCloseModal) activeCallbacks.onCloseModal();
       renderNotesListsInPlace();
     });
@@ -995,7 +1120,16 @@
         </div>
       </div>
 
-      <div id="notes-progress-slot"></div>
+      <div id="notes-mode-tabs" class="notes-mode-tabs" role="tablist" aria-label="Chọn chế độ Sổ tay">
+        <button type="button" class="notes-mode-tab ${ui.activeTab === "todo" ? "active" : ""}" data-notes-tab="todo" role="tab" aria-selected="${ui.activeTab === "todo"}">
+          <span>Việc cần làm</span>
+          <span id="tab-todo-count" class="notes-tab-badge hidden"></span>
+        </button>
+        <button type="button" class="notes-mode-tab ${ui.activeTab === "note" ? "active" : ""}" data-notes-tab="note" role="tab" aria-selected="${ui.activeTab === "note"}">
+          <span>Ghi chú</span>
+          <span id="tab-note-count" class="notes-tab-badge hidden"></span>
+        </button>
+      </div>
 
       <div class="notes-toolbar">
         <div class="search-wrap notes-search-wrap">
@@ -1003,24 +1137,34 @@
           <input id="notes-search-input" class="search-input" type="search" placeholder="Tìm ghi chú, việc cần làm..." autocomplete="off">
           <button id="btn-notes-search-clear" type="button" class="search-clear ${ui.search.length ? "" : "hidden"}" aria-label="Xóa tìm kiếm">${svgIcon("x", "ic-sm")}</button>
         </div>
-        <button type="button" id="btn-open-dhs-templates" class="btn-pill btn-soft notes-tpl-btn">
+        <button type="button" id="btn-open-dhs-templates" class="btn-pill btn-soft notes-tpl-btn ${ui.activeTab === "todo" ? "" : "hidden"}">
           ${svgIcon("sparkle", "ic-xs")} Mẫu DHS
         </button>
       </div>
 
-      <div class="notes-quick-add">
-        <input id="notes-quick-input" class="notes-quick-input" type="text" maxlength="140" placeholder="Thêm việc cần làm nhanh..." autocomplete="off">
-        <button type="button" id="btn-notes-quick-add" class="notes-quick-plus" aria-label="Thêm nhanh" title="Thêm nhanh">
-          ${svgIcon("plus", "ic-sm")}
-        </button>
-        <button type="button" id="btn-notes-open-editor" class="btn-pill btn-sm btn-soft notes-detail-btn">Chi tiết</button>
+      <div id="notes-progress-slot"></div>
+
+      <div id="notes-todo-controls" class="notes-todo-controls ${ui.activeTab === "todo" ? "" : "hidden"}">
+        <div class="notes-quick-add">
+          <input id="notes-quick-input" class="notes-quick-input" type="text" maxlength="140" placeholder="Thêm việc cần làm nhanh..." autocomplete="off">
+          <button type="button" id="btn-notes-quick-add" class="notes-quick-plus" aria-label="Thêm nhanh" title="Thêm nhanh">
+            ${svgIcon("plus", "ic-sm")}
+          </button>
+          <button type="button" id="btn-notes-open-editor" class="btn-pill btn-sm btn-soft notes-detail-btn">Chi tiết</button>
+        </div>
+
+        <div class="notes-cat-chips" role="tablist" aria-label="Lọc theo nhóm">
+          <button type="button" class="filter-chip ${ui.category === "all" ? "active" : ""}" data-notes-cat="all">Tất cả</button>
+          ${CATEGORIES.map(
+            (c) => `<button type="button" class="filter-chip ${ui.category === c.id ? "active" : ""}" data-notes-cat="${c.id}">${escapeHtml(c.label)}</button>`
+          ).join("")}
+        </div>
       </div>
 
-      <div class="notes-cat-chips" role="tablist" aria-label="Lọc theo nhóm">
-        <button type="button" class="filter-chip ${ui.category === "all" ? "active" : ""}" data-notes-cat="all">Tất cả</button>
-        ${CATEGORIES.map(
-          (c) => `<button type="button" class="filter-chip ${ui.category === c.id ? "active" : ""}" data-notes-cat="${c.id}">${escapeHtml(c.label)}</button>`
-        ).join("")}
+      <div id="notes-note-controls" class="notes-note-controls ${ui.activeTab === "note" ? "" : "hidden"}">
+        <button type="button" id="btn-notes-new-note" class="btn-pill btn-primary btn-full notes-new-note-btn">
+          ${svgIcon("plus", "ic-sm")} Viết ghi chú mới
+        </button>
       </div>
 
       <div id="notes-active-list" class="notes-list"></div>
@@ -1070,8 +1214,16 @@
       });
     }
 
-    document.getElementById("btn-notes-open-editor").addEventListener("click", () => openNoteEditor(null));
+    document.getElementById("btn-notes-open-editor").addEventListener("click", () => openNoteEditor(null, "todo"));
+    document.getElementById("btn-notes-new-note").addEventListener("click", () => openNoteEditor(null, "note"));
     document.getElementById("btn-open-dhs-templates").addEventListener("click", openTemplatesSheet);
+
+    main.querySelectorAll("[data-notes-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.activeTab = btn.getAttribute("data-notes-tab") === "note" ? "note" : "todo";
+        renderNotesListsInPlace();
+      });
+    });
 
     main.querySelectorAll("[data-notes-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1115,6 +1267,7 @@
     renderHomeSummaryInto,
     renderNotesView,
     openNoteEditor,
+    openNoteViewer,
     openTemplatesSheet,
   };
 })();

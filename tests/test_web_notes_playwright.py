@@ -115,10 +115,11 @@ def test_notes_offline_flow_templates_undo_and_persistence_playwright(width: int
             assert modal_layout["modalZ"] > modal_layout["navZ"], f"Modal z-index not above bottom-nav: {modal_layout}"
             assert modal_layout["saveBottom"] <= height + 1.0, f"Save button clipped below {height}: {modal_layout}"
 
-            # Switch to "Ghi chú" tab -> dueDate & checklist MUST be hidden, button text -> "Lưu ghi chú"
+            # Switch to "Ghi chú" tab -> cat, dueDate & checklist MUST be hidden, button text -> "Lưu ghi chú"
             page.locator("[data-edit-type='note']").click()
             assert page.locator("#note-editor-heading").inner_text().strip() == "Tạo ghi chú mới"
             assert page.locator("#btn-note-save").inner_text().strip() == "Lưu ghi chú"
+            assert page.locator("#note-cat-section.hidden").count() == 1
             assert page.locator("#note-due-section.hidden").count() == 1
             assert page.locator("#note-checklist-section.hidden").count() == 1
             assert "Địa chỉ KTX" in (page.locator("#note-edit-title").get_attribute("placeholder") or "")
@@ -206,6 +207,49 @@ def test_notes_offline_flow_templates_undo_and_persistence_playwright(width: int
             assert "3 việc chưa xong" in page.locator("#home-notes-count").inner_text()
             saved_len = page.evaluate("() => JSON.parse(localStorage.getItem('alodai_notes_v1') || '[]').length")
             assert saved_len == 4
+
+            # 8. Switch to "Ghi chú" tab -> verify strict separation, Notepad form, Read-only Viewer, Edit & Reload persistence
+            page.locator("#btn-open-notes").click()
+            page.wait_for_selector("#notes-mode-tabs")
+            assert page.locator("[data-notes-tab='todo'].active").count() == 1
+            assert page.locator("#notes-active-list .note-card.is-todo").count() == 3
+
+            page.locator("[data-notes-tab='note']").click()
+            assert page.locator("[data-notes-tab='note'].active").count() == 1
+            assert page.locator("#notes-todo-controls.hidden").count() == 1
+            assert page.locator("#notes-active-list .note-card").count() == 0  # Todos must NOT show in Ghi chú tab!
+
+            page.locator("#btn-notes-new-note").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            assert page.locator("#note-cat-section.hidden").count() == 1
+            assert page.locator("#note-due-section.hidden").count() == 1
+            assert page.locator("#note-checklist-section.hidden").count() == 1
+            page.locator("#note-edit-title").fill("Địa chỉ KTX NTNU")
+            page.locator("#note-edit-detail").fill("Dòng 1: 106 台北市大安區\nDòng 2: Phòng 402B")
+            page.locator("#btn-note-save").click()
+            page.wait_for_selector("#note-editor-modal", state="hidden")
+
+            assert page.locator("#notes-active-list .note-card.is-notepad").count() == 1
+            assert "Địa chỉ KTX NTNU" in page.locator("#notes-active-list").inner_text()
+
+            # Click note card -> Read-only Viewer opens with Sao chép, Chỉnh sửa, Xóa -> click Chỉnh sửa -> update & reload
+            page.locator("[data-note-view]").first.click()
+            page.wait_for_selector("#note-viewer-modal:not(.hidden)")
+            assert "Phòng 402B" in page.locator("#note-viewer-content").inner_text()
+            assert page.locator("#btn-viewer-copy").count() == 1
+            assert page.locator("#btn-viewer-edit").count() == 1
+            assert page.locator("#btn-viewer-delete").count() == 1
+
+            page.locator("#btn-viewer-edit").click()
+            page.wait_for_selector("#note-editor-modal:not(.hidden)")
+            page.locator("#note-edit-detail").fill("Dòng 1: 106 台北市大安區\nDòng 2: Phòng 505A")
+            page.locator("#btn-note-save").click()
+            page.wait_for_selector("#note-editor-modal", state="hidden")
+
+            page.reload(wait_until="networkidle")
+            page.locator("#btn-open-notes").click()
+            page.locator("[data-notes-tab='note']").click()
+            assert "Phòng 505A" in page.locator("#notes-active-list").inner_text()
             assert not errors, f"Console/page errors: {errors}"
 
             browser.close()
